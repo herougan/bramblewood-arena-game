@@ -1198,8 +1198,2093 @@ Verbatim: "when building the road, tune by design FIRST (w/ good spread), skill 
 - Rule added to docs/workflows/balance.md (design → budget → simulation).
 - Trigger share 0% → 20% across Maps 0-40 (≥15% overall), mixed trigger types: in SKILLVAR1.
 
-## November 2026
-Word for word in `docs/archive/action-items-2026-11.md`.
+## 11-30 23:57 Owner: art, Codex book, boards, Huge, text fx, field design, skills, nav, mobile
+Verbatim: "1. Generate backgrounds for each map 0-40 if you haven't done so. (The doodads on the map still can exist there) 2. The 'areas' that appear on the map like arena, nest, submaps, codex etc, appear as more than just emojis, but actual small little gif/png-dads. Except maybe codex - it's a book we pick up. And we pick up different collections, first the bestiary, then the magus spellbook (magic), hunter's guide (skills), each map function like forge gives its own guide, accessible in the codex (in the how-to section, all bundled toegther, each giving one chapter. The first how-to is how to survive on the road - keeps getting longer. Learn about items etc. 3. In the battlefield itself, generate a 1-3 unique battlefield pngs as we described. Then around the battlefield board, choose from a few choices or wooden, metal, acid etc etc (at east 20 choices+). So for Shore, we can have a sandy battlefield board, a sand by the beach battlefield board etc. (Quite zoomed in from the above, as if the creatures were to scale to the battlefield board art) 4. New skill (Huge) - takes up 2 slots. Is considered a -1 (gives you +1 more budget). 5. Can we make text dance, jiggle, or ficker, transition around a gradient? 6. Can we warp music then funky spores are thrown around the map - may be relevant in the boss map of our rotten hollow. 7. Design the map effects well per map. I imagine something like 3-4 varying field effects, not all used at the same time, but 1 or 2 of different pairs. Then the boss picks like 2-3 of them, and makes one or two of them reallly tuned up. 8. Once you're done, chosen ALL the creatures for 0-40, then chose ALL their skills so they are varied. E.g. for simple skills, we can have 1-3 cards. But the rest must be combo. For cards like parasite - the first one is enough, the rest must have funny effects beside just parasite. You must use your judgement on what is a simple and what is not a simple skill. Zeitgeiber and statebased skills are simple-simple - they almost don't count (like flying, tide etc). So there can be many overlap. It's the other skills the creature is holding that counts. 9. I told you to improve the navigation menus and subnav menus already. They're not excellent at the moment. 10. Improve the mobile and iPad experience of the game for me. 11. Update the cross-platform versions once ready, and release"
 
-## October 2026 and earlier
-Word for word in `docs/archive/action-items-2026-10.md`.
+## 11-30 21:52 Owner: skills across Maps 0-40
+Verbatim: "continue. Map0-20's skills now can be simpler. Base on our previous skill set - i think you can divvy those and a few more between 0-40. Note that we will introduce fossils and Evomax at 30+ (I think!)"
+Owner 22:11 (verbatim): "We can play with a lot more skill combos with 0-40 maps to play with. 0-20 starts gentle. 21-40 mostly the same skills from 0-20 (i know we said the skil ldistribution from the past) but in uniqu form e.g. triggeres"
+
+## 11-30 02:14 Owner: combos, counters, Changelings
+Verbatim: "Strong diurnal + something that benefits from great attack such as twin strike. So in the night, nothing much. In the day, super strong. Need to plan ahead. / Draw on kill - ok more options / Gain stats just by being alive - per turn. / Inspire all allies - all allies get N inspiration tokens (before combat) / Maybe something about moving a pounce unit and it repeats its pounce. / Setting status tiles per status/element e.g. burn tile or poison tile skills. Or even tornado and tsunami to move units around. Defo not 0-20. / Dynamite + ally casting fragile on enemies. / Remove Changelings from 0-20 btw. / Hmm how do i combo off things that put counters like expose-rs / Healers - ez: Herbalist. Anything else? / Fortifiers - give armour to teammates (idk how) / trying to think, 1) what is the counter to each main skill, 2) which skill combi makes the two become more powerful than its mere sum!"
+- [x] CHANGE1: remove Changelings from Maps 0-20 (direct owner order; done 2026-11-30: all three unattainable, 28 ref decks re-pointed; the full road measure is still to run).
+
+## 11-30 02:07 Owner: notes (items, attack again, biomes)
+Verbatim: "Armor boars are in future cities / Leech that heals on any bleed / Pulveriser / Attack again skills - too powerful if theres a card like that unless theres severe downsides like - gain Reckless until start of next turn - do double, get dealt double / Berries - start of learning about items. What about more unique items? How to give, how to steal? / No more equipment idea / Have we really explored the ice well enough, what about an icy cavern. / Maybe instead of icy and volcanic so fast - theyre just frigid and hot. / L3 - desert, red woods, ocean L2 - river, L1 - prarie, plains / We're already moving things around so much. / I htink what ive learnt is - its ok that map0-20 is strategically basic. It will be expanded upon in future expansions. / Map-wise, what do you think? Should it be as is, or moved around abit so that 0-20 covers more basic biomes?"
+- No new equipment ideas (owner 11-30). Equipment already built stays.
+- Maps 0-20 may stay strategically basic; expansions deepen it (owner 11-30).
+
+## 11-28 12:45 Owner: UI polish list (UIPOLISH1, after ROADFIX7)
+- Owner (abridged): 1) Spore cloud shows "?" and hovering opens the field-effect window instead of a card detail. 2) Hovering important words in any description (e.g. "lumber" in Forestry) opens one dynamic glossary window that appears from the hovered word (a single instance, not many). 3) The Zz sleep text and pack Get! / New! labels: overlapping bordered rectangles make a cut look; use clean floating text, no lines. 4) Zzz animates slowly: Zs float off and fade, a new Z takes its place (recycled). 5) Environmental effects must be clear when they fire: a context pip on non-passive field effects (⬆️ play, 🃏 pitch, 💀 die, ⏱ per turn) that lights up when it triggers, then fades. 6) Effects Lab: Clear and Resolve board on the top row with Mine <L / Mine >R. 7) Resource-gain symbols rise from slightly higher up the card (better contrast). 8) A skull-opening zoom transition into the multiplayer dungeon (like entering a submap); and one for the Deep Jungle (dark purple and dark blue grass among the dark green, eerie). 9) The standard buttons (Collection PvP / Standard PvP) and the main menu look dull: spice them up a little, still simple, more inviting.
+- [x] UIPOLISH1 items 1-10 and 12-16 done 2026-11-28 (CHANGELOG, tests/uipolish1-2026-11-28.js, shots docs/screens/uipolish1/); item 11 (Lumber Rush art) waits for PixelLab downloads. Notes: #1 read as the Environment card (its hover is now the card, the picture shows before the rule is known; the rule line still reads ? until seen); #8's Deep Jungle is not a map in the game, the eerie grass plays when entering The Canopy (rainforest side map); #14 the enemy's undead / burrowers rise from the ground, other plays still fly in from their hand; SQL proposal supabase/proposed/uipolish1-2026-11-28.sql (not applied, not needed for the feature).
+- [x] 12:50 owner: 10) Multiplayer entry: replace "Open a room / play w CPU / [ROOM CODE] Join" with Play and Private; Private opens a sub-window: enter a room code, then Host or Join, with all good and bad paths (no room with that code; a room already has that code). The code reads ****-**: 4 characters required, up to 6, letters and digits, hidden, with an eye button to show them. (in UIPOLISH1)
+- [x] 12:55 owner (in UIPOLISH1): 12) Multiplayer dungeon magnifying glass: clicking it should show row 1 vs row 1, with a glimpse of row 2 only if it exists. 13) Finish the end-of-round animations first, clearing pips, symbols and effects, before "Next round" shows. 14) On the next round, show the opponents playing each card, not just spawning; skeletons and similar creatures rise from the ground (dirt kicked up, soft crawling sounds from the sound library, not generated).
+- [x] 12:57 owner (in UIPOLISH1): 15) When a multiplayer dungeon is completed, the players come out onto the Conquest map that holds that dungeon (not the Arena / raids page).
+- [x] 13:38 owner (in UIPOLISH1): 16) On round end, pause 1.5 s at 1x speed (scaled with game speed) before the next round, on autoplay and in normal play, so the end-of-round ("downkeep") effects can be read (seen in the Arena).
+- [x] 12:45 owner (verbatim): "The Arena's multiplayer dungeon should be moved to the page with raids, dailies and now that." Move the multiplayer dungeon (The Tidelock Vault) out of the Arena's Co-op tab onto the page that holds raids and dailies (in UIPOLISH1).
+
+## 11-28 03:07 Owner: combo tables by skill, card line order, glass cannons, archetypes
+- Owner (verbatim): "Saw the skills tables. Able to separate the combo column into skill 1 column (spans) and then sub rows in col 2 for all combo skills. In col3 and so on. Skills have id so follow that precedence. If flying and venomous showed up, no need venomous and flying any longer. On card displays, follow this inherent ordering - zeitgebers like tide flying diurnal etc come first then the passives then the triggers. The passives themselves are split into the onplays like pounce and perturns like arrow and the permanent like thorns. Onplays first, perTurns last. Glass cannons and walls use sparingly. They must have been designed for that purpose not just becuase the stat fit. Anyway, besides all the onplay version of buffing and nerfing skills, we need good ondeath skills and … Generate deck archetypes like early game attackers, mid game, and end game controllers. So the cards must facilitate them. So some cards are engines and some generate value over time. Some put the pressure on immediately and are very reactionary - oh protect all this turn cause I see your guys are ready next turn"
+- [x] UIORDER1 (after TESTFIX14; done 2026-11-28): card skill lines in order: zeitgebers (Tide, Flying, Diurnal, Nocturnal ...) first, then passives (On Play kind like Pounce, then permanent like Thorns, then per-turn like Arrow), then triggers.
+- [x] ARCHETYPES1 (done 2026-11-28, docs/design/archetypes1-2026-11-28.md; decisions ARCH1-1..6) (design only): deck archetypes for Maps 0-20 (early attackers, midrange, late controllers; engines, value over time, immediate pressure, reactive "protect all this turn"), the card roles each needs, gaps, good On Death skills, and which glass cannons / walls are designed vs accidental.
+
+## 11-27 18:37 Owner: collapse every item; the skills / combos list by section
+- Owner (verbatim): "Collapse the master hub - have you done that yet? for each tab, for each item in each tab? But anyway, where's my list of skills and combos and count for each section in design?"
+- Answer: the list is in the 🧩 Effects 0-20 tab (By card), moved out of Design on 11-27.
+- [x] HUB5 (running): every item in every tab collapsible, closed by default, Expand / Collapse all per tab; the By card view grouped by the Design sections (skills + counts + that section's pairs); a Design card that opens the Effects tab. — superseded by HUB5X (12-06)
+
+## 11-27 11:22 Owner (on phone): swaps, fun redesigns, card sources
+- Owner (verbatim): "1. Whats the status of your recommendations for swaps - whats the reason. I suggest cancel for now 2. Whats the status of our discussion for card redesign to make it fun. Such as on death - rend + desc: player has to time the rend so that it doesnt affect him as badly. 3. Overall what are packs, skirmish rewards, starter, faction etc."
+- Done: the pending swap / list proposals cancelled for now (COMBO1-1..5, MAPEXEC1-1 SQL withdrawn, MAPEXEC1-3, CARDS1-1, ROADFIX4-2 = leave). Asked: also revert MAPEXEC1's 57 list edits that went live in today's release? (the road was re-fit to them).
+- [x] SKILLS3 build design note (built 2026-11-27, SKILLS3-B): 💀 Rend {who: around} hits every unit beside or facing it, both sides (yours too), so the player times the death (owner 11:22 example); on no card.
+
+## 11-27 10:18 Owner: ritual card placement (candles)
+- Owner (verbatim): "When you place a ritual card: as the card animations and transitions onto the board, it goes dark. It's slightly transparent so that we can still see the ground underneath. Then, the candles slowly appear (fade) one by one over 1+s, the more candles, the slightly longer it takes. The candles light when that corresponding effect is complete. Hover etc is the same, but it also shows the progress of the ritual in the same shape!"
+- [x] RITUAL1 (done 2026-11-27 inside VFX1): a unit in its Ritual is a translucent dark card (no filter) with the ritual shape and one candle per condition at its corner; the candles fade in one by one (1 s for one, +0.25 s each more), each lights (catches) when its condition is met, the darkness lifts when all are; the hover shows the shape with have / need. Effects Low and reduced motion: static candles, lit state kept. Limit: progress is the engine's at the end of the round shown, so a candle can light a moment before the replay shows the death / draw that completes it. Lab: st-ritual-rite; test vfx1-2026-11-27.
+
+## 11-27 10:03 Owner: animals that punish predators on death; a grazing carp
+- Owner (verbatim): "Other creatures: Green Carp - eats algae and kelp! A creature that evolved to punish predators by being poisonous or similar on death. Teaching predators to avoid them - not through inherent protection. What animals have this? We can add a range of them (2-4) from different environments into the game too"
+- Answered in chat: aposematic animals: monarch butterfly (meadow, in game as Monarch Wingblade), rough-skinned newt (forest streams), hooded pitohui (rainforest canopy), boxfish (reef); in game already: Cane Toad, Blister Beetle, Ladybird Guard, Nudibranch, Pufferfish Bulwark. Real carp are freshwater (grass carp eats water weed, silver carp filters algae).
+- [x] HUB8 (owner 2026-11-29 17:31: "on the \"every combo used\" section - can we make it dynamic - reacting to our updates? Also, link actions with their passives like nurse <-> nursing, embrittle with fragile e.g. This is so, on play -> draw a card is grouped in the same section as all draw card sections. On-death arrow would appear with the arrow col for example. So we see arrow + flying, arroww +..., arrow + on-death e.g."): the hub build regenerates the effects-by-card / by-list docs from the current build; trigger actions fold into their passive family (Nurse ↔ Nursing, Embrittle ↔ Fragile, ⬆️ Draw with Draw, 💀 Arrow with Arrow) so pairs read "Arrow + 💀". Done 2026-11-29 (CHANGELOG, tests/hub8-2026-11-29.js): the hub build regenerates both docs when index.html or the build id is newer; families in tools/hub/effects_groups.js.
+- [x] TIPFIX1 (done 2026-11-28; owner 2026-11-28 21:09: "in the card tooltip on hover, it doesn't say Tide - what. Just Tide. although the card itself is Tide 4. Fix that for this and all similar skills"): every hover / tap tooltip shows a valued skill with its number, as on the card face.
+- [x] 2026-11-27 (owner 09:59): the Map Skill Table artifact now points to the hub (🧩 Effects 0-20 -> Map skill table); its content lives in the hub.
+
+## 11-27 09:55 Owner: costs and sockets (future), keep building VFX
+- Owner (verbatim, abridged): "Gem socket activation - the gem socket now accepts gems - costs alot (normal currency) + progression currency (maple leaves - much rarer if i understand it correctly, mostly tied to progression). Packs never cost progression currency. Im considering if progression currency can be gotten anywhere else... for now, im accepting trickle. Emplacing or removal of gems onto card gem sockets cost very little currency. There is a circular socket style, only for my 0-20 diurnal and nocturnal units and very far ahead units in the future. Similar to gem sockets, but they only accept the moon and sunspheres. (there's also starspheres). ... super late in the game, map0-20 and especially starter units are very out of date. thats why we designed the over-level system 11-15. At a certain evel, these early circular socket unlock cards get 2 circular sockets, not 1! Anyway. Just for future thought. Keep working on making card (itself) vfx, card (outward) and skill vfx, field vfx, potential boss vfx like cages, skeleton bosses, mages, sea-like etc."
+
+## 11-27 09:47 Owner: condense the hub; Effects tab
+- Owner (verbatim, abridged): "Condense the master hub. Condense the decision making points you can do on your own. Condense tabs uneeded. Mastr Hub Design strikes and attack shapes and following tables-> make it wider ... I want a tab for every effect used on a per card basis from map0-20 ... a very short summary for ALL symbols used, and the count ... every combo used ... glass cannon (low defence), and wall (no attack) ... the list of triggers table ... list all combos used (dont list glass cannons and walls first)."
+- [x] Done 2026-11-27: 🧩 Effects 0-20 tab (by card: 400 cards, every symbol + count, 286 combos used, 18 triggers, 250 pairs + 49 with 🥂 / 🚫; by list: moved from Design, wide); tabs: 10 in the bar, 18 behind ⋯ More (none removed); 35 decisions settled by Claude or by the owner's own words (30 left open), each outcome says which.
+- [x] UISWEEP3 done 2026-11-27 (UISWEEP-1/2/3, STATE2-1/2): one top bar with the fixed core on every page, one 🏠, one ↩, curtain close-swap-open for places (880 / 420 ms), 280 ms fade-through, 200 / 140 ms pop-ups, two breakpoints (560 / 900), Codex filter row on phones; `docs/CHANGELOG.md`, `tests/uisweep3-2026-11-27.js`, shots `docs/screens/uisweep3/`
+
+## 11-27 09:39 Owner: animated card skins (PixelLab animation) and a cheaper static skin
+- Owner (verbatim): "(I like the squid you just posted. are it separate layers). Pixellab ai supports doing animation (w/backgrounds too!). So we can do the eagle doing wingbeats. (Cheaper skin for players would be just the eagle static - but speed lines around"
+- Answer: yes, ART17-T version A is three layers (water, squid, glow) cut from the one existing image.
+- 2026-11-27 10:21 owner (verbatim): "I saw the speed lines you made for the static eagle. The animated version of it has 2 tiers, one with just the speed lines moving past, stage 2 with the bird actually animated." So the eagle skin ladder: static skin = still bird + still speed lines; animated tier 1 = still bird, speed lines moving past (ART18b V2); animated tier 2 = the bird animated (PixelLab wingbeat frames, ART18) with the moving lines.
+
+## 11-27 00:07 Owner: cool combos on Maps 0-20
+- Owner (verbatim): "i mentioned the skill thing only for cards we'll chooes for map0-20. we want to make sure all cool combos are there. for people to play with"
+- [x] COMBO1 (done 2026-11-27, docs/design/combo1-2026-11-27.md; 35 combos: 26 ✅ / 6 🟨 / 3 🟥, 31 ✅ after fixes; decisions COMBO1-1..5) (design, docs only): every cool combo (stratagem) a player could build, checked against the Maps 0-20 lists (main, side, Special, Level skills): can both halves be collected, from which map, and at what rarity; gaps filled by proposed card picks for Maps 0-20 lists (existing cards first, NEWCARDS1 cards as candidates); the owner chooses.
+
+## 11-25 23:59 Owner: SKILLS3 for ALL cards; doublers / halvers; elements; effects summary tables
+- Owner (verbatim): "For this design splash, we are looking at ALL cards. So for both 2x and halver - Status: 2x ally damage, 2x opposing damage taken; half ally damage taken, half opposing damage. One token expires every upkeep. So if it has 3 Vulnerable, it becomes 2 Vulnerable. Skills that apply: idk what they are called. But the first time its introduced, it's plain - meaning onHit. Then you get the On Play and On Death versions after. Elements: Fire: Burn; Ice: Frozen; Acid: Corrode; Poison: Poison; Water: Wet; Electricity: -; -: Bleed; -: Paralyse; -: Vulnerable, etc. How do they combine? water removes fire, fire burns of wet. Hmm. Elemental Mastery skill or something better named will increase the damage of all attacks of that element by N. Let's summarise how we've been playing with the effects here. The plain ones you can leave in the top table. The mid table are hybrids (multi-line). The bottom table are stratagems! On-play render vulnerable -> combos well maybe. Resource ones are also in the their own category, way in the bottom"
+- [x] SKILLS3b (done 2026-11-26, docs/design/skills3b-2026-11-26.md; SKILLS3-3 and -7 revised, SKILLS3-9..11 new) (design, docs only): the four x2 / x0.5 statuses (ally deals x2, foe takes x2, ally takes x0.5, foe deals x0.5), one token off each upkeep; skill ladder: first a plain On Hit form, later ⬆️ On Play and 💀 On Death forms; the element -> status table and how they combine; an "Elemental Mastery" skill (+N to that element's attacks, better name); an effects summary over ALL cards: plain (top), hybrids / multi-line (middle), stratagems / combos (bottom), resource effects last. Revise SKILLS3-3 / 3-7 to match.
+
+## 11-25 20:31 Owner: skills for Maps 0-20, payoffs, packs, elements and statuses
+- Owner (verbatim, abridged): "Add back Carnage. DOGFIGHTER N - Deal additional N damage to flying units. ARROW ON PLAY (arrow up emoji for ON PLAY). EMBRITTLE OR REND ON PLAY, HIT. MORE ON DEATH EFFECTS (skull emoji). ON PITCH (black card). Specialist healers and attackers - allies in left/of type/injured. Arrows dont give the on hit bonuses like rend, daunt, or bleed and venomous. ... we want to create a list of very cool effects that can lead to interactions or just cool on their own. Rending on hit versus rend on play is a very different outcome. ... PAYOFFS - rare; maybe in sub-maps or rare cards in boosters. Definitely fletcher, broodmother, those venom boosters etc. should be in 1 card each. High rarity cards in boosters, so many an additional 5-10 in each of the 3 packs. As long they don't seem like they dont belong - it's ok. E.g. don't put ice animals in the first pack. But they don't have to thematically fit into one of the pack N maps. Simplified wet - electric does +1 damage, and all chained touch creatures get dealt 1 electric damage. We have to think about wet, fire, etc. really seriously. Does fire type damage inflict fire debuff (burned) AND damage? ... Which others cancel each other out? Obviously water type damage deducts immolated tokens. What are the related statuses effect to each? ... Is it messy to show SO MANY tokens? for example, wet we can just show it being wet - aka boolean status."
+- [x] SKILLS3 (design, docs only; done 2026-11-25, docs/design/skills3-2026-11-25.md, decisions SKILLS3-1..8, SKILLS3-1 decided by the owner's own icons): the cool-effects list for Maps 0-20 (Carnage back, Dogfighter, Arrow / Rend / Embrittle On Play vs On Hit, On Death 💀, On Pitch, targeted healers and attackers) with real-animal carriers; payoffs 1 card each on side maps or rare booster cards; the element and status model (damage vs status per element, what cancels what, boolean vs counter tokens, simplified Wet); 5-10 high-rarity additions per pack. Decisions after.
+- [x] SKILLS3 build, engine part (done 2026-11-27, package SKILLS3-B): trigger icons ⬆️ / 💀 / 🃏 (SKILLS3-1), status tokens (SKILLS3-9), the ladder forms as kinds "when" (SKILLS3-10), Wet yes / no with the shock chain and fire / water / dry weather (SKILLS3-7), Dogfighter (SKILLS3-4), Attunement (SKILLS3-11), Warning Colours (NEWCARDS2); prices, texts, tests; no card carries a new form or skill.
+  - [x] Deferred list / card changes (owner 11-27 11:22: "I suggest cancel for now"; no map list, pack, Special or reward was touched): Dogfighter carriers on Map 3 (Great Skua added: Flying + Dogfighter 1 for Bleed 2; Peregrine Stooper Dogfighter 1 from Level 2) (SKILLS3-4); Carnage back (Raven Scout Map 13 Special, Dust Hyena back on Map 14, Map 22 drops Carnage) (SKILLS3-5); one card per payoff (Eagle-Owl Quartermaster Map 11 Special + Aerie Vault, off Maps 15 / 23, Fletcher off Armory / Mother Carrier; Wolf Spider Mother Map 7 Special, off Map 8 and Map 0's side map; Inland Taipan Pack 3; Cone Snail and Bloodscent Shark rare in Pack 2; Bogfire Newt Lilypad Reach; Plague Gnat Cloud Mycelium Deep; Newt Doctor off Map 21) (SKILLS3-6); pack additions 8 / 10 / 8 via pack-extras.json (SKILLS3-8); the Attunement cards (Fire Hawk, Ice Fish, Caustic Scorpion, Sperm Whale Elder, Electric Catfish) (SKILLS3-11); the ladder carriers on Maps 21+ (Osprey Plunger to Map 28 as ⬆️ Rend, Porcupine Roller, Skunk Gasser, Sea Cucumber, War-Drum Mandrill, Marching Elephant, Musk Ox Matriarch, Reefback Turtle; Embolden to Map 26) (SKILLS3-10); NEWCARDS2's Warning Colours cards. (TRIAGE1 12-14: cancelled by the owner 11-27; superseded by his 12-10 redesign)
+  - [x] Not built, outside SKILLS3-B's brief though in SKILLS3-7's text: acid hits add 1 Corrode; fire and ice cancel (fire thaws Frozen, ice puts Burn out); Corrode shown on the Attack pill. Also open: Embrittle merging into Rend (SKILLS3b, no decision), SKILLS3-2 (On Pitch), SKILLS3-3 (x2 / x0.5 on Maps 0-20). (TRIAGE1 12-14: the element extras decided in ELEM1-1, built in RULES2; Embrittle stays the on-hit Fragile (TILES1-5); SKILLS3-2 / -3 closed)
+- [x] FIXPACK1 add (done 2026-11-25 by TESTFIX11; checked 11-26): `triggerSpent` in arena_app.js marks `onPitch` as spent on board units (UIQ2 meant On Discard); harmless until a Cache card exists (SKILLS3 note).
+
+## 11-25 00:22 Owner: execute the skill recommendations, vet the cards ("go ahead and conquer ... results next morning")
+- Owner (verbatim): "Create recommendations based on the skill recommendation in design in the master hub and execute those recommendations. (See SS#1: Why are there so many skills on Eeyrie heights? recommended, chosen, or otherwise) Vet through each card after - if it doesnt fit the theme - for example a late-game animal with too simple an effect - maybe we have to change it or consider doing trigger->actions instead, which have infinitude of possibility. Something to think through while you are doing this is, we want more active skills (on play or immediately this combat, after play e.g. 0 wait) - allows players to surpise each other etc. High wait cards are like building for payoffs. Change the card designs for cards with skills we dont use for 0-20 anymore. The vibe for 21 to 40 is, 30% less new skills. ... for all creatures from map 0-20 incluidng submaps - can we do more realistic animals b4 the elemental animals and magical ones. like replace magma salamander maybe. Unless its real. Replace magma rhino - unless there's a technological reason ... Change it out for some other animal. If we can't find volcano animals, just find tough animals - the vibe will be felt. The art would have to be generically menacing and not too grassy tho."
+- Night order (one at a time in the shared checkout): DAUNT2 (running) -> MAPEXEC1 -> CARDVET1 (Maps 0-6, 7-13, 14-20 incl. side maps) -> REAL1 (realistic animals before elemental / magical on Maps 0-20) -> road re-measure + ROADFIX4 -> TESTFIX11; then FIXPACK1, PACKFX1, DUNGEON2, INSPIRE2, UISWEEP.
+- [x] ROADFIX4 (done 2026-11-25): road re-measure after DAUNT2 / MAPEXEC1 / CARDVET1 and re-fit by own-list enemy-deck swaps: 177/185/6 -> 122/131/28 -> 179/183/7 of 208 (docs/balance/roadfix4-2026-11-25.md); 64 decks changed; owner calls ROADFIX4-1..3.
+
+## 11-24 23:17 Owner calls
+- Owner: "new skill amphibian - park the name for now." Parked skill name: Amphibian (no design yet).
+- Owner: "if daunt is very similar to scare, then just use scare for now. bittern will be the first card with scare." Daunt (its hits cut the target's Attack by N, stacking) and Scare (a unit hitting it attacks for N less, biggest counts) do the same thing from opposite ends, so:
+- Owner 23:21 (reverses the above): "Scare is when it hits a creature WITH scare. I think do the reverse, switch all back to daunt. Intimidate can be a skill that roughly means, daunt on play, permanently. I think intimidate is an easier concept to understand. so for bittern, use intimidate 2. (creatures opposing it have -2 attack: passive)"
+- Owner 23:25 (same package): "1. Poison attack type - turns the label purple. Should turn the label green for now. The purple color is nice, maybe reserve it for something else. Similarly, the red mushroom is the symbol for poison powder - can you color-change it to green? 2. Puffball: requires an enemy killed by poison, not just killed to activate bloom 3. What does corrode do. Add it to the codex description and the tooltip"
+- Owner 23:30 (same package): "Keen sense also lets you hit camouflaged things. (Camouflage is the kind of the same as evasive)"
+
+## 11-24 22:29 Owner list (21 items, mobile screenshots of the live 11-22 build)
+- Note: several screenshots show the live 11-22 build; MAPUI2 (merged skill list, consolidated pills, colour order) and ECON1 (5-card packs) are in the unreleased batch.
+- [x] FIXPACK1 (done 2026-11-26, branch batch-1023e, not released; `tests/fixpack1-2026-11-26.js`; Claim all opens on Map 15) (#1, #7, #10, #12, #13, #15, #20): Codex synced across devices for one account + a toggle to stop grouping by advancement when sorting; Achievements "Card Rewards" button becomes Claim all, unlocked on one quiet map in 9-16, and multi-card claims no longer skip rewards; Conquest map opens where the player last was (player icon on the last node, even if lost); Fumarole Ibex shows Map 14 though it is from Map 20; sign-in window: close it and show the main loading circle, buttons inert; vault How it works: "Dungeon Rules" then "Multiplayer Rules"; remove The Tidelock Vault from More ways to play
+- [x] FIXPACK1 add (done 2026-11-26) (owner 11-25 00:16: "these suggested blue..are they supposed to be suggesting to be new! or suggesting to be carried? if suggesting to be new, they should have unique pils."): split the blue tiles: "Suggest New!" (the skill is on no earlier map: adding it here makes it New!; own pill, red-edged blue) vs "Suggested" (already shown on an earlier map: it would be carried; plain blue). Sources: UI30 intro picks (canonical/map-intro-suggestions.json), SKILL_RECS (ui24McRecs, per card), ui34ClaudePicks.
+- [x] PACKFX1 (#4, #5, #6): pack opener: New! (new and locked) vs Get! (seen, not owned); the flipping card shows only its back (no mirrored labels); a rarity glint (<0.3 s, chance rises with rarity, ~99% from Epic; glint colour biased to the true rarity; anchor: 10% above Unique)
+- [x] DUNGEON2 (done 2026-11-26, branch batch-1023e, not released; `tests/dungeon2-2026-11-26.js`; owner calls DUNGEON2-1, DUNGEON2-2) (#16, #17, #19): stage clear: enemies die, next wave spawns, 3 GY cards to the deck (Ecclesia cards: may instead move 3 exile -> GY); the stage-to-stage transition (ground scrolls under you, lanterns pass at the sides for one World 1 dungeon), no lag; camera zooms out slowly when the back row goes live; grade emblem reward animation (shine, spin)
+- [x] RAIDCAM1 (done 2026-11-26, with DUNGEON2) (#21): raid camera starts zoomed out beyond the 3-player view then slowly zooms in (keep the player's saved zoom-out); the 3-player zoom-out ends ~4% tighter
+- [x] TEXTFIX1 (done 2026-11-26, branch batch-1023e, not released; with INSPIRE2: triggers saved without who / sub read the engine's defaults, also Cave Warlord) (found 2026-11-26 by the effects list): Great Horned Owl's On Ready trigger (Map 11 Special) reads "Deal 4 damage to >.": the target label is missing.
+- [x] INSPIRE2 (done 2026-11-26, branch batch-1023e, not released; `tests/inspire2-2026-11-26.js`; re-measure docs/balance/skirmish-pass-post1126i.jsonl) (#18): Inspire powers the unit's whole next move (every hit of Cleave / Archer, up to 3+1 hits); not spent if it did not act; then re-measure
+- [x] UISWEEP-1..5 add (#8, #9, #14) done 11-26 (package UISWEEP2; Practice tab on the Conquest page holds the PvE modes): mobile vertical space (Codex first; nav 2 rows on mobile; horizontal scroll within reason; all pages); the page flip pivots from the right origin; Arena page: a simple nav with sub-tabs (PvE elsewhere), controls inside the tent
+- [x] TESTFIX11 (done 2026-11-26: 87 -> 43 failing of 477; docs/tests/testfix11-2026-11-25.md; owner calls TESTFIX11-1..4; ENG16-1 Quicksand restored to DONE) (after DAUNT2): full run after the 11-24 release (build bda3a33dea6c): 417 passed, 58 failed (docs/tests/full-fail-2026-11-24-release.txt; was 38 on 11-22). Today's packages (CARDS1, ENG16, MAPUI2, ROADFIX2/3, REFIT20, ECON1, MP1, REWARD3) and machine load (a road measure ran alongside; e5det / fin2 hit 600 s); fix by cause, real bugs reported.
+
+## 11-23 23:39 Owner list ("Extra, as the following requires very high effort")
+- Order: STATE2 (item 5: "take a step back, summarise the current state, before moving forward ... Then make wholistic changes") first; ART16 / CARDS1 / ENG (Corrode+Daunt) / card-design skill in parallel; then MAPUI2, then UISWEEP; ART17 after ART16.
+- [x] NEWCARDS1 (ART16's new species' cards; owner 11-26 21:32 "a series of fun effects") done 11-26: 14 cards on no list (awaitingSource), 9 Undercroft-only effects given a carrier, Mudpuppy and Plague Gnat Cloud re-art in; homes proposed in `docs/design/newcards1-2026-11-26.md` (owner places them)
+- [x] SCENES1 (import the staged art16 art, battle scenes) done 11-27: 7 backdrop + floor pairs and the Canopy backdrop on the battlefield of 13 maps (cave Caves & Alcoves, kelp Kelp Mangroves, reef Coral Current + Sunken Ferry, swamp Gatorback + Sable, tundra Wolfsbane + Ice Hollow, desert Glass Dunes + Pale Desert, volcano Ashen Peak + Sundered Peak + Eye of the Volcano, canopy The Canopy); 86 KB. The staged species and the other ~28 scene pairs are not made yet.
+
+## 11-22 23:08 Night queue (owner: "queue up works for the night")
+- Owner order: map -> skirmish -> skirmish rewards -> packs -> currency -> multiplayer balancing -> UI/UX, look and feel, VFX -> player-data analysis (frustration, giving up, likely supporters; trees) -> release. "Release github once done."
+- [x] MAPRM1: New! skills not in the table row: half red, half dark grey, "To remove" (36 on Maps 0-20)
+- [x] PACKSET1 merged (All cards rows, 63 bonus suggestions for Maps 0-20, pack cuts, tutorial suggestions, submap New! 1-3)
+
+## 11-22 21:28 Owner answers, release (owner)
+- Owner: "You may release ... Release when ready, asap." Released batch-1023e to main (build 2b676b7e9652).
+- [x] MAPADD1b: Map 5 + Poison Barbs, Map 8 + Evasive (MAPADD1-1 a); half-red / half-blue "To add" tiles checked on Maps 5 and 8
+- [x] CHOSEN1: chosen (Yes) cards first in the Map cards window, each time it opens
+- [x] Decisions recorded (36), strong decks have no upper limit (`docs/evaluation-protocol.md`)
+
+## 11-19 22:18 Decisions settled (owner)
+- Owner: "Execute the easy decisions too. only leave those that absolutely need me." DEC19 triaged the 143 open decisions: 131 settled (48 superseded, 76 default, 7 another option), 12 left open.
+- [x] Built in DEC19: PERF2-1 b (auto-lower effects can step twice, High -> Low), CHK1-1 / CHK1-2 a (B5 / B6 readings in `docs/evaluation-protocol.md`)
+- Left for the owner (12): REL1-1 energy, REL1-2 guest packs, DESK2-1 Steam demo, DESK2-2 desktop guest packs, NET1-2 hosting upgrade, CHEAT2-1 live SQL, GUIDE1-1 settings hooks, DATAFIX-2 plain-rewards rule, SKN1-11 / SKN1-13 / SKN1-19 names, SKN1-12 Illuminate
+
+## 11-19 08:21: Eight hours of code, UI/UX and game improvements, then release (owner)
+- Owner: "you have anohter 8 hours to make code improvements, UIUX improvements, game improvements. We want this shippable. When done, push your cards. Then push." Card push (FOLD8 SQL, `supabase/proposed/20261119_fold8_sync_overrides.sql`) waits for the owner's "apply it"; the git release goes at 15:00 SGT.
+- [x] TESTFIX6: 87 failing tests triaged; 20-3 paid two first-clear cards, Delivery / Plunder resource counted as a skill, RAIDGATE's `mjd` swept by three Maps 0-20 tools; ~50 stale pins; 38 left, each tied to an owner call or a re-measure
+- [x] CONSOLE1: console-error sweep of the 1.0 path (none real); toasts capped at 4; `tests/console1-2026-11-19.js`
+- [x] PERF6: page 18.5 -> 16.9 MB raw, card-art warm-up held cards first (rest on good connections), faster card-data hash, fonts / art cache headers. Next: split the page into hashed assets (1-1.5 days)
+- [x] UIFIN2: pack opener reads "Pack 1 of 3" + "2 more in this set, 2 after"; gated-skills set warmed at idle
+- [x] UIFIN3: toasts drop to the bottom (newest 2) while the pack opener is open
+- [x] REFIT7: 71 road decks re-carded (swaps only): main 78/94/15 -> 113/121/11, side 43/49/10 -> 64/65/6 (local, seed 9100); REFIT7-1 for the 17 left beyond 20
+
+## 11-19 00:02: Release 1.0 (owner)
+- Scope (owner): "Release 1.0 is defined as Map 0-20, its submaps, the first daily dungeon, the first multiplayer dungeon, the first raid, and PVP." Make the first-release experience good from the tutorial to Map 20's end; when idle, explore visual effects and improve the UI/UX.
+- [x] REL1: player's-eye audit of the 1.0 path (desktop + 390 px), P1/P2/P3 list and top 10 -> `docs/release/rel1-audit-2026-11-19.md` (running); its fixes become REL2+ packages, in sequence (most touch arena_app.js) -> done: REL1 audit (3 P1 / 14 P2 / 8 P3), REL2 fixed the P1s and P2s; owner calls REL1-1..4
+- [x] RAIDGATE (owner: "the Raid is unlocked somewhere between Map 21-25 though - unlocking something in the prior water maps, that unlocks the raid at the deep dark depths. I think let's make it a submap in a submap in one of the water maps."). Coordinator's default (owner asleep; recorded as OWN-1119-1 for review): a sub-submap under The Sunken Depths (Map 10's side map, `mj`) that opens once Map 21 is cleared; clearing its last fight unlocks the first raid, entered from the deep. Design + build after REFIT7 / LVL11. -> done (RAIDGATE merged 11-19: The Deep Dark `mjd`, 10-B-1..4 open after Map 21, boss clear opens the Goliath raid; its fights win 2-37% against the Map 10 curve, unmeasured at Map 21 strength)
+- [x] VFX exploration (owner): after REL1, the weak / missing battle effects it lists, through the `add-effect` skill and the Effects Lab -> done (VFX2: shield break, bleed, player stun, Mind Control replay fix, Exile swirl, level-up ring, Claim coins)
+
+## 11-18 20:26: Owner notes -> POISON2, MAPFIT1 (queued)
+- [x] Venom counters read "Poison"; Venomous keeps its name (owner picked one counter named Poison; OWN-1118-1) -> POISON2 (running) -> done (POISON2)
+- [x] Single-map view scrolls ~3 screens on PC (owner 20:40 screenshot; the World view is fine): the open fight panel (`#conquestNodePanel`: drops, deck, Ref line, "This map's cards" chips that spill below the panel box) stretches `#conquestMain`. Cap the panel to the viewport with its own scroll, keep the chips inside it, no scroll on the map behind. Owner 20:41: "Even when the fight panel is off, the screen is to long, about 2.3-2.5x the screen length" (not reproduced: owner's Chrome 1710x859 overflows 45 px; headless 1288-3440 px wide up to +194 px). So: the single-map view never scrolls at any window size or browser zoom (canvas fits the available height; `#conquestMain` no vertical scroll) -> MAPFIT1 (after SKWK2, same file) -> done: MAPFIT0 measured no scroll at 1288x634, 1710x859 and 2560x1440
+- [x] Admin `MAP_FOCUS_SKILLS` (arena_app.js ~10641) is still REDESIGN2's 11-16 draft (e.g. Map 0 Evasive); set it to REDESIGN3 v2's focus (`docs/design/redesign3-2026-11-17.json` focus[]) -> MAPFIT1 -> done (UIFIN)
+- [x] Per-map role mix (strong / cute / resource / support / defender) on Maps 0-20 lists, owner 20:42 -> ROLE1 (running, analysis + proposals only) -> done (ROLE1; ROLE1-1)
+- [x] A skull decoration on the Glass Dunes (Map 18) map, like the camp / sign / well (owner picked "Map decoration") -> MAPFIT1 -> done (UIFIN)
+- [x] Single-map endless scroll: tap spots re-placed per scroll grew the scroll area -> MAPFIT0 (done, batch)
+- [x] POISON2 left English-only "Venom" strings hard-coded in arena_app.js (skill descriptions 879-3465, action label 1665, DMG labels 2549/2683 + eng33 pin, status chip 3094, 7264/7660/10026/10265/10907/11335) -> MAPFIT1 -> done (UIFIN)
+- [x] Owner 21:04: Level 1 skills missing at a base-Level-1 card (30 cards, budget and preview) + owner 21:06 Heal removed, Nursing in the list, action Nurse, random hurt ally -> ENG52 (running); then road re-measure -> done (ENG52)
+- [x] Owner 21:11: Level 1-10 scaling: Level 10 form from the budget, per-level stat deltas (`levelBonus`), growth styles A 0/100, B 10/90, C 25/75, D 50/50 (skill/stat, ~25% each), editable per-level table in the card editor -> LVL10 (running). Owner: "When ready push asap so I can edit the cards" -> release the batch when LVL10, ENG52 and SKWK2 are merged and tested -> done (LVL10, released 11-18 ~23:00)
+- [x] Owner 21:24: the card editor lists every map a card is on (New! sits on the first) -> MAPLIST1 (done, batch)
+- [x] Owner 21:27 / 21:29 / 21:32: trigger context pill A->B tight and centred, per-emoji centring offsets saved for all atlas emoji; card level on hover (deck, hand, battlefield; not packs); Codex packs several sections per page -> UI60 (running) -> done (UI60)
+- [x] Owner 21:29 / 21:31: Codex level slider (stats at each level, up to the player's highest unlocked level of that card + 1); skills a card learns later show as ? with their own tooltip (it will learn more as it grows, not 'locked'); tokens grow with level (e.g. Bee Swarmling 1/1 -> about 2/3 at Level 10) -> LVL11 (after LVL10) -> done (LVL11 merged 11-19: slider to best level + 1, gold "?" for later skills, tokens grow; owned cards only past base)
+- [x] Released 11-18 ~23:00 (main caf414fd, hub v259): the batch incl. LVL10 + FOLD7 (owner: "When ready push asap"). Road after release: main 86/99/13, side 45/56/9 (run 44333235396) -> REFIT7
+- [x] Skill status answered: SKAUD1 audit built; 32 skill calls open (SKAUD1-1..3, SKN1-1..19, SKILL9-1..10)
+
+## 11-16 02:00: Owner notes (night) -> FX11, FX12, UX3-5, INFRA1, LAB1, BALREL2 (shipped 11-16)
+- [x] New effects: Crab Claw redo, irradiation screen tint, Healing / Worship / Gorge, Meiosis slime death; doubled effects removed (FX11, FX12)
+- [x] UI/UX audit and fixes, two rounds (UX3, UX4, UX5); report docs/ux-audit-2026-11-16.md
+- [x] Infra: tests, road measure and deploy check on GitHub Actions (INFRA1)
+- [x] Bramblewood Lab Mac app (LAB1); zip sent to the owner, also built by Actions -> Lab build
+- [x] Legal re-fit of the 30 held fights applied (BALREL2)
+
+## 11-15: Unit tests out of date (coordinator; triaged 11-16, TESTFIX5)
+GitHub's full run on main: 47 failing. lab-errors and mapfx1 are CI environment, skir1's 36 deck-rule failures are balance work. The other 44: `docs/test-triage-2026-11-16.md`.
+- [x] Stale checks fixed in 24 tests (288 checks; failing checks 664 -> 375); 7 pass now: eng21, fix6, level-curve, ref6, review1, skills2, ts-status-chips.
+- [x] skills2: the hidden "Venomous (old)" editor label is "Old Venomous".
+
+## 11-14 11:11: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Cards like Windfall have no art yet (field cards without a scene: windfall, seasons; creatures sanderling, roseate-spoonbill, water-scorpion, wallcreeper; full sweep in ART13). Missing art only, nothing replaced. | ART13 |
+| 2 | Measure skill weights more, across different ways of building the field; measure Trigger -> Action costs with trigger and action decoupled. | SKW1 |
+| 3 | Codex its own mega-page (places strip); its maps section as rolls of maps per map and per world (World 1 = Maps 0-40). | UI54 |
+- 11-14 11:15: UI53 merged (Venom/Bleed pip counts, live statuses in the battle hover, Guardian plates follow the card, red NEW! skills in Map cards). Running: REF6, WHATIF1 (side-map decision sims), ART13, SKW1, UI54.
+- 11-14: ART13, UI54, WHATIF1 and SKW1 merged. WHATIF1: SIDE2-2 (a) 48/77 side fights in band vs 39 today; SIDE2-4 smallest fixes (new option d). SKW1: trigger x action factors (R² 0.97); decisions SKW1-1..6. REF6, REF7, ENG-OD1 and WHATIF2 merged too. WHATIF2: SIDE2-2 a+c 53/77 side fights in band (new option e). Road measure b1114r400: unchanged after ENG-OD1. WHATIF3: SIDE2-4 levers under e (new option e). SKW2/SKW3: Attack weight 2.91 (keep 3); cap shape in SKW2-1. TESTFIX1: 5 of 6 new test failures fixed; list1 waits on the side re-fit (2-A-6 fields Dam Keeper Beaver, dropped from The Lodge list); bal20 14-3 waits on LIST1-2's re-card. 48 older failures: docs/tests/full-run-2026-11-14.md.
+
+## 11-13 17:29: Owner notes -> UI53 (starts after FIX11 merges; same files)
+Shots: `docs/screens/owner-2026-11-13/` (1729-*.png).
+| # | Note | Package |
+|---|---|---|
+| 1 | Poison pip should show how much (e.g. Venom 4 on the card chip). The card hover popup should also list the tokens / statuses on the card; today it shows only the battle log ("Venom ☠ → 4"). | UI53 |
+| 2 | The small light gradient overlay on each battle card doesn't follow the card: when the card animates, it stays behind and leaves a "slot" (Kittiwake Flock, The Old Shell). Sometimes it disappears (Tunnel Ant). | UI53 |
+| 3 | Message cut off at "3. I"; waiting for the rest. | ? |
+| 4 | (17:50) "New!" skills in the Map cards window: red background instead (the NEW! marker on skill rows, `ui19McSkillRows` / UI32 skill tiles, today gold). | UI53 |
+
+## 11-13 11:55: Owner notes -> also UI52 (after UI51)
+5. Going to the Forge always lags (measure, fix).
+6. Codex entrance: no full-screen page flip; the closed book opens and its page turns on the book.
+7. Stomping Grounds gates: open like doors (not sliding from the middle), no shake at the start, nothing left visible after; whole sequence at most 1 s.
+8. Nest and Inventory entrances don't look good: redo them.
+9. Shop: Shop and Premium on one strip like Forge / Nest / Codex (now a switch inside the shop). A Trail battle pass doesn't exist yet: it goes into rewards / pack planning, and onto that strip once designed.
+
+## 11-13 11:50: Owner notes -> UI52 (starts after UI51 merges; same files)
+1. Card editor: show where the card first appears on the maps.
+2. Skill codex, admin only: a toggle button on the right (overlaid, doesn't push the layout down) shows where each skill is first seen on the maps.
+3. Codex page turn: the page turns slowly and also slides left/right, pivoting from the book's centre (now it pivots on the page edge, then jumps).
+4. Remove the "Triggers lesson" button. Profile/account page: reset basic tutorials (Map T to Map 3, triggers included) or all tutorials. The page number and its buttons move up into the filter row, and the row between the filter and the book goes (saves height).
+
+## 11-13 11:25: Owner notes
+- Deck deletion (not when it is the only deck): UI51 item 15.
+- Order after SIDE2's reference decks: the machine never idles. Owner redesigns cards -> balance again (road Maps 0-20 + side maps) -> assign the skirmish maps -> skirmish rewards planning -> pack planning.
+- Status 11-13 14:58: UI51, UI52 and SIDE2 merged (unreleased). SIDE2: main road unchanged (128/149 in band); side maps 39/77 in band on legal decks; waits on SIDE2-2 (Carried at 2 copies on side maps) and SIDE2-4, then a side re-fit. Main-map re-cards (LIST1-2) after that.
+- 11-13 18:05: FIX11 merged (deck search can no longer loop forever; opt2 --compare runner fixed; Barrel Cactus tagged; ai3 pin = ENG14 intended). Decisions FIX11-1..3 added. Running: UI53 (owner 17:29/17:50 notes), REF6 (rebuild Reference (Random) collections and decks on the 11-13 lists). Later: ui4_2026_10_23 e2e (swap slide, pool click, field middle, results) needs a UI package.
+- 11-13 17:40: TESTFIX3 merged (21 stale suites fixed; real fixes: three search boxes now reset on page change, decisions key order; anim1 #13 was test timing). Emoji atlas rebuilt. FIX11 started: deck-search endless loop in tools/bench/deck.js, ai3 CPU pitch count, ref5 / opt2 fixtures, content12 duplicate lines (owner list), ui4 / mk e2e, Barrel Cactus animal tag.
+- TESTFIX3 (started 11-13 14:58, after SIDE2 merged; was queued as TESTFIX2): 71 unit failures (mostly old lists) and 32 of 51 e2e failures from the 11-13 release run (load timeouts in part; anim1 #13 at 1.5x and ui_smoke worth a real look). Logs: the 11-13 full and e2e runs.
+
+## 11-13 11:08: Owner notes (after the 09:56 release)
+| # | Note | Package |
+|---|---|---|
+| 1 | Replacing a card's art should clear its "art rejected" flag | UI51 (auto-clear on art change); dormouse live row needs "apply it" |
+| 2 | Mobile: accidental refresh (pull-down) or back; only when intended | UI51 |
+| 3 | Owner is making card designs different (identical stat pairs) | owner |
+| 4 | Conquest map-change paw VFX: turn off for now | UI51 |
+| 5 | Mobile: leaving Chrome mid-load leaves art as "?" for good; retry without a refresh, keep lazy loading | UI51 |
+| 6 | Blind: remove the blindfold effect | UI51 |
+| 7 | Map cards view lags when switching maps (render in steps?); check Codex on phone / PC | UI51 |
+| 8 | Map cards view: shortcut main map <-> its side maps | UI51 |
+| 9 | Map cards view: clicking the card opens the editor; drop the pencil | UI51 |
+| 10 | Early maps' New! counts become canonical (11/11, not 11/10) | LIST1 |
+| 11 | What "Yes earlier" means | answered |
+| 12 | Carried suggestions on side maps: only cards that fit; none from main maps past the one that unlocks it; main-map uniques never shown as New! there | LIST1 |
+| 13 | Whip Spider etc. show a dashed token-like border | UI51 |
+| 14 | Side-map picks done: refill each map's New! count (theme, animal mix, lumber + payoffs + simple monsters + theme intro, few unique skills); owner designs the cards after | LIST1 |
+
+## 11-12 22:47-23:47: Owner notes (released the 1023e batch 22:47; NET1-1 applied 23:2x)
+- Status 11-13 09:30: every package below is merged into batch-1023e and waits for release (also FX10: ten skill looks; UIFX1-3 places, seasons, story). Still running: SIDE2 (note 22). Open owner calls: AUDIT1-1, FX9-1, ENG-RC1-1/2, UIFX1-1, UIFX2-1, SIDE1-1..4, DUNGEON1-1..3; "apply it" for the dormouse artReview row.
+
+| # | Note | Package |
+|---|---|---|
+| a | (23:22) Effects Lab entries built 10-21..23 throw errors; more skill effects to see | FX7 (merged) |
+| b | (23:22) Meteor (portent, sky darkens, darkness creeps, bright ball, boom) + 10 more like it | FX8 (merged) |
+| c | (23:22) Prompts go, + the art he rejected (Dormouse) | ART12 (merged) |
+| d | (23:22) Owner fixes Barrel Cactus and tests Maps 13, 16, 19; NET1-1 apply it | owner / done |
+| 1 | Morning (pinkish) effect 10% less bright | FX9 |
+| 2 | Much less laggy now; look for other sources | PERF5 |
+| 3 | "Search for implicit state machines and fix potential bugs" | AUDIT1 |
+| 4 | Premium shop separate from the normal shop; the name-change ticket is premium | SHOP1 |
+| 5 | Guardian: guards only when Ready (answer to the FX6 question); its VFX only then too | FX9 |
+| 6 | Ambush: the animation on the card itself, so camera moves don't leave the VFX behind | FX9 |
+| 7 | Graveyard: cards travel to the new spot (pitched or played) instead of teleporting | FX9 |
+| 8 | Sleep not obvious: blue Zs drifting out of the card's top right | FX9 |
+| 9 | Board zoom-out when more cards: transition, not a jump; such transitions run nearer source speed (0.5/1/1.5/2/3/4/5 -> 0.75/1/1.2/1.4/1.6/2.0/2.5) | ANIM1 |
+| 10 | Bolt effects still laggy | PERF5 |
+| 11 | Card editor: mark a card as Baby; wherever it comes from, it starts at Level 0 | BABY1 |
+| 12 | Unit death, unit damage numbers and bramble damage numbers (on-hits) drop a frame | PERF5 |
+| 13 | A card's shape after playing is sometimes slightly off until it acts or is hit | ANIM1 |
+| 14 | Shell break: a tortoise shell breaking, not a stretched semicircle | FX9 |
+| 15 | Dragon spawn: improve; keep flying across the screen, vary the direction | FX9 |
+| 16 | Ritual: cannot be attacked (as if absent, but holds its slot). Chained takes Ritual's old role: can be attacked, needs its chains removed to act, each chain gives 1 Armor | ENG-RC1 |
+| 17 | Stampede runs straight ahead at the opposing bramble's health bar | FX9 |
+| 18 | Multiplayer dungeon waiting room: better UI; one per multiplayer dungeon on the map; jump between dungeons from the main UI | DUNGEON1 |
+| 19 | Card play (hand to field) at 1.5x+ (sometimes 1x): field card shows, vanishes, anim half plays, reappears. Wait for the play anim; at 4x/5x skip the anim (straight go-to) | ANIM1 |
+| 20 | Multiplayer multi-row beatdowns too fast: column attacks in a row 2x slower (relative to speed); column-by-column a bit slower unless already at single-player pace | DUNGEON1 |
+| 22 | (23:50) Do Yes / No for the side maps like the main maps; then return N-SK / N-WK and re-card the side-map fights. SK anchor: if the strong list-only deck beats the hardest fight's target, that fight = SK eased into band; if SK is too weak, the cards need a rebalance or redesign. Strict: 1-3 skills a map | SIDE1 (phase A running; phase B after ENG-RC1 merges) |
+| 23 | (23:50) Re-assess card power for his card-editor assessment | SIDE1 phase A |
+| 21 | Multiplayer dungeon: at most 5 skirmishes; full rewards only for all; partial = completed% x 0.5, only 1-3 parts done = x 0.25; after a part, stay on the board, a "Part N: ..." banner scrolls, enemies arrive as if they had 3-5 free turns (with Wait); counts as cleared only after all; enemy side usually 2+ rows | DUNGEON1 |
+
+## 11-12 08:39: Owner notes
+- FX6 (done, merged, waiting for release): High Tide second wave; Bulwark walls rise from the slot with hammer knocks; Swarm / spawn-on-death crawlies; spore puff (Spore Cloud sleepers, Puffball Bombardier). Guardian: no change, asked the owner what he sees. PUFF1-1 filed.
+- Running: full suite again (runner now stops a test after 10 min; a hung test stalled the 09:22 run for 2 h); BAL24 ladder rebuild on the 11-12 lists (pools done, opt running); TESTFIX1 (tests that encode the old lists).
+- Answered in chat: the lag summary, images and caching, Barrel Cactus is on The Pale Desert's list (and its fights 18-A-1, 18-A-6), balance status.
+
+## 11-12 00:38-00:43: Owner notes (night batch: CACTI1, UI48, PERF3, PERF4, NET1, SKIR3; released 11-12 on the owner's "push")
+- Done: Barrel Cactus (Dry, Thorns 2; placeholder art; tl/ta/id texts need a native read). Tutorial cards Carried on Maps 0-1 only; skirmish rewards as a grid; 1-3 Suggested cards per side map; side-map ‹ › arrows; No works on side maps and beats an admin add.
+- Done: lists = the owner's picks under the limits (SKIR3; drop list `docs/balance/skir3/drop-list-2026-11-12.md`). Main road 140 -> 128 of 149 in band; side 60 -> 58 of 81.
+- Done: fight lag (PERF3 + PERF4: played turn 1x 1433 -> about 1100-1200 ms CPU; no task over 100 ms at 1x; 4x still 1.5x its window). Network (NET1: no presence channel, cached card data, idle traffic about halved).
+- Open: SKIR3-1..7, NET1-1..3 (NET1-1 needs "apply it").
+- Follow-ups:
+  - 225 reference decks were swapped to legal cards, not re-searched: re-run the ladder (BAL24) and ref5 on the 11-12 lists.
+  - Tests that encode the old lists or decks: content2/3/4/10/11/12/17/19, listfix2, deck1, bal7 (23-5 breaks the carried one-copy rule), bal9 JJ28 / JJ7.
+  - Barrel Cactus reads over budget at Map 14 (its pack): owner re-fit.
+  - The owner's stored picks still hold the dropped cards: the Map cards window shows them over the limit until set to No.
+  - Suite 11-12 (2144 s; 254 passed, 74 failed, 67 cached; 55 of the 74 already failed on 11-10). Fixed since: card-matrix (golden accepted, Barrel Cactus re-sampling, 0 failures), eng37, flair1, bp, en8, ui27. Still new: the PRO / BPRO / WPRO reference decks hold cards that left the lists (skill2, bal11-wk, bal21: re-search them), the ladder (bal24: rebuild running), gd2 GD-5, ui29 (the 11-07 pack plan; Gold now 60 with Barrel Cactus), reward-screens B4-B5 (passes on a quiet machine, fails under load since FIX11). fin2 hangs (killed at 10 min; also on 11-10).
+  - TESTFIX1 (merged): 11 old-list tests follow the 11-12 lists. Left failing on purpose (data): 18 PRO decks illegal on the new lists (deck1; re-search running, tag 2026-11-12-skir3-maptrue, then bpro and pro_skirmishes --apply); Sea Bass in 3 baked ladder decks (content19; the ladder rebuild replaces them); House Cat (mo) and Armadillo Guard (mpd) back on their side lists by SKIR3 top-ups, though the owner cut them 11-01 (ask); identical lines Plains Zebra = Snowshoe Hare, Village Miller = Farm Dog (ask); no defender on Maps 3/10/11/15/16/17 (SKIR3-1).
+  - PERF5: per-frame work (GSAP update, the snap guard, about 4 style passes a frame) is the next lag suspect; a real morph of the play view needs listener delegation first.
+
+## 11-11: Package LISTFIX3 (merged on batch-1023e, not released)
+- Done: the 12 cut cards are off the lists Claude's adds and suggestions had put them back on. 4 were the owner's cuts (Sphagnum Vole, Caiman Hatchling, Duckling, Phoenix Fledgling); 8 were Claude's own CONTENT10 cuts (11-05). New first-clear cards 5-2, 1-4, 7-2, 10-5; 31 road fights, 30 PRO decks, 11 PvP presets re-fitted. Main road 142 -> 140 of 149 in band (Map 16: 16-5, 16-6).
+- Open: LISTFIX3-1..4 (rewards; cards that left play; Map 16's Dhole Runner; Caiman / Phoenix on lists the owner hasn't picked).
+- Follow-ups:
+  - CONTENT16's pack proposal predates the 11-11 lists: ui29 (4 proposal checks x 2 widths) and content16 (5 achievement cards now in packs, 3 over budget) fail.
+  - en2: Ironclaw Fiddler over budget at Map 7 (SKIR1-3).
+  - Done 11-11: BAL24's reference ladder rebuilt on the 11-11 lists (Maps 0-20: no Water Vole left; Map 22 keeps one older deck).
+  - Done 11-11: the "Reference (Random)" set (`docs/balance/ref/ref5-prog.json`, the REF fights' default) rebuilt on the 11-11 lists; no cut card left; ref5 passes.
+  - fix6 expects Lion's Mane Jelly to lead 4-5 (left play in LISTFIX3): update after LISTFIX3-2.
+  - game-texts fails: 3 ui27-budget texts miss placeholders; 51 texts unused.
+  - Done 11-11 (PRORS1): the 30 swapped PRO / BPRO / WPRO decks re-searched with SKIR1's tool: 23 replaced, 6 re-confirmed, 17-A-PRO-3 gone. The tool rebuilds a map's whole kind, so 28 other decks in those kinds were replaced too (old ones under `history`).
+  - Seven listed cards have no source (enemy-only): Bloodworm, Glow-worm, Matamata, Mossmother Newt, Smuggler Slingrat, Pinecone Crossbill, Sand-flinger Antlion.
+  - A PvP stranger deck in `bramblewood-ghosts.js` holds Stag Knight.
+
+## 11-11 00:06-00:19: Owner notes (shipped in the 11-11 release, owner 11:38 "Release when ready")
+| # | Note | Package |
+|---|---|---|
+| 1 | Pack-opening pencil covers the ×N badge; merchant menu after a sale; Codex Create card button | done UI46 |
+| 2 | Map 0 Carried = tutorial cards; skill count reads Yes only; Carried bugs; Add card button | done UI47 (+ Export picks writes admin adds as yes) |
+| 3 | Effects lag on the MacBook | done PERF2 (PERF2-1 open) |
+| 4 | Ponytail for code and game text | done: `docs/workflows/code-quality.md`, GUIDE1 |
+| 5 | Free hosting and tester sites, by type, with Discord | done: `docs/launch-sites-2026-11-11.md` |
+| 6 | Art follows the creature's true body plan | done: `docs/style-guideline.md` |
+| 7 | Moon Jelly Map 4, Field Vole Map 5, Crocodile Ambusher Map 6; new Sea Bass for Map 10 | done CONTENT19 (CONTENT19-1 open); Sea Bass art still needed |
+| 8 | Yes suggestions for Maps 11-20 and submaps | done THEME8 (THEME8-1/2 open) |
+| 9 | (00:09) Electron option (1); more VFX ideas; skills audit, under 80 by Map 20 | done DESK2 (DESK2-1..4), LAB3, SKILL9 (SKILL9-1..10) |
+| 10 | (00:16) Redo deck optimisations, update all skirmishes (no Stone before Map 21, lumber mix, admin adds on Maps 0-11) | done SKIR1 + SKIR2: main 142/149 in band (SKIR1-1..6, 8; SKIR2-1..4 open) |
+| 11 | (00:16) Reference win rates labelled for admins; 100 reference decks per map with variance | done REF6 (REF6-1..3 open); re-measure on the SKIR2 decks runs after the release |
+| 12 | (00:19) Specialist .md files and token savings | done GUIDE1, TOOLS1 (GUIDE1-1 open) |
+
+## 11-11: Package CONTENT19 (shipped in the 11-11 release)
+- Done (owner: "Add a new card, Sea Bass for Map 10"): the Sea Bass (Common 3/6, 1 Lumber, Wait 1; Tide, Wave 1, Swarm (Fish); types Coral Reef + Fish) is on Map 10's list (Coral Current, main map m7), a basic-pack card of Pack 2; name and flavour in the 12 packs. Skirmish decks untouched (a later package rebuilds them).
+- Art needed: **Sea Bass** card art (the game shows 🐟 until then). Prompt with the fish body plan in `docs/art-style-prompts.md` (CONTENT19); run on the owner's computer, then the pixel pass at 128 px.
+- Notes for the owner: THEME8's 3/7 is over the game's budget at the Map 7 term a Pack 2 card is priced at (21.78 > 21.5), so Health 7 -> 6 (3/6 reads 20.78 of 21.5). Swarm (Fish) counts Types, so the card lists Fish; on Map 10's list only Parrotfish, Great Barracuda, Electric Ray and Reef Shark are Fish-typed (Clownfish Scout, Riptide Eel and Coral Reef Shark are not).
+
+## 11-10 09:26-10:33: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Release the batch | done 09:40 (main 09a7b709, hub v238) |
+| 2 | Field effects per map, as a list to copy | sent (map-field-effects-2026-11-10.tsv, read from the game) |
+| 3 | (09:51) Map cards: grey out a card showing No | UI43 |
+| 4 | (09:52) Thistlewood carries the tutorial's cards | UI43 (20 cards, pill Tutorial / Map 0) |
+| 5 | (10:15) Big decisions only; Claude answers the rest | BAL35-1 a, 20-9 keeps its Titans (Claude) |
+| 6 | (10:33) a: the 14 unreachable fights get weaker cards from the owner (Tide cards for 5-A-2): Pebble Beach 2-1, 2-2; Savanna 14-1, 14-3, 14-5, 14-6; The Canopy 14-A-1, 14-A-3; Basalt Foundry 19-A-3, 19-A-7, 19-A-8; Old Bramble 0-B-1, 0-B-2; Hermit Row 2-3; The Glimmer Depths 8-A-3 (Sky Ambush cards, BAL40-1) | owner flags Yes in Map cards, then Claude folds and retunes |
+| 7 | (10:33) The hub keeps only the decisions still open; release when all done | HUB: hub shows YET only |
+| 8 | (11:31) Theme = name and art, not skills; 2-3 skills strictly | ENG42 (boon themes by taxonomy, running); project-state |
+| 9 | (11:57) Side maps are tuned later, main maps only now; thematic cards for side maps can start | BAL41 cut to The Kelp Mangroves + Wolfsbane Tundra; DES3 (side-map thematic cards) |
+
+## 11-09 23:05: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | 22 decisions answered (ENG34-36, CONTENT17, ENG35, BAL25-26, BAL32, UI39) | decisions.json |
+| 2 | ENG35-2 fuse Delivery pair, Arrow + Bolts (not Evolute, not Supreme); ENG35-4 bramble as a shot parameter; ENG35-3 b | ENG39 (running) |
+| 3 | ENG36-1 Hoard +N/+N per 3 Lumber (Stone per 2, Metal per 1), re-check budgets; ENG36-3 Log Wall 0/6 at Level 10; ENG34-1 b (ranged swing carries ranged effects only, Reach is melee); ENG34-3 c Fletcher arrows only | ENG40 (after ENG39) |
+| 4 | (23:07) "Flora are not elementals! We haven't designed a nature elemental yet." 7 plant cards carry species Elemental (Ent, Bramble Sprout, Thornvine Lasher, Elder Willow, Strangler Vine, Cypress Root Lurker, Pinecone Sapper) | ENG40: species Plant |
+| 5 | BAL25-1: advanced opponents use the deck that maximises power (20 top-40% cards) | BAL34 |
+| 6 | BAL26-1 b: owner swaps Wolf Spider Mother out of the Map 10-11 reference, then Claude re-tunes | owner |
+| 7 | CONTENT17-4: about 1 in 5-6 ranged on Maps 21-40 | design note |
+| 8 | Solve the remaining decisions | DES2-2 a, UI41-1 a (Claude); none open |
+
+## 11-09 21:36: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Map cards: keep the proposed concept cards; 7 cards a row; no obvious faction cards; dark-mode number boxes | UI41 (running) |
+| 2 | UI39-1 a, with the Cut / Keep emojis on Yes / No; UI39-2 a; UI38-3 a | UI41 (running) |
+| 3 | Owner asks: how many NEW! a map? | decision UI41-1 (Claude: 10 at Maps 0-2, 8 at Maps 3-20) |
+| 4 | Owner asks: are flags permanent, or export? | answered: saved in the browser and, signed in as admin, to the cloud; Claude folds them into the map lists when asked |
+| 5 | ENG37-1 b; rule: never prioritised targeting, always random | ENG38 (running) |
+| 6 | Claude decides the rest (66 delegated; DES2-2 renames left open) | BAL33 running (BAL28-1 a, BAL28-2 b, ENG32-2 c measure). Queued: CONTENT19 (FIX10-1 a Cormorant 3/6, CONTENT16-1..4), ENG39 (ENG33-1 a Smelly, DES2-3 a skill merges), UI42 (BAL25-3 a For its budget, UI34-1 a Codex counters), BAL34 (UI27-4 a one skill count) |
+| 7 | Keep the sims running | BAL31 segments in the background |
+| 8 | (22:48) Map cards: every card defaults to No; owner clicks Yes. Carried then counts only Yes flags (replaces UI37-1) | UI42 (running) |
+
+## 11-09 16:35: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Thematic Recommendation and "Keyword of the map" cards: same full-card format as the list groups | UI40 |
+| 2 | Owner asks: is Maybe fused with Chosen? | answered: yes since UI38/UI39 (Maybe cards sit in NEW! / Carried with a Maybe pill) |
+| 3 | Update this and push all | ✅ released 4093e677, hub v237 |
+| 4 | Push / deploy before the full test suite; tests run off the critical path; never let the machine idle | rule (CLAUDE.md) |
+
+## 11-09 10:17: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Combine Prospects and Lists into one view: pick from there, full card view, not pills | UI39 ✅ merged (decisions UI39-1/2) |
+| 2 | Owner asks: is it dynamic (a change on an earlier map changes card statuses on later maps)? | answered: yes (rule UI37-1) |
+
+## 11-09 03:55: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Map cards Prospects, as written: main view = NEW! cards plus proposed NEW! cards (30+ a map), and proposed Carried cards (20+ a map), shown together. A bigger pool to pick from before designing skills, so the skill spread isn't skewed (e.g. too many crocodiles) | UI38 ✅ merged (decisions UI38-1/2/3) |
+| 2 | Don't show the submap (side-map) section | UI38 ✅ merged |
+| 3 | BAL31-1 ok, BAL31-2 ok; BAL31-3: enabler price = gain with partner x chance the partner is in the deck (Brittle 5.0 x 5% = 0.25) | BAL32 ✅ merged (800-fight data; decisions BAL32-1/2/3) |
+
+## 11-08 17:22: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Map cards: show every prospective card for the map (not submap cards): NEW! first, then Carried; includes Claude's recommended cards | UI37 ✅ released 11-08 |
+| 2 | A yes/no pill toggle per card, with counts against the unique-card target, for NEW! and Carried ("I flagged 5 new and 7 carried - great!") | UI37 ✅ released 11-08 (targets THEME6-1, editable) |
+| 3 | Dynamic: loading a map knows every flag made so far, so NEW! reflects earlier flags | UI37 ✅ released 11-08 (rule UI37-1) |
+| 4 | Owner asks: export, or can Claude read the results from the db? | UI37 ✅ answered: both. Flags save in the browser and, signed in as admin, in the db (card_overrides `__cfg:map-picks:<map>`); Export picks gives a file too |
+| 5 | Push (release) when done, with everything so far | ✅ released 779d6573, hub v236 |
+| 6 | BAL29-1: update power level and N now (apply prices, no refit). BAL29-2: a. ENG37-2: Reach price 1. Bulwark: Claude estimates | BAL30 ✅ released |
+| 7 | Tournament: report the weakest decks too, not only the strongest (each deck assumed the most optimised its sim could build) | coordinator |
+| 8 | Keep skill runs going when idle; more variants (OnHit + effects). Goal: one simple budget per skill, no pairwise. Test: cards with N just over 30 carrying any two skills, for each combination | BAL31 ✅ measured (decisions BAL31-1/2/3); phase 4 and on-hit 800 running |
+
+## 11-08 10:52: Owner notes (with the Codex skill-distribution draft, `docs/design/skill-distribution-codex-draft-2026-11-08.md`)
+| # | Note | Package |
+|---|---|---|
+| 6 | Sonar → Echolocation (name) | UI35 |
+| 7 | NEW! is per skill family: Diurnal of any parameter is one skill. A new parameter use of a known skill gets a purple label, not NEW! | UI35 |
+| 8 | BAL27-1: also make a canopy-themed bramble that strengthens savanna or canopy units | CONTENT18, then BAL28 |
+| 9 | Minor skills that never count toward a map's 2-3 signatures: Flying, Diurnal, Tide, Salt… | UI35 (count), DES2 |
+| 10 | DES1-1: main maps first; side maps later | DES2 |
+| 11 | DES1-2: a map's signature = its 2-3 new skills, each on 2+ cards | DES2 |
+| 12 | DES1-3: no shooters onto maps yet; make shooter cards, at least one per element (reuse unused cards). The Reach card is confirmed | CONTENT18 |
+| 13 | Achievements page: an obvious "Card Rewards" filter showing every achievement that gives a card | UI36 |
+| 14 | Star paths: about one card unlock per star path, Starpath-only cards, Epic and above | CONTENT18 + UI36 |
+| 15 | Maps 0-20 card names simple, common animals first (no "Pyrenean …"); complex/armed animals later; some non-faction cards may hold a primitive item (a monkey with a belt of bones) | DES2 (rename list) |
+| 16 | Kelp Mangroves: a Pressure skill (owner idea: +1 pressure, each rise deals 2 piercing to all units and gives everyone 1 Armor; enhanced in deep water, not required) | DES2 |
+| 17 | Ideas: Glide; Height (low atmosphere, below sea level); extremophile maps (acid, poison, heat each turn unless off the vents); Space as a secret map | roadmap |
+| 18 | Morel Hollow: a witchdoctor on an unexpected animal | DES2 |
+| 19 | Regeneration → Regenerate (name) | UI35 |
+| 20 | Healing → Heal (name) | UI35 |
+| 21 | Bandage: removes Vulnerable and Bleed. Halve-attack / double-damage skills are for later maps. Skill list has duplicates (many-units-on-field vs many-deaths skills): audit | DES2 |
+| 22 | Map cards skill list: also a "Codex sugg." pill (from the Codex draft), next to Claude sugg. and Sugg. Intro | UI35 |
+| 23 | (11:03) Armoured Shield: a unit Shield that also gives Armor while the Shield lasts. Built as a Shield parameter (`shield: {v: N, armor: M}`) | ENG37 |
+| 24 | (11:03) Retreat into the shell: after it attacks, +2 Armor until the round ends (so a foe that strikes first meets no Armor). Built as a Shell parameter (Shell today: +N Armor when first hit each round) | ENG37 |
+
+## 11-08 09:27: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Reach: can attack adjacent opposing units and always does so rather than hit the Bramble; Flying can't dodge it (counts as Flying level 1, so a match stays 50%). New wooden-spear animal with Reach in Gannet Cliffs | ENG37 |
+| 2 | Map cards: one skills section (main + recommended together); pills tell them apart; hover explains the skill | UI35 |
+| 3 | Deck editor: a second, compact view (circle + label + "x N"), like the Map cards tiles; skirmish rewards' "Recommended by Claude" becomes "Thematic Recommendation" in the same compact look | UI35 |
+| 4 | Pack cards: the 📦 Pack editor (UI29) opens from the Shop and the map's 🚨 admin bar; add a 📦 Packs button below 🃏 Map cards | UI35 |
+| 5 | Map redesign principle: each main map has 2-3 signature skills (1-2 from Map 10), a few minor one-offs (like Thanatosis), and basics (guardians, ranged, quick attackers). Per-map analysis and proposal | DES1 |
+| 6 | NEW! counts the main map progression only (side maps don't count): Sunken Hollow's Bloom should be NEW! | UI35 |
+| 7 | BAL27-1: canopy-themed fields, rain allowed; plain bramble, then retune The Canopy | BAL28 (after ENG37) |
+| 8 | BAL27-2: owner changes those fights; show the win-rate % on the SK and WK fight details | UI35 |
+| 9 | BAL27-3: owner retunes Gatorback Swamp himself | owner |
+
+## 11-08: Package CONTENT18 (on its branch, not released)
+- Done (owner 10:52 rows 8, 12, 14; 09:27 row 7): nine shooters, one per element, on no map list (five existing unused, four new Commons); one Starpath-only card mark on each Wildpaths trail (Thistle Baron, Ironmaw Warwolf, new Bumblebee Queen); the Canopy Bower (Rainforest / Savanna +1/+2) defended in The Canopy's five fights, fields still canopy ones.
+- Owner calls open: CONTENT18-1 (the shooters), CONTENT18-2 (star paths = Wildpaths?), CONTENT18-3 (the Bower's numbers). Next: BAL28 retunes The Canopy (all five fights under band at 40 games); art for the five cards and the bramble.
+
+## 11-08: Package ENG37 (on its branch, not released)
+- Done (owner 09:27 row 1; 10:52 rows 23-24): Reach strikes an enemy in the lane beside it instead of the bramble (less Health first) and counts as Flying 1 as an attacker; the Cormorant (Common 3/7 Reach) on the Gannet Cliffs list, art prompt ready; Armoured Shield (`shield: {v, armor}`) and Shell after attacking (`shell: {v, when: "afterAttack"}`) with editor rows, texts, prices.
+- Owner calls open: ENG37-1 (which neighbour), ENG37-2 (Reach price after the rework), ENG37-3 (the Cormorant), ENG37-4 (Shell after attacking: name), ENG37-5 (Armoured Shield: whose Shield). Next: the Cormorant's art on the owner's computer; BAL28 after this.
+
+## 11-08: Package UI35 (on its branch, not released)
+- Done (owner 09:27 rows 2, 3, 4, 6, 8): one Map cards skills list (Main, Counters, recommendations; pills tell them apart; Others stay a group), NEW! on the main progression only (Bloom on Sunken Hollow) with an "N new" count, Thematic Recommendation, the deck editor's Full art / Compact switch, 📦 Packs under 🃏 Map cards, the Map reference win % on the N-SK / N-WK details.
+- Owner calls open: UI35-1 (Other skills separate or merged), UI35-2 (NEW! counts above 2-3 per map: a guide for DES1), UI35-3 (what the Compact pool's x N says).
+
+## 11-07: Package UI34 (on its branch, not released)
+- Done (owner 23:49): Counters group in the Map cards window's skills section (up to 8, ranked by map cards answered, hover says which and why), `canonical/skill-counters.json`, the blue group up to 15, Counters column in the workbook. Open: decision UI34-1 (the Codex's old counter list); the `uncertain` entries of the table want an engine proof each when someone has time.
+
+## 11-07: Package UI33 (on its branch, not released)
+- Done (owner 23:05): the Codex page turn is a full turn (old page to the slice, new page opens out on the back of the leaf; both ways; one-page layout folds and opens at the spine). Done (owner 23:22): custom triggers get a gloss row in the card hover and detail; Heron's exile-on-death line shows.
+- Next: owner to look at the turn on a real device (440 ms; say if it should be slower).
+
+## 11-07: Package BAL25 (on its branch, not released)
+- Done (owner 09:47 #4-#6, 10:25 #5): card power v3 (`tools/card_balance.js --v3`): Maps 0-20 cards, 400 games, random day/night and fields, Lumber in the filler, advanced mix (median 47), Faction-Starter (balance only), "for its budget" per card in the report and the build (CARD_POWER.fb).
+- Owner calls open: BAL25-1 (advanced mix), BAL25-2 (Faction-Starter scope), BAL25-3 (show "for its budget"; Lumber 2+ reads low).
+- Next: a UI package to show "for its budget" if BAL25-3 says so; re-run `--v3 --resume` after card retunes (about 2 hours on 2 cores).
+
+## 11-07: Package BAL26 (on its branch, not released)
+- Done: Eyrie Heights' drop traced to ENG32's Brood (the Map 10-11 reference's Wolf Spider Mother brood lost Swarm); Guardian and Dive changed nothing there (`docs/balance/bal26/eyrie-ab-2026-11-07.json`).
+- Done: 23 road fights retuned with BAL21's tuner (two rounds); road 133 -> 151 in band, 150 -> 164 within 10, 27 -> 22 beyond 20. Tournament complete (15 flags); pro_ease `--kind all` re-run (new: 20-PRO-1 at 95%, 20-SK TOO WEAK).
+- Owner calls open: BAL26-1 (keep the weaker reference / swap Wolf Spider Mother out / re-price Brood), BAL26-2 (8 more fights their list cannot fix).
+- Next: the fights in BAL21-1 / BAL26-2 once the owner re-tunes cards or lists; Map 5 once its edit lands.
+
+## 11-07: Package HUB4 (on its branch, not released)
+- Hub page 16.2 MB to 5.7 MB: search index and 40 lazy tabs moved to files beside `index.html` (`search-index.json`, `lazy/`); the build check now fails above 15.0 MB and serves the page over localhost. Every tab, the Library sub-tabs, search and a search jump were clicked through (screens in `docs/screens/hub4/`).
+- Open: publish the hub (coordinator): send `index.html`, `search-index.json`, `lazy/*` and the other files that changed. `playground.html` and some `img/*.webp` the Lab or Library iframes ask for were already missing (404), not caused by this.
+
+## 11-07: Package ENG33 (on its branch, not released)
+- Done (owner 10:25 #9): Poison N reads Venomous N, counters Venom, damage type Venomous (☠ kept; key `poison` kept, docs/project-state.md); the old Venomous retired, its four cards on Venomous N (Platypus Spur, Water Shrew, Banded Sea Krait, Giant Water Bug); Poison Bolt reads Venom Spit; new Poisonous N (killer or devourer gets N Venom), on no card.
+- Done (#12): Thanatosis (plays dead once, up next round at 1 Health) on Slow Worm, Grass Snake, Phoenix Mushrooms; Undead stays on Cinder Skeleton and Ember Revenant and now also makes heals hurt.
+- Done (#10): Bulwark N raises N Log Walls (0/8, Guardian); art prompt in docs/art-style-prompts.md. (#6): Timbered / Bedrock / Forged / Last Stand: Gives Stat bonus or Skills in the editor; icons 🪵🪵 🪨🪨 🔩🔩.
+- Owner calls open: ENG33-1 (Smelly: a / b / c), ENG33-2 (Undead keeps its comeback), ENG33-3 (Thanatosis details), ENG33-4 (budget moves, no re-fit).
+- Next: Smelly once ENG33-1 is answered; Log Wall art.
+
+## 11-07 20:58-23:49: Owner notes
+| # | Item | Package |
+|---|---|---|
+| 1 | Fuse skill variants into one skill with parameters (Almanac number / grant ...); workbook one row per skill with Parameters; card tooltip column | ENG35 (running); tooltip column done |
+| 2 | Workbook: list map cards on Maps | done (tools/export_workbook_2026_11_07.py) |
+| 3 | Map cards window skill tiles: one line emoji + name; hover tooltip with what it does and its parameters (default, stat version, ability version) | ENG35 (running) |
+| 4 | Dropdowns: type a letter to jump to options starting with it (don't split the list) | done |
+| 5 | Combined emoji pips stacked (later emoji ~45% over the earlier) | done |
+| 6 | Resistance / Weakness / Immune choices for every token and status (Venom, Bleed, Sleep, Stun, Freeze, Blind, Daunt ...). Resistance halves it: a status chance becomes half (a 50% one becomes 0%), Venom resistance = half Venom damage | ENG36, after ENG35 (both edit the engine and the editor) |
+| 7 | Summons come out at the summoner's level (Bulwark at Level 10: Log Wall 0/5): every summoned token scales with its summoner's level | ENG36, after ENG35 |
+| 8 | Thanatosis rework: the unit doesn't die; it lies greyed out for a turn (on the floor, into its shadow) and attacks pass through to the bramble (a random-target arrow still hits it); at the start of the next turn it floats back up at 1 HP, keeps its max HP, Attack and skills, Thanatosis greyed out (used) | ENG36, after ENG35 |
+| 9 | Codex page turn: the vertical slice opens out into the new page, carrying the new page's content | UI33 (running) |
+| 10 | New skill Constrict: an advanced Strangle; the target can't do anything (no attack, no skills, no moving) while Constricted, plus Strangle's squeeze damage. Strangle and Constrict also become custom actions (not only on-hit), so a fairer card can Constrict on play | ENG36, after ENG35 |
+| 11 | Hoard (and similar per-resource skills) phrased the other way: N = the +N/+N it gains per resource held (today Hoard N = +1 Attack per N Lumber). Cards today: Tax Collector Teal Hoard 1, Magnate Duck Hoard 3; their new values are the owner's call (decision) | ENG36, after ENG35 |
+| 12 | Map cards window: more recommended skills per map, especially skills that counter that map's cards (its enemy decks' skills and types: e.g. many flyers → Anti-air, Venom-heavy → Venom resistance / cures, Armor → Pierce). A canonical counter table (skill → what it counters) feeding the recommendations | UI34, after ENG35 (same window) |
+
+## 11-07 18:53-19:11: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Battle log: raw "en20Dry." / "en20Soak." per unit; one line per field effect | UI32: done (other kinds with no line now print nothing) |
+| 2 | Venomous hit that does no damage floats "0": show the Venom added | UI32: done (☠N = stacks added by that hit) |
+| 3 | Venom pip: keep numberless, tooltip says how many tokens | UI32: done |
+| 4 | Card hover lists every counter | UI32: done |
+| 5 | Power badge: marker when the card was edited since the run | UI32: done (^ ^^ v vv ~) |
+| 6 | Map cards tile not refreshed after Save | UI32: done (UI27's refresh only covered Previous / Next visits) |
+| 7 | "Skills on these cards": Main / Other / Recommended groups, live refresh | UI32: done; Sugg. Intro pill only outside the main group (owner to confirm) |
+| 8 | Rain at medium / low looks like a flat stripe pattern: random particles, lower opacity | UI32: done (CSS layers, high unchanged) |
+
+## 11-07 10:25: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Vercel: over 75% of the free tier's CDN requests used | done 11-07: assets cached 7 days (vercel.json; links carry content hashes); releases once per batch again (445 deploys to main in 7 days) |
+| 2 | Launch item: user metrics, card metrics and similarity matrices (cosine similarity; rating = number of copies put in decks) | alpha checklist P9 |
+| 3 | Daunt: say in its text that every landed hit applies it | UI31: done |
+| 4 | Pip centring: Shell's pip off-centre; Shield and Tide pips up 0.5-1 px; one table of per-emoji offsets; Shell activating shows a turtling 🐢 on the card with an armour-up sound | UI31: done (EMOJI_NUDGE table; Shell pop-up reuses the shellUp cue) |
+| 5 | New rarity Faction-Starter (balance only, no player impact): starts at Level 0, weaker | BAL25 ✅ done (on its branch; scope BAL25-2) |
+| 6 | Timbered and related skills: choose stat bonuses OR skill bonuses in the editor; Timbered's logo two stacked logs (same idea for the related skills) | ENG33 ✅ done (on its branch) |
+| 7 | Gold "?" for skills learnt at a higher level: built in ENG28 (hover, tooltip "Learnt at a higher level") | answered 11-07; UI31: also on the Map cards window skill tiles (was missing there) |
+| 8 | Animals: Slow Loris, Solenodon (rare venomous mammals) | docs/card-ideas.md |
+| 9 | Rename: Poison -> Venomous (tokens Venom, damage type venomous, same emoji); the old Venomous skill goes; new Poisonous = venom tokens on whoever kills or devours it; other poison skills keep, referring to venom | ENG33 ✅ done (on its branch) |
+| 10 | Bulwark N (default 1) summons N log-wall constructs (medieval palisade, not a literal shield); art prompt for the construct | ENG33 ✅ done (on its branch) |
+| 11 | Frozen: play the freeze once when frozen and the reverse when unfrozen; frozen again while frozen: only a short blue fade in and out (1 s) | UI31: done |
+| 12 | Undead on non-undead animals means "revives once": rename it (owner suggests Thanatosis: no death trigger; at 0 Health it resets to 1 at the start of the next turn, once). Undead stays for real undead (Map 70+): heals and cures hurt, greyed Health | ENG33 ✅ done (on its branch) |
+| 13 | New skill Smelly (smell wards off predators): effect to propose | ENG33 (proposal: ENG33-1) |
+| 14 | Crunch: skill idea, effect not decided | docs/card-ideas.md |
+| 15 | Bluff (grass snake): skill idea, maybe provokes an enemy reaction | docs/card-ideas.md |
+## 11-07: Package ENG32 (on its branch, not released)
+| # | Item | Status |
+|---|---|---|
+| 1 | Dive: strikes the unit opposite (none: the bramble); plain = Attack, Dive N = + N; the dived unit blocks nothing; three looks (raised / lowered blue / on the ground, tilted) | done; ENG32-1 (dives only with a unit opposite), ENG32-2 (price) |
+| 2 | Brood: 1/1 copies with every skill but Brood, no Swarm | done; ENG32-3 |
+| 3 | Preternatural: stated, not built (docs/project-state.md) | done |
+| 4 | Follow-up (UI): the card editor's Dive field is a number from 1, so plain Dive (true) can only be set in data; a "plain / N" choice belongs to the next editor package | open |
+
+## 11-07 09:47: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Changing a setting shows 3 toasts; one per change, for every setting | UI30: done |
+| 2 | Poison and Bleed pips: no numbers, show the tick down; only 1 -> 0 makes the (greyed) pip pop out | UI30: done |
+| 3 | The quake line across a defeated bramble: shorter, centred | UI30: done |
+| 4 | Card power: 4x the games next run (noisy); measure under random field effects (the test is always day today, so Diurnal reads strong) | BAL25 ✅ done (on its branch) |
+| 5 | Power vs budget: rarity and map raise N; show power for its budget so no mental sums (owner idea: -0.5 x N by rarity); check high-Lumber cards are tested fairly | BAL25 ✅ done (on its branch) |
+| 6 | Lumber and resource cards depend on deck design: keep each test deck roughly balanced with some Lumber-costed cards | BAL25 ✅ done (on its branch) |
+| 7 | Tribe Delivery's context pip: one 📦 only | UI30: done |
+| 8 | Timbered and Undead in Thistlewood's skills: from Slow Worm (Undead) and Woodcock Lookout (Timbered) | answered 11-07 |
+| 9 | Achievement cards: show the card in the middle of the screen on claim; "Claim all" shows all cards one by one | UI27 |
+| 10 | Codex page flip: the animation sits below the book (offset); 15% faster | UI30: done |
+| 11 | Dive reworked: strikes the opposing enemy (no enemy: the bramble), optional N = bonus damage; while dived, the opposing enemy can hit your bramble; three forms (Flying + Dive raised higher, Tide + Dive lowered and bluer with a shifting gradient, plain Dive on the ground with its shadow, tilted -5/-3/3/5 degrees) | ENG32 |
+| 12 | Skill-count warning: in the skill section, only when the two-skill rule is breached; Tide, Flying, Diurnal, Nocturnal, Purblind etc. count 0.5 | UI27 |
+| 13 | New skill Preternatural: name only for now (effect to be decided) | ENG32 (stated, not built) |
+| 14 | Poison Barbs icon 🌵☠️ | UI30: done |
+| 15 | Brood: no Swarm; summons a 1/1 copy of the parent without Brood | ENG32 |
+| 16 | Map cards window: a "Sugg. Intro" pill on skills thematic to introduce at that map; every main map at least one (sub-maps not needed) | UI30: done |
+| 10 | Codex page flip: the animation sits below the book (offset); 15% faster | UI30 |
+| 11 | Dive reworked: strikes the opposing enemy (no enemy: the bramble), optional N = bonus damage; while dived, the opposing enemy can hit your bramble; three forms (Flying + Dive raised higher, Tide + Dive lowered and bluer with a shifting gradient, plain Dive on the ground with its shadow, tilted -5/-3/3/5 degrees) | ENG32 ✅ (on its branch) |
+| 12 | Skill-count warning: in the skill section, only when the two-skill rule is breached; Tide, Flying, Diurnal, Nocturnal, Purblind etc. count 0.5 | UI27 |
+| 13 | New skill Preternatural: name only for now (effect to be decided) | ENG32 ✅ (stated, not built) |
+| 14 | Poison Barbs icon 🌵☠️ | UI30 |
+| 15 | Brood: no Swarm; summons a 1/1 copy of the parent without Brood | ENG32 ✅ (on its branch) |
+| 16 | Map cards window: a "Sugg. Intro" pill on skills thematic to introduce at that map; every main map at least one (sub-maps not needed) | UI30 |
+
+## 11-07 09:00-09:10: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | Map cards window: power badge on each card, more compact chrome, "Cut" as its emoji only; picks note as a button tooltip; add-special button in the Special section; recommendation tiles skip present skills, grey tiles + "Suggested" pill for skills only at a higher level / hidden; top buttons closer to the subtitle | UI28 |
+| 2 | Card editor Previous / Next (Codex order, or the map's cards) | UI27 |
+| 3 | Pack editor window like Map cards: every pack + Starter, Base, Otters, Hummingbirds; opened from the Shop (📦 on each pack, a Starter · Base · Factions button) and from the map's 🚨 admin bar | UI29 (after UI28) |
+| 4 | Ponytail code review once the current list is done | REVIEW (last) |
+| 5 | Bramble levelling (ENG27-5): starting bramble Level 0, levelled in the Forge; Level 1 skills at Level 1; major stat steps at 5, 10, 15, 20; skill values rise per skill; resources at most +2 Lumber; flat bonuses don't scale with units | ENG31 (after ENG30) |
+| 6 | ENG27-7: Inspiring 1 costs 3 | done 11-07 (skill-costs.json) |
+| 7 | ENG27-10: pick two maps whose bosses unlock Whetstone Rise and Mossbed Hollow | ENG31 |
+| 8 | BAL21-1/2: leave those fights and PRO decks; admin pills on fights: "TOO WEAK" on N-SK when the map's PRO decks are too easy, "TOO STRONG" on N-WK when its weak decks are too strong | BAL24 |
+| 9 | Pack plan: each pack roughly holds its zone's cards (Maps 0-7, 8-15, 16-20 with their sub-maps), plus up to 20 recommended basic, thematic build-up cards; every card gets a source: pack-unique, skirmish-unique (never in packs), achievement-only; then achievement cards get a 5% upgrade discount tag | CONTENT16 (proposal), UI29 shows it |
+
+## 11-07 08:54: Owner notes
+| # | Note | Package |
+|---|---|---|
+| 1 | New skills Consecration (makes Exalted ground) and Desecration (makes Cursed ground); they cancel each other; for Map 70+ only | ENG30 (on no card): done |
+| 2 | Blind: the sunglasses top pip glows while the unit attacks (it attacks "blindly") | ENG30 (UI): done |
+| 3 | Effort of an Electron build kept in step automatically, and a Steam demo | answered in chat 11-07 |
+| 4 | Victory flash: weaker, behind the victory window; tinted by context (darker in darkness etc.) | UI27 ✅ done (on its branch) |
+| 5 | Update loop: after pressing Update the game still asks to update; a refresh fixed it | UI27 ✅ done (on its branch) |
+| 6-7, 9-11 | CONTENT14-1 a, CONTENT14-2 a, CONTENT13-1 a, BAL21-1 a, BAL21-2 (drop every too-easy PRO deck), BAL21-3 (simulated ladder), BAL21-4 a, UI25-1 (un-gate) | recorded in decisions.json |
+| 8 | A card for each faction that grows stronger while the leader is present (like the stoat) | CONTENT15 |
+| 9b | Remove every too-easy PRO deck; few distinct strong decks is an amber flag | BAL24 |
+| 9c | Ladder decks by simulation: 100 (or 10) simulated players win packs and rewards on the road, each gets an optimised deck | BAL24 |
+| 11 | Un-gate the 17 skills on cards owned before their unlock map (UI25-1 b) | UI27 |
+| 12 | No card notice (results chip, toast) until the player sees the card, e.g. when claiming the achievement | UI27 |
+| 13 | Remove the blindfold sight look; the shut-eye blink plays with a 50% chance | ENG30 (UI): done |
+| 15 | No effects or sounds while the tab is out of focus (they pile up and play at once on return) | UI27 |
+| 16 | Editor budget box: "Within budget, B = 13.8 < 16.2 = N"; formula on hover; A/H, B, S symbols; no "skills" word; Base level dropdown (locked) after Rarity; a skill-points row after custom triggers (2.5 + 5.0 + 3.5^2 = ... = S, each skill in its own formula type) | UI27 |
+
+| 11 | Un-gate the 17 skills on cards owned before their unlock map (UI25-1 b) | UI27 ✅ done (on its branch) |
+| 12 | No card notice (results chip, toast) until the player sees the card, e.g. when claiming the achievement | UI27 ✅ done (on its branch) |
+| 13 | Remove the blindfold sight look; the shut-eye blink plays with a 50% chance | ENG30 (UI) |
+| 15 | No effects or sounds while the tab is out of focus (they pile up and play at once on return) | UI27 ✅ done (on its branch) |
+| 16 | Editor budget box: "Within budget, B = 13.8 < 16.2 = N"; formula on hover; A/H, B, S symbols; no "skills" word; Base level dropdown (locked) after Rarity; a skill-points row after custom triggers (2.5 + 5.0 + 3.5^2 = ... = S, each skill in its own formula type) | UI27 ✅ done (on its branch) |
+| 17 | Card editor: Previous / Next to the neighbouring card (Codex order, Map cards order) (owner 09:01) | UI27 ✅ done (on its branch) |
+| 18 | Achievement card reveal in the middle of the screen; Claim all reveals every card in one sequence, then one message (owner 09:47 note 9) | UI27 ✅ done (on its branch) |
+| 19 | Two-skill warning in the skill section, only when broken; a skill 1, a light one 0.5; "Over the two-skill limit (2.5)", sum on hover (owner 09:47 note 12) | UI27 ✅ done (on its branch) |
+
+## 11-07: Package UI27 (on its branch, not released)
+- Done (owner 08:54): 4) the end-of-fight light (the darkness lifting) behind the results window, weaker, tinted by darkness level, night, dusk, heatwave, frost, rain / fog; 5) Update loop: cause, `version.json` and `index.html` from different builds on main (8 of the last 30 commits); Update now loads a cache-busted URL and does not ask twice for one build; the test checks the pair; 11) skills on cards owned before their unlock map un-gated (16 skills; Sonar / Keen Sense keep ENG28's gate unless owned); 12) no "cards to claim" chip, the cards show on Claim, then "N cards added"; 15) no effects or sound cues while the tab is hidden (and 0.6 s after); 16) editor budget box: "Within budget, B = x < y = N", B and Product lines with formulas on hover, Base level box, skill points row.
+- Done (owner 09:01): 17) Previous / Next in the card editor (Codex order, Map cards order; ← / →; unsaved changes ask on the page).
+- Done (owner 09:47): 18) one claim reveals its cards centred (the won-card reveal); Claim all reveals all its cards in one sequence, then one "N cards added". 19) the two-skill warning sits in the skill section, only when over 2 (a skill 1, a light one 0.5), sum on hover.
+- Owner calls open: UI27-1 (check the build stamp pair before a push), UI27-2 (the budget heading compares B, not Base), UI27-3 (Frostbite, Fire Arrow, Molting, Stem stay "?": their early cards can't be owned), UI27-4 (move the half-count two-skill rule into bramblewood-budget.js).
+- Next: nothing queued.
+
+## 11-07: Package BAL24 (on its branch, not released)
+- Done (owner BAL21-3): the reference ladder of Maps 0-20 and their side maps is now 10 simulated players a map: each walks the road with the game's rewards and real pack odds (collections differ by the draws), then `deckopt --mode prog` builds that player's best deck. Tool `tools/bal24/ladder_sim_2026_11_07.js`; spread at K = 10: median SD 6.6 points, SE of the mean 2.1 (max 5.1, Glass Dunes), so 10 is enough. Maps 21-24 keep BAL13's ladder.
+- Done (BAL21-2): Admin's map shows TOO WEAK on 2-B-SK, 7-SK, 20-A-SK (a PRO deck the Map reference beats over 85%) and TOO STRONG on 2-WK, 14-A-WK (a weak deck it beats under 50%); Admin's skirmish details show "PRO decks win X% vs your reference decks", 15-30% band. Data: `docs/balance/pro-ease-bal24.json`.
+- Open: BAL24-1 (the N-WK threshold, 50%). Only 7 of 36 N-SK fights sit in the 15-30% band against the new ladder (most PRO decks win more); 4 of 35 N-WK.
+- Next: the BAL13 summary (`tools/bal13/summary_2026_11_02.js`) on the new ladder; side maps opening late (the Old Bramble at Map 21) get late, strong collections.
+
+## 11-07: Package HUB3 (on its branch, not released)
+- Done (owner 09:14): the hub builds with one command, `python3 tools/hub/build.py` (any agent; the coordinator still publishes with the Artifact tool); the Cards art keeps sprite transparency on the game's art plate; page 15.38 of 16 MiB.
+- Open: the owner's "wrongly cut-out" was read as the 35 transparent sprites on a dark box; opaque art was checked pixel for pixel and is whole. If another crop was meant, name a card.
+- Next: refresh `tools/hub/guide-snapshot.html` when the Project guide docs change.
+
+## 11-07: Package UI29 (on its branch, not released)
+- Done (owner 09:04 / 09:10): the admin 📦 Pack editor. Every shop pack, Starter, Base and the faction pools, each card with its source; CONTENT16's adds as Suggested tiles (✓ / ✂), its removals and zone moves marked. Opens from the Shop (📦 Edit, Starter · Base · Factions) and the map's 🚨 bar (📦 Packs). Marks are picks in the browser; Copy my picks / Export all for the coordinator.
+- Finding: the live starting decks hold 19 different cards; the plan counted 16 (live adds Crossed-Eyes, Cobalt Talon Fledgling, Dormouse, Otter Paddler; the plan has Acorn Chipmunk). Re-run the CONTENT16 tool before folding Starter picks.
+- Open: UI29-1 (marks only, or an Apply button later).
+- Next: fold the owner's pack picks once CONTENT16-1..4 are answered.
+
+## 11-07: Package UI30 (on its branch, not released)
+- Done (owner 09:47): #1 one toast per settings change (renderHUD re-wired the fight's Settings panel on every refresh, adding one more set of listeners each time). #2 Poison and Bleed pips without numbers; each counter that goes ticks the pip; only 1 -> 0 drops the greyed pip (Effects None / reduced motion: none). #3 the quake line under a falling bramble: 0.8x its width, centred (it sat at the screen's top-left). #7 Tribe Delivery: one 📦. #10 the Codex page leaf sits on its page (it flowed in under the book), 15% faster. #14 Poison Barbs 🌵☠️. #16 "Sugg. Intro" pills in the Map cards window, from `canonical/map-intro-suggestions.json` (Claude's picks, 1-2 per main map, Maps 0-24).
+- Owner calls open: none (the intro picks are suggestions; edit the file to change them).
+- Next: nothing queued.
+
+## 11-07: Package ENG30 (on its branch, not released)
+- Done (owner 08:54): #1 Consecration N / Desecration N (side-wide Exalted / Cursed ground at each round start; both on the field cancel, field-wide), on no card, "?" until Map 70, priced 3.5 / 5.9 a point by reasoning. #2 the Blind / Dark-blind 🕶️ pip glows while its unit attacks (Effects setting respected). #13 sight looks B (blindfold) and C (fog) removed, look A only; the shut eye's first blink 1 in 2.
+- Owner calls open: ENG30-1 (no Exalted ground existed: Claude's reading of the two grounds).
+- Next: nothing queued.
+
+## 11-07: Package CONTENT16 (on its branch, not released)
+- Done (owner 09:10; ENG27-9): a pack plan, proposal only: `canonical/pack-plan.json` and `docs/pack-plan-2026-11-07.md`.
+  - Zones proposed: Maps 0-7 / 8-13 / 14-20 (today 0-6 / 7-13 / 14-20).
+  - Cards now, then proposed: Pouch 50 -> 88, Chest 60 -> 62, Case 58 -> 77. Each pack gets 20 basic, zone-themed adds, in budget at its first map.
+  - 5 off-theme moves or removals: Tide Spirit to the Chest; three swamp cards to the Pouch; the Tasmanian Devil out.
+  - The Drumcaller goes in the Sunfeather faction list.
+  - 17 achievement-only cards: the 5% discount list (the discount is not built).
+  - A source for each of the 806 live cards: 370 come from nothing today, 292 under the proposal.
+- Open: CONTENT16-1 (zone split), -2 (the 60 adds), -3 (achievement cards), -4 (moves).
+- Next, once answered:
+  - UI29's Pack editor reads the plan. It needs a per-pack exclusion list for the moves, and uneven zones in `packIndex` (today it is PACK_MAPS_PER_TIER 7).
+  - Achievements need a card reward and an "achievement" source with an obtain map.
+  - Then the 5% discount tag.
+
+## 11-07: Package UI26 (on its branch, not released)
+- Done (owner 08:18): 1) standing darkness on a unit that can't see halved to about 5% (shade .14 to .07, art brightness .9 to .95); the eye-intro moment and the battlefield's Darkness overlay unchanged. 2) Finding: the blue bar is the crab's own horizon art under the darkening, the top circle is the Dark-blind pip; nothing to remove.
+- Next: nothing queued.
+
+## 11-07: Package UI25 (on its branch, not released)
+- Done (owner 07:43): 1) the "added to your collection" toast says "N cards added" everywhere it is built (an achievement's faction cards used to name the card; the admin Get all already counted). 2) Finding: every grant a fight win makes is on the results screen; the only unseen one is an achievement's faction card (conquest_5, first_win ...), which is paid when you press Claim and showed only a 4.5 s toast. The results' "New achievement" chip now says how many cards wait to be claimed. 3) A map-end pack is titled just its name (was "<Pack> · Map reward"). 4) The hidden reward card (card back, red "?", rank emblem) has a tooltip and aria-label.
+- Done (owner 07:55): 5) one "N cards added" message per skirmish win (all its cards) and one per sitting of pack openings (Open all, several packs). 6) the top XP bar (level badge) now fills from the old value to the new, across a level-up; Effects None / reduced motion: final value only. (A won Conquest fight's results still leave the bar off by earlier owner calls PL1-1 / RES3 R8; the XP fills on the map.) 7) Boomerang's "?" lock removed from SKILL_REVEAL_MAP.
+- Owner calls open: UI25-1 (skills still "?" on cards owned earlier than their unlock map, see the report).
+- Next: nothing queued.
+
+## 11-07: Package CONTENT15 (on its branch, not released)
+- Done: owner 08:54, a card per faction that grows with the leader present, on Loyal (the Sworn Shieldbearer's skill, the stoat): **Oathsworn Legionary** (Otter, 2/13, Loyal - {+1/+2, Armor 1}) and **Cobalt Talon Honour-guard** (Hummingbird, 3/4 Flying, Loyal - {+2/+1, Quick}), Uncommon, faction pool, Map 5 in card-obtain-maps.json.
+- Owner calls open: CONTENT15-1 (names, stats, skills).
+- Next: art for both (prompts written); `tests/card-matrix.js --update` once per batch.
+
+## 11-07: Package CONTENT14 (on its branch, not released)
+- Done: owner 07:40, two natural leaders (LEAD-NAT-1): **Legate of Rivergate** (Otter) and **Gold-throat Elder** (Hummingbird), Rare, in the faction pool; the faction pattern's first Rare step (Map 14+) gives your side's leader once.
+- Owner calls open: CONTENT14-1 (names, stats, skills), CONTENT14-2 ("both" side rule; leaders held from packs until that step).
+- Next: art for both (prompts written); `node tools/forge_curve_2026_10_19.js maps` at release adds them to `canonical/card-obtain-maps.json` (Map 5 like the other faction cards; the budget % above is at Map 0, the stricter case); `tests/card-matrix.js --update` once per batch.
+
+## 11-07: Package ENG29 (on its branch, not released)
+- Done: owner 07:55 "Flying x Guardian": a Guardian takes the attempt before any dodge; only its own dodges roll; a Guardian that dodges plays the step-in and the dodge together. Guardian text in 12 packs.
+- Owner calls open: none (ENG29-1 is Claude's call on the edge cases).
+- Next: road measure of Maps 0-20 (Guardian decks beside flyers change); card-matrix goldens at the batch release.
+
+## 11-07: Package BAL23 (on its branch, not released)
+- Done: the skill ladder built to the owner's 07:37 method (`tools/skill_ladder_2026_11_07.js`): N 1-4, Shield 2/4/6, random bodies at an equal 3A + H, price = the best body (a fitted curve's maximum), mean and best spread beside it, L1 / L5, 25 pairs. Verified on Armor, Shield, Twin Strike, Poison, Flying and one pair (300 fights).
+- Found (300 fights, verification only): Armor, Poison and Shield are worth far more on their best body than their price (Armor 4: 9.5 vs 5.9; Poison 2: 8.6 vs 4.7; Shield 6: 10.0 vs 2.5, its price ignores N); their mean over bodies is near the price. Their best body is always the end of the range (Armor / Shield: 7/2 glass cannon; Poison: 1/20 wall). Flying is priced 0 but worth 3-4.6. Twin Strike is about right (6.9 vs 6.4) and flat across bodies.
+- Owner calls open: whether "the best body" may be an extreme spread (7/2, 1/20) or the range should be bounded (e.g. Health at least a third of the budget); then the full run.
+- Next: the full ladder, in 2-hour segments when the machine is idle: `node tools/skill_ladder_2026_11_07.js run --games 400 --hours 2` (re-run until it says done), then `summary --games 400`. Copy `skill-canon-anchors-L5-ladder.json` from the main checkout first, or L5 is read by the stat yardstick.
+
+## 11-07: Package BAL22 (on its branch, not released)
+- Done: owner 07:37 card power items 1-5: 100 games, played games only (played share, low-sample flag), basic + advanced (top-20% pool, seed 2211), `--workers` processes merged into one file, editor "Power: +N · Advanced +M" with date and played share in the tooltip. Basic pass of all 828 live cards committed.
+- Open: the advanced pass stopped at 39 / 828 cards (the background time limit); `node tools/card_balance.js --resume` finishes it from `docs/balance/card-balance-progress.jsonl` (about 2 h on a shared machine), then rebuild. Against the top-20% pool even pool cards score 3-18% (not near 50), so the owner may want a softer pool (top 40%, or pool cards mixed with filler).
+- Next: finish the advanced pass when the machine is free.
+
+## 11-07: Package CONTENT13 (on its branch, not released)
+- Done: 23:35 #8. **The Drill Grounds** (🎌), a side map of the Outskirts right under the Tutorial's entrance, in Admin Mode only (it is out of the map list while Admin Mode is off, so players, the balance tools and the road tests never see it). Two skirmishes at a fixed Level 1: SK-1 Rivergate Century (Otter) and SK-2 Sunfeather War-band (Hummingbird), each the deck optimiser's best faction-pure deck (seeded, `tools/content13_faction_decks_2026_11_07.js`). Test fights: free, no rewards, drops, XP, rank or progress.
+- Owner calls open: CONTENT13-1 (K14's one-copy rule waived there; Level 1).
+- Next: nothing queued; the decks can be rebuilt at another level with the tool's `run --budget 9000` and a new seed.
+
+## 11-07: Package BAL21 (on its branch, not released)
+- Done: road retune of Maps 0-20 after ENG27 / ENG28 (78 fights; 94 -> 148 in band, 40 -> 22 beyond 20); 17-PRO-2 wall fixed and its cause (frost's Freeze per hit); 4 of 6 easy PROs fixed; 7-A-SK traced (its own ladder deck); 14-A-PRO-2 / WPRO-2 Hercules Beetle swapped; Mulligan / Offspring in skill-costs.json, ENG28 fallback removed.
+- Owner calls open: BAL21-1 (fights their list cannot fix), BAL21-2 (7-PRO-4, 20-A-PRO-2), BAL21-3 (ladder rule), BAL21-4 (frost rule), BAL21-5 (which reference tunes the road).
+- Next: Map 5 once the owner's card edits land; UI24's card power run (`docs/balance/card-balance.json`) was not part of BAL21.
+
+## 11-07: Package ENG28 (on its branch, not released)
+- Done: 22:16 #2 (poison damage = Poison stacks only, the Herb Refinery's text and brew; fire = damage + 1 Burn, stacking; frost = damage + 1 Freeze; texts fixed), #3 (shots miss in the dark by the swing's rule), #4 (hover: printed card, spent one-shot struck "used"), #5 (edited pencil admin only), #6 (gold "?" "Learnt at a higher level"), #7 (💀 on death triggers); 23:35 #4 (Mulligan, -0.1), #5 (Devour editor row), #6 (Pickpocket falls back to the bramble's resources), #9 (default pips; Poison Barbs; opt-outs in ENG28-5), #11 (Sonar / Keen Sense "?" until Map 8 or a dark map; pips only in the dark), #13 (Offspring N, priced +32% body a copy), #17 (Brood tokens Swarm (Species)).
+- Owner calls open: ENG28-1 (Burn stacking vs 2 rounds), ENG28-2 (a Freeze on every frost hit), ENG28-4 (names; Offspring's price).
+- Next: a road measure of Maps 0-20 (poison as stacks, Burn per hit and frost freezes move fights); canonical/skill-costs.json rows for Mulligan / Offspring at the batch release; card-matrix goldens at the batch release.
+
+## 11-07: Package UI28 (on its branch, not released)
+- Owner notes 11-07 09:00, all done for the admin Map cards window: #1 power badge on each card (CARD_POWER, win % - 50, advanced value in the tooltip when the table carries `advRate`; none when not measured), tighter chrome, Cut is the emoji alone; #2 the standing picks note is the Cut / Keep tooltip (title + aria-label), Add card to SPECIAL moved into the SPECIAL section; #3 no recommendation tile for a skill already on the map's cards, grey tile for a skill met only at a higher level or hidden ("?") on this map with a "Suggested" pill when also recommended, the button row closer to the subtitle.
+- Needs a look: BAL22 may name the advanced field differently (the helper `ui28PowerOf` reads `advRate` or `adv`, a map of card id to win %).
+- Shots: `docs/screens/ui28/`. Test: `tests/ui28-2026-11-07.js`.
+
+## 11-07: Package UI24 (on its branch, not released)
+- Done: owner items #1 (3 px under the hover card), #2 (skill changes keep the scroll; preview and hover follow), #3 (Identity rows; Art height moves the preview; Phylum and Type), #7 display (Power in the editor), #10, #12, #14.
+- Owner calls open: UI24-1 (Phylum read only or a dropdown), UI24-2 (card power numbers date from 2026-10-19).
+- Next: BAL21's new card power run replaces `docs/balance/card-balance.json`; the editor picks it up at the next build.
+
+## 11-06 23:35: Owner notes, queued after ENG27
+| # | Note | Package |
+|---|---|---|
+| 1 | 2-3 px more margin between the card and the text below it (context pips almost touch the text) | **done 11-07** (UI24) |
+| 2 | Card editor: skill changes update the preview and hover details live; adding a skill must not scroll to the top | **done 11-07** (UI24) |
+| 3 | Editor Identity: species controls and Art height sit on the shared rows, not their own; Art height updates the preview; species uses the preview's naming, with Phylum and Type as separate fields | **done 11-07** (UI24) |
+| 4 | New skill (working name Mulligan, owner may rename): if this card is in your opening hand, shuffle it back and draw a card. Price -0.1 | **done 11-07** (ENG28) |
+| 5 | Devour can't be picked in the editor's skill list and can't be removed | **done 11-07** (ENG28) |
+| 6 | Pickpocket takes tokens, or a resource from the bramble, lowest tier first | **done 11-07** (ENG28) |
+| 7 | After the owner's card pass: a 5-15 min card power test of every Map 0-20 card; the editor shows card power (0 = average, -N below, +N above) | BAL21 (tool `tools/card_balance.js`; new run open); UI24 display **done 11-07** |
+| 8 | Admin-only sub-map under the tutorial with 2 skirmish decks: optimised random Otter faction cards, and Hummingbird faction cards | **done 11-07** (CONTENT13: the Drill Grounds) |
+| 9 | Poison Barbs gets a context pip (2 poison counters, no damage). Default: every skill shows a context pip unless the owner said no | **done 11-07** (ENG28) |
+| 10 | Diurnal and Inspiration pip numbers 1 px closer to the emoji | **done 11-07** (UI24) |
+| 11 | Sonar and Keen Senses show as "?" until the first darkness map; their pips show only when relevant (darkness maps) | **done 11-07** (ENG28) |
+| 12 | Codex skill list: one entry per skill (Tally and Throng appear twice, once per threshold); combine them | **done 11-07** (UI24) |
+| 13 | New skill like Brood that summons a weaker copy of the card itself | **done 11-07** (ENG28) |
+| 14 | Trigger context pips: emoji and arrow closer together | **done 11-07** (UI24) |
+| 15 | Map cards window skill section: smaller, no "n of N cards"; recommendation tiles (blue to yellow) and introduction tiles (yellow to white) | **done 11-07** (tiles from SKILLREC1 rows and map-keywords) |
+| 16 | Rebalance flow: when ready, run the card power test, show strengths, the owner balances by hand (no auto-balance of his cards) | BAL21 |
+| 17 | Brood's tokens get Swarm (Species), not plain Swarm (Default) | **done 11-07** (ENG28) |
+
+## 11-06 22:16: Owner notes, queued after ENG27
+The alpha release checklist is `docs/alpha-checklist.md` (every item starts unverified).
+| # | Note | Package |
+|---|---|---|
+| 1 | 7-A-SK's reference deck shows Garden Snail and Silver Minnow; Map 7's road deck has neither. Trace which picker feeds it | next balance package |
+| 2 | Herb Refinery says "damage" but deals poison. Rule: poison damage adds poison stacks only, no damage. Fire: fire damage plus 1 Burn; frost the same pattern | **done 11-07** (ENG28) |
+| 3 | Darkness also affects ranged skills | **done 11-07** (ENG28) |
+| 4 | Hover shows the card's default stats and all skills at its level; Bombardier Beetle's rocket vanishes from the hover after use | **done 11-07** (ENG28) |
+| 5 | The purple edited pencil shows only to admins; for admins it marks cards not yet sealed into the card data file (hash checked against player data) | **done 11-07** (ENG28: admin only); the seal is alpha item E6 |
+| 6 | A skill learnt at a higher level shows a differently coloured "?", tooltip "Learnt at a higher level" | **done 11-07** (ENG28) |
+| 7 | Death triggers use 💀 instead of the lightning icon | **done 11-07** (ENG28) |
+
+## 11-06: Package ENG27 (on its branch, not released)
+- Done: owner items 10 (Fortify (X), Unfortify, bramble pips), 11 (Blitz, arrows 0 / bolts 1, Mach, Anti-air), 12 / 20-22 names recorded, 14 (Inspiration +1), 20 (Double Time, Encore), 21 (Rage {N%}), 22 (Grant, Hype, the Crimson Wing Drumcaller), 24 (not reproduced), 32 (Helmet falls off), 36 (Whetstone Rise, Mossbed Hollow); PVP2 ghost leader; ENG25-6, ENG25-8 c, ENG23-1, ENG23-2 b, ENG26-3 a built; UI23-1 d (world opens once Map 0 is cleared).
+- Owner calls open: ENG27-5 (where +1 was seen), ENG27-7 (re-fit the Inspiring cards), ENG27-8 (bare Crepuscular's budget line), ENG27-9 (where the Drumcaller is earned), ENG27-10 (where the two brambles are earned).
+- Next: a road measure of Maps 0-20 after arrows moved to Speed 0 and Tide's price fell (87 Tide cards about 8 points under budget); card-matrix goldens at the batch release (arrow ordering).
+
+## 11-06: Package UI23 (on its branch, not released)
+- Done: owner items 4 (one card editor layout), 1+18 (Shield in the heart; Bleed skips Shield), 2, 7, 8, 9, 13/34/38, 15, 16, 17, 19, 25 (guarded, not reproduced), 27, 29, 30, 31, 33, 35, 37, 39, ENG23-4 b, ENG23-6; 26 answered (lens flare); 40 and ENG23-5 reported.
+- Owner calls open: UI23-1 (the map list on a fresh account).
+- Next: card-matrix goldens at the batch release (6 Bleed-into-Shield duels moved).
+
+## 11-06: Package BAL20 (on its branch, not released)
+- Done: The Canopy / Savanna Reaches after ENG26's Acacia Kraal: 4 fights retuned (14-3, 14-8, 14-A-3, 14-A-4), road 116 -> 117 in band, 24 -> 23 beyond 20 (docs/balance/bal20-2026-11-06.md). The Canopy's gap is its list under K14 plus the bramble, not its level.
+- Owner calls open: BAL20-1 (The Canopy: re-tune its cheap cards or list, a plainer bramble, or leave it), BAL20-2 (14-8 now easier than its elites).
+- Next: the balance summary at the batch release (`tools/bal13/summary_2026_11_02.js --road bal20-final`).
+
+## 11-06: Package ENG26 (on its branch, not released)
+- Done: owner 09:29 #1-#6: paged context pips every 3 s, names off on crowded small rows, escalating Bloom (ENG26-1), Undead heals hurt / cures bleed (ENG26-2), Acacia Kraal Lumber 1 (BAL19-2 DONE), Banner Knoll (Leader +2/+3, ENG26-4).
+- Owner calls open: ENG26-3 (Bloom's price: one line of bramblewood-budget.js, or price it from the measure), ENG26-5 (where Banner Knoll is earned).
+- Next: Savanna Reaches still -25.9 on average (14-5 25 vs 70) and The Canopy -60.3 (a level above the reference): a deck or level pass there; card-matrix golden (match151) at the batch release.
+
+## 11-06: Package BAL19 (on its branch, not released)
+- Done: road retune after CONTENT12's fold, 55 fights (decks, leaders, Shield; BAL19-1). Road 86 -> 115 in band, 61 -> 26 beyond 20 (docs/balance/bal19-2026-11-06.md).
+- Owner calls open: BAL19-2 (The Canopy and Savanna Reaches: Acacia Kraal), BAL19-3 (7-6, 8-8, 1-3, 1-4 too easy, no stronger list card).
+- Next: balance summary with leaders (`tools/bal13/summary_2026_11_02.js --road bal19-final`) at the batch release; the PRO / BPRO decks were not re-baked (no card changed).
+
+## 11-06: Package CONTENT12 (on its branch, not released)
+- Done: CONTENT11-1..4, ENG22-1, FIX9-1, DELIV-1, BAL16-2/3/4, BAL18-1, CONTENT10-2 (see docs/CHANGELOG.md).
+- Owner calls open: CONTENT12-1 (your live cards over budget as set; Old Sturgeon / Ant Warrior / Fire Ant Raft skills), CONTENT12-2 (2-A-7 still 68%, a K14 exception?), CONTENT12-4 "apply it" (supabase/proposed/20261106_clear_folded_overrides_4.sql).
+- Next: road retune after the fold (Map 0-2 fights went harder, 0-2 Thicket Swarm 37.5 vs 75, 2-2 Gull Gang 50 vs 80, 1-A-1 50 vs 90, 5-1 47.5 vs 90; Maps 7-9 easier, 7-A-5 90 vs 40, 7-6 82.5 vs 40, 8-8 80 vs 40); card-matrix goldens at the batch release.
+
+## 11-05 21:30: Release 11-05a shipped ("continue ... push at the end of this")
+- Done (shipped): DEC2-DEC5, UI22a, ENG24, UI22, CONTENT10, BAL16, UI21, BAL17, CONTENT11, BAL18, ART9, ART9b. See docs/CHANGELOG.md.
+- Open: the full unit run's 55 failing suites (19 not in the 11-04 list; most pin decks, leaders or decisions BAL16 / ENG24 / DEC changed on purpose: lead, dec1, eb, gates, pale-desert, bal9, bal13, thematic, card-pool; to update in a TESTFIX2 package). Glacial Ape-King is still a Map 6 pack card though it is on no list (rw5). ART8's 104 card arts. ART9b's weakest scenes (Wildfire, Quicksand).
+- Done (2026-11-06, TESTFIX2): the stale pins among the 65 failing unit suites updated (tests only, dated comments); the rest are real-looking and listed in the TESTFIX2 report: emoji-atlas, unit-themes, codex-book / gi / en5 (lang rows, the Immunity text says Greater Poison), card-pool, thematic, pale-desert, winrate-panel, level-curve, rewards-pass, game-texts (unused TX keys), tip1, and the cards the owner's edits put over budget (Friar Badger, Caldera Wyrm, Moon Jelly, Cottontail, Wolf Pack Runner).
+- Done (2026-11-06, TEXTFIX1): emoji atlas (🛞 🪻), codex-book / gi (Rage) / en5 / tip1 / skills-sk2 (Glean, Sabotage, Fortify icons) and hubdec1 pass. Still failing, real: game-texts (31 TX keys with no use found, e.g. ui.budget-*, results.rare-find*, coach.tl-*, ui.rv1-by-*, ui.fx-scorching1-3; remove with their lang rows or wire them), unit-themes (file is fresh now, but new cards lack biome / family and Dire / Elder bodies are over N), gi (glasswing-moth, frostmoon-howler, weathervane-swift over budget), pref (PRO / BPRO fights unmeasured), bal13 (14-A-PRO-2 holds a late-priced card).
+- Owner calls open: BAL17-1 (enemy brambles' +2; settles ENG24-1, BAL16-1), BAL17-2, BAL18-1, BAL16-2/3/4, CONTENT10-1/2, CONTENT11-1..4, UI21-1, ENG24-2, DELIV-1, ENG22-1, WIND-3 (not yet recorded), ENG23-5 "apply it".
+
+## 11-04 20:17: Release 11-04a shipped ("continue, then push")
+- Done (shipped): QA2, FIX8, ECON3 (code; layout SQL not applied), CONTENT9, UI18, LISTFIX2, CUT3, ENG22, SKILLREC1, UI19, ENG21, FEEL1, UI20, ENG23, TESTFIX1, REG1. See docs/CHANGELOG.md.
+- Open: ART8 (104 card arts left; needs the browser pane visible), the skirmish deck rebuild after the owner's pass (CUT3-1: 45 decks / 147 copies), the 47 real findings in docs/testfix1-2026-11-04.md, the browser tests that fail on main too (ui_smoke, flows, ed, nv, codex_perf, en3-en7, eq2 and others; REG1 notes the fresh test profile's deck copy gate and the Chromium crashes under low disk).
+- Owner calls open: ECON3 layout "apply it", ENG23-5 Beaver fold "apply it", ENG21-1, ENG22-1..5, ENG23-1..7, FIX8-1..4, CUT3-1, LISTFIX2-1/2, SKILLREC1-1, FEEL1-1, THEME5-1, ENG20-2, the Armor price curve (eng10 vs ENG9-9), Delivery's Lumber home multiplier.
+
+## 11-02 14:10: the owner's decisions
+- KK1 (BAL11): too-hard road fights: build the enemy deck from the fight's own map list, weaker on purpose, no Baby cards (BAL10-6).
+- KK2 (BAL11): find why the optimised decks are too strong: flag the over-tuned cards (e.g. Stealth against low bramble Health, a Nocturnal +4/+0 card) and fix the budget's blind spot, not the cards (BAL-ROLES).
+- KK3 (BAL11): rebuild the PRO decks that still hold cut cards (Maps 0, 2, 5, 6, 7, 8, 16, 18).
+- KK4 (CONTENT6): no pure elementals: every elemental gets an animal form fitting its element (rename, animal tag, art queued).
+- KK5 (CONTENT6): Savanna Reaches: cut the carried card(s) of the most over-represented animal type.
+- KK6 (ENG17): co-op: only a player may play into their own row's starting slot; every other slot is open to either (COOP3-3).
+- KK7 (ENG17): Hatchling replaces Fodder on Baby cards: it does what Fodder was meant to do for Evomax (BABY-2).
+- KK8 (done 11-02): Supabase progress guard applied (trigger guard_progress_shrink is on). RECOST1-5 closed (owner recosts). Coffer Mimic as hermit crab OK'd. COOP3-4 OK'd.
+- KK9 (done 11-02, BAL-ROLES): balance roles written into docs/workflows/balance.md; Conch Herald back to the owner's 2/13, Pincushion Urchin back to 2/4.
+
+- KK10 (BAL11, owner 14:26): every map gets both a super strong and a super weak deck from its own list under its field effects; an N-WK (weak) skirmish next to every N-SK.
+- KK11 (ENG17, owner 14:26): the reserved starting slot applies to co-op / multiplayer dungeons only; raids unchanged (always CPU for now).
+- KK12 (owner 14:26 "apply it"): BRUP-5 Briar Blossoms column. First apply attempt waited on the Supabase confirmation prompt and timed out; not applied yet.
+- KK13 (owner 14:26): go live once KK1-KK11 are merged. DONE: Release 11-02a live 2026-11-02 (106ea8f2).
+- KK14 (found at the 11-02a release): since ENG17, `tests/opt-2026-10-23.js` fails "--redo ladder repeats the ladder exactly" (3 of 3 runs; passes at 66e27c8d). A replay of the optimizer's ladder walks a different path once Baby cards are Stems (Hatchling). Tool-only, the game is unaffected. Next: find the order-dependent step in tools/opt/deckopt.js (levelled '@p' defs, mineFor) and make it deterministic.
+- KK15: `tests/e2e/ui14_2026_11_02.py` is flaky under load (a different check fails each loaded run; the Brood check passed 4 of 4 runs alone). Make its waits robust.
+- KK16 (owner 21:12, CONTENT7-3): Bright Night Algae becomes Dinoflagellates (type algae, phylum flora). With KK17, after BAL12 / BAL13 merge. DONE 2026-11-02 (CONTENT8): renamed, animal algae, unlisted.
+- KK17 (owner 21:12, CONTENT7-1 + "I want jellyfish in the game"): place the sea cards only where the map is under its card cap (main 8-11 own, 12-16 total; side 11-14). Plan: Pebble Beach (2): Bloodworm, Moon Jelly; Sunken Hollow (4): Lion's Mane Jelly, Pistol Shrimp; Kelp Mangroves (9): Man o' War; Coral Current (10): Nautiloid, Supernova Jelly. No room: Bobbit Worm, Dinoflagellates (unlisted). Each placed card re-fit to its map; road re-measured. DONE 2026-11-02 (CONTENT8): held to the 8-11 own / 16 total cap, so only the three jellyfish are placed (Moon Jelly Pebble Beach, Lion's Mane Jelly Sunken Hollow, Supernova Jelly Coral Current; each of those maps and Kelp Mangroves at 11 own); Bloodworm, Pistol Shrimp, Nautiloid, Man o' War, Bobbit Worm and Dinoflagellates unlisted; road decks untouched.
+- KK18 (owner 21:12): after balancing, choose rewards per map and which cards are in which pack; skirmish rewards are their own thing (not pack cards).
+- KK19 (owner 21:12): FIX5, dynamic values (Swarm bonus etc.) reset on victory: running.
+- KK20 (owner 21:12): Drowned Matriarch: a Sunken Hollow SPECIAL card (Uncommon 2/13), 2 copies in 4-5's deck; 4-5's leader is Old Sturgeon. Still listed in the Tower's Heroic pool (TOWER_POOLS) though it is Uncommon now: check the Tower pools against current rarities.
+- KK21 (owner 11-03 09:39): balancing roadmap recorded in docs/workflows/balance.md (skill -> card -> card picking -> deck optimisation -> map -> skirmish rewards -> pack cards -> /5 and /20 bosses).
+- KK22 (owner 11-03 09:39): carried cards: Map 11+ +1 carried, Map 21+ own -1 and +2 carried (growing later), side maps +1 carried over their unlock map; archetype skirmishes. THEME5 (proposal) running; the owner picks the cards (THEME5-1).
+- KK23 (owner 11-03 09:39): BAL14-3 = change the budget to the measured Lumber-gain price, no re-fit. DEC1 running, with the delegated BAL / ENG / FIX / UI decisions ("Balance items you can choose. Like ENG and FIX and UI.").
+- KK24 (owner 11-03 09:39): art download approved (pixellab.ai): ART7 running.
+- KK25 (owner 11-03 09:39): deploy approach "thermo nuclear code review + ponytail dev + pstack": asked the owner what each means (no plugin of those names in the catalog).
+
+## 11-02 00:17: the owner's notes (owner asleep; "Decisions - you decide" stands)
+- JJ1 (UI14; done 11-02, not yet released): VS screen: the pills show for ~1 s, too short to read them all. See JJ8.
+- JJ2 (UI14; done 11-02, not yet released): after game over, the "..." screen waits 0.3 s too long; cut it.
+- JJ3 (UI14; done 11-02, not yet released): Cull ("1 bonus water damage to Wet enemies") and similar bonus-damage skills show a second hit effect (a separate number/flash) so the bonus is visible.
+- JJ4 (UI14; done 11-02, not yet released): admin: edit cards from the post-battle analysis (open the card editor on a card there).
+- JJ5 (BAL9; done 11-02, not yet released): the owner's feel differs from the formula (e.g. Grey Seal Bull feels overtuned). Find why (formula blind spots: skills, field effects of its maps, deck context) and report; fix the clear ones.
+- JJ6 (UI14; done 11-02, not yet released): conquest map (owner SS#2): no path links to ambush nodes (4-SK drawn linked between 4-H and 4-5).
+- JJ7 (BAL9; done 11-02, not yet released): reference decks hold weak / out-of-place cards (Ford Kingfisher, Meadow Frog on Map 6, Crimson Recruit on Map 12; 15-SK reference deck 1 still basic cards). Rebuild them optimised per map: only cards the player could own by then (all unlocks: packs, rewards, first-clears), the map's average field effects, a chosen bramble and leader (starting leader if no other is owned), levelled to the map's average (e.g. Lv 3 at Map 11). Report per map: packs opened and level reached by then.
+- JJ8 (UI14; done 11-02, not yet released): VS screen (SS#1): one designed card with background and a circular portrait: BR, the skirmish title, the map name; not a set of pills. Long enough to read.
+- JJ9 (ART5; done 11-02, 121 cards, not yet released): PixelLab credits reset: generate the remaining card art (docs/workflows/art.md) while the owner sleeps.
+- JJ10 (UI14; done 11-02, not yet released): Otter Centurion's returning boomerang as the last hit: show the boomerang striking the bramble and flying back; slow motion on the return while the win animation plays.
+- JJ11 (UI14; done 11-02, not yet released): N-SK: no "New draw" button; every fight draws both decks at random.
+- JJ12 (BAL9; done 11-02, not yet released): re-set rarities now the lists are chosen (e.g. Old Shell on Map 2 at most Uncommon); spread each map's cards between its packs and skirmish rewards (random is fine) so the Codex's advancement sort helps balancing.
+- JJ13 (UI14; done 11-02, not yet released): Brood spawns look like two hatched eggs (🐣) landing on the nearby slots; other spawns come out of the spawner.
+- JJ14 (UI14; done 11-02, not yet released): the turn highlight (yellow glow on my side) is offset to the right of the battlefield.
+- JJ15 (UI14; done 11-02, not yet released): status context pills sit in the card's centre and show the token count (no number when 1).
+- JJ16 (UI14; done 11-02, not yet released): feature pages (Codex etc.): a top-right nav button straight to the conquest map; the nav bar's margins are uneven (SS#3).
+- JJ17 (ENG16; done 11-02, not yet released): Milling: turns 1 of your Lumber into 2 Lumber; its skill worth x0.85.
+- JJ18 (ENG16 + report; done 11-02, not yet released, docs/balance/field-uniqueness-2026-11-02.md): which maps lack a field effect or combo of their own; give each one (e.g. Aerie Vault: thunderstorm). Wind is too strong: coordinator call below.
+- JJ19 (ENG16; done 11-02, not yet released): new field effect Quicksand: a creature ending its turn under N Health dies.
+- JJ20 (UI14; done 11-02, not yet released): Devilry box: diagrams centred; background a black-grey-black gradient.
+- JJ21 (BAL9; done 11-02, not yet released): cards still over / under the formula: fix them.
+- JJ22 (BAL9 rule; done 11-02, not yet released): Map 40+: when the rarity cap cannot fill a 20-card deck, add +1 carried card (lower rarity first), and so on.
+- JJ23 (UI14; done 11-02, not yet released): Sulfur fumes: light, transparent green gas fading in each turn and out during the fight.
+- JJ24 (BAL9; done 11-02, not yet released): Kelp Mangroves reference / enemy decks still use Minnow Skitter (cut). Remove cut cards from every deck.
+- JJ25 (ENG16; replaces BABY-1; done 11-02, not yet released): Baby cards can be levelled 0 -> 1 -> 10. Getting an egg (and at each level-up) offers Hatch or Stay (the egg shakes); staying lets it level as an egg, for Evomax decks.
+- JJ26 (UI14; done 11-02, not yet released): Blind-eye VFX: fade out after the match start / on-play; darkness and blind effects at 10% opacity.
+- JJ28 (BAL9, owner 00:18; done 11-02, not yet released): more defenders (Bulwark and similar) as an important part of strategy: measure how many defender cards each map list and deck holds, propose where to add or retune defenders (Bulwark's worth included).
+- JJ27 (ideas): Man o' war; bright algae as blown-up bacteria (Bloom at night); Nautiloid; Bobbit worm; Pistol shrimp; the four-toothed worm; mythic creatures from Map 56+: Unicorn, Sphinx, Griffin.
+
+## 11-01 07:41: the owner's notes
+- II1 (applied the owner's "apply" / "deploy"): Release 11-01a deployed. The progress-shrink server guard (supabase/proposed/20261031_progress_shrink_guard.sql) was attempted; Supabase asked for a confirmation that got no answer, so it is NOT applied yet. Retry when the owner can confirm.
+- II2 (CARD-BABY, decision BABY-1): players cannot level Baby cards (packs' free level, upgrades and rewards skip them); enemy decks may field them at a level.
+- II3 (idea BABY-2): a Hatchling skill marking Baby cards that grow into an adult card; ties in with Evomax creatures. Waiting on the owner's rule.
+- II4 (done in the release): the Codex chip for faction:base reads "🌰 Starter"; the card editor's new field is "Card group" (Base / Baby / Faction).
+
+## 11-01 00:29: the owner's notes (with his Map cards export)
+- HH1 (proposal, data + UI13; done 11-01, not yet released): a card kind beside rarity: Base, Baby, Faction ("Starter" cards you start with are Faction). Baby = eggs, hatchlings, kits, cubs, pups, calves, chicks, fry, Duckling, Compost Grub (list in tools/theme4/plan_2026_11_01.py BABY). Baby cards do not count toward a map list's own / carried numbers, and the Map cards view shows them (today eggs and hatchlings are missing there).
+- HH2 (THEME4, done 11-01): the owner's export folded in road order from Map 0 (docs/balance/owner-map-cards-export-2026-11-01.json -> canonical/map-pools.json and map-review.json, tools/theme4/). A card cut on an earlier map counts as new on the later one. Claude filled the carried slots and flagged over-limit cards "Unlikely" (still on the list; flag + flagWhy in map-review.json).
+- HH3 (UI13; done 11-01, not yet released): edit a card from the Map cards view (open the card editor on a tile).
+- HH4 (CONTENT, UI13 + engine; done 11-01, not yet released; no engine change needed, Illuminate via equip.grant; Torch awaits art): Torch, common equipment: the equipped creature gets Illuminated. Found on Caves & Alcoves by clicking an interactable that only becomes clickable once a firepit lights it up.
+- HH5 (THEME4, done): fill spare carried slots by theme and past cards; Map 0 and Map 1 may have +1 own card; Map 0 may carry +2 (cards from the tutorial).
+- HH6 (THEME4, done): Dolphin Knight added to Pebble Beach (limits ignored; it is Rare, so it breaks Rare-from-Map-10 there).
+- HH7 (UI13; done 11-01, not yet released): the Map cards view shows an "Unlikely" pill (with flagWhy) on flagged chosen cards.
+
+## 10-31 23:38: the owner's notes
+- GG1 (UI12, tutorial; done 10-31, not yet released): the "draw 1 card per turn" step becomes a tooltip over the deck that fades after 5 s: no action needed, no grey-out. The next tutorial step plays as usual, 5 s later (push the previous step's timing to make room).
+- GG2 (UI12, auth, top priority; done 10-31, not yet released; server lock proposed in supabase/proposed/20261031_progress_shrink_guard.sql): in an incognito Chrome tab the owner signed out, then signed in with Google again: same account, but progress was reset to the tutorial and he was asked for a name again (once; later sign-ins kept his new Map 0 progress, so the old progress was overwritten). Find the cause (likely: the fresh local state is saved, or the name / tutorial flow starts, before the cloud save has loaded, and then overwrites it) and make it impossible: a fresh or emptier local save never replaces a richer cloud save. Read-only SQL on the saves is fine to confirm.
+- GG3 (UI12, auth; done 10-31, not yet released): after signing in, go straight to the main menu; no second Start press.
+- GG4 (UI12, auth; done 10-31, not yet released): the front screens are laggy when signing in (choose a name, Start). Also lock the Start button and the name field while a Google sign-in is loading; unlock when it finishes or fails.
+- GG5 (UI12, tutorial T-2; done 10-31, not yet released): after the leader fanfare the screen blinks dark. Remove that darkening.
+- GG6 (UI12, tutorial; done 10-31, not yet released): the Lumber pointer ("where to find it") jumps to the top of the screen if Lumber is spent while it shows (the Lumber label was removed). Keep the label; when Lumber is 0, drop only the pointer's arrow.
+- GG7 (AUTH1, in UI10; not yet released): the Google sign-in shows the long Supabase link instead of the site. UI10's Google button (signInWithIdToken) signs in on the site's own page, so Google shows the app, not the Supabase URL; confirm after release. A Supabase custom domain is a paid add-on (not bought).
+- GG8 (UI12; done 10-31, not yet released): after clicking a skirmish on the conquest map (owner shot SS#1), the map's trees light up for 1 s: stop that. Only one tree shakes on click; the others should shake too.
+- GG9 (BAL, owner): CPU Lumber is low (ENG15 sim). The owner reads it as Lumber creatures being too weak or their worth under-priced. Re-price gatherers / Lumber skills in the skill-balance step and recheck CPU Lumber use.
+- GG10 (UI12; UI10 did most; done 10-31, not yet released): one skirmish per map (N-SK), no PRO / BPRO / REF nodes. The owner's spec: a random player deck at that level vs a random deck optimised for that map; show the deck's rank 1-5+ (lower = stronger).
+
+## 10-31 18:09: the owner's notes
+- FF1 (UI11; corrects Z6/UI8): the Shield pip is the skill chip on the card's south edge (emoji + number = Shield left), updated as it drops and gone at 0. No Shield badge on the east side (remove UI8's). Rule: context pips only when they matter; a quick pass over every pip that shows when it changes nothing.
+- FF2 (UI11 text): Windy's field text ends "..., Headwind Flyers' skills trigger twice". The odds are already 1 in 3 back / face / calm (engine rollWind); keep them.
+- FF3 (UI11): the card-detail hover tooltip disappears when an animation runs (it should stay); its card is sized by the screen (at full screen it looks smaller than the board card; it should be larger); tilt it 1 degree to the right.
+- FF4 (ENG15; done 10-31, not yet released): Keen Eye becomes True Sight: sees Invisible units (can target them) and reveals fog as today. Today Keen Eye only adds +2 damage against a Changeling (it does not switch off a Changeling's type synergies). Coordinator call (AA4): drop the Changeling bonus; True Sight = Invisible + fog.
+- FF5 (UI11 logo; ENG15 rule done 10-31, not yet released): the Bloom chip icon is off centre. Bloom rule (coordinator call from the owner's options, a + b): the original keeps trying whenever it is ready and its conditions hold (no "spent" after a failed split, and no +1/+1 on a fail: it simply tries again); its copies are tokens (token frame) with no Bloom and arrive with the parent's Wait. So growth is at most one copy a ready turn, and the player can answer it.
+- FF6 (ENG15 + pip; done 10-31, not yet released; no card has Cower N yet): Cower N: while cowering the unit gains N Armor; its pip reads like Tide's: highlighted, the cower emoji with N Armor symbols attached.
+- FF7 (UI11): the conquest map's left map list: the selected map also gets a brighter colour, not just a highlighted border.
+- FF8 (done 18:20, coordinator hotfix, live): the Map cards gallery's Cut / Keep picks were kept in memory only; now saved in localStorage (bw_rv_flips_v1) too, so a reload or a release keeps them.
+- FF9 (UI11, first): an "Add card to SPECIAL" button right of Export all: search any card and add it to the open map's SPECIAL list; saved like the picks (localStorage) and included in Export all.
+
+## 10-31 16:32: the owner's notes
+- EE1 (UI10): Quests: remove the top summary ("Dailies") section (the Daily and Weekly sections below stay). Clicking a finished quest notice claims its reward (no separate reward button). No "in progress" text. New quests say NEW!; hover or click clears it.
+- EE2 (UI10 now; decks in step 4): PRO and BPRO fights become one skirmish per map: "my deck" or a reference deck vs a random PRO deck built only from the map's list; 1 in 3 to 1 in 5 of those decks may hold one SPECIAL card from the map's list. UI10 wires it on today's BPRO decks; the decks are rebuilt from the owner's new lists in step 4.
+- EE3 (UI10): no toast when fighting with a reference deck.
+- EE4 (UI10): some cards (Bee Forager, the enemy bees in the owner's shot) draw at half width on the board. Find why and stop it; keep the half size as an opt-in "mini" board size for a future event, with context pips and labels at about 80% of normal size (overlap is fine).
+- EE5 (UI10): art review: the card editor's 🚫 reject + reason exists (card_overrides, `artReject`); add one Rejected art list (admin) with every rejected card, its art and the owner's comment, so the coordinator reads the comments (read-only SQL) when re-writing art prompts. PixelLab tokens reset (owner).
+- EE6 (UI10): on Ambush, the 👀 Ambush pip gives an echo (ripple rings) as the ambush lands.
+- EE7 (UI10): reference decks fight with their own leader and bramble.
+- EE8 (UI10): card editor, Swarm: the type dropdown's choice does not stick until save and reopen; picking a type updates the "Counts <Type>" text at once; drop the x N box (N = 1); the dropdown's first entry is "Type" = plain Swarm (shares any type). Engine already supports swarm: [types] (BB4 is mostly this editor fix). Swarm units are strong in the reference decks until the owner re-tags the ant swarms.
+
+## 10-31 16:04: the owner's notes
+- DD1 (UI9): the Quests board shows one column; it should be two columns (2 x N) where the width allows.
+- DD2 (UI9): pack opening said "⭐ Blue-ringed Octopus reached Lv 2" under three other cards. Cause: a pack's levelChance gives a free +1 level to a random draftable card anywhere in the game (arena_app.js ~55797), often one you don't own or play. Coordinator call (AA4): the level-up goes to a card you own (main deck first), and the line shows that card's small face and "+1 Level".
+- DD3 (UI9): the card detail's Spin button does nothing.
+- DD4 (UI9): a new foil finish "Nacre" (holo-nacre): mother-of-pearl, soft pink / peach / lilac iridescence in irregular plates with thin gold-ish seams, shifting with tilt (owner's reference picture). Beside holo-pearl in CI_FINISHES; rolled like the other finishes.
+- DD5 (AUTH1): Google client ID given (871693115882-bhdr13re9l3ejo9c6alsh81nms45uk68.apps.googleusercontent.com, public); the owner confirmed the site is in its Authorized JavaScript origins. AUTH1 runs after UI9.
+- DD6 (owner, step 3): the owner picks map cards and re-works only cards he feels need it (his own balancing for the clearly out-of-sync ones); the coordinator folds his edits into canonical/cards.json, builds decks on them (step 4), then measures.
+
+## 10-31 15:48: the owner's note
+- CC1 (AUTH1, owner "let's do this"): Google's own sign-in button (Google Identity Services) on our page; the ID token goes to Supabase with `signInWithIdToken` (with a nonce), so Google's consent names our site, not supabase.co. Keep today's redirect sign-in as the fallback while the client ID is not set. Owner steps: (1) give the Google OAuth client ID (public, not a secret; Google Cloud > APIs & Services > Credentials, or Supabase > Authentication > Providers > Google); (2) add https://bramblewood-arena.vercel.app to that client's Authorized JavaScript origins; (3) check the OAuth consent screen's app name reads "Bramblewood Arena". Check on a real sign-in after release.
+
+## 10-31 15:39: the owner's notes
+- BB1 (UI9): the Nest page gets the nav button back to the conquest map.
+- BB2 (UI9): the trap. After laying it, its context pips go away. Its animation (red circles circling and diving into the middle) drops to 50% opacity, plus inward-falling rosso rectangles that fade in over the first 20% of their fall; the coordinator synthesises a "this is a trap" look from these (snapping jaws / closing frame). The "<trap emoji> <number>" label over the slot sits at 80%+ transparency, 92% on slot hover.
+- BB3 (UI9): a card played onto a trap shows a hit: either hooked slightly down into the ground, or launched up and turned slightly (discombobulated), then back into place.
+- BB4 (ENG15; engine was done, editor keeps a non-icon type: done 10-31, not yet released): Swarm <Type>: Swarm shares only with the named type (ant, bee, termite ...); plain Swarm (no type) still means "shares a type". The owner re-tags the swarm cards himself.
+- BB5 (owner): step 3 pass: the owner picks each map's cards and may also re-configure cards, then exports (Map cards > Export all) and pastes here. Step 4 (deck optimising) uses his new card definitions; balance is measured only after that.
+- BB6 (PERF2, proposed): images and load. Today: art lives in the GitHub repo (assets/ 34 MB, card art 13 MB, 718 files) and Vercel serves it from its CDN; a deploy re-uploads only changed files, but the assets have no long cache header, so browsers re-check them; index.html is 14.5 MB and re-downloads on every release. Plan: immutable cache headers for the ?v=-hashed assets, split index.html so data and language packs load separately, and load art on demand (eager: the current and last map, the main deck, the raid when the player holds tickets; the rest on deck change or on entering another map's fight).
+
+## 10-31 14:24: the owner's notes
+- AA1 (UI8): the bramble's health bar: remove the blue electricity line once the Shield is gone. Shield layers (L1, L2 ...) and Health ease into their new size, not jump: 0.25 s; 0.4 s for 5+ damage; 0.7 s for 10+.
+- AA2 (UI8): the fight intro (VS screen, SS 14-A-5 boss): the right side is messy (status pill, HP / Armour line, leader pill, Smart CPU pill, BR box, quote stacked with uneven gaps). Tidy into one aligned column matching the left side.
+- AA3 (UI8, regression): a played card lands from where you let go of it; an enemy card fades into existence above its slot and lands (as if from their hand). The code is still there (arena_app.js placeCard dropPoint, renderBoard 'hand' entrance) but the owner no longer sees it: find which change broke it and restore it, with an e2e check.
+- AA4 (coordinator): balancing calls are the coordinator's from here (owner: "just do what you think is best. I'll be going one full 0-20 pass anyway"). Daily Post stays 1/2 (lifted once by SKILL2); Candle Moth 1/6 done.
+- AA5 (UI8): spawned cards (Trojan Raider from the Trojan Horse bramble, every On Death / On Attacked spawn) bounce out of their spawner (the bramble or the card) and land in their slot.
+
+## 10-31 10:17: the owner's notes
+- Z1 (WORLD1, idea): from Map 40 on, a Relic discovery tab turns fossils and remnants into animal cards. Maps 30-40: prehistoric animals still roughly like ours; Maps 30-60 grow into true dinosaurs; fossils follow (fossilised eggs past Map 50). In `docs/design/world-21-plus-ideas-2026-10-30.md`.
+- Z2 (UI8): leader summoned: remove the leader preview in the centre (the leader is clearly visible).
+- Z3 (idea): new skill Relict, effect to be decided by the owner: decision RELICT-1 (hub 🗳️ 💡 Ideas group).
+- Z4 (UI8): the battle's darkness light that follows the mouse goes under the cards, not over them.
+- Z5 (ENG15; done 10-31, not yet released): Pounce reaches only the enemies around it (left, centre, right).
+- Z6 (owner 10:20; UI8 + ENG15; the Poison half done 10-31 in ENG15, not yet released): Shield badge stays on the card while any Shield is left, its number = Shield left; at 1 the number fades off (the icon alone = 1). Poison skips the Shield and hits Health (today a Poison tick is soaked by Shield / Shell's temporary Health, `damageCardFlat` → `applyDamage` → `spendTempHp`).
+- Z7 (owner 10:21): balancing should run on automation (scripts), not agent tokens: SPEED1 also builds one command per balancing step that ends in a short summary.
+
+
+## 10-31 09:22: the owner's notes
+- Y1 (UI7): status numbers sit closer to their icon (like the shield). Poison and Regeneration show no number. Shield stays as it is (it feeds Health, then disappears).
+- Y2 (ENG15; done 10-31, re-priced 1.4, on Wrong-Way Salmon; not yet released): Anadromous rework: Tide and +1/+1 in seawater (any salty map); in freshwater (swimming pool counts) spawns a 1/1 Fry with Tide on death; maps without Tide: +0/+1. ENG14-4.
+- Y3 (ENG15; done 10-31: Bola strips Flying / Evasive, Net Thrower + new Bolas Spider, Lasso built on no card; not yet released): Bola also removes Flying and Evade benefits; Bola Spider, Net Thrower, Salmon OK; new skill Lasso (once, On Ready; units tied; released when either dies). ENG14-3.
+- Y4 (UI7 hook, ENG15 for Lasso; lassoed is in HELD_STATUSES 10-31): a rare, random struggle animation on Lasso, Bola (Pinned), Entangled and similar.
+- Y5 (ENG15; investigated 10-31, no bug found: see the ENG15 report): investigate why the CPU can't reach big cards: Lumber gathering skill, gathering too weak, or big cards tuned down.
+- Y6: keep CPU saving (ENG14-1).
+- Y7 (ENG15; done 10-31, not yet released): mini-bosses start with +2 cards (5 in hand) (ENG14-2).
+- Y8 (ECON2): bonus-copy chance by rarity for +1/+2/+3 copies: Common 8/1.5/0.5%, Unique 0.3/0.05/0.01%, Legendary 0.01/0.002/0.0005%, as one formula (now: one +1 copy only, Common 5%).
+- Y9 (ECON2): first clears pay Gold Leaves; raids pay a little on clear; later a Gold Leaves daily dungeon.
+- Y10 (ECON2): keep upgrades and cards on separate currencies; Pack 1 also costs Gold Leaves.
+- Y11 (pipeline): owner's balancing loop: skills, cards, (owner picks map cards, Claude suggests), decks on set cards, (Claude suggests skirmish decks, owner picks), (owner playthrough check), decks on Map 0-20 cards in tournament chunks. Asked how to make it faster (carriers, 2nd-order combos, two-skill cards). Answered in chat 10-31; SPEED1 builds it.
+
+## 10-30 23:25: the owner's notes
+| # | Package | Note |
+|---|---|---|
+| X1 | done | Applied `20261029_admin_user_list.sql` ("apply it"); now in `supabase/migrations/`. |
+| X2 | UI6 | The card's hover description goes in and out while animations play. |
+| X3 | AUTH1 (proposal) | Keep vercel.app (a .com later maybe). Soften Google's "continue to xjctf…supabase.co". |
+| X4 | UI6 | Hover shows the original card's description (base Health, all skills as printed), not the instance's. |
+| X5 | CONTENT (later) | Four Horses of the Apocalypse (Maps 50+, K3): a donkey, a seahorse, a real horse, and a horse play like the horseshoe crab. Not built yet. |
+| X6 | ENG14 | 8-8 (the final elite) in pitch darkness (Miss 1-2). |
+| X7 | MAPFX1 | Dark maps: touching torches or campfires puts them out; crystals go "ting"; water and bushes play sounds; trees sway very slightly. |
+| X8 | ENG14 | Does our side's CPU (allies) play leaders? |
+| X9 | answered | The diamond on the card's edge is the gem socket (H1, Unique and up). Owner likes it; ideas wanted. |
+| X10 | ENG14 | Mirage works only for one side: both sides, and per player in multiplayer. |
+| X11 | UI6 | Tokens still disappear at game end and come back (UI4 did not fix it). |
+| X12 | later | When everything so far is done: export skills, maps etc. to a Google Sheet (for Codex). |
+| X13 | decisions | DECK1 OK except DECK1-1 and DECK1-5: wait for the next card rebalance (Gannet Cliffs: are its cards strong enough?). |
+| X14 | TOOLS2 | A robust skill-strength measure: a canon set of skills with settled values; new skills and sub-batches measured against it. |
+| X15 | done/hold | RECOST1-5 held; cut War Elephant's Arrow Count if it can be. |
+| X16 | BUDGET2 | Attack = 3 Health: the N formula becomes 3A + H. |
+| X17 | decisions | The rest of the decisions: defaults. |
+| X18 | decisions | BRUP-2: Blossoms from Map 28; be ready to reshuffle. |
+| X19 | UI6 | Names: Dailies (shared keys), Dungeons (multi-step), Multiplayer (energy; multiplayer dailies: keys + energy, none yet), then the Tower. |
+| X20 | ENG14 | SKL0-2 ok; SKL0-3 waits for the rebalance. ANAD-1: Anadromous = the Tide's benefits as +2 Health off the sea, +1 Attack in the sea. |
+| X21 | BAL8 | BAL7-3 yes: retune the road. |
+| X22 | UI6 | Hide Whisper's game from the map for now. |
+| X23 | UI6 | Venom Gland's field text says "12/17 reptiles": don't show the count. |
+| X24 | ENG14 | The CPU never gets to play high-cost cards: it spends Lumber greedily every turn instead of saving (pitching up to 2-3 turns for a big card). |
+| X25 | ENG14 | Elite skirmishes start with +1 card in hand. |
+| X26 | ENG14 | New skill Bola (23:26): like Arrow, but pins its target: it can't move or attack, but can use skills. |
+| X27 | WORLD1 | Map ideas 21-40, 50/60/66/77 (Codex input), saved in `docs/design/world-21-plus-ideas-2026-10-30.md`. |
+
+## 10-30 21:35-21:53: the owner's notes
+| # | Package | Note |
+|---|---|---|
+| W1 | done (coordinator) | "When the Sun's active, Diurnal symbol becomes highlighted, like tide. When it's night, nocturnal symbol gets highlighted." |
+| W2 | RAIDFX1 | "Why is the tentacle slash in raid so laggy? the damage should only come out once the tentacle lands on the cards" |
+| W3 | RAIDFX1 | "Dont need the handshake symbol to denote allies in multiplayer dungeons/raids" |
+| W4 | COOP3 | Duo dungeon starts zoomed far out; can't play cards in the other slots. CPU allies play their cards first, after a random 0.5-3.0 s (0.5-1.5 s on the first turn). |
+| W5 | UI5 | Don't show Tide where the map has none. A card drawn while the field has no Tide: its pip reds out and fades; the opposite: it fades in green. |
+| W6 | COOP3 | Auto-play in multiplayer dungeons. The floor-cleared screen gets the normal skirmish rewards window. |
+| W7 | DUNG1 | Multi-step dungeons (3 to n steps): the fight continues with your hand, field and deck as they were; the enemy resets and plays, 0.5 s apart, what it would have in 3 turns. Some dungeons have "Rest for a night": your bramble heals 10% (min 1) and 1 random graveyard card goes back into your deck. |
+| W8 | RAIDBAL1, RAID2 | Balance the raid against 3 decks at about the level the raid unlocks, +2 levels. An octopus background hugging the core fight's battlefield; tentacles waving in the background of the first 3 fights (lo-fi: one tentacle, 3 images flickering slowly). |
+| W9 | RAID2 | Raids: the other players' cards a bit bigger; the battlefield the whole screen height. |
+| W10 | COOP3 | Multiplayer dungeons: the other players' cards the same size as yours. You may place cards in an ally's row (and they in yours) next to a card of your own; an ally's network doesn't count. |
+| W11 | answered | ENG13-2 was already done from the 10:34 answer (Slow on the three cards); the hub showed an old copy. |
+| W12 | UI5 | Blind / Purblind: the closing-eyes animation plays once when it starts, then goes; the card is darkened 5-10%; the main symbol is the blindness spectacles. |
+
+## 10-30 10:34: the owner's notes
+| # | Package | Note |
+|---|---|---|
+| V1 | answered | "has the 'random player decks' thing been done?" Yes (UI3, live in 10-30a). |
+| V2 | UI4 | "Remove the lightning effect when hitting the shielded bramble." |
+| V3 | UI4 | "The tokens still disappear on win/lose, then appear again once the screen comes out." |
+| V4 | CS-A..E | Card sizes: recommendations, except CS-2 decorative back; CS-4 chips okay. |
+| V5-V6 | TUT2 | SKL0-1 yes; T-1/T-2 cards have no skills (no Swarm, no Flying); the Map 0 cards carried from T1-T2 start at Level 0 with no skills until Level 1; Map 0 introduces them at Level 1. |
+| V7 | later | CONTENT4-1, BAL7-3 wait until balancing step 3 is done. |
+| V8 | ECON1 | BRUP-1: bramble resource (from winning fights; a tiny bit from bramble damage even on loss) + a bit of normal resource; halve all resource income except first-time rewards; the first two daily dungeons: one gives bramble resource, the other normal resources; grinding them = a Level 0 common unit to Level 10 per week. |
+| V9 | TUT2 | ENG13-3: reduce Canopy Cover's price by logic. |
+| V10 | TUT2 | ENG13-2: Slow on Ancient Sloth Titan, Old-growth Tortoise, Garden Snail (at Level 1 if it is a T1-T2 card); price ×0.85 (more budget). |
+
+## 10-29 23:01: the owner's notes
+| # | Package | Note |
+|---|---|---|
+| S1 | BRUP-1 (decision) | Bramble upgrades on a different resource, so players aren't torn between brambles and cards. |
+| S2 | UI3 | Status/context pills: hide irrelevant ones (e.g. night-blind); the Blind context pill alone is enough. |
+| S3 | UI3 | The emblem-drop animation on the conquest map flies to the bottom of the screen instead (bug). |
+| S4 | UI3 | Map cards menu: a main map doesn't show its submaps' cards; each submap shows only its own. |
+| S5 | UI3 | Very slight card tints: resist poison / heat / cold → that colour; see in the dark → blue-black; diurnal → yellow, nocturnal → dark blue. |
+| S6 | UI3 | Map cards gallery: hover shows the card detail (zoom); no "?" / title tooltip. |
+| S7 | done | Admin currency tap: +100 then doubles ("in case the currency has 0") = ENG13-1. |
+| S8 | UI3 | "Where's the see players button?" (Admin tab > Players; also add it to the map admin bar). |
+| S9 | UI3 | Multiplayer dungeons: random decks fill the party when playing alone; the win screen was interrupted by this: show the win screen only; Back returns to the Arena page, Co-op section. |
+| S10 | UI3 | Map cards gallery: an "Export all" function (all lists and picks). |
+
+## 10-29 22:23: the owner's notes (after release 10-29b)
+| # | Package | Note |
+|---|---|---|
+| R1 | UI2 | "On PC the game zoomed out too soon (on 7 cards). Make sure on both PC, iPad and mobile, the screen doesn't zoom out in advance ... just zoom out once the cards go off the screen." |
+| R2 | UI2 (bug, first) | Opening 4 packs after the last Morel Hollow skirmish crashed on the 2nd opening (screenshot: "Pack 2 of 2", Rivergate Pack stuck); Skip / Open all don't recover. Also: "the going to opening of packs should be a bit more gentle - as the pack goes to the centre of screen, it slowly becomes bigger until the full size one pops in, bouncing a bit." |
+| R3 | UI2 | "Ambush - the card should play a kind of shorter-distanced attack animation (Ambush < Attack < Pounce) then the card dies. Its on play effects would've still triggered though. Currently it just looks like it phases out." |
+| R4 | BAL8 | "Stealth is a bit too strong. Increase its cost by 33%." |
+| R5 | UI2 | "After using the battery, electric symbols come out and join into your energy X/Y." |
+| R6 | owner | "I will cut babies from the map list." |
+| R7 | UI2 | "Shift+Click shortcut to pitch cards in hand." |
+| R8 | UI2 | "The PRO/BPRO skirmishes should have their deck previews enabled by default." |
+| R9 | ART2 | "You can generate the remaining cards with my chrome, using nightcafe, chatgpt, and gemini." |
+
+## 10-29 19:14: the owner's notes (after release 10-29a)
+| # | Package | Note |
+|---|---|---|
+| P1 | REVIEW2 | Map cards gallery: "the sections should be in their own sectional areas so its visually clear"; reasons become pills ("Skirmish", "Carried", ...); drop the "kept" pill (the section says it); explain or rename the owner/Claude pill; "use large size cards instead" with the same hover/zoom controls; Maybe above Cut; a tooltip on "Copy my picks"; beside it "X/N new cards, Y/M carried cards desired". |
+| P2 | CARDSIZE1 (audit + proposal) | "Currently we have like 10 sizes. Can we reduce to just 3 or 4? ... One huge blown up one for detail, and 'tacit', you can spin it around etc." |
+| P3 | answered | "Is it legal to put a kofi or donation link at this juncture? Do i need a blog landing page?" (answered 19:2x; FIN decision KOFI-1). |
+| P4 | later | Add-ons: Discord etc. |
+| P5 | HUBDEC1 | Decisions tab: separate the meta ones: one tab for game decisions, one for architecture (cloud services, domain, ...), one for finance. |
+| P6 | ADMINU1 | "Do we have the admin tab to view the user list?" No; ADMINU1 builds it (O5). |
+| P7 | REVIEW2 | "Ambushes should not have drawn links. (They were ambushes!) They should lie in the centre of the road (link) as well." |
+
+## 10-29 00:10: the owner's list notes (from the earlier pass, "removals are 'at least'")
+| # | Package | Note |
+|---|---|---|
+| Q1 | THEME3 | Map 2: remove Oyster Bank, Grey Seal Bull, Fiddler Crab Swarm, Tidepool Trapper Crab. Map 3: remove Oyster Bank, Fulmar Spitter. |
+| Q2 | THEME3 | Map 4 (freshwater lake): keep Pond Algae; remove Old Sturgeon (for now), Signal Crayfish, Stone Turtle Warden. |
+| Q3 | THEME3 | Map 5: remove Buzzed Chipmunk, Alley Cat (move to Lilypad Reach), Sphagnum Vole; Venomlord Serpent to Map 6. |
+| Q4 | THEME3 | Map 6: remove Marsh Wisp, Mire Witch-Heron, Peat-cutter Vole, Lamprey, Lotus Frog, Cottonmouth Matriarch. Lilypad Reach: remove Great Crested Grebe, Shallows Fry. |
+| Q5 | THEME3 + art | Map 7: "Fungal Colossus needs retheme - and it's at least an uncommon." Smugglers' Grotto: remove Sulfur Vent Crab, Shallows Fry, Beaver Builder, Duckling. |
+| Q6 | THEME3 | Map 13: remove Echo Keeper, Swamp Rabbit. Map 14: remove Hoopoe Herald. Map 15: remove Garden Tiger Moth, Moonshell Snail, Anvil Thrush, Courier Pigeon. Map 16: remove Trickster Fox ("not snow themed enough"). Map 18: remove Static Fennec. Pale Desert: remove Armadillo Guard, Meerkat Sentry, Dune Jackal Scout. Map 20: remove Woodland Brawler, Bear Cub. |
+| Q7 | THEME3 | "The Old Bramble: Needs advanced cards, as if it was Map 21." |
+| Q8 | later (dungeons) | "Daily dungeons - have their specific unique cards but mostly carried over - up to 30 carried over cards over the different challenges. Ultimately optimising to become the strongest deck combo with that 30 (from the weakest deck combo), then levelling up." |
+| Q9 | WORLD1 (design) | "The War maps (Siege and Keep were meant to be much further ahead actually, like 30+), spanning at least 3 maps (from battlefront(s) to the keep) and before that, whispers of war." |
+| Q10 | WORLD1 | "20-30 is just advanced versions of what we've faced before. But mostly the jungle/forest/river & pastures themed - in a way, basic+. E.g. Marble golem (an insect again maybe). Malachite golem and the other golem should become insect / elementals." |
+| Q11 | WORLD1 | "Dinosaur maps (im not sure when, but also definitely 30+)". |
+| Q12 | ENG (proposal) | "Anadromous - ? Suggest something for this skill" (proposal sent 00:1x; becomes ANAD-1 in decisions). |
+| Q13 | done | A2: chance of passing written into the decision. |
+| Q14 | REVIEW1 (UI, after FLAIR1) + THEME3 (data) | 00:13: "in the game, in the map cards gallery, also show what you would have cut. So an additional section: "Cut cards". The main section should show the main card proposal(s). I can then let you know to reject a cut-card or cut one of the chosen cards. Then you can also propose 'maybe's in a 3rd section. These are cards you think would be good, based on the 700 other cards, but did not choose." THEME3 writes the review data (chosen / cut / maybe per map list, each with a one-line reason); REVIEW1 shows the three sections in the 🃏 Map cards overlay. |
+
+## 10-28 23:35: the owner's notes (with a raid screenshot)
+| # | Package | Note |
+|---|---|---|
+| O1 | UI1 | "The raids decks are extremely elongated." (the deck pile beside the boss and environment cards is far too tall) |
+| O2 | UI1 | "In mobile, dragging cards sometimes drags the screen instead. How do we protect against this?" (touch-action / pointer capture on draggable cards) |
+| O3 | UI1 | "we don't focus the camera on the middle but instead on the middle of the mass of units." |
+| O4 | UI1 | "There are two, match log and match history. Only keep match log." |
+| O5 | ADMINU1 | "How do I use the bramble admin portal to view users and their levels? Has anyone played our game yet - that's not me?" Answered 23:4x: 4 accounts (2 are the owner's admins; "z" 10-03 and "Rochelle" 10-13 signed in, no fights); guests are not stored. No admin users view exists: ADMINU1 adds one (admin-only read function = proposed SQL, needs "apply it"). |
+| O6 | ART (next art batch) | "Since we have difficulty with ChatGPT and Gemini API keys, you can use my browser to execute. (And nightcafe)" Use the owner's signed-in browser for ChatGPT / Gemini / NightCafe image generation; never sign in, never buy credits. |
+| O7 | THEME3 | "split T1-T2 and T3-T5. We only care about T1-T2 since T3-T5 dont have to be thematic and can house any card for teaching purposes. There will be T6 onwards in the future. And then challenge maps C1-CN (custom deck, custom enemy)" |
+| O8 | UI1 | "Quests page should not show dailies/weeklies. Quests refer to the errands etc. - just rename the errands as just quests. Dailies/weeklies/monthlies are their own thing" |
+| O9 | THEME3 | "In Map 0, you mention "carried" but it's literally the first map. It can only carry cards from T1-T2." |
+| C1 | NEWC1 | New card idea: "Cactus card - and fruiting body". |
+| C2 | (exists) | "Rafflesia": already a card (rafflesia, Pack 1); THEME3 places it. |
+| C3 | later | "Giant Griffin for our Volcano map(s) (maybe in the future)". |
+| L1 | THEME3 | "T1-2: Keep only Bee Knight, Earthworm, Pond Trout, Silver Minnow, Duckling, Cottontail, Crossed-Eyes - the weakest." |
+| L2 | THEME3 | "Map 0, Carry over Crossed-Eyes and Bee Knight and Cottontail (with their skills unlocked - all should be locked in T1/T2 except flying)" |
+| L3 | THEME3 | "Map 0 - choose the remaining. I think there should be 2 bee and 2 ant cards inside. Map 0 can have a slightly bloated list ... (e.g. cap 12, ignoring 3 carried + 7 new maybe)" |
+| L4 | PREVIEW | "Map 1: ... actually can I just view it in game ... This is the first step- choosing which cards fit." The 🃏 Map cards button (PACK1) on the branch preview after APPLY1. |
+| L5 | THEME3 | "After all these comments, make your own cuts/adds as well, as you wish." |
+
+## 10-28 22:50: progression reference decks (REF5, after PACK1 and TOOLS1)
+
+Owner: "for each Map, we get the 1) confirmed rewards so far 2) use the resources gained for completing the missions (before this map) once x1.5 and purchase ALL the packs we can. 3) form the most optimised deck we can for the this map. Do (2) a few times and we'll come up with quite a unique series of decks. Same for levelling, we will assume a certain levelling frequency - you choose this based on your calculations and inform me ... assume the extra 0.5x in resources are used for levelling only. ... make this an application as well. So the output is maybe 5 reference decks per map. When playing REF combats, the default option 'Reference (Random)' plays one of the random 5 reference decks."
+
+| ID | Item |
+|---|---|
+| R1 | An economy sim per map: the confirmed rewards of every fight before the map (first clears, skirmish rewards, faction track, level rewards, Trail Mix Trek's free lane at a stated pace), and the resources those fights pay, x1.5. |
+| R2 | 1.0x of the resources buys every pack it can (the packs as PACK1 defines them, opened with the game's own draw, seeded); 0.5x goes to levelling (the Forge's costs) on a stated, reported schedule. |
+| R3 | Optimise a deck from the resulting collection (TOOLS1's T3 / deckopt) for that map's fights. |
+| R4 | Repeat with 5 seeds: 5 reference decks per map, saved as a reference set the tools read (--ref prog). |
+| R5 | In the game's REF fights: a "Reference (Random)" default that deals one of the map's 5 decks; the others selectable. Heatmap row(s) for it. |
+
+## 10-28 21:40: the owner's balancing plan (in this order)
+
+Owner: "Thematic 1st, winnowing 2nd, balancing each card 3rd, optimise enemy decks 4th, decide rarity 6th, Decide drops 7th."
+
+| Step | What | Owner's words |
+|---|---|---|
+| 1 Thematic | For each map, identify the cards unique to it by theme. | "uniquely identifying unique cards for each map" |
+| 2 Winnowing | Cut each map's list to 8-11 if too big; 3-5 may be carried from earlier maps. | "cutting it down to that 8-11 if too big. Note 3-5 cards can be from previous maps, no issue." |
+| 3 Balance each card | Assumes skills are re-costed well first. | "this will assume the skills are recosted well already. so far this seems hard to do." |
+| 4 Enemy decks | Several hard optimised decks per map with different focuses; at most 6 different cards, at most 4 copies each. Each map has a range: high-cost cards, cost generators, normal creatures; maps differ (high average cost, metal ...). "We have to think each map through." | "it's easier to make a bad deck than a good deck" |
+| 6 Rarity | Decide each card's rarity. | |
+| 7 Drops | Decide drops / rewards. | |
+
+Tools it needs (owner): (T1) a good card-contribution measure; (T2) a quick, fair measure of a skill's impact on a card's contribution (skill re-costing); (T3) a deck optimiser for a list of ~15 cards.
+
+| ID | Package | Item |
+|---|---|---|
+| T1-T3 | TOOLS1 | Build / upgrade the three tools (balance workbench). |
+| S1 | THEME1 | Step 1 proposal per map: unique cards by theme, carried cards, the 8-11 cut (step 2), the cost / generator / creature mix; shown in the hub for the owner; nothing applied. |
+| S2 | THEME2 (done 23:06) | Owner 23:06: "If the theme is unique, then it's a new location (like grotto) otherwise, like those in Map 20, they are just extra challenges." Classed: Smugglers' Grotto, Sunken Depths, Glimmer Depths = new location (3 unique); Clovermead, Eye of the Volcano = extra challenges (1). |
+| S3 | FLAIR1 (open) | Owner 23:06: "Dragon Lair is our overall 0-20 big boss, so it deserves more unique cards and also a flair that's not the normal boss flair." Cards: done in THEME2 (Volcano Lair 5 unique + 10 carried, 15). Flair: a UI package (its own banner, frame and intro, distinct from the boss flair) still to do. |
+
+## 10-28: release leftovers
+
+| ID | Item |
+|---|---|
+| N1 | The Fork tooltips and the editor's Fork description in `arena_app.js` still say "left and right" (G2 made it L+C or C+R); fix the texts in all 12 packs. |
+| N2 | `ts-status-chips-2026-10-19`: in the arena fight a ☠3 card shows one more status than the test expects. |
+
+## 10-28: follow-ups found by BAL6 (for BAL7)
+
+| ID | Item |
+|---|---|
+| M1 | Re-balance the contribution outliers (`docs/balance/contribution-2026-10-27.md`: top-20 too strong / too weak against their rarity band), by the formula and the measured contribution. Re-measure the contribution after (Nocturnal was re-priced by ENG12 after BAL6's run). |
+| M2 | The in-game Test Lab's Card check (`cardCheckPool`) leaves out every basic-pack card (the Owl Nightwatch among them): add pack cards with cardObtainMap <= upTo. |
+| M3 | 378 cards carry a stale `unattainable: true` in `canonical/cards.json`: clear it where the card has a source. |
+| M4 | The Pool reference's search does not converge on Maps 13-24 (pools of 175-275): seed it with the Map reference deck and a larger budget, then re-measure its heatmap row. |
+| M5 | The live `card_overrides` row for the Owl Nightwatch (Health 4, source 1-3) is an un-folded owner edit; ENG12 re-balanced the Owl, so the file wins (owner 10-26 14:14); clear it with the next live clear (needs the owner at the Supabase prompt). |
+
+## 10-28 09:48: the owner's notes
+
+| ID | Package | Note (owner, trimmed) | What to build |
+|---|---|---|---|
+| L1 | ENG12 | "Ambush happens immediately when the trigger is valid. Currently, it waits till you play a card." | Ambush fires the moment its trigger becomes valid. |
+| L2 | CONTENT4 | "Ice Hollow strangely has no field effect. Any map or submap currently like this? It should be a rare thing for a map not to have a field effect (vanilla ... the rarest, maybe at least one between Map 20 to 40) (like briar maze)" | Audit maps and side maps with no field effect; give each a fitting one; keep "vanilla" rare (one between Maps 20-40). |
+| L3 | VIS5 | "The '... joins the fight' and 'Danger' are not... iconic enough." | Make the leader-joins and Danger announcements bold and memorable. |
+| L4 | VIS5 | "After laying the trap, the trap context pip fades away. There is also no trap triggered animation. ... the card played should jump and be discombobulated abit, and a damage number flies from it." | The trap pip stays while armed; a trap-triggered animation on the victim (a jolt, a wobble, a damage number). |
+| L5 | ENG12 | "Shock is too strong. 1.5x, in my opinion. Unless it only takes 1.5x from electric sources." | Shocked units take 1.5x (was more); re-price. |
+| L6 | VIS5 | "Wolfsbane Tundra top right controls are squeezed to all hell. Is there a better way to present those controls" | Re-lay the fight's top-right controls so they never squeeze (overflow menu or wrap). |
+| L7 | CONTENT4 | "Limit the number of cards in a map. (At the later game, maybe ~4-5 old cards, ~4-7 new cards?" | Map card pools capped: later maps about 4-5 earlier cards and 4-7 new ones. |
+| L8 | HUB8 | "In the stat budget and card check sections, let the card names be clickable, opening card detail ... Color the rarity by its rarity." | Hub budget / card-check names open the card detail (with its edit button); rarity text in its colour. |
+| L9 | BAL6 | "Cards like Owl Nightwatch somehow is not included in the testlab testing." | Every playable card in the test pools; list what was missing and why. |
+| L10 | ENG12 | SS#1: "Sleep is active, but it still attacked." (an Owl Nightwatch with zZ1 struck twice) | A sleeping unit never swings: find the remaining path (G4 fixed one). |
+| L11 | ENG12 | SS#2 (the editor's Nocturnal +4/+0): "how can this be 2.5?" | Nocturnal / Diurnal stat bonuses priced by their real uptime (4-round rule); the Owl Nightwatch re-fitted. |
+| L12 | VIS5 | "Even if the cards shown is few, the codex book should still be at 'max height'." | The Codex book keeps its full height with few cards. |
+
+## 10-27 11:22: the owner's notes (one release when all are done)
+
+| ID | Package | Note (owner, trimmed) | What to build |
+|---|---|---|---|
+| K1 | VIS4 | "Boss skirmish: The white wings should be reduced in size, and maybe closer to the red color. Right now it looks like meat and ribs." | Smaller boss-node wings (VIS3's bone teeth), tinted toward the red glow. |
+| K2 | ENG11 | "Coffee N - Double Actions every N turns. Stunned after." | New skill Coffee N: every N rounds the unit acts twice, then is Stunned for a round. Priced by the 4-round rule. |
+| K3 | idea | "Four Horses of Apocalypse - (Map 50+ strong series of enemies.)" | Logged for Maps 50+. |
+| K4 | VIS4 | "Rampart animation as described not done." | The EN8-8 description: the Rampart unit moves a little toward its own bramble, vibrates with an expanding aura as it blocks, then moves back. Check it plays in a real fight. |
+| K5 | BAL6 | "In the Master hub, also show the general 'contribution' of each card with our myriad testing. For example Owl Nightwatch is TOO strong ... maybe test w 30 hp brambles w random effects" | A card-contribution measure (many random fights, 30-Health brambles, random field effects): each card's win-rate added; a hub tab with the outliers. |
+| K6 | ENG11 | "Why is the vampire bat blind in the cave map(s)?" | A Nocturnal unit is treated as in daylight where a map has no day/night; caves are dark. Fix: caves (and other dark maps) count as night for Nocturnal / Diurnal. |
+| K7 | VIS4 | "The electric zap line effect when the shield is attacked ... doesn't look so nice. Also, if the bar is reduced to 0, it should still animate to 0." | A nicer Shield hit effect; the Shield number / bar animates down to 0. |
+| K8 | VIS4 | "Under this section, let me see the Map's cards." (screenshot: the fight panel) | The fight panel lists the map's cards. |
+| K9 | VIS4 | "Ibex Rockcaller's avalanche animation of one-by-one is too slow. Speed up the wait between anims by 70%." | The gap between the avalanche's hits 70% shorter. |
+| K10 | ENG11 | "Scorching - only in the day. In places without night/day - scorching is perma-on." | Scorching only by day; always on where a map has no day/night. |
+| K11 | answer | "Does undercroft have a undercroft specific field effect?" | No: each Undercroft floor takes another map's field rules (UNDERCROFT_THEMES). |
+| K12 | COOP2 | Tidelock Vault: "It should be a normal game, but like, raid, it has 2-4 players (not selectable depends on the multi-dungeon type.) ... allies can place in allied spots. (Placing a card shows up as you placing your card in your friend's screens. locking that slot. If there's ever a race condition, smaller index player takes priority)" | Rebuild the group dungeon as a normal board fight like a raid: a fixed 2-4 players per dungeon type, each player's slots on one shared board, placements synced and the slot locked, a race won by the lower player index. |
+| K13 | ask | "Trap" (cut off) | Ask the owner. |
+| K14 | BAL7 | "Map-unique cards - limit non map-unique cards to max 1 copy (per), 6 cards max total - after rebalancing cards with the myriad test." | In skirmish decks: cards not unique to the map at most 1 copy each and 6 in all; after K5's re-balance. |
+| K15 | answer | "what is first blood" | A field rule: the first Quick unit to attack each round (either side) hits +2. |
+| K16 | VIS4 | "Tutorial when going over card cap (5/5) then one for higher rarities (3/3)" | A short tip the first time the player hits a card's copy cap (5/5), and again for a rarer card's cap (3/3). |
+| K17 | BAL6 | "Regarding the map reference ... make the best deck we can given the deck unlocks and random 5 common cards unlocked every map (from packs)." | A new map reference: per map, the best deck from the cards a player has by then (rewards, unlocks, starter) plus 5 random Commons a map from packs, seeded. |
+
+## 10-26 23:33: last items (owner: fill the decisions; heatmap)
+
+| ID | Package | Item |
+|---|---|---|
+| H4 | HUB7 | Deck optimizer summary: one heatmap table, the reference decks against each Map 0-24 optimum deck (optimizer runs for Maps 21-24 first). |
+| FIN1-a | FIN1 | RES4-3: aqua names for the Tidelock Vault's floors and boss. |
+| FIN1-b | FIN1 | VIS3-1: a pale wash on tokens on the board. |
+| C7 | later | CONTENT3-5: Hummingbird anti-air counterparts to the Mist-net Otter, Clap-net Trapper and Birdlime Dauber. |
+| FIN2-a | FIN2 | Owner 23:46 #1 "Bramble Armor: Fortify instead." Rename the skill (display name, Codex, texts; keep the engine key). |
+| FIN2-b | FIN2 | Owner 23:46 #2 "The card edit - doesn't work anymore". Find and fix the admin card editor (saving / applying edits). |
+| FIN2-c | FIN2 | Owner 23:46 #3 "Shield should be valued less than health. E.g. maybe 0.8. So tide pool crab is heavily undertuned (though its a beginner card, so it should be weaker)". Shield at 0.8 x Health in the budget; re-fit the cards it moves (Tide Pool Crab stays a weak beginner card). |
+| BAL5 | later | FIN2-2: Give Shield N and Bulwark priced from Shield = 0.8 Health (re-fit the cards they move). |
+| TS-1 | later | `tests/ts-status-chips-2026-10-19.js`: its browser part throws (undefined .push) on every release back to 10-26a; find and fix (test or game). |
+| OVR-clear | waiting | The live clear of the folded rows (approved 10-26 14:14) needs the owner at the Supabase confirm prompt (timed out twice). |
+
+## 10-25 22:36: the owner's playtest notes (fired: "You can begin the large action item series")
+
+Screenshots: the sleeping House Cat (G4), the Fork tooltip (G2), the 3-BPRO-2 board at laptop size (G10), the Grindstone Boar detail (G9). Package = where it is built.
+
+| ID | Package | Note (owner, trimmed) | What to build |
+|---|---|---|---|
+| G1 | FIX3 | "Noone wants to wait for the dialogue ... if I click again, I should go into the page. Even while the dialogue is talking." | A second click on a map feature (Codex and the rest) opens it at once, dialogue or not. |
+| G2 | ENG9 | Fork "Attacks 2 adjacent enemies at once. Only if there is no enemy in front (L/C/R) does it hit the castle ... It cannot attack L/-/R. 'Fork - Attacks strike up to 2 opposing enemies in front of this unit'" | Fork hits two adjacent enemies among L/C/R (L+C or C+R, never L+R); the castle only when none of the three is there. Text as quoted; Pitchfork / Trident checked the same way. |
+| G3 | CONTENT3 | "Hollow Oath Keeper doesn't belong in Map 7." | Move it by theme. |
+| G4 | ENG9 | House Cat attacked while asleep; Decay didn't raise its Attack (or the Dung Beetle didn't apply it). "Decay is really strong btw - ... upped by ~12% in cost" | Sleeping units never swing; check Decay is applied and counted; Decay +12% cost. |
+| G5 | RES3 + CONTENT3 | Spore Cloud seen; "7-5 is so difficult, I love it - except, there's no card awarded before that that's immune to Sleeping"; field pills in the preview have no tooltip; animate a "New!" over a new field effect | Tooltips on every field pill; a fading "New!" over unseen field effects; a Sleep-immune card awarded before 7-5. |
+| G6 | RES3 | First-clear reward: filled or greyed before it's won? "Choose one for me" | Claude's choice: not yet won = full colour (the prize); already won = greyed with a ✓. Cards and items alike. |
+| G7 | FIX3 | Sign-up worked but the screen didn't return to play | After sign-in / sign-up the game returns to where you were and syncs. |
+| G8 | VIS3 | Context pips: the turtle pip a few pixels right and up | Centre every context pip's glyph. |
+| G9 | ENG9 | "There's no Funghi type (Phoenix Mushroom) ... 2 stone OR 1 wood: do the 2stone/1lumber otherwise lay them side by side ... Is Flora or Funghi a phylla? For bloom, have more example text" | Add Fungi; answer the taxonomy question (proposal: Fungi its own kingdom beside Flora); alternative costs written "2 Stone / 1 Lumber", joint costs side by side with no gap; Bloom's help lists examples (Wet & Sunny, Kill 1 ...). |
+| G10 | RES3 | Not full screen on a MacBook Air the board could be larger | Scale the game up to the window when not full screen. |
+| G11 | HUB5 | "For each pack ... show the pack and the various cards that can represent the pack's packaging art" | A Packs section: each pack, its art candidates, to accept or reject. |
+| G12 | RES3 | Deck editor: preview cards bigger; the mini-codex under them much bigger | Size up both. |
+| G13 | FIX3 | Baby reward: a ladybug in the toast, a duckling on the reward screen | One source for the baby's type and icon. |
+| G14 | FIX3 | Train Younglings: the sticky train bar half overlaps the cards | The bar sits over the cards cleanly (own band, no overlap). |
+| G15 | RES3 + BAL4 | "all packs should only give 3 cards, (collectors giving 5). Recost them"; x10+ packs view too small | Packs give 3 (Collector's 5), prices re-costed; the x10 opening view larger. |
+| G16 | RES3 | Too many cards past the screen: stack same cards; then y-scroll | Pack summary and rewards stack copies, then scroll. |
+| G17 | FIX3 | After x10 packs, a card's detail opened far left with its text far right | Fix the detail layout from the pack summary. |
+| G18 | RES3 | "Forge tabs should all be invisible until that feature is earned at some map (your choice). Reinforce is visible but locked with '?'" | Each Forge tab appears at its map; Reinforce shows locked "?". |
+| G19 | ENG9 | Chained Binturong: 4 damage to unlock with 4 Health; hit for 4 and it stayed chained; no lock icon needed; "Being chained should grant a larger budget - multiplicatively" | Fix the unchain count; drop the lock glyph; Chained prices as a multiplier on the budget. |
+| G20 | FIX3 | After Map 10, the submap on Map 0 should give a tooltip on click, not dialogue | Tooltip instead of dialogue. |
+| G21 | FIX3 | Overall raid rank missing on the raid reward screen | Show it there. |
+| G22 | HUB5 / admin | "Let me admin auto-play PVP (And if you're past Map 25 as well). Are the fights scaled to my BR btw?" | Admin auto-play in PvP (and for players past Map 25); answer the BR question in the report. |
+| G23 | ENG9 | Salamander Pyromancer: On Ready should fire at upkeep; once used, remove Fireball | One-shot skills fire at upkeep and leave the card once spent. |
+| G24 | ENG9 | "Charge is similar." | Same for Charge. |
+| G25 | ENG9 | "Tangleweed is too strong ... maybe it could be 50% to act - in general, means all triggers, active skills like arrow, and attacking" | Tangled: 50% to act (swings, actions, triggers). Re-price. |
+| G26 | FIX3 | "there's a few sharp lag periods during the gameplay" | Profile a full fight (with F3); fix the long frames. |
+| REF-2 | PREF | Reference-2: the owner's main deck (the Ant Deck, `docs/balance/ref/ref2-owner-main-deck-2026-10-25.json`), all Level 0 at Map 0, +1 level to 5 random cards per map (105 at Map 20) | A reference deck for the evaluation and X-REF; report which BPRO decks are too easy ("I like the BPRO decks. I wonder which are too 'ez'?"). |
+| REF-3 | waiting | Reference-3: the second account's main deck, rares and above swapped for House Cats, 1 rare back a map from Map 4 | That account has nothing on the server yet (G7). Built once the owner signs in and saves it, or sends the list. |
+| OVR | note | `card_overrides` holds 144 rows on the live database | Fold them into `canonical/cards.json` with the fold tools (CLAUDE.md), then clear (needs "apply it" for the clear). |
+
+## 10-25 17:53: the owner's notes, sorted (nothing started; decisions first)
+
+The owner's 52 notes of 10-25 16:42-17:53 plus his 17:53 message (reference-deck toggle, Fester, Detonate N). His words are in each row (trimmed); decisions he answered are recorded in `docs/decisions.json` with his quote. Status: **Ready** = answered and specified, can be built; **Ask** = waits on the decision named; **Note** = recorded, no work.
+
+### Ready to fire (answered decisions, in build order)
+
+| Order | Package | Items | Touches |
+|---|---|---|---|
+| 1 | PREF (small, first: lets the owner test PRO now) | P1 | arena_app.js map/fight setup, texts |
+| 2 | DOCS1 + HUB5 (parallel with 1: docs and hub only) | D1, D2, H1, H2, H3 | docs/, tools/hub/ |
+| 3 | FIX3 | F1-F6 | arena_app.js, texts |
+| 4 | RES3 (rewards and results) | R1-R3, R5-R9, B1, B3 | arena_app.js, texts, CSS |
+| 5 | ENG9 (rules) | E1-E13 | engine, texts, cards.json, budget |
+| 6 | AI3 + VIS3 | A1, A2, V1-V5 | engine AI, skillfx, CSS |
+| 7 | CONTENT3 | C1-C6, E14-E18 | cards.json, maps |
+| 8 | BAL4 | P2, P3 | budget, tools/opt |
+
+### F. Bugs and small fixes
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| F1 | Ready | #9 "If two skirmishes are linked from one skirmish, winning that skirmish should unlock 2, not 1 ... lines leading from the skirmish i just won - but they are not accessible. 6-3 to 6-6" | A win opens every fight it links to; audit every map for links drawn to fights that never open (6-3 -> 6-6 first). Test over all maps. |
+| F2 | Ready | #36 "If you rapidly go between maps while its still loading ... the skirmishes and controls do load, but then cancel out." | A map switch cancels the previous load (a load token); the last map asked for always ends up drawn. |
+| F3 | Ready | #5 "As end round anims are done, e.g. as swamp fever applies poison, the screen lags for 0.2s." | Profile the round-end status pass; batch the DOM writes so no frame takes over 50 ms. |
+| F4 | Ready | #1 "you still get an xp under a loss. (+1 at least)" | A lost or drawn fight gives at least 1 XP (no XP on a free replay, as now). |
+| F5 | Note | #17 "cards played disappear then appear again at the end of the round - no it's just tokens" | Check that only tokens redraw; fix if a token flickers. |
+| F6 | Ready | #13 "at the end, 'All packs' should just say 'View all'" | Text change, 12 packs. |
+
+### R. Rewards and results screens
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| R1 | Ready | #6 "I like the fanning out of cards, but ... separate them more, as they are different cards. If they contain some cards with duplicates, they stack slightly." | Cards Won: different cards fan apart with clear gaps; copies of one card stack with a small offset and ×N. |
+| R2 | Ready | #7 "the new cards seen can follow the same format as (6) and occupy the same column" | New cards seen use R1's layout, in the same column under Cards Won. |
+| R3 | Ready | #8 "Getting a baby/egg should be more triumphant (it's rare) ... at least differently coloured. Kibble: 'For nuturing cards in the nest'. Should we make them egg cards ... I think so" | An egg or baby is a card (like card-form materia) with its own colour and a reveal moment; Kibble's tooltip "For nurturing cards in the Nest". |
+| R4 | Ask (after the explanation in chat) | #8 "Explain to me the 3 grades ... I think make them all cards is a good start at standardising." | Explained in chat 10-25; the build follows his answer. |
+| R5 | Ready | #12 "Unlocking a new Map should encompass its skirmishes ... Maps should have slightly bigger backgrounds or banner ... every single skirmish and map unlock looked the same." | A new map is one larger banner (its art, name, "N fights"); fight unlocks inside it aren't listed one by one. |
+| R6 | Ready | #23 "the emblem ... spirals from the left, then lands on the bottom right of the webpage, like it went into you" | The rank emblem's path: in from the left, spiral, land bottom right (the player). |
+| R7 | Ready | PL2-4 "The ribbon should be on the top right." | The rank-reward ribbon sits on the card's top right. |
+| R8 | Ready | PL2-3 "Arena ... shows immediately (its rewards only). The other rewards show the moment you exit a fight, regardless of which screen you go to" | Pending rewards and XP play on the first screen after a fight (map, home, after a reload); the Arena shows its own at once. |
+| R9 | Ready | #19 "in the profile, shows your level in the 25% part of the bar, and the upcoming levels and their rewards on the right." | Profile level bar: current level at the left quarter, the next levels and their rewards to the right. |
+
+### B. Progression and economy
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| B1 | Ready | #3 "level 5 onwards reward packs, like faction, then pack 1, faction then pack 1, eventually pack 2 ... (singles for lvl 1-5) Starting at level 0, reaching lvl after the tutorials" | The level reward track: Level 0 at the start, Level 1 after the tutorials; Levels 1-5 give single cards; from Level 5 packs alternate faction / Pack 1, later Pack 2. Shown in R9. |
+| B2 | Ready (with H3) | #52 "it was so ez to reach level 15. But 15-25 was a drag ... make the exponential part extremely gentle, and instead strengthen the linear part." | Re-fit the XP curve (gentler exponent, larger linear term); show before/after in H3 first. |
+| B3 | Ready | PL2-2 / #10 "the group dungeon should be renamed to the theme of THAT group dungeon ... pushed later ahead, to Map 16 maybe"; PL2-1 dungeons hidden unless Admin | The Group Dungeon spot moves to Map 16; each group dungeon carries its own themed name. Dungeons stay admin-only. |
+| B4 | Ask OWN-Q3 | #51 battle pass; take back level packs? | A proposal doc first. |
+
+### E. Engine, rules and skills
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| E1 | Ready | #20 "Undead (passive) vs Revive (action) - revive is to revive a random card from your graveyard (as a real card, not a token.) Undead - revives itself on death but as a token." | Split the two: Revive (action) returns a random graveyard card as a real card; Undead (passive) brings itself back once as a token. Re-price both. |
+| E2 | Ready | #40 "Poison Barbs - same as Thorns but it deals poison instead. Next elemental poison/bleed and other attack types replaced by status-types dont deal damage anymore and just deal everything in counters, not both." | New Poison Barbs N. Status-type attacks (poison / bleed shots and similar) deal only counters, no damage. Re-price. |
+| E3 | Ready | EN8-2 "All 'bolts' count as magic ... Elemental damage type counts as physical ... magic will be its own thing" | Elements are physical (Armor applies); magic (bolts) passes Armor; Magic Armor stops magic only. Rename physical elemental attacks that are called bolts. Re-price Armor / Magic Armor. |
+| E4 | Ready | EN8-1 "Counter-attack CAN be redirected however." | A Guardian may step in for a counter-attack; Thorns still can't be redirected. |
+| E5 | Ready | EN8-11 "only falls off when it does a damage action like attacking or arrow." | Daunt counters fall off one per damage action, not at round end or on other skills. Re-price. |
+| E6 | Ready | EN7-2 "it visible tries to do the meiosis animation of splitting but turns slightly reddish then fails, getting the bonus instead. Bloom can only start 'testing' when the unit is ready." | Bloom with no free slot fails: a split that turns reddish, then +1/+1 on the unit. Bloom checks only once the unit is Ready. |
+| E7 | Ready | EN7-3 "Cleave and related DOES spread the status. I think arrow is okay. price = your decision." | Cleave's side hits carry Poison / Bleed; price by the 4-round rule. |
+| E8 | Ready | EN7-4 "'quick' creatures can dive as well - temporarily removing their quick." | A Quick unit can Dive; it loses Quick while aloft or under. |
+| E9 | Ready | EN8-8 / #33 "Guardian and Rampart only works when the unit is ready." | Guardian and Rampart work only while the unit is Ready. Animations in V4. |
+| E10 | Ready | EN8-4 "Fodder, stem, chrysalis should all say ?. Then at maybe 5 maps before 20, you can see the name, but not the effect." | Those skills read "?" before Map 15, then the name with "?" for the effect until Map 20. |
+| E11 | Ready | EN8-3 "it MUST say 'Repair Bramble'" | The Wildpath perks' and brambles' text says "Repair Bramble". |
+| E12 | Ready | EN6-4 "Seasons should be 6 turns each." | Seasons 6 rounds each (was 3). |
+| E13 | Ready | EN6-6 "On ready ... We need a named skill for this" | A named keyword for "On Ready: gain 1 Lumber" (proposal: Forager); used on the Beaver Lumberjack. |
+| E14 | Ready | H1 "GEM fusion feature. Cards with Socket N (default 1) (super rare skill) can accept N additional socket(s)." | Socket N skill (very rare) and gem fusion at the Forge (gems combine). |
+| E15 | Ready | #21 "a top right hand symbol for 'equip time' ... like a sword and shield moving around each other. Default 1 ... 0, 2, 3 ... Some of them have tamper-proof" | Equip Time N on equipment (default 1): turns a unit needs to equip it; a top-right badge. Tamper-proof: can't be stolen. Destroying: OWN-Q2. |
+| E16 | Ready | #22 "Platform: new type of card, for now, identical to structure ... Mother Carrier - for hummingbirds, Heroic ... Hummingbirds fly out from this carrier with full loads, + arrow-master ... boosts arrow damage" | A Platform card type (Structure rules for now); Mother Carrier (Heroic, Hummingbird Platform): launches hummingbirds with full loads; Arrow Master boosts arrow damage. |
+| E17 | Ready | #25 "4 legged golem - following animal family ... stuns all units on play (except the one just played by the enemy), high health and reasonable attack because of its high wait, but has high recoil" | A control card: On Play stun all units except the enemy's last-played one; high Health, high Wait, recoil on itself. |
+| E18 | Ready | 17:53 "Detonate N - trigger poison N times (lowering the poison count by 1 each time). its animated in a row" | Detonate N: the target's Poison ticks N times at once, each tick removing a counter, animated one after another. |
+| E19 | Ask OWN-Q1 | #24 Bound is too strong | Rework after the answer. |
+| E20 | Ask OWN-Q4 | 17:53 "Fester - not a good effect." | Rework or remove after the answer. |
+| E21 | Ask OWN-Q5 | #11 Pulverise | Held. |
+| E22 | Note | #46, #48 name bank: Prismatic, Resonate / Resonators, Lattice, Vessel, Modular, Core, Matrix, Chassis (Scrappers like Platforms); Stotting, Pivot, Leap (can hit Flying), Ram ("high damage + recoil, stampede damage inbuilt") | Names kept for future skills. |
+
+### A. CPU
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| A1 | Ready | #26 "Does the AI consider triggering bloom? ... Play card A, B, C or just pitch and then for each decision - where. Then which is the best decision" | The CPU scores each option per turn (each playable card in each slot, or pitch), Bloom chances included, and takes the best. Measure the win-rate change. |
+| A2 | Ready | #33 / EN6-3 "If it knows it needs an avg of 2.0 lumber to play their deck, they need to try to maintain at least 2.0-1.0 = 1.0 lumber ... If the value of a card in their hand is really high, they will prioritise gathering resources ... per turn basis"; "if the deck has low lumber cost cards, they shouldn't be rapidly pitching" | The CPU knows its deck's average cost, keeps a reserve of (average - 1), pitches only to reach it or to afford a high-value card in hand. |
+
+### V. Board visuals
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| V1 | Ready | #4 "Trap N's slot ... small light red gradients falling into the centre from the edges, several of them, in a circle." | The trap slot's idle effect. |
+| V2 | Ready | #15 "The copy created by fungal colossus should have a token background." | Bloom copies get the token background. |
+| V3 | Ready | #16 "Healthbar on units - ... No need. Shields will just be blue numbers on the card. The shield HP vfx when hit should look more rectangular over the card" | Remove the unit HP bars; Shield shows as a blue number; the shield hit effect is a rectangle over the card. |
+| V4 | Ready | #33 "When rampart intercepts, the rampart-er moves abit towards their own rampart, and vibrates with a expanding aura on block, then moving back. Same like guardian - if it dies on that hit, it doesnt come back" | Intercept animations for Rampart and Guardian; a unit that dies blocking dies where it blocked. |
+| V5 | Ready | #14 "I only just realised 5-8 is a boss skirmish ... make that more apparent and scary. And also make elites slightly more 'apparent'" | Boss nodes and their fight intro look like bosses (bigger, darker, a skull frame, a sting); elites get a smaller mark. |
+
+### P. PRO, reference decks and balance
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| P1 | Ready, first | #32 "let me fight the reference deck as X-REF where X is the map number"; 17:53 "Can I toggle on a mode to use that map's reference deck as well - to override my deck." | An X-REF fight on each map (the map's reference deck vs the map's PRO decks), and an admin toggle "Play with the map's reference deck" that replaces your deck in any fight. |
+| P2 | Ready | #49 "it doesnt assign the best stats and skills together in one card package ... armor is undercosted imo, and maybe it should be squared costing, 5 armor is alot more expensive than 1 armor" | Armor priced as N² (re-fit the cards it changes); the balancing tool tries stat / skill packages together. |
+| P3 | Note | 17:53 "the pro decks are strong. Some maps' pros are super easy. Like Map 2" | Check Map 2's PRO run (pool ceiling) with P1; report. |
+| P4 | Note | DF-1b tolerance (±5% ideal, ±10% acceptable, ±15% okay, ±20% unacceptable) | Recorded in D2. |
+| P5 | Ask EN8-10 | Keep or revert PRO3's 131 road swaps | After the answer. |
+| P6 | Ask PRO3-1 | Later cards in side-map PRO pools | After H2. |
+
+### C. Content and maps
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| C1 | Ready | #18 "When encountering swamp, first two skirmishes give something that cures units." | Map 5's first two fights reward a Cure card. |
+| C2 | Ready | #18 "beginner otter faction cards gain 1 or 2 additional anti-air cards to deal with Gannet Cliffs." | 1-2 Otter faction cards with anti-air before Map 3. |
+| C3 | Ready | #18 "what is used in real life to hunt small birds? ... Glue traps and clap nets, corral trap, mist net, birdlime" | Anti-air tools as cards or skills (Mist Net, Clap Net, Birdlime), Otter side. |
+| C4 | Ready | EN8-7 "STORM field effect ... creatures empowered by wind or empowered by electricity. IN a sandstorm, they would also similarly be empowered, but blind." | Storm-empowered cards and a Sandstorm field (empowers them, blinds everyone). |
+| C5 | Ready | EN6-9 "maybe the lotus petal map can have eternal rain." | The lotus map gets constant Rain. |
+| C6 | Ready | CONTENT2 "more lumber mechanics, more draw card mechanics. Same for the rest." | More Lumber and draw skills and cards (reusing gatherers is fine). |
+
+### H. Master hub
+
+| ID | Status | Note (owner) | What to build |
+|---|---|---|---|
+| H1 | Ready | #27 / #32 "In the skirmish difficulty in the master hub, colour the strength"; "will flag them out with high difficulty" | The difficulty page colours each fight by its gap to the target and flags the too-hard ones. |
+| H2 | Ready | #28 "Have a card table in the master hub (max 100 cards per page, w sort and filter options." | A card table tab: 100 a page, sort and filter by every field (map, rarity, pack, skills, stats, first map). |
+| H3 | Ready | #52 "What's the exp curve like? Can I see it in master hub? all the crafting and resource and lvl curves?" | A Curves tab: XP per level, crafting, resource and forge curves, with B2's proposal beside the current one. |
+
+### D. Canonical docs (the owner's 17:53 note)
+
+| ID | Status | What to build |
+|---|---|---|
+| D1 | Ready | `docs/project-state.md`: the settled mechanics, damage rules, progression principles and invariants, each with its decision id. |
+| D2 | Ready | `docs/evaluation-protocol.md`: PRO mission rules, reference decks, difficulty metrics (the road curve and DF-1b's tolerance), the testing procedure. `docs/action-items.md` stays the backlog (this file). |
+
+### X. Outside the game
+
+| ID | Status | Note | What to do |
+|---|---|---|---|
+| X1 | Waiting on the owner | #30 API keys | The keys are in the owner's keys folder; calls to `generativelanguage.googleapis.com` and `api.openai.com` are refused by the network allowlist (here and on the Mac). The owner adds both hosts to the environment's allowed domains; then one test call. |
+| X2 | Queued | PL2-5 art | Fire Ant Raft and Ember Tetra in the next art batch. |
+
+### Still open (answers needed)
+
+OWN-Q1 Bound, OWN-Q2 destroying equipment, OWN-Q3 battle pass, OWN-Q4 Fester, OWN-Q5 Pulverise, EN8-10 (keep or revert the road swaps), PRO3-1 (after H2), BAL3-1 (Rising Tide on 5-A-2 / 10-A-2), R4 (all grades as cards). Money and accounts (S3, A1, A2) stay parked.
+
+## 10-24 21:14: owner playtest notes (from another computer; not started)
+
+Logged only, for the main session to triage and build. Screenshots: `docs/screens/owner-2026-10-24/` (SS#1 `ss1-swap-recommended.png`, SS#2 `ss2-green-bar.png`, SS#3 `ss3-honeyjoe-number.png`, SS#4 `ss4-deck-count-pill.png`).
+
+| ID | Area | Note (owner's words, lightly trimmed) |
+|---|---|---|
+| P24-1 | Tutorial / faction pick | Otters vs Hummingbirds: both should show 3 Commons at first, then, like the main screen, slowly flip to other cards of that faction at random. |
+| P24-2 | Tutorial rewards | Tut2 rewards (3 faction cards): don't write the name under the cards. |
+| P24-3 | Results / map | Show the XP reward only when leaving the skirmish for the conquest map. |
+| P24-4 | Packs UI | The central band over the booster packs: (a) it isn't clear it's not part of the pack; make it a ribbon hugging the packs; (b) show it only when there is more than 1 pack. |
+| P24-5 | Results VFX | The rank appears on the battlefield then fades (like the red S). Instead: the normal emblem fades in quickly on the skirmish, then jumps and spirals into the bottom right, as if the skirmish detail now opens with that emblem and it came from there. |
+| P24-6 | Bug: packs | Fresh game: entering Map 1 Thistlewood gave two packs, but after the banner animation the pack animation never showed; it went straight to the swap window. Same going from Map 1's last skirmish to Map 2. |
+| P24-7 | AI | From Map 1 on, the CPU must not ignore an incoming lethal attack on its bramble when it can summon a blocker (unless it has something better to do). It could easily have blocked the Nectar Sipper and didn't. |
+| P24-8 | Bug: swap window (SS#1) | The two recommended cards bottom right are basic cards; why recommended? And they were just taken out. |
+| P24-9 | Bug: Diurnal/Nocturnal in hand | Cards in hand should reflect the current time of day. A Diurnal unit showed +1 though it had just become night; playing it confirmed night. |
+| P24-10 | Bramble (half block) | The one that blocks the bramble by half: the owner's other computer will comment. Wait for that. |
+| P24-11 | Bug: battlefield (SS#2) | A weird green bar on the Voidfeather Scout's card (over the Attack plate). What is it? |
+| P24-12 | Bug: card number (SS#3) | Honeyjoe Brewer doesn't display the proper number (shows 1/4 on the field). |
+| P24-13 | Arena | The Daily Dungeon tab is not available until something unlocks it. |
+| P24-14 | VFX | Too many visual effects during a game. The owner will describe it concisely later. |
+| P24-15 | Engine | Guardians must not intercept Thorns. |
+| P24-16 | Engine | Elemental damage is still lowered by Armor. Rule: magic damage ignores Armor; normal damage ignores magic armor. |
+| P24-17 | Engine / text | Some brambles "heal themselves" each turn; it read as "Heal 1 random ally 1" (that should be the default meaning). Brambles and structures cannot be healed, only repaired. |
+| P24-18 | Bug: dialogue | Entering Gannet Cliffs starts a Wandering Trader dialogue; saying OK, it then says you have to progress further to see it. |
+| P24-19 | Bug: packs | Opening 6 accumulated packs (rewards that hadn't auto-opened): the first 3 counted "2 packs left", "1 pack left", then the 3 faction packs restarted at "2 packs left". With 6 different packs there was no summary page of all cards gotten. Also: why didn't they auto-open? |
+| P24-20 | Deck editor (SS#4) | The copy-count pill at the card's bottom right covers the Health. Make it and its pill a bit smaller, and move it further into the bottom-right corner. |
+
+## 10-23 20:50: open items after the audit (queued in this order)
+
+An audit of every dated section below sorted built from not built (evidence in git and the CHANGELOG). These are the genuinely open ones, queued after the current list (rewards RW5, map, board visuals, camp/nest/codex, triggers tutorial).
+
+| # | Package | Items |
+|---|---|---|
+| 6 | BAL2 (balance) | DF-1 Map term 0.2 and first main-line map rule; DF-2 base cards stop at Lv 4 (full Forge cost), own first-clear card 10% on repeats; RW3-2 notice rates; N22-10 Bounty re-measure; T21-2 Pale Desert 18-A-5; Caldera Wyrm's source; T21-4 stale tests |
+| 7 | DF3 (map boons) | DF-3 selfish boons from Map 5 with the Environment count; DF-4 retune Maps 7, 11, 14 |
+| 8 | EQ2 (engine) | EQ-1 equipment durability (hits, acid/Corrode); N21-5 Dive; N21-7 bonus and temp HP bars; Parasite; N22-12 single-target boss attack and tanky guardian raiders |
+| 9 | H1 | Materia socket: Unique and above, one socket, apply and remove costs (editable in the hub) |
+| 10 | CONTENT2 | N21-1 beach diegesis + Starfish placed; N21-2 cute Maps 2-5; C21-2 Mirrorhide flavour; Cataphract Destrier → Gilded Roadwarden; thin factions (Gnawed, Tidefolk); 10-16 data fixes (confirm first); unlocks that sit on uncharted maps (Forge 4/5, Lv 9/10, Nest 6/7, Strange Materia, dungeon slot 3) |
+| 11 | N22-1 | Maps 21-40 divvy and sources for the 67 cards waiting for one |
+| 12 | HUB4 | #71: move the still-relevant .md docs into the master hub |
+
+Later or the owner's: AR3-9 board port, N22-7 mystery enemies, art for 132 cards (NightCafe credits), soundtrack (CC0 files), pixel icons, device-only data sync check.
+
+## 10-23 17:34: building
+
+From the owner's 10-23 17:34 answers and Claude's sweep of the easy defaults at his request (#7, package DC3). Quotes and meaning in `docs/decisions.json`. His other 17:34 notes (wind lines, Boomerang, Bleed, Swarm, deck UI, ...) are briefed separately.
+
+| Decision | Package | Item |
+|---|---|---|
+| DF-1 | Later package (balance) | The budget's Map term back to 0.2 per map (`perMap` is 0.1 since BF6); a pack card's map is the first main-line map it appears on, never a submap (was: where its pack goes on sale). Change `cardObtainMap`, regenerate `canonical/card-obtain-maps.json`, re-fit the cards. |
+| DF-2 | Later package (balance) | Base cards stop at Lv 4 and pay the full Forge cost; a fight's own first-clear card drops 10% a repeat. Count the grind to each tier's gate in the model (his note). |
+| DF-3 | Later package (map effects) | Selfish boons: one per map from Map 5 (the 15 proposed), on every fight of the map, on at half the enemy deck sharing the theme; the Environment card shows the count. |
+| DF-4 | With DF-3 | Retune Maps 7, 11 and 14 to the road targets in the same pass as DF-3's road retune. |
+| RW3-2 | Later package (raids) | Notice rates: SS about once a month, SSS about once every 2-3 months for a full-clearing player (passive: first one after about 6-8 months); check the tickets' 40% cut doesn't stack. |
+| TU2-3 | Small editor package | The tutorial brambles' Health in the editor is the value the tutorial fights use (9 and 11 stay until he edits them). |
+| H1 | Later package (design + build) | Materia socketing: Unique rarity and above take one materia (gem) socket, never more; applying and removing both cost (placeholder prices, editable in the hub). |
+| AR3-9 | Later package (UI) | Port the Group Dungeon to the main animated battle board. |
+| A3 | Waiting on A1 | Trailer prompts are ready (`docs/art-style-prompts.md`, "Trailer (A3)"); generating the clips needs his keys, caps and an OK on the spend. |
+
+Still waiting on the owner (9): FLY-1, DF-1b (his own play-through), AR3-6 ("apply it"), EQ-1, C1, G2, S3, A1, A2.
+
+## 10-23 11:11: building
+
+From the owner's 10-23 11:11 answers and Claude's sweep of the easy calls (package DC2). Quotes and meaning in `docs/decisions.json`. Order: FX4, then HUB2; BF11 is the coordinator's.
+
+| Decision | Package | Item |
+|---|---|---|
+| UI4-3 | FX4 | Swap window: one row, your deck card on the left, up to 3 pack cards on the right; 0.8 s after Swap a "Swap Again" button; the right side moves on to select another card; the deck card swapped out leaves the choice. |
+| FX3-1 | FX4 | Scorched Ground hits one unit, drawn as the ground boiling beneath it. The line of fire becomes its own field effect (fx in the master hub; find it a name): every unit takes 1 fire damage, one by one as the line passes. |
+| FX3-2 | FX4 | A small gap between consecutive field-effect damage animations so both numbers read; the active field-effect card straightens, shines a little, and tilts back as the effect completes. |
+| FX3-3 | FX4 | Lava Tide at 50% of its as-built strength; new equipment Lava Waders (boots that grant Fire Resistance). |
+| EN-3 | FX4 | Bulwark's shields get Guardian. |
+| EN-5 | FX4 | Backstab also triggers on a target still Waiting, Shocked or Exposed. |
+| EB-1 | FX4 | The real deck after T-2 keeps one copy of each weak trainee card for variety; the Sparrow Chick leaves the starting cards (Gannet Cliffs onwards). |
+| (note) | FX4 | Tutorial: the "To Map 0" button just says "Exit". |
+| UI4-1 | HUB2 (after FX4) | Every upgrade and Forge cost (deck slot prices included; placeholders kept as built) is editable in the master hub. |
+| EN-1 | BF11 | Trim the Magnate Duck's skills / numbers until it fits; the Muskrat Lodgekeeper keeps only Bulwark 1 and Tide. |
+| EN-2 | BF11 | Bulwark priced 6 a point (was 8); re-fit the Ancient Sloth Titan. |
+| EN-4 | BF11 | Thorns under 2 a point (Thorns 1 worth less than +1 Attack); Coffer Mimic Thorns 2; cap 2 becomes 2·(N/3)². |
+| EB-3 | Later package (small UI) | The fight panel's deck tiles show the stats at the level the enemy fights at, not the printed ones. |
+| BF10-1 | Later package (balance) | Evasive ×1.37 and Shadow ×1.1 in `canonical/skill-costs.json`, then a card re-fit. |
+| EQ-1 | Waiting on the owner | How equipment is damaged or removed (design question; recommended: durability with acid / Corrode wear). |
+
+Owner's own: he rebalances Maps 0-2 himself (EB-3).
+
+## 10-23 owner answers: building
+
+From the owner's 10-23 00:10 answers (numbers are his list's). Packages: TU2, RW3, EN, SX, AR3. Details and quotes in `docs/decisions.json`. Live database writes (T3, S1, S2) wait for his "apply it"; S3 and S4 wait for a Chrome session with him.
+
+| # | Decision | Package | Item |
+|---|---|---|---|
+| 1 | — | TU2 | Tutorial exit: a player who finished T-1/T-2 but is stuck in the tutorial-only map must have a way out; T-2 leads to an exit to Map 0. |
+| 2 | — | TU2 | Admin: the tutorial Brambles' Health and rewards must be editable. |
+| 15 | TU-1 | TU2 | Label the tutorial fights T-1 to T-5. |
+| 74 | N1 | TU2 | The Nest lists only baby/egg cards and level-0 base cards, in two tabs (recruits); faction cards start at level 0. |
+| 85 | E10 | TU2 | Prepare a card combining / converting page: its own feature page, not a subtab. Nothing designed yet. |
+| 84 | E9 | TU2 | Retire Krooni 👑 for now. |
+| 24 | AR-2 | TU2 | Hide both daily dungeons (the Undercroft and Murgle Mayhem) until they are balanced and their special reward is decided; keep the defaults in the notes. |
+| 41 | RK1 | TU2 | The Raid Ticket in the Shop becomes the Bonus Raid Ticket (300 Maple Leaves) with a different outline. |
+| 5 | GD2-3 | RW3 (built 10-23) | Move a pack card to a skirmish as the exclusive first-clear card on Maps 4, 6, 11, 12, 18, 20, 21. |
+| 6 | GD2-4 | RW3 (built 10-23) | Every skirmish pays that season's pack, a faction pack, a skirmish-exclusive card or a card of that season's pack. |
+| 19 | RW2-3 | RW3 (built 10-23) | Card drop is about 1% per Energy spent; elites and above +1/2/3/4%; ticketed dungeons keep their higher rates. |
+| 53 | DV4 | RW3 (built 10-23) | No map or rarity gate on pack output: packs are completely random, nothing changes their output. |
+| 69 | C1 | RW3 (built 10-23) | Evaluate the pack foil chances; they should be rare (C1 itself stays open, "later"). |
+| 42 | RK2 | RW3 (built 10-23) | The Bonus Raid Ticket is for sale only when the shop randomly has it, and it sells out after one purchase. |
+| 44 | RK4 | RW3 (built 10-23) | SS / SSS raid notices about once a month or two; S notices 0.5-0.7 a week. |
+| 68 | E2 | RW3 (built 10-23) | Disenchant values 5/10/25/45/65/100/150/250/400/700/1200/2000+ in rarity order (check the rarity list and the "etc."). |
+| 86 | E11 | RW3 (built 10-23) | The Nest Nurse makes eggs hatch faster; no Shiny-chance bonus. |
+| 25 | — | RW3 (built 10-23) | Forge: go back to card-based upgrades (the owner changed it to card_name-based; everything else is per card). |
+| 23 | AR-1 | RW3 (built 10-23) | Standard PvP and Collection PvP draw from different pools; PvP keeps the foil treatments. |
+| 8 | GD2-6 | RW3 (built 10-23) | How a player can own an Easter egg: giveaways, or a supremely low chance in mystery packs. |
+| 31 | TR-4 | EN | Remove King from the four non-Kings; only the Magnate Duck is a King (balance it, not 1/1). New skill Liege {...}: active only while the King is on your side, worth 0.3x its braces, default Assault N with N=2. |
+| 32 | TR-5 | EN | Price Liege at 0.3x its braces; the other prices stay. |
+| 33 | TR-6 | EN | Remove the Enraged condition; Rage keeps its definition; "Rage {...}" = Rage's usual effects plus the braces, costed by logic. |
+| 34 | EV-1 | EN | The Terraumbra is the Evomax equipment. |
+| 36 | EV-3 | EN | Evolute type is shared only with the card under it; once evolved over, the card below is not referenced. |
+| 37 | EV-4 | EN | An evolute with Wait also takes on the base's remaining Wait. |
+| 38 | EV-5 | EN | Evolute, Alpha and Omega all cost 3. |
+| 39 | EV-6 | EN | Baby-like cards get Fodder (the only non-Evomax cards that do), only at level 1; baby-like cards start at level 0. |
+| 12 | FX2-1 | EN | The volcano restarts at very low after each eruption. |
+| 90 | D24 | EN | Arena second player: no extra card; +1 Shield on its Bramble only. |
+| 92 | FOG1 | EN | Fog applies to both sides: the CPU also cannot target what it cannot reach. |
+| 88 | D21 | EN | Backstab triggers on a target with a status that weakens it in combat, or when the attacker has a skill that strengthens it (blind against evade, for example). |
+| 7 | GD2-5 | EN | Name the shape "adjacent including diagonals" (Dynamite): suggested "Surrounding". |
+| 4 | GD2-1 | EN | Rename Spellshield to Spell Ward. |
+| 95 | — | SX (built 10-23) | Damage affected by its target (armor, for one) gets its own sound effect (an armor "ting"); if the source has an sfx, play it and the target-effect sound too. |
+| 11 | DN2-4 | SX (built 10-23) | Element colour shift +12 degrees, with poison less blue and a little brighter. |
+| 66 | H2 | SX (built 10-23) | Hero XP bar: Battle XP, Materia XP, and a third section that takes either; Battle XP there is 25% less efficient. |
+| 26 | AR-3 | AR3 (built 10-23) | The co-op group dungeon: a big pass, launched as one package. Built: the Hollow Warren, 2-4 players (online 2 until AR3-6 is applied), CPU allies, calls AR3-1..AR3-9. |
+| 48 | RP3 | RW3 (built 10-23) | Quarry Mole moves to 8-1 (its first-clear card; out of Base and off T-1). |
+| 64 | I2 | SX (built 10-23) | Number-aware translation templates: numbered data texts are TX templates, the packs hold one row per template, numbers in the language's own format. |
+| 60 | D17 | (owner files) | Music: only 2-3 tracks are usable; better tracks are needed, and they need CC0 files from the owner. |
+| 71 | G2 | (a later hub package) | Move the still-relevant .md files into the master hub (the owner dislikes many disparate files); G2's detail now lives in its decision item. |
+| 8 | GD2-6 | RW3 (built 10-23) | Easter-egg sources: giveaways; a supremely low chance in mystery packs. |
+| 49 | RP4 | Owner later | The two factions should end symmetric; the owner balances the Hummingbirds himself later. |
+| 24 | AR-2 | TU2 (note) | Note for the notes file: both daily dungeons are hidden because they need balancing and their special reward is undecided. |
+
+## 10-22 owner notes (09:46, 09:52)
+
+| ID | Batch | Item |
+|---|---|---|
+| N22-2 | Content (package SK) | Skirmish decks hold 5–7 different cards; 7 is rare (6 cronies and 1 bigger unit, the leader). From Map 2 on, every skirmish has a leader: its highlighted (showcase) card, also summoned from reserve so it comes out often. Players aren't told. Now: 16 skirmishes have 4 cards, 14 have 7, none has a leader. ✅ **Built by SK (10-22):** all 149 skirmishes (main maps and side maps) hold 5–7 different cards (47 five, 94 six, 8 seven); `skirmishLeadersOf` makes the showcase card the leader from Map 2 (134 fights); calls SK-2 and SK-3 in `docs/decisions.json`. Not touched: the Tutorial lessons T-2/T-3, the endless floors. Check: `node tools/skirmish_sizes_2026_10_22.js check`. |
+| N22-3 | Content (package SK) | Sergeant Bramblefox: a Heroic map leader paid on Map 0 (0-4), outside the rarity ladder. Lower its rarity and move it to another map, as that map's reward and in its skirmish. ✅ **Built by SK (10-22):** Rare, 3/10, the leader of 13-2 Fox Run (Map 13) and paid there; call SK-1 in `docs/decisions.json`. |
+| N22-4 | Rewards (package RW) | First-clear rewards: resources need only the clear. Card rewards need at least B, or S when the card is Rare or above; elites at least SS. Every 20 maps the ranks step up by one (Maps 20–39: A, SS for Rare+; 40+: S, SSS for Rare+), capped at SSS. The same gates apply to random card drops. Replaces the 10-16 rule (none on Maps 0–5, B from 6, A from 21). ✅ **Built by RW (10-22):** `cardRewardRankFor(map, node, cardId)` is per card (a Common and a Rare in one fight show different emblems; a per-card ledger lets a later better win claim the rest); bosses count as elites (call RW-1); `rollCardDrop` only lands a drop that meets the gate. |
+| N22-5 | Rewards (package RW) | Skirmishes with no pack or card reward drop a pack card instead: Commons from Map 0, Uncommons from Map 10, Rares (rarely) from Map 30. 50% it is the fight's own card, else another card of the same rarity from that card's pack. The drop rate is 30% lower than today's 10%. Off-rarity: 5% one rank down, 5% one rank up, and a second 5% roll for two up. ✅ **Built by RW (10-22):** 7% a win, rarity by map (calls RW-2, RW-3: other fights keep the old drop, now rank-gated). |
+| N22-6 | UI (package RW) | Fights show their small drop chances on one line (`Possible drops: 🥚 2% · 🃏 7%` plus the rank emblem). Ranks are always the hex emblem, never "rank B" (now in docs/workflows/ui.md). ✅ **Built by RW (10-22):** the drop line on the fight panel; the emblem replaces the rank words in the results chip, the loss headline, the Dragon Scale trail and the tooltips (the raid-rank badges, "Raid rank A", and the admin editors still use words). |
+| N22-7 | Future | Mystery enemies: art clouded except the centre, name "?", skills discovered slowly over time (the "?" skill hiding is the base). |
+| N22-8 | Done | The Quarry Mole is no longer a starting reward (owner: good, its effects were too advanced for the start). |
+| N22-9 | Balance (package BF7) | Pass III applied: the half-miss ×1.5 on Attack and Health only, Fragile ×0.7 on both caps, the multiplier-priced skills at 0, On Attack / Add Wait / Twin Strike / Octolash cut to their measured worth, Bounty kept at 3; your 5 live edits of 10-21 folded in; 124 cards re-fitted. ✅ **Built by BF7 (10-22, not pushed yet):** no-fit cards 130 → 108; their cheapest fixes in docs/balance/hand-pass-2026-10-22.md (call BF7-5); calls BF7-1 to BF7-4 in `docs/decisions.json`. |
+| N22-10 | Balance (future) | Skill-worth test setups: randomise the test units' Lumber cost and Wait (owner on Bounty: "maybe in your testing, you don't use many lumber costed units"), so Lumber- and Wait-sensitive skills (Bounty, Add Wait, On Ready Gold ...) are measured on the cards that carry them. Not built; re-measure Bounty with it. |
+| N22-11 | Rewards (package RW2) | Answers to RW-1..3 and the raid drops (12:13): ranks capped at S, SS only for challenge cards (a few high-rarity non-pack elite rewards); skirmish drops 80/20 on Maps 10–29; one pack-card drop for every fight, scaled by Energy; raid fight drops ~1% survive, >10% kill, ≤25% S+ kill. ✅ **Built by RW2 (10-22, not pushed yet):** cap S; six challenge cards (Heron Hag, Echo Matriarch, Pride Queen, Yeti Chieftain, Triumphvirate, Iron Warden); drops 7% per Energy tier capped at 25%; raid 1 / 12 / 25%. Calls RW2-1 to RW2-4. |
+| N22-12 | Rules (package GD) | Owner 14:12: "Future raids, you probably want tanky guardians - the enemy's single targets can actually hit the guardians instead if they were aiming for an adjacent unit (front/back or left/right)." Tanky guardian units in raids: an enemy single-target attack aimed at a unit next to a guardian (front/back or left/right) hits the guardian instead. **Part of it exists:** the 🦺 Guardian skill (`redirectToGuardian` in the engine) already turns a unit's swing onto a Guardian beside its target, but left/right only, in the same row (the front row, or a raid's middle / back row since TS). Missing: front/back (a Guardian in the row in front of or behind the target, same column); the raid boss's own attacks (all AOE today: the smacks and the Tail Sweep, so there is no single-target boss attack to turn yet); tanky guardian cards for the raiders. ✅ **Built by GD (10-22, not pushed yet; owner 18:20: "Guardian now blocks for all adjacent allies in the 4 cardinal directions"):** a Guardian takes the single-target hits aimed at the ally to its left, right, in front of or behind it (same column, the next row toward / away from the enemy; front / behind only on the raid board, where every row fights). Order when several could: left, right, in front, behind. Never itself; area hits aren't redirected. Still open: a single-target boss attack and tanky guardian raider cards. |
+| N22-13 | Rules (package FX2) | Owner 14:12, FX-1..3. ✅ **Built by FX2 (10-22, not pushed yet):** damage is exact until the one apply step, rounded once, half up; Landslide 1 in 4 for 3; the volcano's Lava Tide, Eruption, comets and Scorched Ground 1 each; the Tentacles' smack 1, the Tail Sweep 2, the Core's smack 1–2; the classic trench uses the same numbers. Calls FX2-1 to FX2-3. |
+
+## 10-21 owner notes: queued (run as batches after the workflow audit)
+
+| ID | Batch | Item |
+|---|---|---|
+| N21-1 | Content | Diegesis pass, starting with the beach: it should feel like a beach (about 30% is the art). Add a Starfish. |
+| N21-2 | Content + balance | Maps 0–5 enemies start very cute; Map 5 begins slightly more imposing creatures. The Shark is too strong for its current spot: move it later. |
+| N21-3 | UI | The view-type button (Album, Compressed, Full art) stays visible whatever the filter toggle shows. |
+| N21-4 | UI | Album is the default view. |
+| N21-5 | Engine | Diving "exposes" a flier: no 50% miss advantage while diving. Dive itself still needs a definition (BX: eligibility only; options in `docs/ramming-proposal-2026-10-21.md`). |
+| N21-6 | UI + engine | Shield bars: each shield rank fills in turn with ease-in-out; the next rank starts when the one below is half full. Smaller ranks fill faster and are slightly more transparent, with uneven transparency up to 12%. Applies to the raid and to monsters with shields. |
+| N21-7 | Engine + UI | Bonus HP and temp HP for monsters, each in its own bar colour. Example: Crepuscular gives +1 attack by day and +2 temp HP at night. |
+| N21-8 | UI | Skill codex: lay skills out more freely (left and right, not one column), and show which skills counter each skill. |
+| T21-1 | UI (owner call) | Phone raid VS screen (390×844): the sticky Start button covers the bottom of the boss art since MX's Shield line. Options: tighten the VS layout, or move the Shield line (tests/nv-2026-10-19.js B2 fails until then). |
+| T21-2 | Balance (BF5) | Pale Desert 18-A-5 wins 80% (band 61–77%) since BX made the Stonedrop Vulture an Archer 3. Trench core and guild-skills baselines drifted (43% overwhelmed). |
+| T21-3 | Docs | decisions.json's 10-18 rule still places the Pall Wraith in the Eye of the Volcano; RP moved it to 20-5. Confirm RP's move. |
+| T21-4 | Tests | tests/card-pass-2026-10-19.js check 1 still pins the v3 budget and the pre-BF6 owner-call list; it now fails on the BF6-flagged cards (B14). Update it to read docs/balance/bf6-bucket-2026-10-21.json once B14 is decided. tests/shield-call.js is stale since Shield Call was retired. |
+| N21-10 | Engine (package EV) | Evolute archetype for Evomax: built 10-21 (not pushed yet): Evolute / Alpha / Omega, Stem, Chrysalis, the stack, the CPU, legal-base highlighting, three lines. Owner calls EV-1 to EV-7; cards to make in docs/evolute-design-2026-10-21.md. |
+| N21-11 | Engine (package TR) | Titles, transforms and the Crown: built 10-21 (not pushed yet): Gilded, Championed, Veteran, Enraged, Matured; King, Kingly, Tribute, Gold in the fight, the Crown's drop / liege / steal (Usurper) / fade, King Slayer vs Royalty and the crowned unit; HB2-1's two-skill count with 69 cut skills back. Owner calls TR-1 to TR-6. Spec: docs/titles-transforms-2026-10-21.md. Parasite noted, not built. |
+| N21-12 | Balance | Structures have no attack (owner 18:52): done 10-21 (package TR, not pushed yet): the 7 structures' Health re-fitted by formula at Attack 0: Webspire Sentinel 19, Elder Willow 39, Riverworks Bastion 29, Vampire Roost 24, Thornwood Palisade 16, Iron Warden 32, War Elephant 28. |
+| T21-5 | Tests | After UI3, EV and TR (no test runs, per the owner): card-matrix golden needs a reviewed --update; checks that look for the removed card-detail lines (species, Wait N, the stat row in #cardPop) or an attack plate on 0-Attack cards will fail; hub/effects.html and tools/effects-lab/fixtures.json hold stale copies of the old bramble-tile markup; skill-worth has unmeasured new skills. One triage pass before the next release with tests. |
+| N22-1 | Content process (owner 00:51) | Maps 21–40: another divvy pass like DV. **Maps 40+: build one map at a time**: the idea first, work it through, the owner confirms, then make it concrete, then create art. Use the map card-pool editor (package MP, canonical/map-pools.json) for each map's pool. |
+| B21-3 | Balance (owner) | Skill costs: human pass I (259 owner edits) and Claude pass II (16 raises capped at their measurement) are applied, and 360 cards re-fitted. **124 cards have no legal line** under these prices; they keep their stats, flagged in docs/balance/human-pass-1-flagged-2026-10-21.json. Next is pass III (lower the skills that push them out) or accept the floors (`tools/refit_pass_2026_10_21.js <ids> apply --floor`). Also: Fragile is −8 as a skill and ×0.75 on N, a double count. Report: docs/balance/human-pass-1-2026-10-22.md. ✅ **10-22 (BF7):** pass III applied and Fragile fixed (N22-9); 108 cards still have no line (docs/balance/hand-pass-2026-10-22.md). |
+| B21-1 | Balance (owner) | Pounce is priced 2.4 per step (Pounce 2 = 4.8), about twice the same effect built as a trigger (On Play 1 x 2 damage x 1.27 = 2.5). The owner may change it in the hub's Skill costs tab. |
+| B21-2 | Balance (owner, done 10-22 for pass I) | The skill-cost edit flow: the owner edits the hub's Skill costs tab, then Claude pulls them (tools/hub/pull_skill_costs.md, tools/hub/apply_skill_costs.js), re-fits the affected cards by formula (tools/bf6_rederive_2026_10_21.js --only=) and deploys. Then the owner edits cards in the live editor; fold those server overrides into cards.json before the next balance pass. |
+| C21-1 | Content (owner) | "Elemental" in the type tree catches 51 cards; plants/Ents, imps, shrine staff, Gale Sprite (wind) and the fire+ice salamanders stayed physical. Should plants get an element? |
+| C21-2 | Content | Mirrorhide Mutant's flavour ("Now there are two of it") fits the old Twin, not Mimic. Swordbill Challenger's art: the prompt is in docs/art/new-cards-2026-10-21-briefs.md, not generated yet. |
+| N21-9 | Workflow | Workflow audit: CLAUDE.md, docs/workflows/, tests/run.js, tools/merge/, tools/shot.py, docs/code-map.md (done 10-21, not pushed yet). |
+
+## 10-19 morning: open calls (consolidated)
+
+Done overnight and this morning: road curve, theme pass (96 pool cards placed), card pass, level curves, skill-worth measured and applied (owner-set values kept), the 4 SQL files applied, raid hub / respawn / instances / tickets / rewards / battle rating, Units by theme picker. Full test run: green.
+
+| Area | Item | Question |
+|---|---|---|
+| Workflow | Units by theme (hub) | Pick units per map; then I run the post-balance step from your picks |
+| Balance | Post-balance queue | 28 cards over budget v4 under the measured costs (docs/balance/post-balance-queue.json; 10-19 BF: Bone Diviner and the Dragon-Turtle left, Barnacle Fortress joined); refit in post-balance |
+| Balance | Map bumps | Maps 8, 13, 20 sit off the linear climb (reference decks). Build decks against neighbours, move a strong reward later, or accept |
+| Balance | Forge opens Map 11 | ANSWERED 10-19: keep it; players deck-build to win |
+| Balance | Starters | Burrow Rabbit 85%, Crimson Wing Recruit 79% (band 20–48) |
+| Balance | Sacrifice imps | Ash/Cinder Imp 94–97%, Puppeteer Imp 99% whatever stats: rethink Sacrifice |
+| Balance | 27 cards out of band | Mostly 2+ Lumber (Lumber cut overshoots) |
+| Balance | Dragons / Caldera Wyrm | Over budget, untouched |
+| Balance | Arrow | Petal Fletcher 87.5% at 1/1: needs the cost change (now applied: re-measure in post-balance) |
+| Raid | Raid cards crafted (RC) | 1.5% own-card drop per claim / won fight; faction-card chance 10/15/25%; rarity floors C/U/R |
+| Raid | Trophy shards (RC) | 6/9/13 per claim (+4/+2/+1 by standing; half if it survives); recipe table in CHANGELOG; unseen cards can't be crafted |
+| Server | raid_shards column | supabase/proposed/20261019_raid_shards.sql (cap +200 a save): apply? |
+| Units | Variant names (UT) | 109 thematic names proposed (nameProposal in unit-themes); many Kelp Mangroves start with "Kelp" |
+| Units | Proposed animals (UT) | 30 beings with no animal in the art (Ent owl, golems gorilla, Great Gate duck…); MissingNo bird vs cat art |
+| Units | species vs animal | 11 cards disagree (Moray "Cnidarian", moles "Rodent", Tardigrade "Insect"): fix species? |
+| Units | Tutorial Level 0 | Hummingbird side's tutorial cards also Level 0 (fairness): OK? |
+| Easter eggs | Names | ANSWERED 10-22 07:42: names okay (Habanero Drakon, Kegfuse Panda, Nyoogle) |
+| Easter eggs | Codex teaser | 8 "???" tiles visible from the start and counted, or hidden until seen? |
+| Easter eggs | Condor "+5" | ANSWERED 10-22 07:42: okay, and it must animate turning and manoeuvring to fire the beam. BUILT 10-22 by package CB: centre rears and dips, side banks, edge swings round (Effects Lab, Built 10-21/22) |
+| Easter eggs | Rarities | Drakon Rare, Panda Super Rare; Nyoogle tagged cat/mythic |
+| Server | Deck sync migration (SY) | supabase/proposed/20261019_deck_sync.sql: looks + deleted_at columns, checks, stale-write guard. Optional: apply? |
+| Server | Device-only data (SY) | Per-copy foil/Shiny/skins and Kibble, Food, Beer, Kroon, Laurels still don't sync. Sync next? |
+| Server | Currency guard (SY) | guard_currency_write rejects a whole upload when one currency jumps past its limit: a device far ahead never syncs |
+| Raid | Admin wins (NV) | An admin 👑 Win in a raid no longer counts (test only). Earlier admin wins pushed ~20,019 to the live Goliath pool: remove those rows? (needs your OK) |
+| Raid | VS countdown (NV) | Raid VS screen waits 9 s before auto-start (normal fights 2.8 s): right length? |
+| UI | Conquest fight opener (NV) | Separate screen, not redesigned yet |
+| UI | Hold timing (MB2) | Touch-and-hold is 0.25 s in fights, 0.45 s elsewhere: same everywhere? |
+| Raid | Small instances (RB) | 30-player floor relies on stand-ins (14%/day, my pick) and Core stumps 14 HP. Scale HP by participants instead? (needs last week's count) |
+| Raid | Tier thresholds (RB) | Participant 1,000→500, Competent 10,000→2,000, Leading 50,000→12,500 (0.1% reach it; 7,500 gives ~5%) |
+| Raid | Instance cap 250 (RB) | Republish the Goliath from the raid editor, or apply supabase/proposed/20261019_raid_cap_250.sql |
+| Balance | Forge curve size (BF) | Gains are absolute budget points: small cards grow most (Otter Centurion 3/5 → 11/18 at Lv 10, mean +228%). Alternative: scale by budget use (~+90% at Lv 10 for all) |
+| Balance | "Base" in N (BF) | Read as v3 N without the level term. If you meant v3's L1 N, every card's N rises ~2.1 |
+| Balance | Nest Lv 0 → 1 (BF) | Most Base cards gain nothing at Lv 1 (gain arrives at Lv 2). Make Lv 1 a minor step? |
+| Balance | 16-6 Reaver's Hollow (BF) | 74% vs 52–68% band at the 2× Shield cap: raise the cap or accept |
+| Balance | Side maps ahead (BF) | aheadMaps = 1 on every side map; set 2 for Volcano Lair, the Eye? |
+| UI | Centre slack (BU) | Keeping the centre column centred costs card size sometimes (75 → 69.5 px at 390) |
+| UI | CPU fills centre (BU) | CPU now fills an empty centre first (follows the always-legal centre rule) |
+| Raid | Mid/back-row refills (TS) | Units falling in middle/back rows die fully, but Revive / On Death: Spawn / Relic / Crystallise / Meiosis don't refill those slots. Should they? |
+| Raid | Back-row attacker hooks (TS) | Mid/back rows now fire On Attack, Crit, Recoil, Reload, Twin Strike, Frenzy (same as normal attacks): small buff |
+| Raid | Start-of-round in back rows (TS) | Regeneration, Renewal, On Round Start still front row only |
+| UI | Small-card chips (TS) | Small cards show 2 chips then "+N" ("☠3 +2"); shrink to fit 3? "NEW!" tag covers chips for 4.5 s |
+| Cards | Base vs faction pack (CX check) | 5 cards tagged Base are also in the Factions pack (tier 11): Shellwright Apprentice, Otter Royal Guard, Otter Flag-Bearer, Otter Lantern-Bearer, Riverbed Diver. Base = skirmish only: drop them from the pack, or untag Base? |
+| UI | Codex on phones (CX) | 4×4 cards ~64 px under the global 80% width; full width would give ~80 px |
+| UI | Codex controls (CX) | Phones: top-corner « ‹ › »; desktop: side tabs. One layout everywhere? |
+| Balance | Trigger weights (DC) | Measured: On Enemy Spawn 0.5→2.26, On Move 0.5→1.7, On Exile 0.25→1.14, On Heal 2→2.73, On Ally Spawn 1→1.38, On Charge 1→1.62, On Sacrifice 0.5→0.29. Apply? |
+| Balance | Two-skill costing (DC) | Cost two-skill cards with family multipliers (dot×dot 1.55, control×offense 1.29…; global 1.11)? |
+| Balance | Removals (DC) | Exile, Mind Control, Tsunami only bounds (beat a sure kill): cost by hand? |
+| Balance | Combo outliers (DC) | Freeze + Rage (+28.9), Evasive/Flying/Supreme + On Ready: Gold: watch any card printing them together |
+| Raid | Bramble name (U3) | "Kraken's Reef" (alt: "The Drowned Maw"); placeholder SVG until painted art from docs/art/raid-bramble-art-brief.md |
+| Raid | Last turns (U3) | "3/2 turns left", "Last turn!" under the tick in the final 3 turns, plus the existing banner |
+| UI | Trench header (U3) | Still "Turn X / Y": make it "Turn X" too? |
+| Raid | Raid BR weighting (RJ) | Boss BR counts elders at Epic × (1 + bonus/basic HP) and row copies at printed rarity: reads high vs what they do (a 5/4 Broodmother copy adds 21) |
+| Balance | Caldera Wyrm (RJ) | 1.82× its N, no source. Option 1: 6/11 at Lv 6 with its 30 HP moved onto the 20-B-4 bramble; option 2: keep 6/41, list as non-player |
+| Balance | Road gaps (BF3) | 43 fights off target with honest levers (docs/balance/road-gaps-2026-10-19.json): 20 too easy (future cheat fields: 21-6, 16-7, 2-B-2..4, 1-5, 1-A-5, 20-A-4, 18-A-7…), 23 too hard (Map 9 at Lv 2 before the Forge; 2-A-2, 2-A-5, 0-B-1, 0-B-2) |
+| Balance | Shield overrides (BF3) | 26 fights above the Shield rule; back on the rule would drop on-target 150 → 147. Keep or remove? |
+| Balance | Thorns (BF3) | Re-measured 3.23 per point (was 1), low confidence, likely a floor |
+| Raid | Tail elder (BF3) | Retune made Orca Warlord the tail's elder (biggest card). Pin the Leviathan Elder per part? |
+| Balance | Enemy stat changes (BF3, B10) | Flagged, not changed: endless floor perk (0 now), raid staged decks, raid elders (+1 Attack, HP multiplier, floor 55) |
+| Server | Clear folded overrides (BF4) | APPLIED 10-19 20:45: 72 card rows reset to the file, map-nodes m1/mtut cleared; backup in card_overrides_backup_20261019 (RLS on) |
+| Balance | Cave Bat Swarm (BF4) | Still over budget with its server skills (Darksight, Nocturnal, Fork): 1/1, or drop Darksight? |
+| Balance | Road after fold (BF4) | 146/179 main on target (was 150): 0-2, 3-1, 8-3, 8-4, 20-8, 1-A-1 now too hard; 15-3, 0-3 too easy |
+| Design | On Play share (owner 21:36, note only) | Owner may give 5%+ of units On Play effects himself |
+| Design | 20 more skill ideas (owner 21:36) | Owner adding more ideas soon |
+| Balance | Wait / Lumber values | Wait 3+ cards win −18 pts and Lumber 3+ −26.5 pts under their rarity band while using more of their budget: costs look under-rewarded. Raise perWait / perLumber after the halving pass? |
+| UI | Codex types (UX) | Brambles chip opens the Brambles page (they aren't cards); the 5 field cards count as Spells; the 🔍 Inspect view still shows your best level |
+| UI | Tutorial BR (UX) | Tutorial panel now shows the real rival deck BR (⚔ 10), which may look high |
+| UI | Cobble over windows (UX) | Cobble's lines show over the Forge copies window and centre stage: should he wait? |
+| Raid | Back-row attack share (RR) | Back rows hit for half Attack (ROW_SWING_SHARE 0.5, Claude's 10-17 choice, no owner rule). Full Attack (1.0) = "as if at the front", ~doubles back-row raid damage |
+| Skills | SK2 calls | Milling still attacks; Fortification builds once on play (no Anchor yet); Pickpocket on the bramble overlaps Swipe; Repair range 1; Foraging alternative (shared Berry pool or +1/+1); Petrified Tree Stone under-costed; Petrified Tree animal proposed owl |
+| Cards | EQ calls | Hazard spells shelved with all spells (SPELLS_SHELVED): unshelve? Armory as Weapon Master's structure; Crowbar from the Blacksmith? "Rockfall" vs "Collapse"; Rubble blocks movement too? Hazard/Weapon Master costs unmeasured (4 hazards cost 0 Lumber) |
+| UI | Brambles "Yours to own" (UX2) | Counts 43 of 45 (all but raid brambles); split into Starter / Map reward / Drops? |
+| Cards | New cards need sources | Petrified Tree, Crowbar, Armory, Frost Slick, Magma Vent, Bog Seep, Miasma, Rockfall (flagged awaitingSource) |
+| Skills | SK3 names | Hunter shown as "Cull" (alt Finisher, Merciless); Broodkeeper (alt Nursery, Hatchery, Matriarch); Herald (alt Squire, Vassal, Banner-bearer); Spotter (alt Lookout, Beacon, Pathfinder); armor aura "Shieldwall" (Bulwark taken: rename old one Rampart?); spells Grave Call, Smoke Screen, Magnet |
+| Skills | SK3 behaviour changes | Grave-Grin Hyena's Executioner now <25% HP (was <50%); Hunter default target now Weak (A≤2 and H≤4); CPU doesn't value new skills yet |
+| Cards | Frames (CF) | Equipment = forged gunmetal normal frame; Devilry/Evomax = normal frame + accent; Terraumbra no longer pink. Equipment look is subtle on phones: stronger? |
+| Raid | Tentacle on desktop (TF) | Fixed (reduced motion showed only a flash; slow frames skipped the slam). Column smack on wide desktop comes from the board top, leaning ≤16° toward the bramble |
+| Raid | Shard income (MX) | Tickets cap a week at ~16 fights, so Leading gets ~60–80 shards a fall (not 100+). Want 1.5/fight or Leading ×6? Legendary (160) = 2–3 Leading falls |
+| Raid | Smack columns (MX) | Column smacks weight columns by unit count; rows now 1 in 3 each. Uniform over occupied columns instead? |
+| UI | Key badge at 0 (MX) | Kept showing a greyed "0"; hide it instead? |
+| Rules | Pounce open lane | Hit the bramble when nothing faces it? |
+| Rules | Detonate | 1-for-1 Poison is weak (measured ~0): ×2 or Detonate N? |
+| Rules | Field Breaker | Everything that ticks each round, or weather only? |
+| Rules | Frenzy + Freeze | Frozen mid-Frenzy loses the bonus attack: OK? |
+| Rules | Quiet Contemplation | Is Expose exempt? Confirm what it leaves alone |
+| Rules | Regeneration | Stop Bleed at full Health like other heals? |
+| Raids | BR | Boss HP bonus dominates the boss BR (elders now 100→basic HP, BR follows) |
+| Raids | Restart | A standing raid's restart pays the "survived" share: keep? |
+| Raids | Auto | Unlock for raids completed before 10-19? |
+| Raids | Leading participant | Proposed +40% everything + a guaranteed extra raid card |
+| Dungeons | Keys | ~3–5 floors a day now; loss resets to floor 1. Keep, drop the reset, or more keys? |
+| Economy | Strange Materia | Only 7 exist; Key ring competes with Forge tiers. New source? |
+| Units | Variants | Dire / Elder / Ancient multipliers are a first draft (109 proposals in the hub) |
+| Units | Thin sub-factions | The Gnawed has no cards; the Tidefolk has 3 |
+| Art | NightCafe | Pall Wraith, Sandfish, Pale Oryx, Quicksand Queen, The Last Oasis, Giant Cave Huntsman (prompt in its notes), placed pool cards, GI example cards |
+| Text | Translations | Tagalog, Tamil, Japanese, Korean want a native read |
+| Server | Trust | Raid rows / tickets / Seeds are client-written; server rewards (supabase/proposed/20261017_*) still pending |
+| Test Lab | Costs | The in-game Test Lab still uses the old skill costs: switch to the table? |
+| Platform | Steam / Apple | Not yet |
+
+## 10-18 evening: (superseded by the table above)
+
+
+
+Answered and built today: everything in the 10-18 daytime and overnight tables below (your 15:05, 15:37, 15:56 and 17:28 answers). Still open:
+
+| Item | Question |
+|---|---|
+| Frost Vanguard (0-4) | Skirmish pass took Map 0's boss from 70% to 35% for the starter deck. Revert so the first boss stays gentle? |
+| 21-3 Cloud Ledge, 24-6 Gilded Guard | Still 100% / 98% wins; each needs a hand-picked attacker card |
+| Endless floors | Only +4% stats a floor now. Add shield too, or a gentler step? Murgle King floor 10 is 0% for a Map 6 deck |
+| Theme drift | Badger Berserker is in 9 more fights; Map 3 is full of Pelican Divers. Fine? |
+| Dragons, Caldera Wyrm | Still over budget N. Fit them? |
+| Bramblewood Macaque | 100% win rate; only fix found is 2/10 → 2/4 |
+| 11 skills | Cards whose skill can't fit N at any stats; skills need a rethink (list in balance-pass-2026-10-18) |
+| Strong reference deck | Rebuild it for the new card stats? |
+| Item-granting bosses | Main-map bosses from Map 12 allow a 3rd item and give one kit item on first clear. Other bosses, or only the +1 use? |
+| Dungeon Sweep | Sweeps your best floor, no key, pays clear-again Leaves/Dust only (no Long Burrow Gold Leaves). Use keys? Pay Gold Leaves? |
+| Premium flag | `isPremiumPlayer()` reads profiles.premium or lifetime_spend_usd > 10; neither column exists yet. Server must set one once payments exist |
+| Spire refund | Forfeits and draws refund Energy too, so scouting a new floor is free. OK? |
+| Ads | docs/ads-considerations-2026-10-18.md: at all? which spot first? premium gets the ad rewards without watching? |
+| Guild rename SQL | supabase/proposed/20261018_guild_rename.sql blocks A + B ("apply it"; B closes a join-as-owner hole), C optional |
+| Rename Ticket | 250 price, cap 9, free renames until 2026-10-26? |
+| Collection levels | Deck-prompt floor thresholds by Collection level (DECK_PROMPT_FLOORS) |
+| Tutorial | Player at 8 HP: playtest |
+| Crash kills | Should a Wave crash kill give Momentum? |
+| Simulate vs new player | Follow the chosen difficulty? |
+| Tentacle smacks | Row/column alternate; or 50/50? |
+| Emoji atlas | Cell size OK? |
+| Tide | Water heights and Pixel style look |
+| Translations | it, pt, ko, id, tl, ta: screens are translated, but card flavour, skill text and long battle-log lines (~1,200) are still English. Run that as its own package? |
+| Split sentences | 56 sentences reach the page split by inline tags and stay English until wrapped in TX() (`python3 tools/i18n_ui.py --split`). Do them next? |
+| zh-Hant | Converted from zh-Hans with OpenCC, not translated separately. OK? |
+
+## 10-18 daytime: answered
+
+All items answered at 15:05 / 15:37 / 15:56 and built.
+
+## Overnight 10-18: your calls
+
+Built while you slept (two rounds): the Bleed / Poison / Cure / Awash rules, the balance pass (173 cards), three legendaries with creature ranks, the Scale Trail finale, Dragon / Supreme / Ghost looks, honest locks on uncharted maps, dead-code clean-up, Arena and Leylines scenes, boss banter, translations for every game text, the desktop build's offline fonts, icon and Steam stub; round 2: placeholder texts and card names translated, Steam achievements wired, dead drop-zone code removed. Details in the CHANGELOG.
+
+| Item | Question |
+|---|---|
+| Wave and crashes | The Awash field now crashes (both units take N). Should the Wave skill crash too, or keep pushing / swapping? |
+| Long burners (B4) | 77 cards costing 2+ Lumber stay at 22–37% whatever their stats; one Lumber less is the real lever (Voltaic Eel 3→1 went 30%→97.5%). Cut Lumber on some? |
+| Great Gate | Over budget; fitting it (0/28) changes fights 23-7 and 24-1. Fit it? |
+| The Sixfold | The budget doesn't count Ritual. Add a Ritual discount to the skill-cost table? |
+| Dragon-Turtle | Placed in the Map 23 siege boss deck and reward for now. Or hold it for a future forest map (25+)? |
+| Leviathan | Only drops from the Goliath raid. Also fight it in the raid (it would become the boss unit)? |
+| Supreme | Give the Dragon-Turtle Supreme like the Leviathan? Give the Ashmantle Fiend the Supreme looks? |
+| Supreme isn't a boss | Supreme units no longer get the "Boss · Defeated!" banner unless they are a real boss. OK? |
+| Scale Trail reward | 8/8 gives the Red Dragon Egg (`SCALE_TRAIL_FINALE_REWARD`). Keep? Should an egg be allowed to lead (it's Legendary)? |
+| Long Burrow | Still "Coming soon". Release: set `LONG_BURROW_RELEASED = true` (arena_app.js, just above the Long Burrow's map entry) |
+| Uncharted unlocks | Nest 6/7 (Maps 25/30), Forge tiers 4/5 and card Levels 9/10 (Maps 26/31), Flea Market (31), dungeon slot 3 (40) now say "Unlocks beyond the charted maps". Suggested moves: Nest 6→22, Nest 7→24, Forge 4 / Level 9→22, Forge 5 / Level 10→24, Strange Materia→bosses of Maps 21 and 23 |
+| Art | 119 cards (incl. the 3 new legendaries and all Map 22–24 bosses) have no art and show their emoji. Generate with your NightCafe credits (~0.75 each)? The new Arena scenes are code-drawn; repaint later? |
+| Desktop | Steam App ID (100 USD), Apple Developer (99 USD/year) for Mac signing. 13 achievements are already wired (ids in platform-roadmap 10-18); they fire once Steam is on. Admin Mode never unlocks them. Set names in Steamworks |
+| Translations | Every game text and all 647 card names now translate in the 12 languages (my drafts; Tagalog, Tamil, Japanese, Korean want a native read). Named cards: the descriptive part is translated (The Thistle Baron); keep such names in English instead? |
+
+
+## Platform roadmap (10-17)
+
+Your 21:32 ask (alt emoji, alt effects, security, Electron or Unity, royalty-free music) is answered in [`platform-roadmap-2026-10-17.md`](platform-roadmap-2026-10-17.md). In short:
+
+| Topic | Recommendation |
+|---|---|
+| Emoji | Bundle Twemoji and Noto in the game (no more jsDelivr); add Fluent Flat (MIT); start a 32×32 pixel icon set behind `iconHTML()` with CC0 stand-ins. Avoid OpenMoji as a base (share-alike) |
+| Effects | An "Effects style" setting (Classic / Pixel / Minimal) beside the level, with the Lab's B/C variants wired to it; auto-downgrade on slow frames; no PixiJS yet |
+| Security | Four SQL drafts in `supabase/proposed/` (not applied). Found today: new currency rows aren't capped, the market doesn't check ownership or take payment, feedback can be flooded. Next: server-paid rewards and market, then fight replay |
+| Desktop/mobile | Electron for Steam (proof of concept in `electron/`: `npm i && npm start`), Capacitor for phones later. Not Tauri (Steam overlay), not Unity (rewrite) |
+| Music | Keep the generative music; add a Soundtrack option (per-biome tracks, crossfades, lazy loading). Shortlist of 12 CC0/CC-BY tracks and packs |
+
+**Waiting on you:**
+- "Apply it" for drafts a–d.
+- The gain budgets in draft a.
+- Market: does listing remove a copy?
+- 💰 Supabase Pro (25 USD/month) for leaked-password protection.
+- Stop serving `docs/`, `tools/` and `hub/` from the site at launch?
+- 💰 Apple Developer (99 USD/year) when a Mac build is wanted.
+- Pick 6–8 music tracks; optionally buy one pack (24.99 USD).
+
+_Updated 2026-10-16, 07:00. Everything from your notes up to 04:58 today is built. Only the items below are still open; each one waits on you (a word, a pick, money or a live database write). Older "Done" sections follow for reference._
+
+## 1. Still open
+
+**Applied to the live database (10-16, your "Apply it"):** the feedback table, D55 `world_events`, T3 `fight_sessions` (server fight seeds), S1 `admin_list_players`, S2 anti-cheat tier 1 (rating is server-only; one write can add at most 2,000 Gold or Dust, 200 Gems, 50 Metal), and D76 `coop_rooms` (written today: friends-only rooms, join by code). The co-op game itself still has to be built on top of the table.
+
+**Worth knowing about S2:** a single honest write that adds more than 2,000 Dust (say, breaking down a high-level card) would be refused, and the next load would bring back the server's lower number. Say if you want higher caps, or those refunds moved to the server.
+
+**Your calls from the 10-16 afternoon batch:**
+
+| Item | Question |
+|---|---|
+| Expose | Counters add up with every hit, so after its first hit every later hit on that unit crits (Narwhal Lancer 8 → 14 a swing). Keep, or cap at N? |
+| Wind | The engine flipped the wind on a fixed beat; it now rolls each round (Windy 1 in 3 back / face / calm, Gale 1 in 2). Keep the random roll, or text only? |
+| Swift, Crab Claws, Restless | No new card for these three, because you'd kept them off cards before. Want one each? |
+| Amore | Pairs only your own units (an enemy pair would buff them). OK? |
+| Enemy deck preview | Open on Maps 0–5, needs B from Map 6. Should it need A from Map 21 like card rewards? |
+| Packs | First-clear packs have no rank gate. Should they? |
+| Cataphract's On Ready 6 | Removed from the card file, and stripped as your published edit loads. To clean the stored row too, say "apply it" for `supabase/oneoff/2026-10-16_cataphract.sql` |
+| Rename | Cataphract Destrier → "Gilded Roadwarden"? And an optional "come back later" roadside fight (in the changelog notes) |
+| Dark Summon ⛧ badge | Removed from Devilry-framed cards with the archetype mark (the text still says it). Keep it off? |
+
+**Your calls from the 10-16 / 10-17 evening batches:**
+
+| Item | Question |
+|---|---|
+| Stomping Grounds filters | That page has no filter or card list, so the Armoury's card pool got the "keep filters" fix. Which page did you mean? |
+| Death fall | The card still tips backwards on its bottom edge, now one smooth ease-in motion. Say if the direction itself should change |
+| Voice lines default | "Leaders only", so most new Heroic+ barks stay quiet until set to On |
+| Swamp Fever | Placed on Maps 5–6 by me (from the old proposal); you never placed it |
+| Slippery | Set to 30% on 17-A-2 instead of 50% |
+| Leaders with no home | Gannet Queen and Old Snapjaw as leader rewards for 3-7 / 5-7? The Triumvirate for the Map 20 final boss? |
+| Map 19 volcano cycle | Ashen Spurn has the ash biome but not the 4-day/2-night cycle. Add it? |
+| Perma-tide name | High Water (pick), Floodplain or Endless Flood |
+| First Blood | Make it a Quick-hunter passive "Quickdraw N" instead of a field rule? |
+| Chess monsters | Rook Beetle (3/6 Armor 1 Pierce 1) and Bishop Mantis (2/4 Fork + Backstab 1) for Map 12? |
+| Reflect | Reworked to bounce shots (the old melee-reflect % is gone; Thorns/Spiteful cover melee) |
+| Crab Claws | Hits the castle when nobody is left or right (was: straight ahead) |
+| Nest prices | Nests #2–#7 at Maps 5/10/15/20/25/30, built for 150+40 … 4000+900 Maple+Dust (my numbers) |
+| Daily dungeon keys | Key taken on start, given back on a win; a loss loses it and restarts the climb at floor 1 |
+
+**Your picks:**
+
+| Item | Where |
+|---|---|
+| Flora | The Flora sheet in the card plan workbook (12 plant cards for Maps 20+; renamed from Wild Veggies) |
+| Card placement | `docs/card-placement-proposal-2026-10-15.md` / `.xlsx` and the Recommended sheet in `docs/skills-by-map-2026-10-15.xlsx`. The new skills, field effects and cards are built but on no maps until you choose |
+| Skill N for the new skills | Fill "Your N" on the Skill N sheet for the 10-14 to 10-16 skills (Electricity, Keen Sense, Psychic, Bloodlust, the Bolts, Bulldoze and the rest) |
+| Difficulty | Measured again 10-16 (40 games a fight): Maps 1–9 are fine for a mid deck; from Map 10 even the strong deck struggles (10-7 boss 30%, 14-8 boss 7.5%, 16-7 boss 10%; the Map 14 and 16 elites 7–27%). Map 0 got harder with the weaker starter deck. Say the word and I retune Map 0 and Maps 10–16 |
+
+**Fixes to make in the card editor** (your published edits override the files, so these have to be re-saved from the editor):
+- The 0-2 deck still lists the removed Bee Knight (classic).
+- Earthworm has lost its Regen.
+- Silver Minnow, Pond Trout and River Carp need Tide.
+- Meadow Frog should be Rainrunner.
+- The Wandering Traveller lost its Lumber trigger.
+
+**Art:** Otter Shieldback and Armored Mastiff full-size art. Their good PixelLab versions aren't in the gallery I can see; send them if you have them. Optional: Tidewall Fort's castle art has "HOME BASE" lettering (a redo costs 0.75 NightCafe credits).
+
+**Not checked:** the Noto emoji option loads from a CDN, and I haven't seen it on the live site.
+
+## 2. Ideas kept for later
+
+| Idea | Notes |
+|---|---|
+| Card backings | ✅ By card type (10-16): Unit, Structure, Castle and Field effect backs in `art/backings/`. Still open: faction backs as images (faction packs still use the CSS placeholders on their unit cards) |
+| Evade to non-swimmers | ✅ Built to test (10-16): Admin → 🧪 Rule tests → 🌊 Tide evade, also in the Test Lab and the skirmish editor. Off for players |
+| Journeys | Hidden for now (`JOURNEYS_HIDDEN`). While hidden nobody gets the subfaction cards, which only Journeys give |
+| Spirits, amalgams, ethereal creatures (owner 10-23 20:44) | Non-combat ways to make cards for Pack 7+ (expensive, needs unique resources): star forges; spirits found like eggs, made corporeal; certain animals combined into amalgams, or turned ethereal by another mechanic. Ties to E10 (the combining/converting page). Design first, not built. |
+| The rest | Pool of card and play ideas in `docs/design-notes-2026-10-14-ideas.md`; late game in `docs/design-2026-10-14-late-game.md` |
+
+## Done at 2026-10-16 07:00 (all your notes from 10-14 10:45 to 10-16 04:58)
+
+Each line is in the changelog under the time shown.
+
+| Your note | What's in the game now |
+|---|---|
+| 08:28 "Planned, not built yet" | **All built** (10-14 23:30): 🔌 Electricity (Voltaic Eel, Voltwing, Static, Arc Bat), 👃 Keen Sense (moles), Hammerhead Shark, Ironback Gorilla (the sledgehammer bruiser, Bludgeon), Stat budget v2 (now "Max(A, B) against N", 10-15 03:15). 💭 Psychic N is defined and built too |
+| 20:00 calls | Crab Claws is back and pinches a random side unit, straight ahead if neither (10-15 11:45). Toxin is a real skill (10-16 02:00). Every card has art (Rabid Jackal, Mirrorhide Mutant, Growth Sprout, Bog Leech, Rivergate Tribune included) |
+| 21:06, 21:31, 21:33, 21:49 | Ideas note, art rules, castle art in deck previews, Dragon Egg and Scraper of Skies art, Colossal Squid and the baby cards (10-15 02:00) |
+| 22:39, 22:40 | Regeneration without the zig-zag and none at full Health; the castle crumbles fully before Victory (10-15 02:45) |
+| 22:50 | Faction cards start at Level 1; budget line Max(A, B) (10-15 03:15) |
+| 22:59–23:52 | Fight ids, NPC lines, pills, field tooltips, speed, results panel, no Start screen, tutorial flow, packs, swaps, deck editor (10-15 05:30, details above) |
+| 08:00 | Master hub dashboard, 🎴 Cards tab, search, 29 new skill effects (10-15 09:00) |
+| 08:23, 08:58 | Balancing and map notes; eggs; Nest on Map 4; Energy path Nest 20→30, Forge 30→50, Tavern 50→60 |
+| 09:52, 09:54 | Skills shown as "?" until learned, Map 0 mist, Evasive, Hive Mind retired, fish carry Tide (10-15 skill reveal) |
+| 10:23, 10:36 | Baby cards and the skills-by-map list; Ice Arrow, Twin Shot, Volley, the Bolts, Chilli, one-off tags, Fork / Trident / Pitchfork alike (10-15 11:45) |
+| 12:29 | The big effects sweep: 958 effect moments in the Effects Lab, about 1,300 variants, 22 foil concepts, deaths by cause (10-15 22:30) |
+| 18:15 | Card placement proposal, nothing moved (your pick, above) |
+| 20:12 (15 items) | Wildpaths text, middle slot, Pounce, Exposed, spawn pill, Sandbox, home buttons, Codex 40 a page, tooltips, Bloodlust, time-givers, ambush losses, game texts in `docs/game-texts.xlsx`, Environment text, pills (10-15 fifth list and 22:30) |
+| 21:37 (56 items), 21:48, 21:56, 22:05, 23:19 | Combat animations, battle board, rules (Illuminate, sudden death, Bounty = Worthy), 21 new skills, 6 new field effects, hidden skirmishes and jumpers, Dungeons tab, Long Burrow, Babel Spire, Energy, Beer, 💬 feedback button, Noto emoji, map titles, Effects Lab layout, Snapstick Turtle, Sheep (10-16 02:00) |
+| 23:24 | Bulldoze (10-16 02:00) |
+| 04:58 | Proposals relinked as .xlsx and .md; Quick hits land with the dash; at most 3 cave fires; ribbon map titles replace the cinematic ones (10-16 05:30) |
+| Field art | 27 pixel scenes on the Environment and weather cards (10-16 06:30) |
+| 08:57 | Errands tab on the Notices; daily dungeons named like raids, on the World map, with a 🗝️ beside Home and Arena; Worthy → Bounty on every card; Tide evade to test; card backings for units, structures, castles and fields; the live database items applied |
+| 06:53 | Feedback rows carry the player's id, name and time; Wild Veggies is now Flora; the Blacksmith hides recipes until you've held their parts; D71 closed; the skill audit (10-16 skill audit) |
+
+**Calls closed:** D27, D39, D74, D75, D78 (your 10-14 09:00 answers), D70 (Murgle placed), D77 (Steam: revisit by December), D71 (okay, 10-16), the Blacksmith question (10-16: recipes stay hidden until you've held their parts). Earlier: D20–D69 and P1/P2, as listed below.
+
+## Done at 05:30 (your 22:59–23:47 notes)
+
+Built (changelog 05:30). Choices to check:
+- **Starter deck:** 8 shown cards (your side's 3 + 5 shared) + 9 hidden baby cards (3 Honey Bee, 3 Silver Minnow, 3 Sparrow Chick). It's weaker than the old 17 basics; Map 0 wasn't retuned (still open, section 1).
+- **0-2's card** (Chipmunk Cavalry) moved to 0-3, so 0-3 gives Owl Nightwatch and Chipmunk Cavalry.
+- **"Both sides" players** get a random faction pack at 0-2.
+- **Strictly better** means Cost and Wait no higher, Attack and Health no lower, at least one strictly better, and no fewer skills.
+- **The tutorial fights** keep their internal ids `tutorial`/`tutorial2` (shown T-1, T-2 since 2026-10-23, TU2; the three after them keep keys T-2 / T-3 / T-4 and read T-3 / T-4 / T-5).
+- **The dialogue panel** moved about 5% left on the map, not 8%, so it doesn't cover the map list.
+- **No "Play tutorial" button** turned up after picking a side here. If you still see one, tell me when.
+- **The Misty on 1-1** isn't in the live data. It's probably an edit saved only in your browser.
+
+## Done at 02:00 (your 20:31–21:33 notes)
+
+All built (changelog 02:00). Choices to check:
+- **Wash removed** from 6 cards (Dolphin Knight, Tide Spirit, Octopus Tactician, Riptide Eel, Coral Current Eel, Goliath Tentacle). They lose that ability.
+- **"Periodic High Tides"** is on the High Tide card; the Tide-spout card says it pushes a column back. Say if you meant the other way.
+- **Scorched Ground** is the new name of the volcanic ground's damage.
+- **0.5× speed** is always available.
+- **A pack won in a fight** opens after the results screen.
+- **Cobble the golem** speaks at the Forge.
+- **Kraken Spawnling** now uses the dark kraken so the Colossal Squid has the top-left one.
+- Your 21:06 ideas are kept in `docs/design-notes-2026-10-14-ideas.md`. Card backings are noted as a future task.
+- Clovermead's map art doesn't show in local builds (it is the same before these changes).
+
+## Done at 23:30 (your 16:58, 17:03, 17:13 and 17:55 notes)
+
+All built (see the changelog's 23:30 entry). ✅ Toxin is a real skill since 10-16. Still open: Blacksmith equipment isn't gated by "held once" (section 1).
+
+## Done at 20:00 (your 14:50 list)
+
+| Item | What's in the game now |
+|---|---|
+| Skill N | "Skill N values" sheet in the card plan workbook (fill "Your N"; tools/cardplan/import_skill_n.py brings it in). The card editor shows the card's budget score against N for its map, level and rarity |
+| Screen shake | Big arrivals (over 20 Health, up to 200) and big hits (over 15, up to 100) |
+| Factions | "Factions & regions" sheet: key skills per faction and region, and three subfactions with one card each (Ashen Covenant, Great Herd, Mycelium Choir). Not in the game |
+| New skills | Crab Claws, Sacrifice - {}, Charge N - {}, freeze counters and stun stars, Meiosis, Nullify (kills go to the Removal Zone; the name is one constant), Restless (optional, on no card) |
+| Evergreens | Tornado, Avalanche, Tsunami; Dragonic Spire's Dragon Lightning and Wither (the map is listed for later) |
+| Eggs | Seven egg cards that hatch on the board into a random card of their kind; you get one when you first set that egg in the Nest |
+| Esprit | Counts spawned units too, only those that share a type |
+| Fight look | No sun or moon: colour temperature changes through the day; Misty condition; tighter deck pile and rows; icon-only top row on phones; compact skill chips |
+| Lumber lesson | Never asks you to pitch the card that needs the Lumber; with no other card it says you'll draw an extra one next turn |
+| Pages | Codex pager on top too; admin-only buttons checked; no "claim it on the board" line; costs inside Nest and Forge buttons; deck cards show pictures, rating, total Attack/Health; Forge contrast; swap offer is a sheet on phones; Nest costs show on tap ("Need 3 more Kibble"), Kibble rises per species |
+| Cards | Big Bee, Frog, Fly renamed; MissingNo past World 1 and unobtainable; new Rafflesia, Puffball Bombardier, Otter Angler, Honeyjoe Brewer (not placed) |
+| Art | 23 NightCafe images (list in the changelog). ✅ Bog Leech and Rivergate Tribune have art since 10-14. Still open: Otter Shieldback and Armored Mastiff (section 1) |
+| Your calls | ✅ Closed: Crab Claws now attacks straight ahead when no side unit is there (10-15), and Psychic N is defined (10-14) |
+| Effects library | Built at 21:00: Admin → 🔬 Effects library, every skill, trigger and field condition on a live stage with its effects, sounds and damage log |
+
+## Done at 17:30 (continuing)
+
+| Item | What's in the game now |
+|---|---|
+| Caves | No day or night in Caves & Alcoves, Smugglers' Grotto and The Sunken Depths (they had been left on Night) |
+| Dark fights | A lantern pool of light follows your pointer in pitch-black and absolute darkness |
+| Difficulty | Re-measured: Maps 1–9 are easy for a mid deck (90–99%); spikes at the Map 10, 14 and 16 bosses (35%, 43%, 8%). Still open (section 1) |
+| Art | ✅ Rabid Jackal, Mirrorhide Mutant and Growth Sprout have art since 10-14 |
+
+## Done at 16:15 (your 12:02 list)
+
+| Item | What's in the game now |
+|---|---|
+| Bloom | Bloom (conditions) +2/+2, e.g. Tide & Night, Wind or Wet. New key so the old heal Bloom keeps working |
+| Irradiation sound | Sizzle when stats burn, Geiger clicks when radiation spreads |
+| Wave | Pushes the hit unit left or right; on four sea cards |
+| River | Perma-tide on Sunken Hollow and Lilypad Reach (there is no map named River yet) |
+| Blue Dragon | Supreme Tide |
+| Swarm | Brood N hatches 1/1 brood (Wait 1) on three swarm cards |
+| Pack | Chains of same-type Pack units: +2/+2 per member; Pack Leader links them all and adds +4/+4; irradiation strips 2 |
+| NightCafe | Best free route: Flux 2 Klein 9B Fast with a 16-bit pixel prompt, Prompt Magic off. The pixel LoRAs and pixel templates are PRO-only. Notes in art_staging/PULL.md |
+
+## Done at 14:30 (your 11:07 and 11:25 notes)
+
+| Item | What's in the game now |
+|---|---|
+| Energy | Starts at 20; Camp to 50 (cheap), Forge to 60. About 14 days to Map 20 at two sessions a day if you buy the Camp steps early (26 days if you never do). Details in the late-game note |
+| Tide | Swimmers = Tide, float; Moonpull (Moon Jelly); Tide-spout on Pebble Beach |
+| Day and night | By map: outdoor maps cycle; caves, undersea and dark places have none; brighter sun, clear moon |
+| Irradiation | Tokens that eat Health, Attack or skill values each round; shown in card details |
+| Ghost, Shade, Shadow, Supreme | Built; Supreme is on the five hidden dragons only |
+| Twin, Growth Sprout | Built; Twin on Puddle Changeling and the new Mirrorhide Mutant |
+| Art | Your images placed; Shallows Fry, Vampire Bat and Wandering Mage added (not on maps yet) |
+| Later | Flora, dragons from Map 50, Map 80 own effect, limit breaks every 100 maps, emoji/icon sets: in docs/design-2026-10-14-late-game.md |
+| Art redo | Done at 16:15: Owl Fletcher, Owl Nightwatch and Bee Drone (NightCafe Flux 2 Klein, 16-bit pixel prompt, 2.25 credits; about 199 left) |
+
+## Done at 12:45 (your 10:18 list)
+
+| Item | What's in the game now |
+|---|---|
+| Volcano | Lava Tide, Petrification and Eruption roll each round at the fight's volcano level (Very low → High); the conditions show the band word |
+| Map 20+ skills | Speed, Haste, Rabid, Cower, Ghost + Magic damage, Ichor, Irradiated, with tests. Rabid Jackal (2/3) added, no art or map yet |
+| Names | docs/name-picker-2026-10-14.xlsx: tick ✓ to choose 15 Base, 15 Otters, 15 Hummingbirds and 6 per biome. Bog Leech already exists (2/5, Bleed 1); Vampire Bat (3 Attack, Leech 3) is proposed |
+| Boomerang | Checked against your rules: it throws on its swing, comes back at the start of the next combat for a second hit (fast, before the main order), its owner doesn't swing that round, it never misses flyers, and an empty lane on the way back is a whiff. Tests cover each |
+| Resources | Noted: Lumber, Stone and Metal are World 1 (T1–T3); Uranium belongs to World 3 (T7–T9). Irradiated cards don't make Uranium |
+
+## Done at 10:45 (your 09:00 list)
+
+| Item | What's in the game now |
+|---|---|
+| Leader tutorial | The first time you open the 👑 leader picker, the traveller says only Heroic and above can lead. Your first Heroic card brings the lesson back: "this one can be your leader", and the card itself speaks. If you never saw the first note, its line comes first |
+| D39 | Pitchfork and Trident reworked (above) |
+| Dialogues | 💬 Dialogues tab in the hub and docs/dialogues-2026-10-14.xlsx: all 63 conversations, who says each line and where it plays. An "Add your own" sheet; any card's name works as a speaker and shows that card's art |
+| VFX | Castles crack with random-walk "miners" as they lose Health and crumble cell by cell (a cellular automaton) when destroyed. "Cards of old" finish: aged paper, foxing, creases. New Effects Lab tab, Procedural FX: shatter, Flip riffle shuffle, lantern light, a scrubbable forge timeline, a ripple wave |
+| Foils | The eight Lab foils and Cards of old are in the game and drop from packs as rare prints (each about 2–3% of foils); the Forge and the Nest play a level-up burst |
+| Effects in play | Frozen units shatter into ice shards; pack hauls ripple when laid out |
+
+## Done at 23:30 (your 20:55, 21:36 and 22:05 lists)
+
+| Item | What's in the game now |
+|---|---|
+| Tutorial | The tutorials are skirmishes T-1 and T-2 (no "!"; labelled T-0 and T-1 until 2026-10-23); part 1 unlocks "Tutorial Part 2", part 2 "Conquest Map" and has one Claim Rewards button; "This is the enemy Castle" holds the round; the leader's Wait is taught with a pause and a pointer; Initiative waits a turn; all tutorial words shortened |
+| Maps | First visit to any map: zoom out, then the skirmishes drop in. Interactibles have no circles. Open-air side maps exit through the main map's icon; caves have a lamp. Critters and your pawn face the way they walk |
+| Lessons | Lumber shown as a picture, a "Needs Lumber" tag on drawn cards, a ghost card dragged to the Graveyard; Maps 0–1 swap in Flying, Swimmer and Diurnal cards; later, better cards are offered as swaps. Armoury on Map 0 |
+| Screens | Back buttons on every page off the map; iPad laid out like a computer; skirmish card fits, B beside the lock, New skills strip off; admin buttons beside the card and Clear/Unclear map on the toolbar (clearing pays the cards) |
+| Codex | Only cards you've seen (admins: "Show unseen"); no Hidden/Discovered pills; 50 a page; 🎁 Get all per section; seasons 🍂🌸❄️☀️ |
+| Admin | Profile: Reset all, Reset Codex, Reset to Map N |
+| Fights | Deck thickness, castle crumble, Traveller conversation fixes (no repeats, no stuck see-through panel, fading arrow) |
+| Art | Portraits for the 7 road folk and the 14 raid bosses (raid panels and VS screen); The Sunken Ferry map. About 17 NightCafe credits, roughly 218 left |
+| Balance | ⚖️ Stat budget in the Test Lab: N = 8 + rarity step + level (Level 0: −2) + 0.1 per map number. Report only; no card has been changed |
+
+## Done at 20:00 (your 17:37 list)
+
+| Item | What's in the game now |
+|---|---|
+| 1 | No more "Both". The side screen has a third button, 🎲 Random (red Otters, blue Hummingbirds, green Random), and hovering any of them writes one line of lore and one of play at the bottom |
+| 2 + 4 | **The ambush.** Your first Fight on 3-2 (Gannet Cliffs) is interrupted: a scout of the other side hops in and shoves your pawn aside, an Ambush skirmish bounces onto the map, and the fight starts. Winning it pays a **Faction Growth** card (the next card of your side you don't have, lowest rarity first). 3-2 waits until the ambush is beaten |
+| 3 | Faction colours: Otters red, Hummingbirds blue, neutral green (side screen, entrance ribbon, faction packs, the ambush) |
+| 6 | Battle ratings are live: worked out from the actual deck, each card's rarity weight and the level it fights at (road level or the editor's), plus leaders, scaled to 20 cards. They don't yet count map conditions or your Wildpath bonuses |
+| D69 | Closed (okay) |
+
+## Done at 18:00 (your 16:09 note)
+
+| Item | What's in the game now |
+|---|---|
+| Wildpaths | Hidden until Map 21 is reached (Map 20's last fight won); only maps 21+ give points |
+| UI audit | Phone fight layout, art on off-map boards, one card count, tab bar clearance, Tavern note spot, contrast fixes, Forge tabs, twin daily notices, "Test Lab" |
+
+**UI audit, fixed at 19:00:** badges over stats on small cards, the phone fullscreen button, phone toasts, the Shop's duplicate back button and title, the Autobattler's Arena button. **Left as is:** Codex sort on phones lives under Filters (by design); the Shop's "?" marks are undiscovered subfactions (intended mystery).
+
+## Done at 17:15 (your 15:58 list)
+
+| Item | What's in the game now |
+|---|---|
+| Zeitgebers | In a fight that's day by default, the first Diurnal, Nocturnal or Crepuscular unit played starts the day/night cycle from that round (Day first). Maps with a phase set by the designer keep it. The first Tide unit already starts the tide |
+| D80 | A "Next round" strip by the field: nightfall or dawn, the tide's turn, the wind (at your back or in your face) and eruptions |
+
+## Done at 16:30 (your 14:50 list)
+
+| Item | What's in the game now |
+|---|---|
+| 1 | The side pick flows into the fight: cards arc into your deck, the screen zooms, the battlefield fades in |
+| 2 | Part 1's highlighted card glows only from the "drag a card" step |
+| 3 | The tutorial's ghost card is the real card's size (it was copying the lifted, scaled-up card) |
+| 4 | "Tutorial Complete!" and a single Claim Rewards button. Admin: the rewards are in Admin → 🎓 Tutorial editor ("Part 1 reward" and the part 2 lists) |
+| 5 | Map 0 shows only the tutorials until part 2 is won (admins too, unless the layout editor is open), zoomed 25%, with a gold ring pointer; winning part 2 zooms out to the whole map |
+| 7 | [Design pushback](design-pushback-2026-10-13.md) |
+
+**Pushback calls:** D79 no, D80 built (the forecast), D81 not now, D82 vetoed.
+
+## Done at 15:30 (your 14:21 list)
+
+| Item | What's in the game now |
+|---|---|
+| First sign-in | The name field is the centre of the entrance ("What should we call you?"), and a first account sign-in without a chosen name opens a name prompt |
+| D67 / D73 | Darkness 1 in 4 (night, Caves & Alcoves), Pitchblack 1 in 2 (Smugglers' Grotto), Absolute darkness 100% (for the Abyssal Plains). Darksight sees through all of it; Nocturnal sees at night; a Lantern lights its side |
+| D66 | Frigid: level = units chilled a side, always +1 Wait, cold-weak units also take ice damage. Scorching: level L hits L+1 units a side for L fire damage, double on heat-weak units |
+| D72 | New **Molting N** (+1/+2 every N rounds) on three crabs. My reading: Shedding stays for snakes and lizards (+1/+1 and the old skin's statuses fall away) |
+| Extra | Dark fights get a vignette over the board, thicker with each level |
+
+**Closed:** D65/D66, D67, D68, D72, D73. D71 is yours (mark the generic cards' Source in the editor).
+
+## Done at 13:15 (continuing)
+
+| Item | What's in the game now |
+|---|---|
+| Wildpaths | All 21 marks apply in Conquest fights, to your side only |
+| Road | Map 20 (and every 20th) ends on a world boss. From Map 50: every 10th map a harder boss with a normal boss before it |
+| D54 | Field-kit items come from quests: A notices and above, and finished weekly tiers |
+
+## Done at 12:30 (your 11:40 list)
+
+| Item | What's in the game now |
+|---|---|
+| D32 Wildpaths | Points cost 5 and 10 for the first rings, then 15, 20 and 25 (the capstone) for the advanced ones. Learn from the detail panel; ranks show on the tree. The bonuses are still a preview |
+| Standard PvP | Arena → **Format: Collection / Standard**. Standard has its own deck (🃏 builder over every card), every card at Level 1, no foils, shinies or Materia. It covers Quick Battle, Pass & Play, Gauntlet and friend invites (the invite and banner say Standard). Collection is the normal format |
+| Armoury | Moved to Map 1. Every Map 0 win now gives a card, and before the Armoury opens a window on the map offers to swap a deck card out for it |
+| Road enders | Map 0 ends on a normal fight, Maps 1–4 on an Elite, every 5th map on a boss, the rest on a miniboss. Card rewards need rank B from Map 5, A from Map 15, S from Map 30 (a 🔒 pill shows the rank) |
+| D40 Tavern | 🍺 The Tavern opens on Map 14 and now holds the max-Energy upgrades |
+| D45 | Admin Mode → Forge → **✏️ Edit tier prices** (Gold, Dust, Strange Materia, map) publishes to everyone |
+| D53 | Every fight's conditions are listed in the skirmish panel (terrain, eruptions, wind, gale, darkness, night, twilight, high tide, frost and its parts, boss surge). In a fight each row shows **?** until it first happens, then **New!** for that fight, then plain text |
+| D54 | The daily field-kit refill is gone (the traveller packs one starter fill; more will come from dailies and weeklies). Your first win on Map 2 gives a 🔋 Energy capsule (+20 Energy, used from the Energy panel); it's also a reward token in ✏️ Edit rewards |
+| D55 | The 3-minute check now also reads world events and GM messages, and Admin has a 📣 World call-out composer. The `world_events` table is written up in `supabase/migrations/20261013_world_events.sql` and is **not applied**: it waits for "apply it" |
+| Archetypes | Swarm and Tide are keyword families, not archetypes: they lost the corner mark. Archetypes are Devilry, Ecclesia, Evolution, Scrappers, Exiled Ones, Forgotten Ones, Ancient Ones, Outer Ones and Void |
+| Admin at launch | A `LAUNCH_BUILD` switch hides every admin surface on the live site. Server-side, admin writes are already refused by the `is_app_admin()` row policies, so a packet forwarder can't run them |
+| Docs | [Economy and monetization](economy-monetization-2026-10-13.md), [co-op dungeon](coop-dungeon-design-2026-10-13.md), [Steam launch plan](steam-launch-plan-2026-10-13.md) |
+
+**Closed:** D34, D41, D42, D43, D44, D47, D49 (replaced by the co-op dungeon doc), D50, D56, D57, D62, D63, D64.
+
+## Done at 11:30 (your 10:57 list)
+
+| # | What I did |
+|---|---|
+| 1 | Test Lab → 📊 **Card check**: measures only the cards a player meets up to a map you pick (that map's and earlier rewards, Base cards, your faction's cards), at Level 1, against their rarity band. |
+| 1–3 | **Faction Reward** 🎁 and **Faction Growth** 🌱 placeholders in ✏️ Edit rewards. Reward: a random card from your faction pool (5 copies of each Common, 4 Uncommon, 3 Rare, 2 above, min 1), with odds by faction tier (10/20/30/40 collected: at 20 it's 50% Common / 30% Uncommon / 20% Rare). Growth: 1 of each faction card, lowest rarity first. Elites and bosses give 1 Faction Reward + 1 base card unless the fight has placeholders. |
+| 4 | Hummingbirds as fencers: Crimson Wing Recruit and Duelist Cadet got Quick, Cobalt Talon Skirmisher Pierce 1, Ruby-throat Duelist Pierce 1 + Evasive. None use Poison. |
+| 5 | Danger warnings v2: a card warns until you've **beaten** it (won a fight it was in). The ladder: 2 at Uncommon, 3 at Rare, 4 at Very Rare, 5 at Super Rare… A fight can name its own ⚠️ Danger cards (✏️ Edit rewards); those always warn until beaten. |
+| 6 | **Shedding N**: every N rounds +1/+1 and its harmful counters come off (Grass Viper, Adder Ambusher). |
+| 7 | **Twilight** in the cycle (D, N, D, N, T) on twilight maps or with a **Crepuscular** card in a deck; Diurnal and Nocturnal both active in Twilight. |
+| 8 | Frost → **Frigid**, Heatwave → **Scorching**. Eclipse / Syzygy planned for Map 35+ (roadmap note). |
+| 9, 11, 12 | Floodplains, Abyssal Plains (Map 29) and the Map 20–60 road: world-roadmap-2026-10-13. |
+| 10 | Blindness only in complete darkness (caves today) unless Darksight or a Lantern; new **Sun-shy** and **Night-blind**. Night alone dims no one now. |
+| 13 | The tide waits for the first Tide card. |
+| 18 | Sweep is **Cleave** ("hits the unit in front, and the enemy units on its left and right each take N bonus damage"). |
+| 19 | **Pitchfork** hits the 4 nearest enemy units, none more than 2 columns away (no longer pierces). |
+| 14–17, 20, 21 | B6, D23, D24, D26, D32 closed; the Flea Market moved to Map 31. |
+
+New calls for you:
+
+| ID | What | (a) Pushback | (b) Recommendation |
+|---|---|---|---|
+| **D70** | **Endless dungeons: Murgle Mayhem (6-MM) is built** on my proposal (opens after Map 6, 50 floors, +4% a floor, a mini-boss every 10th, every floor a checkpoint) | ✅ Closed: Murgle is on the World map and in the Dungeons tab, with the Long Burrow (Map 22) and the Babel Spire after it (10-16) | |
+
+## Done overnight (your 00:17 list)
+
+| # | What I did |
+|---|---|
+| 1 | Strength analysis measures every card at Level 1; Base, starter and quest cards (Level 0 at the start) are measured at Level 1 and flagged ("first level is a major +10% step"). Base cards now start at Level 0 in the game too. |
+| 2 | Otters and Hummingbirds are out of every pack. Elite and boss first clears give 1 faction-track card + 1 base-track card (Commons → Uncommons → Rares → duplicates; Very/Super Rare from Map 10). Map 20's boss gives your faction's Epic + Heroic; two Heroics made (Rivergate Tribune, Sunspire Sky-Sovereign). |
+| 3 | Journeys: five subfaction quests across Maps 15–20 (three end there, two go past). Each step is a real fight and pays 2 cards. On the Notices board; the next fight shows its step. |
+| 4 | Phyla filter shows each phylum's emblem. |
+| 5 | Arrow / Fire Arrow shoot the nearest enemy (random on ties); "Never misses Flying units" on Arrow, Fire Arrow and Boomerang. |
+| 6 | Deep Cave Troll → Cave Bear (new art). |
+| 7 | Esprit is a passive. |
+| 8 | New evergreen: Landslide N (when it falls: N to the enemy facing it and both its neighbours; Flying is above it). |
+| 9 | Codex: one list; unowned greyed, locked 🔒. |
+| 10 | Saving a card keeps your scroll position. |
+| 11 | Spells shelved everywhere (`SPELLS_SHELVED`). |
+| 12–13 | Windy rounds (1 in 2) with Tailwind and Headwind; night dims non-Nocturnal units (1 in 4 misses) unless they have Darksight or a Lantern; Dry. Design note and who-gets-what list: weather-and-time-2026-10-13.md. |
+| 15 | Max Energy 50, 1 per 5 minutes. |
+| 16 | Auto (Map 20 + rank S), Sweep (Map 30 + an Auto win at S), Auto-Sweep (Map 50), Idle-Sweep (Map 70). |
+| 17 | Glass Dunes themed: Dry, Swift and Thorns; new Thorny Devil, Fennec Fox, Meerkat Sentry. |
+| 18 | Lone Wolf X/Y and Sociable X/Y (Lone Grey Wolf, Meerkat Sentry). |
+| 19 | Coffee N (Buzzed Chipmunk). Your workbook was byte-for-byte the one I exported, so it had no Codex changes in it: send the Codex version and I'll pick up the new skills. |
+| 20 | Every NightCafe picture re-pixelated on a 64-pixel grid (chunkier); Mirror Moth, Elder Willow, Conch Herald, Tidewall Fort redrawn; art for the 9 new cards. Daily credits: a check-in is set for 08:20 your time. |
+
+## Done at 23:55 (your 23:12 list, all ten)
+
+| ID | What I did |
+|---|---|
+| 23-1…10 | Lv 0 row in stats by level · source editable in the card editor, maps in First–Fourth seasons · Nature's Force N · every card hidden by default · Heal + Self/Ally/Opponent/Any, distance and target count on every targeted action · 🐜/🐝 swarm mark · no "1" after icons · extended art crops far less, no hard bottom edge · editing no longer revokes your copy · Esprit/Rally on the strip |
+| ART-T | Optional, still open: Tidewall Fort's castle art has "HOME BASE" lettering in it; regenerate on request (0.75 credits). |
+
+## Done tonight (21:35–22:50)
+
+| ID | What I did |
+|---|---|
+| ART | **Every card has art.** PixelLab is at its monthly limit, so I used your NightCafe credits (0.75 each, about 145 images, ~110 credits; 284 left). Each image is shrunk to the game's 128×128 pixel style with its background kept. Owl Sentinel, Ant Hill and Ant Warrior were redone as real animals; four upright ones (Bramblefox, Shieldbearer, Thistle Baron, Parish Sergeant) were redone on all fours. |
+| RAID | **Six Goliath cephalopods** (Inkcloud Squid, Abyss Lantern Squid, Glass Octopus, Vampire Squid, Goliath Tentacle, Goliath Broodmother) fill the Goliath's parts, and drop only from the raid: one card when it falls, a second for the top 10%. |
+| D20 | Darkness from your own losses now stops at 10. |
+| D38 | Closed: whether a card can be earned now comes from its source, not a flag. |
+| D48 | Spare castles: a map boss beaten again at rank S gives a spare of that map's castle; drop castles (below) give spares too. |
+| D51 | Skull Vulture drops on Map 8's Root Snare. |
+| P1/P2 | Closed: one Factions pool; the pack-only cards stay pack-only. |
+| BAL | Enemy levels flattened: Lv 2 at Map 5, +1 every 5 maps, Lv 5 at Map 20, boss decks one higher. |
+| 22:04 | Your 16 items: map emblems, Sunken Ferry side map, Stamina in Wildpaths, centipede and millipede, node panel, 22 drop castles, editor card details, out-of-cards summons, cosmetic types removed, 🔌 Shock, pack names. |
+| 22:25 | Bare shaking map emblems, the pack note on Gatorback Swamp, real battle ratings, X/Y ⚡ MM:SS clocks, castle art (generating). |
+
+## Where things stand
+
+- **Effects:** 958 effect moments, all in the hub's Effects Lab with A/B/C variants; the game uses A. Pick a different variant anywhere and I'll switch it.
+- **Cards:** every card has art; the new cards and skills from 10-14 to 10-16 are built but sit on no map until you place them.
+- **Game text:** `docs/game-texts.xlsx` (6,858 rows). Edit the New text column and send it back.
+- **Balance:** stat budget v3 (2026-10-17: 2A + H + S < N and A×H + S < (N/3)², N = 20 + 2×Level + Rarity + 6×Wait + 0.5×Wait² + 4×Lumber + 0.4×Lumber²) in the card editor and Test Lab; the card balance report is in the ⚖️ Balance tab.
+- **Difficulty:** Map 0 and the Map 10, 14 and 16 bosses need a retune (section 1).
+
+## Things only you can do (outside chat)
+
+- **Supabase:** leaked-password protection needs the Pro plan (the project is on Free), so it's off. Upgrading is your call.
+- **PixelLab:** at its monthly limit. Buying credits is your call; nothing waits on it except the two art pieces above.
+- **NightCafe:** about 147 credits left after the field art.
+- **The claude.ai project** is well under its limit.
+- [ ] FIXB-TOOLS-F1 (12-18): follow-ups of TESTDEBT4-B5 / B14: (a) run `nice -n 10 node tools/opt/pro_ease.js --ref map,ladder... --tag <t>` on today's PRO decks (bal24 / pref still fail on PRO entries the 11-19 file lacks); (b) the pack plan's SEED proposal is stale: skirmish-unique cards in the proposal, 15+ adds over budget, achievement cards (12 are in packs today) need a decision (CONTENT16-3 a) before content16 / ui29 pass.
+- [ ] MAPRM2-PICKS0 (at the next release, after the push): back up and soft-delete the live row __cfg:map-picks:m1 with supabase/proposed/20261224_maprm2_clear_map_picks_m1.sql (folded into canonical/map-picks.json, decision MAPRM2-PICKS0); not before, or the live Admin view loses the owner's 12-04 Map 0 picks.
+- [ ] MAPRM2-HOME2 (12-24, from the owner's 11:10 question): of the 8 skills MAPRM2 left with no card in play, 3 have a home in his table: Frostbite rides along on Map 22; On Hit Embolden and On Hit Enfeeble are forms of Map 27's Embolden and Map 28's Enfeeble. Put one unplaced carrier of each back on that map (Special or list), road-measure, and narrow MAPRM2-HOME to the 5 with no home (Archer, Bloodlust, Molting, Storm, Unearth).
