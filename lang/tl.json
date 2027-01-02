@@ -8026,5 +8026,8 @@
  "Watching: {n}": "Nanonood: {n}",
  "Stay here: their next fight shows by itself.": "Manatili: kusang lalabas ang susunod nilang laban.",
  "{name} wins!": "Panalo si {name}!",
- "Their fight has ended.": "Tapos na ang laban nila."
+ "Their fight has ended.": "Tapos na ang laban nila.",
+ "New cards for level {m} 🌈: {n}": "Bagong card para sa level {m} 🌈: {n}",
+ "Next card: {where}": "Susunod na card: {where}",
+ "Map {n} · {where}": "Mapa {n} · {where}"
 }

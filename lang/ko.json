@@ -8028,5 +8028,8 @@
  "Watching: {n}": "관전자: {n}",
  "Stay here: their next fight shows by itself.": "기다리면 다음 판이 저절로 나와요.",
  "{name} wins!": "{name}님 승리!",
- "Their fight has ended.": "두 사람의 싸움이 끝났어요."
+ "Their fight has ended.": "두 사람의 싸움이 끝났어요.",
+ "New cards for level {m} 🌈: {n}": "레벨 {m} 🌈까지 새 카드: {n}",
+ "Next card: {where}": "다음 카드: {where}",
+ "Map {n} · {where}": "지도 {n} · {where}"
 }

@@ -193,6 +193,19 @@ function ambienceKindForMatch(m){
 function codexViewModeStored(){ const m = uiSticky('codexView').mode; return m === 'full' ? 'full' : m === 'grid' ? 'compressed' : 'album'; }
 function applyFxLevel(){ try{ document.documentElement.dataset.fx = fxLevelShown();   }catch(e){} }
 function fxAutoEnabled(){ try{ return localStorage.getItem(FX_AUTO_KEY) !== 'off'; }catch(e){ return true; } }
+function cx5Line(defs, visible){
+  const bar = document.querySelector('#codexBody > .nav2-rail .ib-bar'); if(!bar) return;
+  let b = bar.querySelector('.cx-goal');
+  if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'cx-goal'; bar.insertBefore(b, bar.firstChild); }
+  const up = document.querySelector('body > .coll-up'); if(up){ up.classList.add('in-line'); bar.insertBefore(up, b); }
+  clearTimeout(cx5T); cx5T = setTimeout(()=>{ try{ if(!b.isConnected) return;
+    const c = collectionScoreInfo(), nx = adminModeEnabled ? null : cx5Next(defs, visible);
+    const lv = TX('ui.cx5-goal', {n: Math.ceil((c.next - c.score) / 10), m: c.level + 1}), to = nx ? TX('ui.cx5-next', {where: TX('ui.cx5-at', {n: nx.no, where: nx.where})}) : '';
+    b.innerHTML = `<span class="cx-goal-lv">${escapeHtml(lv)}</span><i class="cx-goal-bar" aria-hidden="true"><b style="width:${c.pct}%"></b></i>${to ? `<span class="cx-goal-next">${escapeHtml(to)} ›</span>` : ''}`;
+    b.setAttribute('aria-label', lv + (to ? ' · ' + to : ''));
+    b.onclick = nx ? ()=>{ codexFilter.shelf = 'map'; codexFilter.q = ''; const q = document.getElementById('cxSearch'); if(q) q.value = ''; codexClearFilters(); const S = codexAlbumState; if(!S) return; const i = S.pages.findIndex(p=> p.parts.some(q=> q.sec.key === nx.key && (q.ids.includes('?' + nx.id) || q.ids.includes(nx.id)))); if(i >= 0) albumGo(i); } : null;
+  }catch(e){ console.warn(e); } }, 60);
+}
 function artPosStyle(d){ const n = artPosOf(d); return n === null ? '' : ` data-apy style="--apy:${n}; object-position:50% ${n}%"`; }
 function battlefieldMapClass(m){
   const override = loadBattlefieldBgOverride();
@@ -2465,7 +2478,7 @@ function collCheck(){
   const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
   const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';
   el.innerHTML = `<b>🌈 ${escapeHtml(TX('ui.col-level', {n: lv}))}</b>${first ? `<span>${escapeHtml(TX('ui.col-gift-first'))}</span>` : ''}${picks ? `<span>${escapeHtml(TX('ui.col-gift', {n: picks}))}</span>` : ''}`;
-  el.onclick = ()=> el.remove(); document.body.appendChild(el); setTimeout(()=> el.remove(), 3500);
+  el.onclick = ()=> el.remove(); const line = currentTab === 'codex' && document.querySelector('#codexBody > .nav2-rail .ib-bar'); if(line){ el.classList.add('in-line'); line.prepend(el); } else document.body.appendChild(el); setTimeout(()=> el.remove(), 3500);
   try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
 }
 function profileCollectionCardHTML(){

@@ -8026,5 +8026,8 @@
  "Watching: {n}": "Zuschauer: {n}",
  "Stay here: their next fight shows by itself.": "Bleib hier: Ihr nächster Kampf erscheint von selbst.",
  "{name} wins!": "{name} gewinnt!",
- "Their fight has ended.": "Ihr Kampf ist vorbei."
+ "Their fight has ended.": "Ihr Kampf ist vorbei.",
+ "New cards for level {m} 🌈: {n}": "Neue Karten bis Stufe {m} 🌈: {n}",
+ "Next card: {where}": "Nächste Karte: {where}",
+ "Map {n} · {where}": "Karte {n} · {where}"
 }

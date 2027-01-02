@@ -8027,5 +8027,8 @@
  "Watching: {n}": "観戦者：{n}",
  "Stay here: their next fight shows by itself.": "このまま待てば次の対戦が始まります。",
  "{name} wins!": "{name}の勝ち！",
- "Their fight has ended.": "対戦は終わりました。"
+ "Their fight has ended.": "対戦は終わりました。",
+ "New cards for level {m} 🌈: {n}": "レベル{m} 🌈まで新しいカード：{n}",
+ "Next card: {where}": "次のカード：{where}",
+ "Map {n} · {where}": "マップ{n} · {where}"
 }

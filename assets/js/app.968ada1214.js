@@ -3538,6 +3538,7 @@ const CF_SORTS = [['cost', ()=> TX('ui.tx-sort-cost')], ['wait', ()=> TX('ui.tx-
   ['level', ()=> TX('ui.tx-sort-level')], ['br', ()=> TX('ui.tx-sort-br')], ['name', ()=> TX('ui.tx-sort-name')]];;
 let deckCfState = Object.assign(cfDefaults(), (()=>{ try{ return uiSticky('deckTx'); }catch(e){ return {}; } })());;
 let codexAlbumState = null, codexTurnFn = null, codexSwipedAt = 0;;
+let cx5T = 0;;
 const codexSleeveAR = (()=>{ try{ return JSON.parse(localStorage.getItem('bramblewood_sleeve_ar_v1')) || {}; }catch(e){ return {}; } })();;
 const CODEX_TURN_KEYS = {ArrowLeft:-1, ArrowRight:1, Home:'first', End:'last'};;
 document.addEventListener('keydown', e=>{

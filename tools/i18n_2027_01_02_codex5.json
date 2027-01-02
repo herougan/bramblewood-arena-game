@@ -1,0 +1,49 @@
+{
+ "tx": {
+  "ui.cx5-goal": {
+   "en": "New cards for level {m} 🌈: {n}",
+   "fr": "Nouvelles cartes pour le niveau {m} 🌈 : {n}",
+   "de": "Neue Karten bis Stufe {m} 🌈: {n}",
+   "es": "Cartas nuevas para el nivel {m} 🌈: {n}",
+   "it": "Carte nuove per il livello {m} 🌈: {n}",
+   "pt": "Cartas novas para o nível {m} 🌈: {n}",
+   "tl": "Bagong card para sa level {m} 🌈: {n}",
+   "ta": "நிலை {m} 🌈 பெற புதிய அட்டைகள்: {n}",
+   "id": "Kartu baru untuk level {m} 🌈: {n}",
+   "zh-Hans": "升到 {m} 级 🌈 还需新卡牌：{n}",
+   "zh-Hant": "升到 {m} 級 🌈 還需新卡牌：{n}",
+   "ja": "レベル{m} 🌈まで新しいカード：{n}",
+   "ko": "레벨 {m} 🌈까지 새 카드: {n}"
+  },
+  "ui.cx5-next": {
+   "en": "Next card: {where}",
+   "fr": "Prochaine carte : {where}",
+   "de": "Nächste Karte: {where}",
+   "es": "Siguiente carta: {where}",
+   "it": "Prossima carta: {where}",
+   "pt": "Próxima carta: {where}",
+   "tl": "Susunod na card: {where}",
+   "ta": "அடுத்த அட்டை: {where}",
+   "id": "Kartu berikutnya: {where}",
+   "zh-Hans": "下一张卡牌：{where}",
+   "zh-Hant": "下一張卡牌：{where}",
+   "ja": "次のカード：{where}",
+   "ko": "다음 카드: {where}"
+  },
+  "ui.cx5-at": {
+   "en": "Map {n} · {where}",
+   "fr": "Carte {n} · {where}",
+   "de": "Karte {n} · {where}",
+   "es": "Mapa {n} · {where}",
+   "it": "Mappa {n} · {where}",
+   "pt": "Mapa {n} · {where}",
+   "tl": "Mapa {n} · {where}",
+   "ta": "வரைபடம் {n} · {where}",
+   "id": "Peta {n} · {where}",
+   "zh-Hans": "地图 {n} · {where}",
+   "zh-Hant": "地圖 {n} · {where}",
+   "ja": "マップ{n} · {where}",
+   "ko": "지도 {n} · {where}"
+  }
+ }
+}

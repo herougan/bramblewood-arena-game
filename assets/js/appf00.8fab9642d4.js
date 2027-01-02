@@ -352,6 +352,16 @@ function renderCodex(){
   if(cxShowTest) cxShowTest.addEventListener('change', e=>{ codexFilter.showTest = e.target.checked; renderCodexGrid(); });
   renderCodexGrid();
 }
+function cx5Next(defs, visible){
+  const pr = loadConquestProgress(), reach = playerMapReach(); let best = null;
+  Object.keys(defs).forEach(id=>{ const d = defs[id];
+    if((myCardCopies[id]||[]).length || d.test || d.token || d.cardType === 'materia' || (SPELLS_SHELVED && d.cardType === 'spell') || isEasterEgg(d) || isHofVariant(d)) return;
+    if(!visible(id) && [null, 'secret'].includes(cardObtainableFrom(d))) return;
+    const sec = vs1Section(d, 'map', pr, reach); if(!sec || !sec.place || !sec.where) return;
+    const rank = String(sec.no).padStart(3, '0') + sec.rank;
+    if(!best || rank.localeCompare(best.rank, undefined, {numeric:true}) < 0) best = {id, rank, no: sec.no, where: sec.where, key: sec.key}; });
+  return best;
+}
 function p3ArtOf(d, cls){ const a = /\bp3a-([\w-]+)/.exec(cls || ''), it = a && COS.item('card-skin:' + a[1]); return it && it.art ? Object.assign({}, d, {art: it.art, artPosY: null}) : d; }
 function ui3TintHTML(d){
   const t = ui3TintKeys(d); if(!t.length) return '';

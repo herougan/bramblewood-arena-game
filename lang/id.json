@@ -8027,5 +8027,8 @@
  "Watching: {n}": "Penonton: {n}",
  "Stay here: their next fight shows by itself.": "Tetap di sini: laga berikutnya muncul sendiri.",
  "{name} wins!": "{name} menang!",
- "Their fight has ended.": "Laga mereka sudah selesai."
+ "Their fight has ended.": "Laga mereka sudah selesai.",
+ "New cards for level {m} 🌈: {n}": "Kartu baru untuk level {m} 🌈: {n}",
+ "Next card: {where}": "Kartu berikutnya: {where}",
+ "Map {n} · {where}": "Peta {n} · {where}"
 }

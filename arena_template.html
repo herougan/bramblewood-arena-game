@@ -12546,8 +12546,8 @@ html[data-fx="none"] .card-tile > .ui3-tint{display:none;}
 /* At 1366 the Codex's two album pages need 1274px for 8 Full cards a row (the column is 80% of the window, 1093px) */
 /* 2026-12-31 (VISUI1, owner item 17 "Please centre the codex"): the filters' column has a twin on the right (the ribbons hang there), so the book stands in the middle */
 @media (min-width:1100px){ body:is([data-tab="codex"], #_) .content-wrap{max-width:min(1560px, 98vw);}
-  #view-codex #codexBody.nav2-railed{--cx-rail:clamp(124px, calc(50vw - 560px), 216px); grid-template-columns:var(--cx-rail) minmax(0, 1fr) var(--cx-rail); column-gap:14px;}
-  #view-codex #codexBody .nav2-rail .ib-icons{flex-wrap:wrap; gap:6px; justify-content:center;}
+  /* 2027-01-02 (CODEX5): the filters are one line on top; the book keeps 110 px a side for its ribbons, so it stays in the middle */
+  #view-codex #codexGrid.al-host{margin-inline:110px;}
   /* VISUI1b: the sign hangs in the tabs' row, between the tabs and the switch (an admin's long row gets it above); the switch ends over the book's right edge */
   #appWrap #view-codex.codex-scene:not(.is-forge){padding-top:14px; margin-top:0;} #appWrap #view-codex.codex-scene:not(.is-forge)::after{top:24px;}
   #view-codex .cx-top.is-admin{margin-top:40px;}
@@ -12833,6 +12833,27 @@ html[data-layout="B"] .cx-top{display:contents;}
   #view-codex .ib-bar .cx-shelf{margin-right:auto; min-width:0; gap:1px; padding:2px;} #view-codex .ib-bar .cx-shelf .btn{padding-left:4px; padding-right:4px; font-size:11px;}
   #view-codex .ib-bar{column-gap:4px;} #view-codex .ib-bar .ib-icons{gap:2px;}
   #view-codex .ib-search-open .cx-shelf, #view-codex .ib-btn[data-ib="sort"]{display:none;} #view-codex .ib-bar{margin-bottom:6px;} }
+
+/* CODEX5:BEGIN (2027-01-02): the line on top (what comes next), words on a computer's buttons, missing cards as quiet silhouettes */
+.cx-goal{display:flex; flex:1 1 auto; flex-wrap:wrap; align-content:center; align-items:center; column-gap:10px; row-gap:2px; min-width:0; min-height:44px; padding:4px 12px; border:1px solid var(--surface-border); border-radius:12px; background:var(--surface); color:var(--ink); font:800 13px/1.25 'Baloo 2',system-ui,sans-serif; text-align:left; cursor:pointer;}
+.cx-goal:empty{visibility:hidden;} .cx-goal:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+.cx-goal-bar{display:block; width:64px; height:6px; border-radius:3px; background:color-mix(in srgb, var(--ink) 16%, transparent); overflow:hidden;} .cx-goal-bar b{display:block; height:100%; background:var(--accent-strong);}
+.cx-goal-next{margin-left:auto; color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px;}
+.coll-up.in-line{position:static; transform:none; animation:none; z-index:1; flex:1 1 100%; order:-3; width:auto; max-width:none; flex-direction:row; flex-wrap:wrap; justify-content:center; column-gap:12px; padding:8px 12px; box-shadow:none;}
+#codexBody > .nav2-rail .ib-bar .coll-up.in-line + .cx-goal{display:none;} /* the news takes the line's place for its 3.5 s */
+@media (min-width:900px){ #view-codex #codexBody .nav2-rail .ib-btn{width:auto; gap:6px; padding:0 12px; font:800 13px/1 'Baloo 2',system-ui,sans-serif;} #view-codex #codexBody .nav2-rail .ib-btn::after{content:attr(aria-label);} #view-codex #codexBody .nav2-rail .ib-btn svg{width:18px; height:18px;} }
+@media (max-width:560px){ #view-codex .ib-bar .cx-goal{order:-2; flex:1 1 54%; padding:4px 8px; font-size:12px; column-gap:6px;} #view-codex .ib-bar .ib-primary{flex:1 1 40%;} #view-codex .cx-goal-bar{display:none;} #view-codex .cx-goal-next{margin-left:0;}
+  #view-codex .ib-search-open .cx-goal{display:none;} }
+#codexGrid.al-host .cx-ghost > .card-tile::before, #codexGrid.al-host .cx-ghost > .card-tile::after{display:none;}
+#codexGrid.al-host .cx-ghost > .card-tile{filter:none; opacity:1; background:var(--surface-2) !important; border-color:transparent !important; box-shadow:none !important; outline:2px dashed color-mix(in srgb, var(--ink) 34%, transparent); outline-offset:-2px;}
+#codexGrid.al-host .cx-ghost > .card-tile > :not(.ico):not(.nm){visibility:hidden;}
+#codexGrid.al-host .cx-ghost > .card-tile > .ico{background:none;} #codexGrid.al-host .cx-ghost > .card-tile > .ico img{filter:grayscale(1); opacity:.28;}
+#codexGrid.al-host .cx-ghost > :not(.card-tile):not(.cx-lock):not(.cx-where):not(.cx-tag){display:none;}
+.cx-where{position:absolute; left:3px; right:3px; bottom:6px; z-index:6; padding:1px 2px; border-radius:6px; background:var(--surface); color:var(--ink); font:800 11px/1.2 'Baloo 2',system-ui,sans-serif; text-align:center; pointer-events:none;}
+/* 2027-01-02 (CODEX5): a talk stands over the page's bars, never over the album */
+body[data-tab="codex"]:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:8px; bottom:auto !important;}
+@media (max-width:560px){ body[data-tab="codex"]:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:64px;} }
+/* CODEX5:END */
 
 /* the skill filter (2026-10-18, package C, owner 23:21: "add a way to filter by skills in codex") */
 #codexToolbar > .cx-skill-panel{flex:1 1 100%; order:99; padding:10px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--surface-border); color:var(--ink); box-shadow:0 6px 18px rgba(0,0,0,.18);}
@@ -16743,14 +16764,12 @@ body.conquest-full:not(.conquest-immersive) #conquestMapList.conquest-maps{paddi
   #view-home .home-menu > .home-grid{grid-column:1; grid-row:4; width:100%; margin:0;}
   #view-home .home-menu-title{margin-bottom:4px;}
   body[data-tab="codex"] .content-wrap{max-width:min(1560px, 100%);}
-  #codexBody.nav2-railed{display:grid; grid-template-columns:minmax(196px, 236px) minmax(0, 1fr); column-gap:18px; align-items:start;}
-  #codexBody.nav2-railed > *{grid-column:2;}
-  #codexBody > .nav2-rail{grid-column:1; grid-row:1 / span 9; position:sticky; top:8px; display:flex; flex-direction:column; gap:10px;}
+  #codexBody > .nav2-rail{margin-bottom:8px;} /* 2027-01-02 (CODEX5): a line above the grid, no longer a rail beside it */
   #codexBody > .nav2-rail #codexToolbar{flex-direction:column; align-items:stretch; flex-wrap:nowrap; margin:0;}
   #codexBody > .nav2-rail #codexToolbar > *{flex:none; width:100%; min-width:0; box-sizing:border-box;}
   #codexBody > .nav2-rail #codexToolbar > .u4-switch{width:auto;}
   #codexBody > .nav2-rail .ux-cx-kinds{flex-wrap:wrap; margin:0;}
-  #codexBody > .nav2-rail .ib-bar{flex-direction:column; align-items:stretch; margin:0;} #codexBody > .nav2-rail .ib-primary{flex:0 0 auto;} #codexBody > .nav2-rail .cx-ladder{flex-wrap:wrap; overflow:visible;} #codexBody > .nav2-rail .ib-icons{margin:0; justify-content:space-between;} /* 2026-12-18 (UIUX1-B) */
+  #codexBody > .nav2-rail .ib-bar{flex-wrap:nowrap; margin:0; gap:8px;} #codexBody > .nav2-rail .ib-primary{flex:0 1 auto; order:0;} #codexBody > .nav2-rail .ib-icons{gap:6px;} #view-codex #codexResultCount{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);} /* 2027-01-02 (CODEX5) */
 }
 @media (min-width:900px){ #view-home .home-menu{grid-template-columns:minmax(0, 1fr) minmax(220px, 280px);} body.conquest-full #appWrap.cq-hud:not(.in-match) .conquest-main > .conquest-headline{top:calc(var(--nav2-bar-h, 48px) + 22px);}
   /* 2026-12-16 (package CONQ1): on a wide screen the floating bar (two rows) lay over the World chip and the first map chips, and over the 🧭 / ⛶ buttons: both start below it */

@@ -8027,5 +8027,8 @@
  "Watching: {n}": "觀戰人數：{n}",
  "Stay here: their next fight shows by itself.": "別走開：下一局會自動出現。",
  "{name} wins!": "{name}獲勝！",
- "Their fight has ended.": "他們的對局結束了。"
+ "Their fight has ended.": "他們的對局結束了。",
+ "New cards for level {m} 🌈: {n}": "升到 {m} 級 🌈 還需新卡牌：{n}",
+ "Next card: {where}": "下一張卡牌：{where}",
+ "Map {n} · {where}": "地圖 {n} · {where}"
 }
