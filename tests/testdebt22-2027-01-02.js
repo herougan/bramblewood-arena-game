@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 2027-01-02 (package TESTDEBT22): a new player LOSES a fight of Map 0 (the walk of tests/firsthour2-*.js only loses by chance). (1) The way on is in view on the defeat screen and the card can be scrolled.
-// (2) The swap offers after it: "Keep my deck" closes one, every small card, arrow and Swap answers on the first tap. BW_ROOT=<tree> looks at another build, BW_SHOTS=<dir> keeps the pictures.
+// (2) The swap offers after it: "Keep my deck" and Swap close one, every small card, arrow and Swap answers on the first tap. BW_ROOT=<tree> looks at another build, BW_SHOTS=<dir> keeps the pictures.
 'use strict';
 const path = require('path'), ROOT = path.join(__dirname, '..'), V = require('../docs/design/village2/shoot.js'), TREE = process.env.BW_ROOT || ROOT, SHOTS = process.env.BW_SHOTS;
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } else if(process.env.BW_VERBOSE) console.log('  ok', m); };
@@ -35,5 +35,6 @@ async function swaps(pg, W, w){
     const ctl = await pg.evaluate(()=> [...document.querySelectorAll('#deckSwapOverlay [data-pick], #deckSwapOverlay [data-nav]')].map(e=> e.dataset.pick ? `[data-pick="${e.dataset.pick}"][data-id="${e.dataset.id}"]` : `[data-nav="${e.dataset.nav}"][data-dir="${e.dataset.dir}"]`)); let did = 0;
     for(const c of ctl){ const on = await pg.evaluate(c=>{ const e = document.querySelector('#deckSwapOverlay ' + c); return !e || (e.classList.contains('is-on') && (e.getAttribute('aria-disabled') || 'says nothing')); }, c); if(on){ ok(on !== 'says nothing', W(`${kind}: ${c}, the one already chosen, is no live button`)); continue; } const a = await state(), v = await tap(O + c); await pg.waitForTimeout(300); const z = await state(); did++; ok(v && a !== z, W(`${kind}: ${c} answers the first tap: ${a} > ${z}`)); }
     if(kind === 'a pack') ok(did >= 4, W('a pack\'s window has its arrows and small cards: ' + did));
-    await pg.evaluate(()=>{ document.getElementById('deckSwapOverlay')._td22 = 1; }); const v = await tap(O + '#dsKeep'); await pg.waitForTimeout(500); ok(v && !await pg.evaluate(()=>{ const e = document.getElementById('deckSwapOverlay'); return !!(e && e._td22); }), W(kind + ': "Keep my deck" closes it on the first tap')); }
+    await pg.evaluate(()=>{ document.getElementById('deckSwapOverlay')._td22 = 1; }); const swap = kind === 'one card', v = await tap(O + (swap ? '#dsSwap' : '#dsKeep')); /* 2027-01-02 (PLAYFIX1): one Keep answers every single card waiting, so the next window is reached by Swap */
+    ok(v && await pg.waitForFunction(()=>{ const e = document.getElementById('deckSwapOverlay'); return !(e && e._td22); }, null, {timeout: swap ? 8000 : 500}).then(()=> true, ()=> false), W(kind + (swap ? ': Swap answers the first tap' : ': "Keep my deck" closes it on the first tap'))); }
   await pg.waitForTimeout(900); ok(!await pg.evaluate(()=> !!document.getElementById('deckSwapOverlay')), W('and no offer comes back')); }
