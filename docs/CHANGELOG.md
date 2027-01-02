@@ -8,6 +8,17 @@
 - Same numbers. Nothing is stored, paid or counted, no server table; the drawings are gone with the fight.
 - **Refers to:** (a) Gartic Phone (your drawing in a friend's hands) · (b) the peak-end rule. Read first: `docs/knowledge/multiplayer.md`, part 3 (titles only).
 - **Code:** `bramblewood-draw.js`, a late file of its own (the start reads nothing of it); block DRAW1 and `drawnCls` in `arena_app.js`. Lines are numbers inside our own ranges, drawn by our code; anything else is dropped. Test: `tests/draw1-2027-01-02.js`. Film: `docs/design/draw1/`. Decisions DRAW1-1, -2. 18 texts in 12 languages (Tagalog, Tamil, Japanese, Korean: drafts).
+## 2027-01-02 GULL1: the village's gull flies, lands and leaves
+- **Players (owner 17:20):** the gull looks where it flies. It comes from beyond one edge of the window and leaves beyond the other; a redraw of the village no longer sends it back. Sometimes two or three come. Often one glides down, lands on a lamp post, a roof or a treetop, looks about for some seconds and flies off. 1.5 times as fast, 25% smaller. Tap beside a standing gull and it goes.
+- **Why it flipped:** the two wing pictures looked different ways. Seven new ones, drawn by hand on the village's own pixels (`tools/art/village_gull.py`), all look one way and are mirrored.
+- Refers to: (a) Stardew Valley's crows and gulls (they stand, and go when you come near) · (b) secondary action, squash and arcs (the twelve principles of animation).
+- Code: GULL1 in `bramblewood-village.js`. Two browser animations a bird, no frame loop. No gull at night, at Effects None or with reduced motion, as before. Test: `tests/gull1-2027-01-02.js` (`--film` writes the film).
+## 2027-01-02 Package APPSIZE2: the first download and a one-line fix are small again
+- **Players:** nothing changes to see. The start sends 1.348 MB where it sent 1.404 MB, and a one-line fix 324 KB where it sent 360 KB.
+- **Later now:** what no measured start runs is read after the loading screen (friend duel and its stands, clan tokens, bluff and emotes on the castle, boss splash, Codex screens, deck and shop drawing, dialogue). Tapped in the first seconds, such a thing reads its file there and then: a short pause, no other change.
+- **Refers to:** (a) no player-facing change · (b) load what the player will see next.
+- **Code:** `app_late.json` measured again; `chunk_app.js` lets a screen a loader names leave too, and cuts eight function files, not six; ceilings lowered in `tools/audit/budget.json` (boardfx recorded).
+
 ## 2027-01-02 Package HINT1: the cheap card you already own
 - **Players, Maps 21 and up:** after a second loss in a row to a fight, with a deck that costs Lumber, the Defeat screen names one free card you own three spare copies of, shows it beside the three that would leave, and offers **Put 3 in** with **Undo**. Once a fight; "Not now" keeps it quiet for a day. "Try again" plays the new deck.
 - **Measured, the new card never forged:** three test decks gain 11, 8 and 6 points of their map's fights; four others 16, 9, 8 and 4. The card order changed for this (HINT1-1).
