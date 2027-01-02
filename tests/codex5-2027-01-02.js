@@ -43,6 +43,10 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
     ok(r.talkOver === false, `${w}: a talk is not over a page`);
     ok(r.over <= 0, `${w}: no sideways scroll`);
     await pg.waitForTimeout(300);
+    const pl = await pg.evaluate(()=>{ const e = [...document.querySelectorAll('.al-page')].map(p=> ({p, i: p.querySelector('.al-plate')})).filter(x=> x.i); const cards = [...document.querySelectorAll('.al-sleeve, .cx-pocket')].map(c=> c.getBoundingClientRect());
+      return {n: e.length, art: e.every(x=> /art\/maps\//.test(x.i.style.backgroundImage)), hit: e.some(x=>{ const q = x.i.getBoundingClientRect(); return cards.some(c=> c.bottom > q.top + 1 && c.top < q.bottom && c.right > q.left && c.left < q.right); }), word: document.querySelector('.cx-ladder').dataset.word}; });
+    ok(pl.n > 0 && pl.art && !pl.hit, `${w}: the map's painting stands under the cards, not behind them (${JSON.stringify(pl)})`);
+    ok(pl.word === 'Owned', `${w}: the two numbers say what they count (${pl.word})`);
     const t = await pg.evaluate(()=>{ codexFilter.shelf = ''; renderCodexGrid(); const all = vs1Shelf(); return new Promise(res=> setTimeout(()=>{ document.querySelector('.cx-goal').click(); setTimeout(()=> res({all, shelf: codexFilter.shelf, pockets: document.querySelectorAll('.cx-pocket, .cx-ghost').length}), 1200); }, 400)); });
     ok(t.all === '' && t.shelf === 'map' && t.pockets > 0, `${w}: All stays when picked, and the line turns to the set with the next missing card (${JSON.stringify(t)})`);
     ok(!errs.length, 'no page errors: ' + errs.slice(0, 3).join(' | ')); await pg.close(); }

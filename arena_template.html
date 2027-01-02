@@ -12854,9 +12854,10 @@ html[data-layout="B"] .cx-top{display:contents;}
 body[data-tab="codex"]:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:8px; bottom:auto !important;}
 @media (max-width:560px){ body[data-tab="codex"]:not(.pg-in-match):not(.conquest-full) .dialogue-dock{top:64px;} }
 .cx-ladder::before{content:attr(data-word); align-self:center; padding:0 2px 0 4px; font:800 11px/1.2 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted);}
-.al-plate{position:absolute; left:8px; right:8px; border-radius:8px; background:center bottom / cover no-repeat; image-rendering:pixelated; opacity:.3; pointer-events:none; -webkit-mask-image:linear-gradient(180deg, transparent, #000 45%); mask-image:linear-gradient(180deg, transparent, #000 45%);}
-:root[data-theme="dark"] .al-plate{opacity:.18;}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .al-plate{opacity:.18;} }
+.al-plate{position:absolute; left:8px; right:8px; border-radius:8px; background:center bottom / cover no-repeat; image-rendering:pixelated; opacity:.38; pointer-events:none; -webkit-mask-image:linear-gradient(180deg, transparent, #000 45%); mask-image:linear-gradient(180deg, transparent, #000 45%);}
+:root[data-theme="dark"] .al-plate{opacity:.22;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .al-plate{opacity:.22;} }
+@media (max-width:560px){ body[data-tab="codex"]:not(.bw-in-match) .toast-host{top:64px; bottom:auto !important;} }
 /* CODEX5:END */
 
 /* the skill filter (2026-10-18, package C, owner 23:21: "add a way to filter by skills in codex") */

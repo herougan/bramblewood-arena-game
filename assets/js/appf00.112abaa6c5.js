@@ -366,8 +366,8 @@ function cx5Plates(gridEl){
   const put = [];
   gridEl.querySelectorAll(':scope > .al-album > .al-page').forEach(pg=>{
     const S = codexAlbumState, i = codexPage + (pg.classList.contains('pg-right') ? 1 : 0), p = S && S.pages[i], q = p && p.parts[p.parts.length - 1], id = q && q.sec.key.startsWith('vs1-m-') ? q.sec.key.slice(6) : '';
-    if(!id || !ART_V['maps/' + id]) return;
-    const grid = [...pg.querySelectorAll('.al-grid')].pop(), foot = pg.querySelector('.al-foot'), full = grid && [...grid.children].filter(e=> !e.matches('.al-slot')).pop(); if(!full || !foot) return;
+    if(!id) return;
+    const grid = [...pg.querySelectorAll('.al-grid')].pop(), foot = pg.querySelector('.al-foot'), full = grid && [...grid.children].filter(e=> !e.matches('.al-slot:not(.cx-pocket)')).pop(); if(!full || !foot) return;
     const box = pg.getBoundingClientRect(), room = foot.getBoundingClientRect().top - full.getBoundingClientRect().bottom - 16;
     if(room >= 60) put.push({pg, id, h: Math.min(room, Math.round(box.width * 9 / 16)), b: box.bottom - foot.getBoundingClientRect().top + 6}); });
   put.forEach(o=>{ const e = document.createElement('i'); e.className = 'al-plate'; e.setAttribute('aria-hidden', 'true'); e.style.cssText = `height:${o.h}px; bottom:${Math.round(o.b)}px; background-image:url(${artUrl('maps/' + o.id)})`; o.pg.appendChild(e); });
