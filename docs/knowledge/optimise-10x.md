@@ -86,3 +86,8 @@ Owner 12-30 19:06. Read 2026-12-30 (search extracts).
 - What we learned (OPT23, 2027-01-01): keeping 23-28 of 29-33 tiles left a turn's redraw at 453 to 516 ms (4x). Over half of it is forced style and layout reads, not node creation. Measure where the time is before keying a list.
 - What we learned (OPT24, 2027-01-01): a profiler charges the first read after a write with the whole layout, which the frame needs anyway. Before caching reads, take the readers out altogether and measure: that is the most it could save (here 492 to 465 ms).
 - What we learned (OPT25, 2027-01-01): a trace charges "Animation" to every composited animation in each pass it did not cause. Turn the suspects off altogether (`redraw.js --css`) before fixing them: here all animation off was within the spread.
+
+## Moving more code behind the start (searched 2027-01-02, APPSIZE2; titles and links only, pages not read)
+- Splitting by coverage, loading on interaction, fetching ahead in idle time: https://web.dev/learn/performance/code-split-javascript · https://web.dev/unused-javascript · https://patterns.dev/vanilla/import-on-interaction
+- Many small files against compression and cache reuse: https://web.dev/articles/granular-chunking-nextjs · https://www.patterns.dev/vanilla/compression
+- Our rules (our own measures and judgment): what moves is what no measured start runs; it is still fetched after the loading screen, so a tap does not wait; a start must read nothing synchronously (`app_cover.js --held`).

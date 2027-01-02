@@ -1,6 +1,13 @@
 
 function chargeParts(c){ if(!c || typeof c !== 'object') return null; const n = Math.max(1, Math.floor(Number(c.n)||1)); const act = c.do && typeof c.do === 'object' ? c.do : c; return act && act.do ? {n, act} : {n, act:null}; }
 function currentCardByUidSafe(u){ try{ return typeof currentCardByUid === 'function' ? currentCardByUid(u) : null; }catch(e){ return null; } }
+function kwGlossOf(key){
+  if(_kwG.has(key)) return _kwG.get(key);
+  const kw = keywordRegistry().list.find(x=> x.key === key); let g = null;
+  if(kw && kw.gloss) g = {name: kw.gloss.name, c: kw.gloss.c || kw.c, text: kw.gloss.text};
+  else if(kw && key.indexOf('res:') === 0 && KW_RES_TIP[key.slice(4)]) g = {name: key.slice(4), c: kw.c, text: TX(KW_RES_TIP[key.slice(4)])};
+  _kwG.set(key, g); return g;
+}
 function sknew1LogText(ev, nm){
   if(!ev || ev.type !== 'statusFx') return null;
   if(ev.kind === 'haste') return {cls:'', text:TX('ui.sknew1-log-haste', {att: nm(ev.attDefId), name: nm(ev.targetDefId), n: ev.amount||1})};
@@ -31,11 +38,26 @@ function sknew2Vfx(ev){
   if(!ev || !matchState || ev.type !== 'statusFx' || (ev.kind !== 'sweepWide' && ev.kind !== 'excavate')) return; const el = boardCardEl(ev.attUid); if(!el) return;
   if(ev.kind === 'sweepWide'){ try{ floatText(el, '🧹 ' + TX('ui.skn-sweep') + '!', 'quick'); SoundKit.sweepTone(); }catch(e){} return; }
   try{ floatText(el, ev.from === 'none' ? '⛏️ …' : '⛏️ ' + (ev.from === 'deck' ? '🦴 ' : '') + (sknew2Mine(ev) ? cardName(ev.drewDefId) : '+1 🂠'), 'buff'); SoundKit.excavateDig && SoundKit.excavateDig(); }catch(e){} }
+function noteMapEnteredForReveal(mapId){ let n = null; try{ const em = typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS.find(x=> x.id === mapId) : null; if(!(em && em.endless && !em.sub)) n = mapNumberOf(mapId); }catch(e){} if(n == null) return;
+  const st = skillRevealState(); if(n > st.maxMap) st.maxMap = n;
+  try{ const mp = CONQUEST_MAPS.find(x=> x.id === mapId); if(DARK_MAPS.has(mapId) || (mp && subMapIsDark(mp))) Object.keys(SKILL_REVEAL_MAP).forEach(k=>{ if(SKILL_REVEAL_MAP[k].darkMap && !st.keys.includes(k)) st.keys.push(k); }); }catch(e){}
+  st.fresh = (st.fresh || []).filter(x=> !x.seen);
+  Object.keys(SKILL_REVEAL).forEach(k=>{ if(SKILL_REVEAL[k] <= n && !st.keys.includes(k)){ st.keys.push(k); if(!SKILL_NEW_SKIP.has(k) && !st.fresh.some(x=> x.k === k)) st.fresh.push({k, seen:false}); } }); skillRevealSave(st); }
+function skillHiddenNow(key){ try{ if((matchState && matchState.mode === 'rogue') || document.body.classList.contains('play-ex')  ) return false; }catch(e){}   if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true;   return hiddenSkillSet().has(key); }
 function ui23DarkBlindPip(c){ try{ const m = matchState; if(!c || !m || m.over || !m.engine || !m.engine.darkMissOf || !m.players) return '';
   let pid = null; [1, 2].forEach(p=>{ const pl = m.players[p]; if(pl && pl.row && [...pl.row.left, ...pl.row.center, ...pl.row.right].some(x=> x && x.uid === c.uid)) pid = p; }); if(pid == null) return '';
   const x = m.engine.darkMissOf(c, pid, m.players); if(!(x > 0)) return '';
   const tip = x >= 1 ? TX('ui.dark-miss-all') : TX('ui.dark-miss-share', {share: x >= 0.5 ? '1/2' : '1/4'});
   return `<span class="abadge blind ui23-darkblind" title="${escapeAttr(tip)}">${iconHTML('blind-now', '🕶️')}</span>`; }catch(e){ return ''; } }
+function cheat2FightStart(deck){
+  const d = {}, lv = {}, missing = [], hero = typeof HERO_ID !== 'undefined' ? HERO_ID : 'hero', defs = typeof getCardDefs === 'function' ? getCardDefs() : {};
+  Object.keys(deck || {}).forEach(id=>{ const n = deck[id] | 0; if(n <= 0) return; d[id] = n; if(id === hero || /[~@]/.test(id)) return;
+    try{ if(typeof deckCopyEntries === 'function') lv[id] = deckCopyEntries(id, n).map(e=> e.gem ? [e.L, e.gem] : e.L); }catch(e){}
+    try{ if(typeof ownedCopiesOf === 'function' && defs[id] && ownedCopiesOf(id) === 0
+      && !(typeof isUnlimitedCard === 'function' && isUnlimitedCard(id))) missing.push(id); }catch(e){} });
+  cheat2Mem.fight = {at: Date.now(), deck: d, lv, missing};
+}
+function standardFormatOn(){ try{ return localStorage.getItem(STANDARD_FORMAT_KEY)==='1'; }catch(e){ return false; } }
 function eng27LogText(ev, nm){
   if(!ev) return null;
   if(ev.type === 'fortify' && ev.neg) return {cls:'', text:TX('ui.eng27-log-unfortify', {name: nm(ev.defId), x: eng27UnfortifyText(ev.parts)})};
@@ -133,6 +155,19 @@ function sk1StatusBadges(c, badges){
 function en5StatusBadges(c, badges){ const on = String((c && (c.en5On != null ? c.en5On : c._en5On)) || '').split(',').filter(k=> EN5_STATE_KEYS[k] && !ENG25_STATE_CHIPS.has(k));
   on.forEach(k=> badges.push(`<span class="abadge en5-state" data-en5="${k}" title="${escapeAttr(TX('ui.en5-state-on-tip', {skill: TX('ui.skn-' + EN5_STATE_KEYS[k].tx)}))}">${EN5_STATE_KEYS[k].ico}</span>`)); }
 function en4StatusBadges(c, badges){ if(c && c.gpoison > 0) badges.push(`<span class="abadge gpoison" title="${escapeAttr(TX('ui.en4-gp-tip', {n: c.gpoison, d: c.gpoison}))}">💀${c.gpoison}</span>`); }
+function animalGroupOf(a){ return a ? (ANIMAL_GROUPS[a] || String(a).split(' ').pop()) : ''; }
+function art19Cls(id, m){
+  try{ art19Css(); }catch(e){}
+  id = ART19_REUSE[id] || id;
+  const fr = ART19_FRAME[id] ? ' bff bff-' + ART19_FRAME[id] : '';
+  if(!ART19_BF.has(id)) return sceneCls(id) + fr;
+  const n = 1 + (ART19_BF_ALT[id] || 0);
+  if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n;
+  const v = n > 1 && m ? m.bf19v : 1;
+  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] || TENT_FLOOR.has(id) ? ' bfg bfg-' + id : '') + fr;
+}
+function shieldSVG(cls, magic){ const mark = (cls === 'amend-up' ? SHIELD_MARK.up : cls === 'amend-down' ? SHIELD_MARK.down : '') || (magic ? SHIELD_MARK.magic : '');
+  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.2 18.8 3.6V11c0 4.9-3.7 8.2-8.8 10-5.1-1.8-8.8-5.1-8.8-10V3.6z"/><path class="half" d="M10 1.2 18.8 3.6V11c0 4.9-3.700 8.200-8.800 10z"/>${mark}</svg>`; }
 function liveArmorOf(c){ const m = matchState; try{ return m && m.engine && m.engine.armorNow && c ? m.engine.armorNow(c, m.players) : null; }catch(e){ return null; } }
 function paintArmorRow(tile, html){ const st = tile && tile.querySelector(':scope > .stats'); if(!st) return; const old = st.querySelector('.armor-row'); if((old ? old.outerHTML : '') === html) return; if(old) old.remove(); if(html) st.insertAdjacentHTML('beforeend', html); }
 function cardChipHTML(d, opts){
@@ -145,6 +180,30 @@ function cardChipHTML(d, opts){
   return `<span class="card-chip ${rarityTierClass(d.rarity)}${opts.mystery ? ' is-mystery' : ''} ${opts.extraClass || ''}" data-size="chip"${opts.noDefid || opts.mystery || !d.id ? '' : ` data-defid="${escapeAttr(d.id)}"`} role="img" aria-label="${escapeAttr(opts.label || (nm + (opts.n > 1 ? ' ×' + opts.n : '')))}" style="--rarity-a:${rA}; --rarity-b:${rB}" ${opts.attrs || ''}>${disc}<span class="cc-nm">${escapeHtml(nm)}</span>${st}${n}</span>`;
 }
 function cardChipEl(d, opts){ const t = document.createElement('template'); t.innerHTML = cardChipHTML(d, opts); return t.content.firstElementChild; }
+function cp1Prog(players, pid, c, k){ try{ const eng = matchState && matchState.engine; return eng && eng.pipProgress && players ? (eng.pipProgress(players, pid, c).find(x=> x.key === k) || null) : null; }catch(err){ return null; } }
+function cp1HandPip(k, d, html){ try{ if(!CP1_COUNT.has(k) || !d || !matchState || matchState.over) return html; const r = cp1Prog(matchState.players, viewerHandPid(matchState), {defId: d.id, uid: -1}, k); if(!r) return html; const o = cp1Out(k, r);
+  return `<span class="p2-pip p2-cnt ${o.on ? 'p2-on' : 'p2-off'}${o.inl ? ' p2-col' : ''}" data-p2="${k}" title="${escapeAttr(o.tip)}" aria-label="${escapeAttr(o.tip)}">${html.replace(/ (title|aria-label)="[^"]*"/g, '')}${o.inl ? `<b class="p2-n">${o.inl}</b>` : ''}</span>`; }catch(err){ return html; } }
+function pips2State(k, c, e, lv){
+  const eng = (typeof matchState !== 'undefined' && matchState && matchState.engine) || null, ratio = c && c.maxHp > 0 ? c.hp / c.maxHp : 1;
+  if(PIPS2_ARRIVAL.has(k)) return {gone: true};
+  if(PIPS3_SPENT[k]) return PIPS3_SPENT[k](c) || (lv && lv[k + 'Spent']) ? {gone: true} : null;
+  if(k === 'delivery' || k === 'tribeDelivery') return c.readyDone ? {gone: true} : {};
+  if(k === 'devour') return c.devoured ? {gone: true} : {};
+  if(k === 'temper' || k === 'sharpen') return c.readyDone ? {gone: true} : {};
+  if(k === 'hibernate') return c.hibernating ? {on: true} : (c.hibernateLeft === 0 ? {gone: true} : null);
+  if(k === 'huge' || k === 'gorge'){ const pl = matchState && matchState.players && matchState.players[(lv && lv.pid) || 1]; return {on: !!(pl && (pl.hugeLock || pl.hugeOwed > 0) && pl.hugeOwedUid === c.uid)}; }
+  if(CP1_COUNT.has(k)){ const r = cp1Prog(matchState && matchState.players, (lv && lv.pid) || 1, c, k); if(r) return cp1Out(k, r); }
+  if(k === 'desperado') return {on: !!(c.hp > 0 && ratio <= 0.25)};
+  if(k === 'rage') return {on: !!(eng && eng.isRaging && eng.isRaging(c))};
+  if(k === 'chilli') return {on: !!(c.readyDone && !(c.wait > 0))};
+  if(k === 'shell') return {on: c.shellUntil != null && (c.shellArmor || 0) > 0};
+  if(ENG25_STATE_CHIPS.has(k) || k === 'diurnal' || k === 'nocturnal') return {on: zeitLitNow(k, {live: lv})};
+  if(k === 'bloomCopy'){ const bc = eng && eng.effectsOf ? eng.effectsOf(c).bloomCopy : null; return bc && eng.bloomCopyConds(bc).includes('death') ? {on: !!c.bloomDeath} : null; }
+  if(k === 'swarm'){ let n = 0; try{ n = liveSwarmBonus(c); }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; }
+  if(k === 'momentum'){ const n = c.momentumKills || 0; return n > 0 ? {n} : {}; }
+  if(PIPS2_READY_ONLY.has(k)) return {on: !(c.wait > 0 || lv.wait > 0)};
+  return null;
+}
 function noteSpawnOrigins(events){
   try{ (events || []).forEach(ev=>{
     if(!ev) return;
@@ -164,12 +223,154 @@ function musterFromHand(ev){
   if(t) t.remove();
   return true;
 }
+function tallyCardStats(side, stats, eventLists){
+  const defs = getCardDefs(), out = {}, N = CARD_STATS_FIELDS.length, IX = CARD_STATS_IX;
+  const row = id=>{ id = String(id || '').split('~')[0]; if(!id || !defs[id]) return null; return out[id] || (out[id] = new Array(N).fill(0)); };
+  Object.keys(stats || {}).forEach(key=>{ const s = stats[key]; if(!s || s.side !== side) return; const r = row(s.defId); if(!r) return;
+    CARD_STATS_FIELDS.forEach((f, i)=>{ if(f.stat) r[i] += Math.max(0, Math.round(Number(s[f.stat])) || 0); }); });
+  (eventLists || []).forEach(list=> (list || []).forEach(e=>{ if(!e || e.side !== side) return; let r;
+    switch(e.type){
+      case 'heal': if((r = row(e.attDefId))) r[IX.hl] += Math.max(0, Math.round(Number(e.amount)) || 0); break;
+      case 'revive': if((r = row(e.defId))) r[IX.rv]++; break;
+      case 'ready': if((r = row(e.defId))) r[IX.rd]++; break;
+      case 'arrow': case 'bolt': if((r = row(e.defId))) r[IX.sh]++; break;
+      case 'fireball': if((r = row(e.attDefId))) r[IX.sh]++; break;
+    } }));
+  Object.keys(out).forEach(id=>{ const r = out[id]; if(r.some(x=> x > 0)){ r[IX.mt] = 1; out[id] = cardStatsTrim(r); } else delete out[id]; });
+  return out;
+}
+function addCardStats(add){
+  if(!add || !Object.keys(add).length) return;
+  const store = loadCardStats();
+  Object.keys(add).forEach(id=>{ const a = add[id], cur = Array.isArray(store[id]) ? store[id].slice() : [];
+    for(let i = 0; i < a.length; i++) cur[i] = (Number(cur[i]) || 0) + (Number(a[i]) || 0);
+    store[id] = cardStatsTrim(cur); });
+  try{ localStorage.setItem(CARD_STATS_KEY, JSON.stringify(store)); }catch(e){}
+}
+function cardStatsLater(fn){ try{ if(typeof requestIdleCallback === 'function'){ requestIdleCallback(()=>{ try{ fn(); }catch(e){} }, {timeout:4000}); return; } }catch(e){} setTimeout(()=>{ try{ fn(); }catch(e){} }, 900); }
 function recordCardStatsForMatch(m){
   if(!m || m._cardStatsDone) return; m._cardStatsDone = true;
   const lists = m._csEv || []; m._csEv = null;
   if(m.mode === 'sandbox' || m.mode === 'rogue'   || m.fxLib || m.testKit || m.adminTest) return;
   const side = (m.mode === 'liveRanked' && m.liveMySeat === 2) ? 'B' : 'A', stats = m.stats;
   cardStatsLater(()=> addCardStats(tallyCardStats(side, stats, lists)));
+}
+function bwInertOthers(keep){
+  const done = [];
+  [...document.body.children].forEach(el=>{ if(el === keep || el.inert || /^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) return; el.inert = true; done.push(el); });
+  return ()=> done.forEach(el=>{ el.inert = false; });
+}
+function mountDetailCard(root, o){
+  o = o || {};
+  const dc = root && (root.matches && root.matches('[data-dc]') ? root : root.querySelector('[data-dc]')); if(!dc) return null;
+  if(dc._dc) dc._dc.destroy();
+  const stage = dc.querySelector('.dc-stage'), spin = dc.querySelector('.dc-spin'), front = dc.querySelector('.dc-front'), shadow = dc.querySelector('.dc-shadow');
+  const can = v=> typeof v === 'function' ? !!v() : v !== false;
+  let turn = dc.dataset.face === 'back' ? 180 : 0, tx = 0, ty = 0, px = 0, py = 0, drag = null, swallowClick = 0, dead = false, hover = false, heatT = 0;
+  const heat = ms=>{ if(still()) return; dc.classList.add('is-hot'); clearTimeout(heatT); heatT = setTimeout(()=>{ if(!drag && !hover) dc.classList.remove('is-hot'); }, ms); };
+  const faceOf = t=> ((Math.round(t / 180) % 2) + 2) % 2 ? 'back' : 'front';
+  const still = ()=> o.still != null ? !!o.still : detailStill();
+  const paint = ()=>{
+    if(dead) return;
+    const s0 = still(); dc.classList.toggle('is-still', s0);
+    { const fc = Math.cos((turn + ty) * Math.PI / 180) < -0.000001 ? 'back' : 'front'; if(dc.dataset.facing !== fc) dc.dataset.facing = fc; }
+    if(s0){ spin.style.transform = ''; dc.style.removeProperty('--dc-dim'); return; }
+    const deg = turn + ty, r = deg * Math.PI / 180, s = Math.sin(r), c = Math.cos(r);
+    spin.style.transform = `rotateX(${tx.toFixed(2)}deg) rotateY(${deg.toFixed(2)}deg)`;
+    dc.style.setProperty('--dc-px', px.toFixed(3)); dc.style.setProperty('--dc-py', py.toFixed(3));
+    dc.style.setProperty('--dc-dim', (0.62 + 0.38 * Math.abs(c)).toFixed(3));
+    dc.style.setProperty('--dc-sheen', (50 - 140 * s).toFixed(1) + '%');
+    if(shadow) shadow.style.transform = `translateX(${(-26 * s).toFixed(1)}px) scaleX(${(0.25 + 0.75 * Math.abs(c)).toFixed(3)})`;
+    const tile = front && front.querySelector('.card-tile');
+    if(tile && tile.classList.contains('is-holo')){
+      const hx = 0.5 - 0.45 * s + px * 0.2, hy = 0.4 + py * 0.25;
+      tile.style.setProperty('--hx', (hx * 100).toFixed(1) + '%'); tile.style.setProperty('--hy', (hy * 100).toFixed(1) + '%');
+      tile.style.setProperty('--hbx', (50 + (hx - 0.5) * 90).toFixed(1) + '%'); tile.style.setProperty('--hby', (50 + (hy - 0.5) * 90).toFixed(1) + '%');
+      tile.classList.add('holo-active'); }
+  };
+  const mode = m=>{ spin.classList.toggle('is-live', m === 'live'); spin.classList.toggle('is-long', m === 'long'); spin.classList.toggle('is-slow', m === 'slow'); };
+  let slowUntil = 0;
+  const settle = ()=>{ dc.dataset.face = faceOf(turn); stage && stage.setAttribute('aria-pressed', dc.dataset.face === 'back' ? 'true' : 'false'); if(o.onFace) try{ o.onFace(dc.dataset.face); }catch(e){} };
+  const flip = dir=>{ if(dead) return; mode(o.slow ? 'slow' : ''); if(o.slow) slowUntil = Date.now() + 1300; heat(o.slow ? 1400 : 650); turn += (dir < 0 ? -180 : 180); tx = ty = 0; paint(); settle(); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} };
+  const show = (face, instant)=>{ if(dead) return; if(faceOf(turn) !== face) turn += 180; if(instant){ spin.classList.add('no-anim'); } mode(''); paint(); settle(); if(instant){ void spin.offsetWidth; spin.classList.remove('no-anim'); } };
+  const spinOnce = ()=>{ if(dead) return;
+    if(still()){ try{ if(reducedMotion() || !stage || !stage.animate){ flip(1); return; } stage.animate([{transform:'rotateY(0deg)'}, {transform:'rotateY(360deg)'}], {duration:700, easing:'cubic-bezier(.3,.7,.2,1)'}); try{ SoundKit.cardFlip && SoundKit.cardFlip(); }catch(e){} }catch(e){ flip(1); } return; }
+    mode('long'); heat(1200); turn += 360; paint(); setTimeout(()=>{ if(!drag) mode(''); }, 1150); };
+  const tiltTo = (e)=>{ const r = stage.getBoundingClientRect(); if(!r.width) return;
+    px = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); py = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+    tx = -py * 10; ty = px * 12; hover = true; dc.classList.add('is-hot'); mode('live'); paint(); };
+  const untilt = ()=>{ px = py = tx = ty = 0; hover = false; if(Date.now() >= slowUntil){ dc.classList.remove('is-hot'); mode(''); } paint(); };
+  const onMove = e=>{
+    if(drag && drag.id === e.pointerId){
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(!drag.on){
+        if(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.3 && can(o.spin)){ drag.on = true; try{ stage.setPointerCapture(e.pointerId); }catch(_){} dc.classList.add('is-dragging', 'is-hot'); tx = ty = 0; mode('live'); }
+        else if(Math.abs(dy) > 10){ drag = null; return; } else return;
+      }
+      const w = stage.getBoundingClientRect().width || 300, now = performance.now();
+      if(!still()){ turn = drag.turn0 + dx / w * 180; drag.v = (turn - drag.lastTurn) / Math.max(8, now - drag.lastT) * 1000; drag.lastTurn = turn; drag.lastT = now; paint(); }
+      return;
+    }
+    if((e.pointerType === 'mouse' || e.pointerType === 'pen') && can(o.tilt) && !still() && Date.now() >= slowUntil) tiltTo(e);
+  };
+  const onDown = e=>{ if(e.button > 0) return; drag = {id: e.pointerId, x: e.clientX, y: e.clientY, turn0: turn, lastTurn: turn, lastT: performance.now(), v: 0, on: false}; };
+  const onUp = e=>{
+    if(!drag || drag.id !== e.pointerId) return; const d0 = drag; drag = null;
+    if(!d0.on) return;
+    dc.classList.remove('is-dragging'); swallowClick = Date.now() + 400;
+    if(still()){ if(Math.abs(e.clientX - d0.x) > 40) flip(e.clientX < d0.x ? -1 : 1); return; }
+    const extra = Math.max(-3, Math.min(3, Math.round(d0.v * 0.25 / 180))) * 180;
+    turn = Math.round((turn + extra) / 180) * 180; if(o.settle === 'front' && faceOf(turn) === 'back') turn += (d0.v < 0 ? -180 : 180);
+    tx = ty = 0; mode(Math.abs(extra) >= 360 ? 'long' : ''); heat(Math.abs(extra) >= 360 ? 1200 : 650); paint(); settle(); if(Math.abs(extra) >= 360) setTimeout(()=> mode(''), 1150);
+    if(e.pointerType !== 'mouse') untilt();
+  };
+  const onCancel = e=>{ if(drag && drag.id === e.pointerId){ const was = drag.on; drag = null; dc.classList.remove('is-dragging'); if(was){ turn = Math.round(turn / 180) * 180; if(o.settle === 'front' && faceOf(turn) === 'back') turn += 180; mode(''); paint(); settle(); } } };
+  const onClick = e=>{ if(Date.now() < swallowClick){ e.preventDefault(); e.stopPropagation(); swallowClick = 0; return; }
+    if(typeof o.tap === 'function'){ o.tap(e); return; } if(o.tap === 'none') return; flip(1); };
+  const onKey = e=>{ if(o.keys === false) return;
+    if(e.key === 'Enter' || e.key === ' '){ if(o.tap === 'none') return; e.preventDefault(); e.stopPropagation(); typeof o.tap === 'function' ? o.tap(e) : flip(1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){ e.preventDefault(); e.stopPropagation(); flip(e.key === 'ArrowLeft' ? -1 : 1); } };
+  stage.addEventListener('pointermove', onMove); stage.addEventListener('pointerdown', onDown); stage.addEventListener('pointerup', onUp);
+  stage.addEventListener('pointercancel', onCancel); stage.addEventListener('pointerleave', e=>{ if(!drag && e.pointerType !== 'touch') untilt(); });
+  dc.addEventListener('click', onClick, true); stage.addEventListener('keydown', onKey);
+  const ctl = {el: dc, flip, show, spinOnce, face: ()=> faceOf(turn),
+    setFront(html){ front.innerHTML = html + '<span class="dc-glare" aria-hidden="true"></span>'; paint(); },
+    destroy(){ dead = true; stage.removeEventListener('pointermove', onMove); stage.removeEventListener('pointerdown', onDown); stage.removeEventListener('pointerup', onUp);
+      stage.removeEventListener('pointercancel', onCancel); dc.removeEventListener('click', onClick, true); stage.removeEventListener('keydown', onKey); if(dc._dc === ctl) dc._dc = null; }};
+  dc._dc = ctl; paint(); settle();
+  return ctl;
+}
+function saveMatchStats(s){ try{ localStorage.setItem('bramblewood_arena_stats', JSON.stringify(s)); }catch(e){} }
+function recordMatchResult(winner, mode){
+  const s = loadMatchStats();
+  s.played += 1;
+  if(winner===1){
+    s.wins += 1;
+    s.curStreak = s.curStreakType==='win' ? s.curStreak+1 : 1;
+    s.curStreakType = 'win';
+    if(s.curStreak > s.bestWinStreak) s.bestWinStreak = s.curStreak;
+    if(!mode || mode === 'ai'){ grantCurrency('gold', econPay('quickMatch', 'gold', 10)); grantCurrency('dust', econPay('quickMatch', 'dust', 2)); }
+  } else if(winner===2){
+    s.losses += 1;
+    s.curStreak = s.curStreakType==='loss' ? s.curStreak+1 : 1;
+    s.curStreakType = 'loss';
+  } else {
+    s.draws += 1;
+    s.curStreak = 0; s.curStreakType = null;
+  }
+  saveMatchStats(s);
+}
+function logMatchHistory(m){
+  if(!sbClient || !isSignedIn()) return;
+  const opponentLabel = (m.mode==='raidOnline' || m.mode==='raidOffline') ? ((m.raidBoss && m.raidBoss.name) || 'Raid Boss')
+    : ((m.mode==='async' || m.mode==='pvp') && m.asyncGhost) ? m.asyncGhost.name
+    : m.mode==='liveRanked' ? (m.liveOpponentName || 'Opponent')
+    : 'AI Opponent';
+  const result = m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw');
+  sbClient.from('match_history').insert({
+    profile_id: cloudUserId, mode: m.mode, opponent_label: opponentLabel, result,
+    rounds: m.round, log: (m.log||[]).filter(myPlay).map(ev=> ({type: 'play', side: 'A', defId: ev.defId})),
+  }).then(({error})=>{ if(!error && Math.random() < 0.1) trimMatchHistory(); }, ()=>{});
 }
 function newAchievementsChipHTML(m){
   try{
@@ -199,12 +400,275 @@ function settleBlossoms(m){
   if(n > 0){ grantCurrency('blossoms', n); m.conquestBlossomsEarned = (m.conquestBlossomsEarned || 0) + n; }
   return n;
 }
+function spendEnergy(cost){
+  if(ui17InfiniteEnergy()){ try{ refreshEnergyHud(); }catch(e){} return true; }
+  const s = settleEnergy();
+  if(s.current < cost) return false;
+  s.current -= cost;
+  saveEnergyState(s);
+  refreshEnergyHud();
+  try{ fxHook('energySpend', cost); }catch(e){}
+  return true;
+}
 function playAgainEnergyAttrs(m){
   if(!m || m.mode !== 'conquest' || !m.conquestNode || m.proFight || (m.refDeck && refPlayActive())) return '';
   const f = findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId); if(!f) return '';
   const c = fightEnergyCost(f.map, f.node), short = currentEnergy() < c;
   if(!m.adminTest && isDailyDungeonMap(f.map) && dungeonTicketsLeft() <= 0) return `data-energy-cost="${c}" data-no-keys="1" aria-disabled="true" title="${escapeAttr(dungeonNoKeysText())}"`;
   return `data-energy-cost="${c}" ${short ? 'aria-disabled="true"' : ''} title="${escapeAttr(short ? `Needs ${c}⚡; you have ${currentEnergy()}⚡.` : `Fight ${f.node.name} again · ${c}⚡`)}"`;
+}
+function lumberDrawNudges(m){
+  if(!m || m.over || m.adminTest || m.mode==='sandbox' || !pitchAllowedIn(m) || m.players[1] == null) return;
+  const me = m.players[viewerHandPid(m)] || m.players[1], defs = getCardDefs();
+  const costly = me.hand.filter(h=> ((defs[h.defId]||{}).cost||0) > (me.lumber||0));
+  if(!costly.length) return;
+  if(!loadDialogueFlags()[LUMBER_LESSON_FLAG] && !adminModeEnabled){ if(!PITCH_LESSON.every(t=> coachSeen.has(t.id))) return; setDialogueFlag(LUMBER_LESSON_FLAG, true); }
+  let n = 0; try{ n = +localStorage.getItem(LUMBER_NUDGE_KEY) || 0; }catch(e){}
+  if(n >= 8) return;
+  m._lumberNudged = m._lumberNudged || new Set();
+  costly.forEach(h=>{ if(m._lumberNudged.has(h.uid)) return; const el = document.querySelector(`#handStrip [data-handuid="${h.uid}"]`); if(!el) return;
+    m._lumberNudged.add(h.uid); n++; try{ localStorage.setItem(LUMBER_NUDGE_KEY, String(n)); }catch(e){}
+    const tag = document.createElement('span'); tag.className = 'lumber-nudge'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = '🪵 Needs Lumber';
+    el.appendChild(tag); setTimeout(()=> tag.remove(), 3600); });
+}
+function isUnlimitedCard(id){ return false; }
+function deckCopyLevels(id, n){
+  copyModelOn(); copyModelSync(id); const a = myCardCopies[id] || [], o = copyOrder(id), out = [];
+  let picks = []; try{ picks = typeof deckCopyPicks === 'function' ? deckCopyPicks(id) : []; }catch(e){ picks = []; }
+  if(picks.length){ const uids = deckCopyUidsFor(id, n); uids.forEach(u=>{ const c = a.find(x=> x && x.uid === u); out.push(c ? copyLevel(id, c) : copyBaseLevelOf(id)); });
+    while(out.length < n) out.push(copyBaseLevelOf(id)); return out.sort((x, y)=> y - x); }
+  for(let k = 0; k < n; k++) out.push(k < o.length ? copyLevel(id, a[o[k]]) : copyBaseLevelOf(id));
+  return out;
+}
+function deckCopyEntries(id, n){
+  copyModelOn(); copyModelSync(id); const a = myCardCopies[id] || [], o = copyOrder(id), out = [], gemOf = c=>{ try{ return socketGemOfCopy(id, c); }catch(e){ return null; } };
+  let picks = []; try{ picks = typeof deckCopyPicks === 'function' ? deckCopyPicks(id) : []; }catch(e){ picks = []; }
+  if(picks.length){ deckCopyUidsFor(id, n).forEach(u=>{ const c = a.find(x=> x && x.uid === u); out.push(c ? {L: copyLevel(id, c), gem: gemOf(c)} : {L: copyBaseLevelOf(id), gem: null}); }); }
+  else for(let k = 0; k < n && k < o.length; k++) out.push({L: copyLevel(id, a[o[k]]), gem: gemOf(a[o[k]])});
+  while(out.length < n) out.push({L: copyBaseLevelOf(id), gem: null});
+  return out.map((x, i)=> [x, i]).sort((x, y)=> y[0].L - x[0].L || x[1] - y[1]).map(x=> x[0]);
+}
+function ownedDeckForMatch(counts, engineDefs){
+  if(!counts || (typeof standardMatchActive !== 'undefined' && standardMatchActive)) return counts;
+  if(!copyModelOn()) return counts;
+  Object.keys(matchDefsOverlay || {}).forEach(k=>{ if(k.includes('~cp')) delete matchDefsOverlay[k]; });
+  const out = {}; let any = false;
+  Object.keys(counts).forEach(id=>{ const n = counts[id] | 0;
+    if(n <= 0 || id === HERO_ID || /[~@]/.test(String(id))){ out[id] = (out[id] || 0) + (counts[id] || 0); return; }
+    if(isUnlimitedCard(id)) materializeCopies(id, n);
+    if(!(myCardCopies[id] || []).length){ out[id] = (out[id] || 0) + n; return; }
+    const lv = deckCopyEntries(id, n), top = lv[0].L, bc = myCardCopies[id][bestCopyIdx(id)], best = (myCardCopies[id] || []).length ? copyLevel(id, bc) : top;
+    let bestGem = null; try{ bestGem = socketGemOfCopy(id, bc); }catch(e){}
+    lv.forEach(({L, gem})=>{ const d = L === top && top === best && gem === bestGem ? null : copyDefAt(id, L, gem);
+      if(!d){ out[id] = (out[id] || 0) + 1; return; }
+      matchDefsOverlay[d.id] = d; if(engineDefs) engineDefs[d.id] = d; out[d.id] = (out[d.id] || 0) + 1; any = true; }); });
+  try{ invalidateCardDefs(true); }catch(e){}
+  return out;
+}
+function copyFinishClass(d, copy){
+  const p3 = p3WornFinish(d, copy); if(p3) return p3;
+  if(!copy || !copy.foil) return '';
+  return copy.finish && copy.finish !== 'auto' ? 'is-holo holo-' + copy.finish + (copy.finish === 'cosmos' ? ' holo-starlight' : '') : holoClass(d);
+}
+function randomAiDeck(){
+  const defs = getCardDefs();
+  const pool = getDraftableIds(true).filter(id=>!defs[id].locked);
+  if(pool.length===0) return {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1}  ;
+  const shuffled = [...pool].sort(()=>Math.random()-0.5);
+  const distinctCount = Math.max(1, Math.min(pool.length, 5 + Math.floor(Math.random()*5)));
+  const chosen = shuffled.slice(0, distinctCount);
+  const counts = {}; chosen.forEach(id=> counts[id]=0);
+  const perCardCap = Math.max(4, Math.ceil(DECK_SIZE/chosen.length));
+  let total = 0, guard = 0;
+  while(total < DECK_SIZE && guard++ < 2000){
+    const id = chosen[Math.floor(Math.random()*chosen.length)];
+    if(counts[id] >= perCardCap) continue;
+    if(counts[id] >= maxCopiesForRarity(defs[id].rarity) || deckRankBlockFor(counts, id, defs, [])) continue;
+    counts[id]++; total++;
+  }
+  for(let i = 0; total < DECK_SIZE && i < shuffled.length * 4; i++){ const id = shuffled[i % shuffled.length];
+    if((counts[id]||0) >= Math.min(perCardCap, maxCopiesForRarity(defs[id].rarity)) || deckRankBlockFor(counts, id, defs, [])) continue; counts[id] = (counts[id]||0) + 1; total++; }
+  Object.keys(counts).forEach(id=>{ if(!counts[id]) delete counts[id]; });
+  return counts;
+}
+function heroAwardBattle(m){
+  if(!myHero || !m || !(myDeckCounts && myDeckCounts[HERO_ID] > 0)) return;
+  let inFight = !!(m.stats && m.stats[statKeyFor('A', HERO_ID)]);
+  if(!inFight){ try{ inFight = /"hero"/.test(JSON.stringify(m.players && m.players[1] || {})); }catch(e){} }
+  if(!inFight) return;
+  const played = !!(m.stats && m.stats[statKeyFor('A', HERO_ID)] && m.stats[statKeyFor('A', HERO_ID)].played > 0);
+  const won = m.winner === 1;
+  myHero.battles = (myHero.battles||0) + 1; if(won) myHero.wins = (myHero.wins||0) + 1;
+  heroGainXp((won ? 30 : 10) + (won && played ? 10 : 0), won ? 'victory' : 'experience', 'battle');
+}
+function deckLevelFrom(counts, levelOf, leaders, cap){
+  const defs = getCardDefs();
+  const one = id=>{ const k = String(id).split('~')[0], d = defs[k]; if(!d) return 0; return ratingWeightOf(d) * ratingLevelFactor(levelOf(k), cap); };
+  let t = 0;
+  Object.keys(counts||{}).forEach(id=>{ t += (counts[id]||0) * one(id); });
+  (leaders||[]).filter(Boolean).forEach(id=>{ t += 2 * one(id); });
+  return Math.max(0, Math.round(t));
+}
+function enemyDeckLevel(node){
+  if(!node || !node.deck) return 0;
+  const defs = getCardDefs(); let road = 0;
+  try{ road = roadEnemyLevel(edRealNode(node)); }catch(e){}
+  const lv = id=>{ const set = node.cardLevels && node.cardLevels[id]; const b = cardBaseLevel(CARD_DEFS_BASELINE[id] || defs[id]); return set != null && set !== '' ? Number(set) : Math.max(b, road || b); };
+  const n = Object.values(node.deck).reduce((a, b)=> a + (b||0), 0) || 1;
+  const leaders = skirmishLeadersOf(node);
+  const cap = node.levelCap || 11;
+  const body = deckLevelFrom(node.deck, lv, [], cap) * (DECK_SIZE / n), lead = deckLevelFrom({}, lv, leaders, cap);
+  return Math.round(body + lead);
+}
+function ui23MyBR(){ const m = matchState;
+  if(m && m.refDeck && m.players && m.players[1]){ const p1 = m.players[1], counts = {}; (p1.deck || []).concat(p1.hand || []).forEach(c=>{ const id = typeof c === 'string' ? c : c && c.defId; if(id) counts[id] = (counts[id] || 0) + 1; });
+    return deckLevelFrom(counts, ()=> m.refDeck.level || 0, [m.leaderDefId]); }
+  return mainDeckLevel(myDeckCounts, myLeaderId); }
+function mainDeckLevel(counts, leaderId){
+  if(copyModelOn()){ const defs = getCardDefs(); let t = 0;
+    Object.keys(counts||{}).forEach(id=>{ const n = counts[id]|0, d = defs[String(id).split('~')[0]]; if(n <= 0 || !d) return; const w = ratingWeightOf(d);
+      const ls = (myCardCopies[id]||[]).length ? deckCopyLevels(id, n) : null; for(let k = 0; k < n; k++) t += w * ratingLevelFactor(ls ? ls[k] : getCardLevel(id)); });
+    if(leaderId && defs[leaderId]) t += 2 * ratingWeightOf(defs[leaderId]) * ratingLevelFactor(getCardLevel(leaderId));
+    return Math.max(0, Math.round(t)); }
+  return deckLevelFrom(counts, id=> getCardLevel(id), leaderId ? [leaderId] : []);
+}
+function liveRoundBefore(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && liveMatchSub && m.forcedWinner == null ? JSON.stringify(liveStateOf(m, true)) : ''; }
+function dlgHeld(){ stackSync(); return stackBusy() || dlgResultsUp(); }
+function dlgResultsUp(){ return !!document.querySelector('.winloss-overlay'); }
+function speakerFor(who){
+  if(DIALOGUE_SPEAKERS[who]) return DIALOGUE_SPEAKERS[who];
+  const defs = getCardDefs(), w = String(who||'').trim(), lw = w.toLowerCase();
+  const id = defs[w] ? w : defs[lw] ? lw : Object.keys(defs).find(k=> (defs[k].name||'').toLowerCase() === lw);
+  return id ? {name: defs[id].name, card: id, icon: defs[id].icon || '💬'} : {name: w || '…', icon:'💬'};
+}
+function speakerPortraitHTML(sp){
+  if(sp.art) return `<img class="dlg-portrait" src="${sp.art}" alt="">`;
+  const d = sp.card && getCardDefs()[sp.card];
+  return d && d.art ? `<img class="dlg-portrait" src="${d.art}" alt="">` : `<span class="dlg-portrait dlg-portrait-ico">${sp.icon||'💬'}</span>`;
+}
+function dialogueScript(id){
+  const base = DIALOGUES[id]; if(!base) return null; const ed = dialogueEdits[id]; if(!ed) return base;
+  return Object.assign({}, base, {lines: base.lines.map((l, i)=>{ const e = ed[i]; if(!e) return l; const o = Object.assign({}, l); if(e.text != null) o.text = e.text; if(e.who) o.who = e.who;
+    if(e.options && Array.isArray(o.options)) o.options = o.options.map((op, k)=> e.options[k] != null ? Object.assign({}, op, {label: e.options[k]}) : op); return o; })});
+}
+function playDialogue(id, opts){
+  opts = opts || {};
+  const script = dialogueScript(id); if(!script) return Promise.resolve(null);
+  if(opts.once && loadDialogueFlags()['seen:'+id]) return Promise.resolve(null);
+  if(opts.expand) expandDialogueDock();
+  if(dialoguesPending.has(id)) return Promise.resolve(null);
+  if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
+  dialoguesPending.add(id);
+  const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); });
+  const fight0 = typeof matchState !== 'undefined' && matchState && !matchState.over ? matchState : null, map0 = !fight0 && dlgMapNow();
+  const stale = ()=> fight0 ? matchState !== fight0 || !!fight0.over : !!(map0 && dlgMapNow() && dlgMapNow() !== map0);
+  const run0 = async ()=>{
+    if(stale()){ if(opts.onDone) opts.onDone([]); return {replies:[], interrupted:true}; }
+    dlgStale = stale;
+    if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7));   if(opts.onDone) opts.onDone([]); return null; }
+    const epoch0 = dialogueEpoch;
+    dialogueLastPlayed[id] = Date.now();
+    const staged = opts.stage ? await storyStagePlay(script, id) : 0;
+    if(staged < 0){ if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[], interrupted:true}; }
+    if(staged && staged >= script.lines.length){ if(opts.once) setDialogueFlag('seen:'+id, true); if(opts.onDone) try{ opts.onDone([]); }catch(e){} return {replies:[]}; }
+    const dock = dialogueDock();
+    if(opts.expand) expandDialogueDock();
+    if(tip) dlgTipPlace(true);
+    if(dialogueDockCollapsed){ const chipB = document.querySelector('#dialogueDock .dlg-chip b'); if(chipB) chipB.textContent = String(Math.min(9, (+chipB.textContent || 0) + 1)); }
+    const replies = [];
+    const byLabel = {}; script.lines.forEach((l,i)=>{ if(l.label) byLabel[l.label] = i; });
+    let i = staged, guard = 0;
+    while(i < script.lines.length && guard++ < 50 && epoch0 === dialogueEpoch){
+      while(window.StoryUI && StoryUI.staging && StoryUI.staging()) await sleep(250);
+      if(epoch0 !== dialogueEpoch) break;
+      const line = script.lines[i];
+      const sp = speakerFor(line.who);
+      const b = document.createElement('div');
+      b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
+      b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
+      while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250);
+      if(stale()) dialogueEpoch++;
+      if(epoch0 !== dialogueEpoch) break;
+      dock.appendChild(b);
+      while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
+      const st = window.StoryUI ? StoryUI.line(b, line, {id, sp, script}) : null;
+      if(!st && hasGsap()) gsap.from(b, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+      if(opts.onLine) try{ opts.onLine(i, document.getElementById('dialogueDock')); }catch(e){}
+      if(!st) try{ fxHook('dialogueLine', b, line, id); }catch(e){}
+      let next = i+1;
+      if(line.options){
+        const choice = await new Promise(resolve=>{
+          const row = document.createElement('div'); row.className = 'dlg-replies';
+          const replyMs = Math.round(DIALOGUE_REPLY_MS * dialogueSpeedMul()), replyS = Math.ceil(replyMs/1000);
+          row.innerHTML = line.options.map((o,k)=> `<button type="button" class="btn small dlg-reply" data-k="${k}">${escapeHtml(o.label)}</button>`).join('') + `<span class="dlg-timer" title="Answer within ${replyS} seconds (the clock waits while you point at or focus the replies)"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"></circle></svg><b>${replyS}</b></span>`;
+          b.querySelector('.dlg-body').appendChild(row);
+          const ring = row.querySelector('circle'), num = row.querySelector('.dlg-timer b');
+          let used = 0, last = Date.now(), hover = false;
+          row.addEventListener('pointerenter', ()=>{ hover = true; }); row.addEventListener('pointerleave', ()=>{ hover = false; });
+          const tick = setInterval(()=>{ const now = Date.now(), paused = hover || row.contains(document.activeElement) || dlgHeld(); if(!paused) used += now - last; last = now; row.classList.toggle('is-paused', paused);
+            if(tip && epoch0 === dialogueEpoch && dlgTipKey() !== at){ gone = true; dialogueEpoch++; }
+            if(epoch0 !== dialogueEpoch){ clearInterval(tick); resolve(null); return; }   const left = Math.max(0, replyMs - used); num.textContent = Math.ceil(left/1000); ring.style.strokeDashoffset = String(94.2 * (1 - left/replyMs)); if(!left){ clearInterval(tick); resolve(null); } }, 250);
+          row.querySelectorAll('.dlg-reply').forEach(btn=> btn.onclick = ()=>{ clearInterval(tick); resolve(line.options[+btn.dataset.k]); });
+        });
+        if(epoch0 !== dialogueEpoch){ b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); break; }
+        if(tip){
+          b.remove(); if(!choice){ if(opts.onAfk) opts.onAfk(); return {replies, afk:true}; }
+          replies.push(choice.label); if(choice.goto && byLabel[choice.goto] != null) next = byLabel[choice.goto]; i = next; continue;
+        }
+        if(!choice){
+          b.querySelector('.dlg-replies') && b.querySelector('.dlg-replies').remove(); b.classList.remove('dlg-to-you');
+          const bye = document.createElement('div'); bye.className = 'dlg-line';
+          bye.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(afkLineFor(line.who))}</div></div>`;
+          dock.appendChild(bye); if(!(window.StoryUI && StoryUI.line(bye, {who: line.who, text: afkLineFor(line.who)}, {id, sp, script})) && hasGsap()) gsap.from(bye, {x: -40, opacity: 0, duration: .35, ease: 'power3.out'});
+          try{ fxHook('dialogueAfk', bye); }catch(e){}
+          while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
+          await dialogueWait(2600);
+          Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
+          if(opts.onAfk) try{ opts.onAfk(); }catch(e){}
+          return {replies, afk:true};
+        }
+        if(choice.act) setTimeout(()=> performDialogueAct(choice.act), 700);
+        const reply = document.createElement('div');
+        reply.className = 'dlg-line dlg-mine';
+        reply.innerHTML = `<div class="dlg-body"><div class="dlg-name">You</div><div class="dlg-text">${escapeHtml(choice ? choice.label : '…')}</div></div><span class="dlg-portrait dlg-me">${avatarHTML(loadAvatar(), 34)}</span>`;
+        b.querySelector('.dlg-replies').remove();
+        b.classList.remove('dlg-to-you');
+        dock.appendChild(reply);
+        if(window.StoryUI) StoryUI.mine(reply);
+        if(hasGsap()) gsap.from(reply, {x: 40, opacity: 0, duration: .3, ease: 'power3.out'});
+        while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
+        replies.push(choice ? choice.label : '…');
+        const target = choice ? choice.goto : line.silent;
+        if(target && byLabel[target]!=null) next = byLabel[target];
+        await dialogueWait(DIALOGUE_GAP_MS * dialogueSpeedMul());
+      } else {
+        if(line.act) setTimeout(()=> performDialogueAct(line.act), 600);
+        if(!(await dialogueWait(Math.max(dialogueReadMs(line.text), st ? st.ms + 1200 * dialogueSpeedMul() : 0))) && i + 1 < script.lines.length) await dialogueWait(DIALOGUE_GAP_MS * dialogueSpeedMul());
+        if(line.goto && byLabel[line.goto]!=null) next = byLabel[line.goto];
+        if(line.goto === '__end') next = script.lines.length;
+      }
+      i = next;
+    }
+    const whole = epoch0 === dialogueEpoch; if(whole && opts.once) setDialogueFlag('seen:'+id, true);
+    if(whole && !tip) await dialogueWait(1800 * dialogueSpeedMul());
+    Array.from(dock.children).forEach(el=>{ if(hasGsap()) gsap.to(el, {opacity:0, x:-30, duration:.3, onComplete:()=> el.remove()}); else el.remove(); });
+    if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
+    return whole ? {replies} : {replies, interrupted:true};
+  };
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} dlgStale = null;   if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } } };
+  const p = dialogueQueue.then(run, run);
+  dialogueQueue = p.catch(()=>{});
+  return p;
+}
+function storyBossStage(mapId, nodeKey, node, opts){
+  if(!opts || !opts.stage || opts.skipEnergyCost || !storyBossPending(mapId, node) || !window.StoryUI || !StoryUI.stage) return false;
+  if(StoryUI.staging()) return true;
+  if(!(node.tower && towerFloorCleared(node)) && currentEnergy() < fightEnergyCost(mapId, node)) return false;
+  const id = storyFightScriptId(mapId, node), script = id && dialogueScript(id); if(!script || storyStageRun(script).length < script.lines.length) return false;
+  storyStagePlay(script, id).then(n=>{ if(n < 0 || (matchState && !matchState.over)) return;
+    setDialogueFlag('boss:' + mapId + ':' + nodeKey, true);
+    if(!startConquestMatch(mapId, nodeKey, Object.assign({}, opts, {stage: false}))) setDialogueFlag('boss:' + mapId + ':' + nodeKey, false); });
+  return true;
 }
 function storyResultsHTML(m){
   try{ if(!m || !m.over || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5' || (m.winner !== 1 && m.winner !== 2)) return '';
@@ -213,9 +677,45 @@ function storyResultsHTML(m){
         m._s1lRes = (m.winner === 1 ? ['bw', 'bh'] : ['bl']).map(k=>{ const sp = speakerFor(k === 'bh' ? 'hedgehog' : 'thistle-baron'); return `<div class="s1l-chip">${speakerPortraitHTML(sp)}<div><b>${escapeHtml(sp.name)}</b><span>${escapeHtml(s1lTx(k))}</span></div></div>`; }).join(''); } }
     return m._s1lRes ? `<div class="s1l-res" role="note">${m._s1lRes}</div>` : ''; }catch(e){ return ''; }
 }
+function cpuAiAutoLevel(mapId, node){
+  if(!node) return 1;
+  if(node.tower) return CPU_AI_MAX;
+  const n = mapNumberOf(mapId); if(n == null) return 1;
+  if(n >= CPU_SMARTEST_FROM_MAP) return 2;
+  return n >= CPU_SMART_FROM_MAP && CPU_SMART_KINDS.has(node.kind || 'skirmish') ? 1 : 0;
+}
+function cpuAiLevelForNode(mapId, node){ const k = node && CPU_AI_KEYS.indexOf(node.ai); return k >= 0 ? k : cpuAiAutoLevel(mapId, node); }
 function cpuAiLevelOfMatch(m){ if(!m) return 1; if(m.aiLevel != null) return m.aiLevel; if(m.mode === 'tutorial') return 0;
   if(m.conquestNode){ try{ const f = findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId); if(f && f.node) return cpuAiLevelForNode(m.conquestNode.mapId, f.node); }catch(e){} }
   return 1; }
+function earlyHomeBramble(node, ch){
+  const m = mapOfNode(node), no = m && !m.sub ? mapNumberOf(m.id) : null; if(!ch || no == null || no > EARLY_BRAMBLE_LAST_MAP) return ch;
+  const total = skirmishCastle(node).total;
+  if(node.homeBrambleLead != null) return Object.assign({}, ch, {health: total + (Number(node.homeBrambleLead) || 0)});
+  const h = earlyBrambleHp(ch.health, total); return h > (Number(ch.health) || 0) ? Object.assign({}, ch, {health: h}) : ch;
+}
+function prepareLeaderGrants(node){
+  const g = node && (node.leaderGrant || (node.rules && node.rules.leaderGrant)); if(!g || !Object.keys(g).length) return null;
+  const defs = getCardDefs(), map = {};
+  skirmishLeadersOf(node).forEach(id=>{ const d = defs[id]; if(!d) return; const did = id + '~grant';
+    matchDefsOverlay[did] = Object.assign({}, d, {id: did, derivedFrom: id, effects: Object.assign({}, d.effects || {}, g), granted: Object.keys(g), locked: false});
+    map[id] = did; });
+  return map;
+}
+function applySkirmishSetup(players, node){
+  const sc = skirmishCastle(node);
+  players[2].hq.shield = sc.shield; players[2].hq.maxShield = sc.shield; players[2].hq.shieldLayers = sc.layers;
+  const defs = getCardDefs();
+  const leaders = skirmishLeadersOf(node).map(id=> (matchLeaderGrantMap && matchLeaderGrantMap[id]) || id).filter(id=> defs[id]);
+  if(leaders.length) players[2].reserveLeaders = leaders.slice();
+  if(node && baseKind(node.kind || '') === 'elite' && node.kind !== 'dungeon') players[2].openingExtra = node.kind === 'miniboss' ? 2 : 1;
+}
+function bumpFightSerial(){ try{ localStorage.setItem(FIGHT_SERIAL_KEY, String(fightSerial() + 1)); }catch(e){} }
+function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeof adminModeEnabled !== 'undefined' && adminModeEnabled); }
+function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
+function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; }   if(matchState && matchState.mode === 'rogue') return 'known';   if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
+function weatherGradeOf(id, r){ r = r || {}; if(id === 'heatwave') return Math.max(1, Math.min(3, Number(r.heatLevel) || 1)); if(id === 'frozen') return Math.max(1, Number(r.frostCount) || 1, Number(r.frostWait) || 1); if(id === 'fog') return Number(r.fogOdds) >= 50 ? 2 : 1; return 1; }
+function fieldGradeName(name, g){ g = Math.round(Number(g) || 1); if(!(g > 1)) return name; return g <= 3 ? TX('ui.tf20-grade-' + g, {name}) : name + ' ' + (['IV', 'V', 'VI'][g - 4] || g); }
 function fkLogText(ev, nm){
   if(!ev) return null;
   if(ev.type === 'lumber' && ev.fieldKind) return {cls:'gold', text: fkIcon(ev.fieldKind) + ' ' + (ev.uid != null ? TX('ui.fk-log-lumber', {kind: TX('ui.fk-' + ev.fieldKind + '-name'), name: nm(ev.defId), n: ev.amount})
@@ -240,6 +740,7 @@ function fkVfx(ev){
     else if((ev.grant || []).includes('quick')){ floatText(el, ic + ' ' + TX('ui.fk-float-quick'), 'quick'); SoundKit.quick && SoundKit.quick(); } }catch(e){}
   el.classList.add('boon-touched'); setTimeout(()=> el.classList.remove('boon-touched'), 900);
 }
+function fieldUnrevealedMap(mapId){ try{ return mapId != null && mapNumberOf(mapId) === 0; }catch(e){ return false; } }
 function noteFieldEvent(ev){
   const m = matchState; if(!m || !ev) return;
   if(matchFieldUnrevealed(m)) return;
@@ -272,6 +773,20 @@ function noteFieldEvent(ev){
   else if(ev.type === 'lumber' && ev.rule && !ev.fieldKind && r.lumberEvery) hit = markFieldRow('lumberEvery');
   if(hit){ const p = document.getElementById('fieldCondCard'); if(p){ p.classList.add('has-new'); try{ fxHook('fieldReveal', p); }catch(e){} } }
 }
+function levelMix(level){
+  const L = Math.max(0, Number(level) || 0);
+  if(Math.abs(L - Math.round(L)) < 1e-6) return {lo: Math.round(L), hi: Math.round(L), frac: 0};
+  let lo = 0, hi = 11; for(const s of LEVEL_STAT_STEPS){ if(s <= L) lo = s; if(s > L){ hi = s; break; } }
+  return {lo, hi, frac: (L - lo) / Math.max(1e-9, hi - lo)};
+}
+function levelMixDeck(deck, level){
+  const mx = levelMix(level), out = []; let carry = 0;
+  Object.entries(deck || {}).forEach(([id, k])=>{ k = k | 0; if(k <= 0) return;
+    if(!mx.frac){ out.push([id, k, mx.lo]); return; }
+    const want = k * mx.frac + carry, hiN = Math.max(0, Math.min(k, Math.round(want))); carry = want - hiN;
+    if(k - hiN > 0) out.push([id, k - hiN, mx.lo]); if(hiN > 0) out.push([id, hiN, mx.hi]); });
+  return out;
+}
 function noteMatchResultDecided(m){
   if(!m) return true; if(m.resultDecided) return !m.rewardDuplicate;
   if(m.duel){ m.resultDecided = true; m.resultDecidedAt = Date.now(); m.rewardDuplicate = false; return true; }
@@ -296,15 +811,72 @@ function lockResultButtonsUntilRecorded(m){
     setTimeout(tick, 150); };
   setTimeout(tick, 150);
 }
+function pl1NoteXpForMap(m){
+  try{ if(!m || !pl1XpOnMap(m) || m.winner !== 1 || m.xpBefore == null || m.rewardDuplicate || !resultsShowXpBar(Object.assign({}, m, {over:true}))) return;
+    const now = loadXp().xp; if(!(now > m.xpBefore) && !pl1XpPending) return;
+    pl1XpPending = {from: pl1XpPending ? Math.min(pl1XpPending.from, m.xpBefore) : m.xpBefore, at: Date.now()}; pl2SaveXpPending();
+    pl1XpOnMapSoon(); }catch(e){}
+}
+function rewardXpBarHTML(m){
+  if(!resultsShowXpBar(m) || pl1XpOnMap(m)) return '';
+  const shown = m.xpShown != null ? m.xpShown : m.xpBefore, spec = xpBarSpec(m.xpBefore, shown);
+  const at = xpBarSpec(shown, shown); at.gainText = spec.gainText; at.gainShown = m.xpShown != null;
+  return `<div class="wl-xp">${window.FX.F.xpBarHTML(at)}</div>`;
+}
 function lossRankHeadlineHTML(m){
   if(!m || m.mode !== 'conquest' || m.winner === 1 || !/^F+$/.test(m.conquestRankEarned || '')) return '';
   const d = (()=>{ try{ return lossCastleDamage(m); }catch(e){ return null; } })();
   const note = d ? `Their bramble took ${d.total} damage${d.shield ? ` (${d.shield} of it to its Armour)` : ''}.` : '';
   return `<div class="wl-loss-rank" title="${escapeAttr(rankExplain(m.conquestRankEarned, m))}"><span class="rank-hex wl-rank rank-${m.conquestRankEarned}" role="img" aria-label="${escapeAttr(TX('results.rank', {conquestRankEarned: m.conquestRankEarned}))}"><i aria-hidden="true"></i><b aria-hidden="true">${m.conquestRankEarned}</b></span>${ ''}${note ? `<small>${escapeHtml(note)}</small>` : ''}</div>`;
 }
+function deckLevelGapClass(enemy, mine){
+  enemy = Math.max(0, +enemy||0); mine = Math.max(0, +mine||0);
+  if(mine > 0 && enemy > 0){
+    if(mine >= enemy*3) return 'lv-ltpink';
+    if(mine >= enemy*2.5) return 'lv-pink';
+    if(mine >= enemy*2) return 'lv-ltgreen';
+  }
+  const base = Math.max(mine, 0.0001);
+  if(enemy > base*1.75) return 'lv-darkred';
+  if(enemy > base*1.25) return 'lv-red';
+  if(enemy > base*1.10) return 'lv-orange';
+  return 'lv-green';
+}
+function mapPawnStop(){ try{ if(mapPawnTl) mapPawnTl.kill(); }catch(e){} mapPawnTl = null; mapPawnTimers.forEach(t=> clearTimeout(t)); mapPawnTimers = []; }
+function mapPawnGraph(map, positions){
+  const idx = {}; map.nodes.forEach((n, i)=> idx[n.key] = i);
+  const adj = {}; const add = (a, b, pts)=> (adj[a] = adj[a] || []).push({to:b, pts});
+  map.nodes.forEach((n, i)=>{
+    const reqs = Array.isArray(n.requires) ? n.requires : (i > 0 ? [map.nodes[i-1].key] : []);
+    reqs.forEach(rk=>{ const j = idx[rk]; if(j === undefined || !positions[i] || !positions[j]) return;
+      const A = positions[j], B = positions[i], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy) || 1;
+      const blocked = positions.some((P, k)=>{ if(k===i || k===j || !P) return false; const t = ((P.x-A.x)*dx + (P.y-A.y)*dy) / (L*L); if(t < 0.08 || t > 0.92) return false; return Math.abs((P.x-A.x)*dy - (P.y-A.y)*dx) / L < 4.5; });
+      let pts = [A, B];
+      if(blocked){ const nx = -dy / L, ny = dx / L, bow = Math.min(18, 6 + L*0.18), cx = (A.x+B.x)/2 + nx*bow*(ny > 0 ? -1 : 1), cy = (A.y+B.y)/2 + ny*bow*(ny > 0 ? -1 : 1);
+        const q = t=> ({x:(1-t)*(1-t)*A.x + 2*t*(1-t)*cx + t*t*B.x, y:(1-t)*(1-t)*A.y + 2*t*(1-t)*cy + t*t*B.y}); pts = [A, q(.25), q(.5), q(.75), B]; }
+      add(rk, n.key, pts); add(n.key, rk, pts.slice().reverse()); });
+  });
+  return adj;
+}
+function mapPawnRoute(graph, positions, map, fromKey, toKey){
+  if(fromKey === toKey) return {path:[fromKey], len:0};
+  const len = pts=>{ let s = 0; for(let i = 1; i < pts.length; i++) s += Math.hypot(pts[i].x - pts[i-1].x, pts[i].y - pts[i-1].y); return s; };
+  const dist = {[fromKey]:0}, prev = {}, done = new Set();
+  for(;;){
+    let u = null; Object.keys(dist).forEach(k=>{ if(!done.has(k) && (u === null || dist[k] < dist[u])) u = k; });
+    if(u === null) return null; if(u === toKey) break; done.add(u);
+    (graph[u] || []).forEach(e=>{ const nd = dist[u] + len(e.pts); if(dist[e.to] == null || nd < dist[e.to]){ dist[e.to] = nd; prev[e.to] = u; } });
+  }
+  const path = [toKey]; while(path[0] !== fromKey) path.unshift(prev[path[0]]);
+  return {path, len: dist[toKey]};
+}
 function raidReplayReserveEnd(m){
   if(!m) return; m.replayReserve = null;
   (m._replayResUids || []).forEach(u=>{ if(m.replayCards) delete m.replayCards[u]; }); m._replayResUids = [];
+}
+function lossTitle(m){
+  try{ const h = m.players[2].hq; if(h.hp / h.maxHp <= 0.25) return TX('results.better-luck-next-time'); }catch(e){}
+  return 'Defeat!';
 }
 function tutorialWinLossTitle(m){
   const stage = m.tutorialStage || 1;
@@ -328,8 +900,324 @@ function tutorialWinLossSubtitleHTML(m){
   }
   return `<p class="splash-sub">${meta.title} — ${meta.teaches}${m.winner===1?'':`. ${meta.lesson}`}</p>`;
 }
+function takeFightTicket(mode, nodeKey){
+  try{ if(typeof cheat2FightStart === 'function') cheat2FightStart(typeof myDeckCounts !== 'undefined' ? myDeckCounts : null); }catch(e){}
+  const key = mode + '|' + (nodeKey||''); const t = fightTickets[key];
+  if(!t || t.pending || !t.id) return null;
+  delete fightTickets[key];
+  forcedNextSeed = t.seed;
+  return t.id;
+}
 function recordFightAction(m, a){ dbgJ('act', a);   if(m && Array.isArray(m.transcript) && m.transcript.length < 2000) m.transcript.push(Object.assign({r: m.round||0}, a)); }
+function roadEnemyLevel(node){ return Math.round(roadEnemyLevelExact(node)); }
+function bosslvl1Boss(node){
+  let m = null; try{ m = node && mapOfNode(node); }catch(e){} if(!m || m.sub || m.endless || m.tower || m.reserved) return null; const no = mapNumberOf(m.id); if(no == null) return null;
+  const fl = roadCurveFights(m), hard = fl.filter(n=> roadFightHardness(n) === 1), boss = hard.filter(n=> baseKind(n.kind || 'skirmish') !== 'skirmish').pop() || hard.pop(); if(!boss || boss.key !== node.key) return null;
+  const sk = fl.filter(n=> n !== boss && baseKind(n.kind || 'skirmish') === 'skirmish'); if(!sk.length) return null;
+  const avg = sk.reduce((t, n)=> t + (roadEnemyLevelExact(n) || 0), 0) / sk.length, lead = skirmishLeadersOf(node, m.id);
+  return {ids: lead.length ? lead : [nodeShowcaseId(node)].filter(Boolean), level: Math.max(roadEnemyLevelExact(node) || 0, bosslvl1LevelOf(bosslvl1Exp(avg) + bosslvl1Bonus(no))), avg};
+}
+function fitEnemyDeckRankCaps(node, deck){
+  if(!deck || typeof Ghosts === 'undefined' || !Ghosts || !Ghosts.fitDeckToRankCaps) return deck;
+  try{ const defs = Object.assign({}, CARD_DEFS_BASELINE, liveCards), leaders = skirmishLeadersOf(node).filter(Boolean);
+    if(!BramblewoodBudget.deckRankOver(deck, defs, leaders).length) return deck;
+    return Ghosts.fitDeckToRankCaps(defs, deck, leaders).deck;
+  }catch(e){ return deck; }
+}
+function levelledEnemyDeck(node, deck){
+  if(typeof fitEnemyDeckRankCaps === 'function') deck = fitEnemyDeckRankCaps(node, deck);
+  const road =roadEnemyLevelExact(node), set = (node && node.cardLevels) || {};
+  const early = nodeEnemyLevelOverride(node) == null ? earlyEnemyLevel(node) : null;
+  const lv = Object.assign({}, road || early != null ? Object.fromEntries(Object.keys(deck||{}).map(id=> [id, road])) : {}, set);
+  if(!Object.keys(lv).length || !deck) return deck;
+  const out = {}, base = Object.assign({}, CARD_DEFS_BASELINE, liveCards);
+  const boss = bosslvl1Boss(node);
+  const parts = []; { const mixed = {}; Object.keys(deck).forEach(id=>{ if(set[id] != null && set[id] !== '') parts.push([id, deck[id], set[id]]); else if(boss && boss.ids.includes(id)) levelMixDeck({[id]: deck[id]}, boss.level).forEach(p=> parts.push(p)); else mixed[id] = deck[id]; });
+    if(road || early != null) levelMixDeck(mixed, road).forEach(p=> parts.push(p)); else Object.entries(mixed).forEach(([id, n])=> parts.push([id, n, null])); }
+  parts.forEach(([id, n, L])=>{
+    const b = base[id];
+    if(L == null || L === '' || !b || (b.attack==null && b.health==null)){ out[id] = (out[id]||0) + n; return; }
+    const lvl = Math.max(0, Math.min((node && node.levelCap) || LIMIT_BREAK_LEVEL, Math.round(Number(L)||0))), did = id + '@lv' + lvl;
+    const st = statsBeyondLevel(b, early != null ? lvl : Math.max(cardBaseLevel(b), lvl));
+    matchDefsOverlay[did] = Object.assign({}, b, {id: did, derivedFrom: id, attack: st.attack, health: st.health, level: lvl, baseLevel: cardBaseLevel(b), locked: false});
+    if(b.levelSkills || b.levelBonus || lvl < 1) matchDefsOverlay[did].effects = effectsAtLevel(b, lvl, b.levelSkills ? null : matchDefsOverlay[did].effects);
+    out[did] = (out[did]||0) + n;
+  });
+  invalidateCardDefs(true);
+  return out;
+}
 function expQuestSay(){ if(!(matchState && !matchState.over)) expQuestMet.splice(0).forEach(x=> showToast(TX('ui.exl-q-met', {name: expQuestName(x)}), 'good')); }
+function peopleOfCard(d){
+  const out = new Set();
+  (d.archetypes||[]).forEach(a=>{ const p = PEOPLE_OF_ARCHETYPE[a]; if(p) out.add(p); });
+  if(!out.size){ const hit = PEOPLE_NAME_HINTS.find(([, re])=> re.test(d.id||'')); if(hit) out.add(hit[0]); }
+  return out;
+}
+function peopleOfDeck(deck){
+  const defs = getCardDefs(), tally = {};
+  let otters = 0;
+  Object.entries(deck||{}).forEach(([id, n])=>{ const d = defs[id]; if(d && (d.archetypes||[]).includes('Otter')) otters += n; });
+  Object.entries(deck||{}).forEach(([id, n])=>{
+    const d = defs[id]; if(!d) return;
+    peopleOfCard(d).forEach(p=>{
+      if(p==='legion' && !(d.archetypes||[]).includes('Otter') && !otters) p = 'deep';
+      tally[p] = (tally[p]||0) + n;
+    });
+  });
+  const best = Object.entries(tally).sort((a,b)=> b[1]-a[1])[0];
+  return best ? best[0] : 'folk';
+}
+function rivalTauntFor(map, node){
+  if(node.taunt) return node.taunt;
+  const bkd = baseKind(node.kind||''); const kind = /boss/.test(bkd) ? (bkd==='raidboss' ? 'raidboss' : 'boss') : (bkd==='elite' ? 'elite' : 'skirmish');
+  const people = node.people || peopleOfDeck(node.deck);
+  const pb = PEOPLE_TAUNTS[people] || {};
+  const bank = (pb[kind==='raidboss' ? 'boss' : kind] && pb[kind==='raidboss' ? 'boss' : kind].length) ? pb[kind==='raidboss' ? 'boss' : kind] : RIVAL_TAUNTS[kind]; let h = 0; const k = (map ? map.id : '') + ':' + node.key;
+  for(let i=0;i<k.length;i++) h = (h*31 + k.charCodeAt(i)) >>> 0;
+  return bank[h % bank.length];
+}
+function ui16VsArtStageHTML(map, node, enemyChar){
+  let leaders = []; try{ leaders = leadersShownFor(node, map && map.id).slice(0, 2); }catch(e){}
+  const defs = getCardDefs(), br = enemyChar || null, brArt = br && br.art ? String(br.art) : '';
+  if(!leaders.length && !brArt) return '';
+  const fig = (kind, name, art, icon)=> `<figure class="ui16-vs-fig is-${kind}" role="img" aria-label="${escapeAttr(TX(kind === 'leader' ? 'ui.ui16-vs-leader' : 'ui.ui16-vs-bramble') + (name ? ': ' + name : ''))}" title="${escapeAttr(name || '')}"><span class="ui16-vs-pic${art ? '' : ' is-emoji'}"${art ? ` style="background-image:url('${escapeAttr(art)}')"` : ''} aria-hidden="true">${art ? '' : escapeHtml(icon || '🏰')}</span></figure>`;
+  const out = leaders.map(id=> fig('leader', defs[id].name, defs[id].art || '', defs[id].icon || '👑'));
+  const brName = br && br.id !== 'conquest-enemy' ? br.name : '';
+  out.push(fig('bramble', brName, brArt, (br && br.icon) || '🏰'));
+  return `<div class="ui16-vs-art n${out.length}">${out.join('')}</div>`;
+}
+function sandboxResultsHTML(){
+  const defs = getCardDefs();
+  const q = sandboxSearch.trim().toLowerCase();
+  let ids = Object.keys(defs);
+  if(q) ids = ids.filter(id=> defs[id].name.toLowerCase().includes(q) || id.toLowerCase().includes(q));
+  ids.sort((a,b)=> defs[a].name.localeCompare(defs[b].name));
+  const shown = ids.slice(0, 60);
+  if(!shown.length) return `<div class="empty-hint">No cards match "${escapeHtml(sandboxSearch)}".</div>`;
+  const tiles = shown.map(id=>{
+    const d = defs[id];
+    const flags = [d.locked?'🔒':'', d.token?'🔁':'', d.test?'🧪':''].filter(Boolean).join('');
+    return `<div class="sbx-pick" role="button" tabindex="0" data-sbxdef="${escapeAttr(d.id)}" title="Spawn ${escapeAttr(d.name)} for ${sandboxTarget.pid===1?'Mine':'Enemy'} (${sandboxTarget.side})">${cardTileHTML(d, {inPlay:true})}${flags ? `<span class="sbx-flags" aria-hidden="true">${flags}</span>` : ''}</div>`;
+  }).join('');
+  const moreNote = ids.length>shown.length ? `<div class="empty-hint sbx-more">…and ${ids.length-shown.length} more — narrow your search.</div>` : '';
+  return tiles + moreNote;
+}
+function renderSandboxResults(){
+  const el = document.getElementById('sbxResults'); if(!el) return;
+  el.innerHTML = sandboxResultsHTML();
+  el.querySelectorAll('.sbx-pick').forEach(row=>{
+    row.addEventListener('click', ()=> sandboxSpawn(row.getAttribute('data-sbxdef')));
+    row.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sandboxSpawn(row.getAttribute('data-sbxdef')); } });
+  });
+}
+function sandboxPanelHTML(m){
+  const targets = [
+    {pid:1, side:'left', label:'Mine ◀ Left'}, {pid:1, side:'right', label:'Mine ▶ Right'},
+    {pid:2, side:'left', label:'Enemy ◀ Left'}, {pid:2, side:'right', label:'Enemy ▶ Right'},
+  ];
+  return `<div class="sandbox-panel" id="sandboxPanel">
+    <div class="sbx-target-row">${targets.map(t=>`<button type="button" class="btn small ${sandboxTarget.pid===t.pid&&sandboxTarget.side===t.side?'primary':''}" data-sbxpid="${t.pid}" data-sbxside="${t.side}">${t.label}</button>`).join('')}<button class="btn small" id="sbxClearBtn" type="button">🧹 Clear</button><button class="btn small primary" id="sbxResolveBtn" type="button" ${m.resolving?'disabled':''}>${m.resolving?'Resolving…':'▶ Resolve board'}</button></div> /* 2026-11-28 (UIPOLISH1 #6): Clear and Resolve board sit on the top row with the Mine / Enemy sides */
+    <input data-text-filter autocomplete="off" id="sbxSearch" type="text" placeholder="Search any card to spawn…" value="${escapeAttr(sandboxSearch)}">
+    <div class="sandbox-results" id="sbxResults">${sandboxResultsHTML()}</div>
+    ${adminModeEnabled ? `<div class="sbx-rule-tests" role="group" aria-label="Rule tests">${TEST_RULE_DEFS.map(r=> `<label class="admin-toggle-label" title="${escapeAttr(r.text)}"><input type="checkbox" data-sbxrule="${escapeAttr(r.key)}" ${testRuleOn(r.key) ? 'checked' : ''}> 🧪 ${r.icon} ${escapeHtml(r.name)} (test)</label>`).join('')}</div>` : ''}
+  </div>`; 
+}
+function wireSandboxPanel(){
+  const m = matchState; if(!m || m.mode!=='sandbox') return;
+  document.querySelectorAll('#sandboxPanel [data-sbxpid]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      sandboxTarget = {pid:Number(btn.getAttribute('data-sbxpid')), side:btn.getAttribute('data-sbxside')};
+      document.querySelectorAll('#sandboxPanel [data-sbxpid]').forEach(b=> b.classList.toggle('primary', b===btn));
+    });
+  });
+  const searchEl = document.getElementById('sbxSearch');
+  if(searchEl) searchEl.addEventListener('input', e=>{ sandboxSearch = e.target.value; renderSandboxResults(); });
+  renderSandboxResults();
+  const clearBtn = document.getElementById('sbxClearBtn');
+  if(clearBtn) clearBtn.addEventListener('click', sandboxClearBoard);
+  const resolveBtn = document.getElementById('sbxResolveBtn');
+  if(resolveBtn) resolveBtn.addEventListener('click', sandboxResolveRound);
+  document.querySelectorAll('#sandboxPanel [data-sbxrule]').forEach(chk=> chk.addEventListener('change', ()=> setTestRule(chk.getAttribute('data-sbxrule'), chk.checked)));
+}
+function skinsOwnedFor(id){ try{ return window.UnitFX ? UnitFX.skinsFor(id).filter(k=> k.owned) : []; }catch(e){ return []; } }
+function shinyCopiesOwned(id){ return (myCardCopies[id]||[]).filter(c=> c && c.shiny).length; }
+function lookStock(id){
+  const total = ownedCopiesOf(id), shiny = Math.min(shinyCopiesOwned(id), total === Infinity ? 99 : total), skins = {};
+  skinsOwnedFor(id).forEach(k=> skins[k.id] = 1);
+  return {total, shiny, skins, plain: total === Infinity ? Infinity : Math.max(0, total - shiny)};
+}
+function deckLooksFor(id, counts){
+  counts = counts || myDeckCounts || {};
+  const n = counts[id] | 0, st = lookStock(id), raw = deckLooksAll()[id] || {}, out = {};
+  if(n <= 0) return out;
+  let left = n;
+  const sh = Math.min(raw.shiny | 0, st.shiny, left); if(sh) out.shiny = sh; left -= sh;
+  let plainRoom = st.plain;
+  Object.keys(raw).filter(k=> k.startsWith('skin:')).forEach(k=>{ const skId = k.slice(5); if(!st.skins[skId] || left <= 0 || plainRoom <= 0) return; out[k] = 1; left--; plainRoom--; });
+  if(left > plainRoom && st.shiny > (out.shiny|0)){ const more = Math.min(left - plainRoom, st.shiny - (out.shiny|0)); out.shiny = (out.shiny|0) + more; left -= more; }
+  return out;
+}
+function groundEffect(biome, tier){ void biome; void tier; return null; }
+function dailyPortent(day){
+  const dt = new Date(day * 86400000), mmdd = String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+  const hol = PORTENT_HOLIDAYS[mmdd];
+  if(hol) return {day, holiday: hol.name, holidayIcon: hol.icon, strange: false, effects: hol.fx.map(fieldEffectById).filter(Boolean)};
+  const r = seededRng(hashStr('portent:' + day));
+  const strange = r() < 1/7, maxWeird = strange ? 4 : 3;
+  const x = r(); let slots = x < 0.2 ? 1 : x < 0.8 ? 2 : 3;
+  const pool = FIELD_EFFECTS.filter(f=> !f.editorOnly && f.weird <= maxWeird)
+    .concat(PORTENT_GROUNDS.map(b=> groundEffect(b, r() < 0.6 ? 1 : 2))).filter(Boolean);
+  const picks = [], groups = new Set();
+  const take = f=>{ picks.push(f); groups.add(f.group); slots -= f.cost; };
+  if(strange){ const w4 = pool.filter(f=> f.weird === 4); take(w4[Math.floor(r() * w4.length)]); slots = Math.max(slots, 1); }
+  for(let tries = 0; slots > 0 && tries < 40; tries++){
+    const f = pool[Math.floor(r() * pool.length)];
+    if(!f || groups.has(f.group) || f.cost > slots || (!strange && f.weird === 4)) continue;
+    take(f);
+  }
+  if(!picks.length) take(fieldEffectById('daynight'));
+  return {day, holiday: null, strange, effects: picks};
+}
+function portentRuleset(p){
+  const rules = {}; let battleMode = 'open';
+  p.effects.forEach(f=>{ if(f.rules) Object.assign(rules, f.rules); if(f.terrain) rules.terrain = f.terrain; if(f.battleMode) battleMode = f.battleMode; });
+  const name = (p.holiday ? p.holiday + ': ' : p.strange ? 'Strange day: ' : '') + p.effects.map(f=> f.name).join(' · ');
+  return {id:'daily-' + p.day, icon: p.effects.map(f=> f.icon).join(''), name, text: p.effects.map(f=> f.text.replace(/\.?$/, '.')).join(' ') + ' Whoever plays second starts with +1 Shield on its bramble.',
+    rules, secondDraw:1, battleMode, portent: p};
+}
+function arenaThemeFor(day){ return portentRuleset(dailyPortent(day)); }
+function arenaDayNumber(d){ return Math.floor(((d || new Date()).getTime() - new Date().getTimezoneOffset()*60000) / 86400000); }
+function todaysArenaRuleset(d){
+  const day = arenaDayNumber(d);
+  try{ const forced = localStorage.getItem('bramblewood_arena_ruleset'); const f = ARENA_RULESETS.find(r=> r.id===forced); if(f) return Object.assign({battleMode:'open'}, f); }catch(e){}
+  return arenaThemeFor(day);
+}
+function arenaExtraRows(rs){
+  const r = (rs && rs.rules) || {}, out = [], add = (key, icon, name, text, short)=> out.push({key, icon, name, text, tip:'', short});
+  if(Number(r.lumberEvery) > 0){ const n = Number(r.lumberEvery); add('lumberEvery', n === 2 ? '🪓' : '🪵', n === 2 ? 'Lumber Rush' : n === 3 ? 'Timber Fair' : 'Timber Drop', `Both sides gain 1 Lumber every ${n} rounds (the first on round ${n + 1}), on top of what cards give.`, `+1 Lumber every ${n} rounds`); }
+  if(r.phase === 'day') add('midsummer', '☀️', 'Midsummer', 'Day all match: Diurnal units have their bonus all fight, and night never falls.', 'Always day');
+  if(r.phase === 'nightFirst') add('dusk', '🌆', 'Dusk Start', `The match starts at night; day comes after round ${Number(r.phaseLen) || 3}, then they alternate.`, 'Starts at night');
+  if((r.phase === 'cycle' || r.phase === 'nightFirst') && Number(r.phaseLen) === 1) add('restless', '🌀', 'Restless Sky', 'Day and night flip every round.', 'Day and night flip each round');
+  if(Number(r.firstBlood) > 0) add('firstBlood', '🩸', 'First Blood', `The first Speed 2 unit to attack each round, on either side, hits +${r.firstBlood}.`, `First Speed 2 hit +${r.firstBlood}`);
+  if(Number(r.actions) > 1) add('actions', '⚡', 'Double Time', `Each side plays ${r.actions} cards a turn.`, `${r.actions} cards a turn`);
+  if(rs && rs.battleMode === 'gravity') add('collapse', '🧱', 'Collapse', 'When a card falls, the cards beside it slide toward the centre.', 'Cards slide to the centre');
+  return out;
+}
+function startMatchInner(mode, opts, standardDeck){
+  const myDeckCounts = standardDeck || window.__bwMainDeck();
+  if(deckTotal(myDeckCounts)!==DECK_SIZE){
+    showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
+    return;
+  }
+  if(!deckRankOkOrWarn(myDeckCounts, deckLeaderIds())) return;
+  const arenaRuleset = todaysArenaRuleset();
+  const arenaMode = opts.caged ? 'open' : (arenaRuleset.battleMode || 'open');
+  const myFightDeck = standardDeck ? myDeckCounts : ownedDeckForMatch(myDeckCounts);
+  let asyncGhost = null, asyncStage = null;
+  if(mode==='pvp'){
+    if(!Ghosts) return;
+    if(!usePvpTicket()){ if(standardDeck){ standardMatchActive = false; _stdDefsCache = null; } showToast(TX('toast.no-pvp-tickets-left-one-comes', {PVP_TICKETS_PER_DAY}), 'warn'); return; }
+    asyncStage = pvpStageForRating(rankPoolRating());
+    try{ fxHook('pvpTicketUsed'); }catch(e){}
+    try{ dialogueDock(); const dk = document.getElementById('dialogueDock'); if(dk && dk._setCollapsed) dk._setCollapsed(true); }catch(e){}
+    setDialogueFlag('rel2_pvp_seen', true);
+    asyncGhost = pickPvpStranger(currentMatchSeed, standardDeck || null).opponent;
+    if(asyncGhost && !standardDeck) asyncGhost = pvpLevelStranger(asyncGhost, mainDeckLevel(myDeckCounts, matchLeaderId()));
+    recordMyPvpDeck(standardDeck || null);
+  }
+  if(mode==='async' && Ghosts){
+    const run = loadAsyncRun() || Ghosts.newAsyncRun(Date.now());
+    asyncStage = run.wins;
+    asyncGhost = Ghosts.pickOpponent(asyncStagePool(asyncStage), currentMatchSeed, run.faced);
+    if(asyncGhost){ run.faced = (run.faced||[]).concat([asyncGhost.owner]); saveAsyncRun(run); }
+  }
+  const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, rules: arenaRuleset.rules, battleMode: arenaMode});
+  const sideOf = id=> id===1?'A':'B';
+  const myCharacter = myCastleDef();
+  const DEFAULT_DECK = {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1}  ;
+  const players = {
+    1: engine.newPlayer(1, myFightDeck, myCharacter),
+    2: null,
+  };
+  players[2] = engine.newPlayer(2, (mode==='ai'||mode==='gauntlet') ? randomAiDeck() : (asyncGhost ? asyncGhost.deck : DEFAULT_DECK), brambleChar(CHARACTER_DEFS['castle']));
+  if(asyncGhost && Array.isArray(asyncGhost.leaders) && asyncGhost.leaders.length && canLeadDef(getCardDefs()[asyncGhost.leaders[0]])) dealPlayerLeader(players[2], asyncGhost.leaders[0], getCardDefs());
+  const deckTotals = {1: players[1].deck.length, 2: players[2].deck.length};
+  const stats = {};
+  engine.draw(players[1], 3, 'A', stats, []);
+  engine.draw(players[2], 3, 'B', stats, []);
+  if(arenaRuleset.secondDraw || (arenaRuleset.rules && arenaRuleset.rules.actions > 1)){ const second = mode==='pvp' ? 1 : 2; engine.applySecondPlayerBonus(players[second], second===1 ? 'A' : 'B', stats, []); }
+  let caged = null;
+  if(opts.caged){
+    const myLeader = matchLeaderId() || 'wandering-traveller';
+    const enemyCounts = Object.fromEntries(players[2].deck.concat(players[2].hand.map(h=> h.defId)).reduce((mm, id)=> mm.set(id, (mm.get(id)||0)+1), new Map()));
+    const A = mainDeckLevel(myDeckCounts, myLeader), B = deckLevelFrom(enemyCounts, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || getCardDefs()[id]), []);
+    const level = Math.max(0, Math.min(10, Math.round((A + B) / 100))), hp = engine.cageHpForLevel(level);
+    engine.placeCage(players, id=> id===1?'A':'B', 2, 1, 4, myLeader, hp, []);
+    if(mode==='pc') engine.placeCage(players, id=> id===1?'A':'B', 1, 2, -4, 'wandering-traveller', hp, []);
+    caged = {level, hp, A, B};
+  }
+  storyBeforeFight();
+  matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, arenaRuleset, caged, battleMode: arenaMode,
+    mode: mode==='pc' ? 'pc' : (mode==='async' ? 'async' : (mode==='pvp' ? 'pvp' : (mode==='gauntlet' ? 'gauntlet' : 'ai'))), active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
+    standard: !!standardDeck, leaderDefId: standardDeck ? null : matchLeaderId(), leaderUid: null, asyncGhost, asyncStage, pvpGhost: mode==='pvp' ? asyncGhost : null, pvpStage: mode==='pvp' ? asyncStage : null};
+  if(mode==='pvp') rankOpen('collection', matchUidOf(matchState), asyncGhost && asyncGhost.source === 'player' ? asyncGhost.owner : null);
+  lastBoardSig = {1:null, 2:null};
+  knownBoardUids = new Set();
+  if(mode==='async' || mode==='pc' || mode==='ai' || mode==='gauntlet' || mode==='pvp'){
+    const r = seededRng(currentMatchSeed ^ 0x5eed);
+    const me = {name: (myProfile && myProfile.name) || 'You', deck: (getActiveDeck()||{}).name || 'My Deck', avatar: loadAvatar()};
+    if(standardDeck) try{ me.level = deckLevelFrom(standardDeck, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || getCardDefs()[id]), []); me.deck = 'Standard deck'; }catch(e){}
+    const oppDeckCounts = Object.fromEntries(matchState.players[2].deck.concat(matchState.players[2].hand).map(c=> typeof c==='string' ? c : c.defId).reduce((mm,id)=> mm.set(id,(mm.get(id)||0)+1), new Map()));
+    const opp = mode==='pc'
+      ? {name:'Player 2', deck: deckNameFromCounts(DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)}
+      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankPtsLabel(rankFromRating(asyncGhost.rating))} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
+      : {name: (mode==='ai'||mode==='gauntlet') ? 'Computer' : VS_OPPONENT_NAMES[Math.floor(r()*VS_OPPONENT_NAMES.length)], deck: deckNameFromCounts((mode==='ai'||mode==='gauntlet') ? oppDeckCounts : DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)};
+    if(mode==='pc') me.name = (myProfile && myProfile.name) ? myProfile.name+' (P1)' : 'Player 1';
+    matchState.opponentName = opp.name;
+    showVsScreen(me, opp).then(()=>{ if(matchState && matchState.mode==='pvp') aiActNow(); renderPlay(); const mm = matchState; if(mm && mm.aiArrivalEvents) waitForBoardEntrances(1400).then(()=> replayAiArrivalEvents(mm)); });
+    return;
+  }
+  renderPlay();
+}
+function endMatch(opts){
+  if(matchState && matchState.fxLib){ closeEffectsLibrary(); return; }
+  if(matchState && matchState.coop && !(opts && opts.coopKeep)){ try{ gdClose(true); }catch(e){} return; }
+  if(matchState && !matchState.puzzle) villageLost = matchState.winner === 1 ? 0 : -1;
+  try{ packHoldForReplay = 0; }catch(e){}
+  standardMatchActive = false;
+  if(matchState && matchState.openedMap) mapPaidNote(matchState);
+  try{ battleNoticeClear(); document.body.classList.remove('ex4-fight'); }catch(e){}
+  if(!(opts && opts.keepResume) && matchState && matchState.mode !== 'tutorial') bumpFightSerial();
+  try{ EMOTE_LAST_HIT.clear(); castleEmoteClear(); }catch(e){}
+  try{ document.querySelectorAll('body > .speech-bubble').forEach(b=> b.remove()); barkCurrent = null; }catch(e){}
+  SoundKit.stopAll();
+  document.documentElement.classList.remove('bw-resolving'); document.body.classList.remove('match-ended'); syncFightTimeScale(null);
+  if(coachOpen && coachOpen.tip && !coachSeen.has(coachOpen.tip.id)) coachPendingId = coachOpen.tip.id;
+  hideCoachTip(); { const np = document.getElementById('npcPromptOverlay'); if(np && !np.hidden && np.querySelector('#npcPromptOk')){ np.hidden = true; np.innerHTML = ''; } }
+  if(!(opts && opts.keepResume) && !(matchState && matchState.duel)  ){ const sn = loadResumeSnapshot(); if(!(sn && ['rogue', 'raidOffline', 'coop'  ].includes(sn.mode) && matchState && sn.matchUid !== matchState.matchUid)) clearResumeSnapshot(); }
+  try{ pl1NoteXpForMap(matchState); }catch(e){}
+  if(matchState && matchState.testKit) stopTestKit();
+  if(matchState && matchState.mode==='async') clearAsyncMatchState();
+  if(matchState && matchState.mode==='liveRanked') leaveLiveMatch();
+  matchState = null; syncDungeonChip();   renderPlay();
+  restoreMatchReturnSpot(); duelAfter();
+}
+function restoreMatchReturnSpot(){
+  const s = matchReturnSpot; if(!s) return;
+  const apply = ()=>{ if(matchState) return;
+    matchReturnSpot = null;
+    if(currentTab !== s.tab || playSubTab !== s.sub || (s.map && conquestSelectedMap !== s.map)) return;
+    const main = document.querySelector('#view-play .conquest-main'), sub = document.querySelector('#playSubBody');
+    if(main && s.mainTop != null){ main.scrollTop = s.mainTop; main.scrollLeft = s.mainLeft || 0; }
+    if(sub && s.subTop != null) sub.scrollTop = s.subTop;
+    window.scrollTo(0, s.y); };
+  setTimeout(()=> requestAnimationFrame(apply), 30);
+}
+function noteMatchFx(ms, m){
+  m = m || (typeof matchState !== 'undefined' ? matchState : null); if(!m) return;
+  const until = performance.now() + Math.max(0, ms || 0);
+  if(!(m._fxBusyUntil > until)) m._fxBusyUntil = until;
+}
 async function waitForMatchFx(m, cap){
   const t0 = performance.now(); cap = cap || 3200;
   while(m && matchState === m && m._fxBusyUntil && performance.now() < m._fxBusyUntil && performance.now() - t0 < cap)
@@ -414,7 +1302,30 @@ function pl2RibbonNum(n, side, prevHp, hp, max){
 }
 function allCardsOnBoard(pl){ return [...pl.row.left, ...pl.row.center, ...pl.row.right]; }
 function noteCastleGone(side){ try{ const m = matchState; if(!m) return; (m._castleGone = m._castleGone || {})[side] = true; const t = hqTileEl(side); if(t) t.classList.add('castle-fallen'); }catch(e){} }
+function speedUnlockNews(steps){
+  let seen = []; try{ seen = JSON.parse(localStorage.getItem(SPEED_ANNOUNCED_KEY) || '[]') || []; }catch(e){ seen = []; }
+  const fresh = (steps || []).filter(s=> s > 1 && !seen.includes(s)); if(!fresh.length) return null;
+  try{ localStorage.setItem(SPEED_ANNOUNCED_KEY, JSON.stringify([...new Set(seen.concat(fresh))])); }catch(e){}
+  return Math.max(...fresh);
+}
+function speedUnlockPlate(steps, ffBtn){
+  const sp = speedUnlockNews(steps); if(!sp) return;
+  const b = document.createElement('div'); b.className = 'rw5-speed-banner'; b.setAttribute('role', 'status');
+  b.innerHTML = `<b>${escapeHtml(TX('ui.rw5-speed-unlocked', {speed: sp}))}</b><small>${escapeHtml(TX('ui.rw5-speed-unlocked-tip'))}</small>`;
+  document.body.appendChild(b);
+  try{ if(ffBtn) ffBtn.classList.add('rw5-ff-new'); }catch(e){}
+  setTimeout(()=>{ b.classList.add('is-out'); setTimeout(()=>{ b.remove(); try{ ffBtn && ffBtn.classList.remove('rw5-ff-new'); }catch(e){} }, 700); }, 3200);
+}
+function fightClock(m){ return m && m.finishing ? 20 : 1; }
 function syncFightTimeScale(m){ try{ if(hasGsap()){ gsap.globalTimeline.timeScale(fightClock(m)); gsap.ticker.lagSmoothing(m && m.resolving ? 0 : 500, 33); } }catch(e){} }
+function fightPaletteFromArt(url){
+  return new Promise(res=>{
+    const img = new Image(); img.decoding = 'async';
+    img.onload = ()=>{ try{ const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(img, 0, 0, 8, 8);
+      const d = g.getImageData(0, 0, 8, 8).data, avg = (y0, y1)=>{ const s = [0, 0, 0]; let n = 0; for(let y = y0; y < y1; y++) for(let x = 0; x < 8; x++){ const i = (y*8 + x)*4; s[0] += d[i]; s[1] += d[i+1]; s[2] += d[i+2]; n++; } return s.map(v=> v/n).concat(1); };
+      res([avg(0, 4), avg(4, 8)]); }catch(e){ res(null); } };
+    img.onerror = ()=> res(null); img.src = url; });
+}
 function ritualChipHTML(c, pid){
   try{ const m = matchState; if(!m || !m.engine.ritualProgress || c.ritualDone) return '';
     const pr = m.engine.ritualProgress(m.players[pid || 1], c); if(!pr) return '';
@@ -445,6 +1356,23 @@ function rt1RiteHTML(c){
 function rt1Sync(el, c){ const tile = el && el.querySelector('.card-tile'); if(!tile) return; const old = tile.querySelector(':scope > .rt1-rite'), html = rt1RiteHTML(c);
   if(!html){ if(old) old.remove(); return; } const sig = (html.match(/data-sig="(\d*)"/) || [])[1]; if(old && old.dataset.sig === sig) return;
   const t = document.createElement('div'); t.innerHTML = html; if(old) old.replaceWith(t.firstChild); else tile.insertBefore(t.firstChild, tile.querySelector(':scope > .ritual-chip')); }
+function waitBadgeHTML(waitRemaining, waitTotal, frost){
+  const total = Math.max(1, waitTotal||waitRemaining||1);
+  const frac = Math.max(0, Math.min(1, waitRemaining/total));
+  const r = 8, circumference = 2*Math.PI*r;
+  const offset = (circumference * (1-frac)).toFixed(2);
+  if(frost > 0) return `<div class="waitbadge is-icy" data-wait-total="${Math.max(total, waitRemaining)}" title="Frozen: ${frost} freeze counter${frost===1?'':'s'} on the clock (${waitRemaining} in all). Each upkeep melts one instead of the Wait ticking.">
+      <svg class="wait-ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="wait-ring-bg" cx="10" cy="10" r="${r}"></circle><circle class="wait-ring-fg" cx="10" cy="10" r="${r}" style="stroke-dasharray:${circumference.toFixed(2)}; stroke-dashoffset:0"></circle></svg>
+      <span class="wait-num">${waitRemaining}</span><span class="frost-mark" aria-hidden="true">❄</span>
+    </div>`;
+  return `<div class="waitbadge" data-wait-total="${total}" title="Wait — ${waitRemaining} more turn${waitRemaining===1?'':'s'} until it can act">
+      <svg class="wait-ring" viewBox="0 0 20 20" aria-hidden="true">
+        <circle class="wait-ring-bg" cx="10" cy="10" r="${r}"></circle>
+        <circle class="wait-ring-fg" cx="10" cy="10" r="${r}" style="stroke-dasharray:${circumference.toFixed(2)}; stroke-dashoffset:${offset}"></circle>
+      </svg>
+      <span class="wait-num">${waitRemaining}</span>
+    </div>`;
+}
 function chargeBadgeHTML(c, d){
   const cp = chargeParts((d && d.effects || {}).charge); if(!cp || !cp.act || !c || c.wait > 0 || c.frozen > 0) return '';
   const lc = c.chargeLeft != null ? c : liveEngineCardByUid(c.uid); const left = lc && lc.chargeLeft != null ? lc.chargeLeft : null; if(left == null) return '';
@@ -497,6 +1425,7 @@ function changelingDisguiseFor(c, defs, ownerPid){
   let h = 7; String(c.uid).split('').forEach(ch=> h = (h*31 + ch.charCodeAt(0)) >>> 0);
   return pool[h % pool.length];
 }
+function nodeTreatmentKind(node){ const k = node ? baseKind(node.kind||'') : ''; return (k==='boss' || k==='finalboss' || k==='raidboss') ? 'boss' : k==='elite' ? 'elite' : ''; }
 function fightTreatedDef(d, pid){ return (d && d.art && fightTreatmentKind(pid)==='boss') ? Object.assign({}, d, {artExtended:true}) : d; }
 function fightTreatmentClass(pid){ return fightTreatmentKind(pid)==='elite' ? 'elite-polish' : ''; }
 function ui23HeartOf(c, extra){ return Math.max(0, (Number(c.hp) || 0) + (extra || 0)) + vis3ShieldAmount(c); }
@@ -637,6 +1566,7 @@ function unitLightKindOf(c, d){
   if(c && (c.isLeader || c.gladiatorLeader || (matchState && c.uid === matchState.leaderUid))) return 'leader';
   return null;
 }
+function myPidInMatch(m){ return m.mode==='pc' ? (m.active||1) : (m.mode==='liveRanked' ? (m.liveMySeat||1) : 1); }
 function evoStackHTML(c, defs){
   const st = c && c.evoStack; if(!st || !st.length) return '';
   const nm = id=> (defs[id] || {}).name || id, names = st.map(nm).concat([nm(c.defId)]);
@@ -650,6 +1580,25 @@ function leaderMarkHTML(c, d, pid){ if(!boardIsLeader(c)) return '';
 function trCrownHTML(c, d){ if(!c || !c.crowned) return '';
   const tip = TX('ui.crown-badge', {skills: grantText(kinglyOfApp((d && d.effects) || {}))});
   return `<span class="crown-badge" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">👑</span>`; }
+function unplayableReason(pl, d){
+  if(d.cardType==='equipment') return pl.playedThisTurn ? 'Already played this turn' : ((d.cost||0) > (pl.lumber||0) ? `Need ${(d.cost||0) - (pl.lumber||0)} more 🪵 Lumber · drag onto a unit to equip` : '⚒️ Drag onto one of your units to equip it');
+  if(d.cardType==='materia') return 'Materia: for crafting only';
+  if((pl.skipTurns||0) > 0) return '🔔 Stunned: you skip this turn';
+  if(d.darkSummon) return (pl.darkUsed||0) >= 1 && (pl.devilry||0) >= (d.devilryCost||0) ? 'Dark Summon already used this turn' : `Need ${Math.max(0, (d.devilryCost||0) - (pl.devilry||0))} more ★ Darkness`;
+  if(pl.playedThisTurn) return pl.hugeLock ? TX('ui.bloom2-why-huge')   : 'Already played this turn';
+  const need = [], short = (want, have, glyph, word)=>{ if((want||0) > (have||0)) need.push(`${want - (have||0)} more ${word || glyph}`); };
+  { const pr = Math.max(0, pl.pearls||0), gl = Math.max(0, (d.cost||0) - (pl.lumber||0)), gs = Math.max(0, (d.stoneCost||0) - (pl.stone||0));
+    if(pr > 0 && gl + gs > 0){ if(gl + gs > pr) need.push(TX('ui.en8-need-pearls', {n: gl + gs - pr})); }
+    else { short(d.cost, pl.lumber, '🪵', 'Lumber'); short(d.stoneCost, pl.stone, '🪨', 'Stone'); } }
+  short(d.graceCost, pl.grace, '🕊️', 'Grace');
+  try{ const pr = matchState.engine.prayerOf(pl); if((d.prayerReq||0) > pr) need.push(`${d.prayerReq - pr} more 🙏 Prayer`); }catch(e){}
+  short(d.devilryCost, pl.devilry, '★', 'Darkness ★');
+  short(d.metalCost, pl.metal, '🔩', 'Metal');
+  short(d.uraniumCost, pl.uranium, '☢️', 'Uranium');
+  if(need.length) return `Need ${need.join(' + ')}`;
+  if(isEvoluteCardApp(d)) return '🧬 ' + TX('ui.evo-no-base');
+  return 'Can’t play this right now';
+}
 function eng19DrawShown(ev){ const m = matchState; if(!m || !m._eng19HandHold || ev.uid == null || !m._eng19HandHold.has(ev.uid)) return;
   m._eng19HandHold.delete(ev.uid); try{ renderHand(); }catch(e){} }
 function dangerFrom(){ return 'uncommon'; }
@@ -667,6 +1616,19 @@ function maybeDangerWarn(defId){
   const rl = (RARITY_DEFS.find(r=> r.key === d.rarity) || {}).label || d.rarity;
   vis5DangerPlate(bf, d.name, rl);
 }
+function en20StatusFx(ev, el, rc){ try{
+  const k = ev.kind; if(!/^en20|^crosswind$/.test(k || '')) return;
+  if(k === 'en20Soak'){ if(rc) rc.water = ev.total; if(el && fix9WetShown()) floatText(el, '💧', 'buff'); }
+  else if(k === 'en20Dry'){ if(rc) rc.water = ev.total; if(el && fix9WetShown()) floatText(el, '−💧', 'debuff'); }
+  else if(k === 'en20Ignite'){ if(rc) rc.burn = ev.total; if(el) floatText(el, '🔥 ' + TX('ui.eng20-float-burn'), 'debuff'); }
+  else if(k === 'en20Douse'){ if(rc) rc.burn = 0; if(el) floatText(el, '💧 ' + TX('ui.eng20-float-douse'), 'heal'); }
+  else if(k === 'en20Thaw'){ if(rc){ rc.frozen = 0; rc.permafrost = 0; } if(el) floatText(el, '🔥 ' + TX('ui.rules2-float-thaw'), 'buff'); }
+  else if(k === 'en20Roll'){ if(rc) rc.wait = (rc.wait||0) + (ev.amount||1); if(el){ floatText(el, '🤸 ' + TX('ui.eng20-float-roll'), 'quick'); try{ if(hasGsap() && !reducedMotion() && fxAtLeast('low')) gsap.fromTo(el, {rotation:0}, {rotation:360, duration:.6, ease:'power2.inOut', clearProps:'rotation'}); }catch(e){} } }
+  else if(k === 'en20Glean'){ (ev.from || []).forEach(f=>{ const r = matchState && matchState.replayCards && matchState.replayCards[f.uid]; if(r) r.sk2Berries = 0; const fe = boardCardEl(f.uid); if(fe) floatText(fe, '🫐−' + f.n, 'debuff'); }); if(el) floatText(el, '🫐→💠' + ev.amount, 'buff'); }
+  else if(k === 'en20LumberFeast'){ if(rc){ rc.atk = (rc.atk||0) + ev.amount; rc.hp = (rc.hp||0) + ev.amount; rc.maxHp = (rc.maxHp||0) + ev.amount; } if(el) floatText(el, `🪵−${ev.amount} +${ev.amount}/+${ev.amount}`, 'buff'); try{ updateCardAtkDisplay(ev.targetUid); updateCardHpDisplay(ev.targetUid); }catch(e){} }
+  else if(k === 'crosswind'){ if(el) floatText(el, '🌬️ +0/' + ev.amount, 'buff'); }
+  updateCardStatusDisplay(ev.targetUid);
+}catch(e){} }
 function boardPosSnapshot(m){
   const out = new Map(); if(!m || !m.players) return out;
   [1,2].forEach(pid=>{ const pl = m.players[pid]; if(!pl || !pl.row) return;
@@ -688,6 +1650,10 @@ async function replayAiArrivalEvents(m){
   clearArrivalHold(m);
   fightSafe(renderBoard, 'renderBoard'); fightSafe(renderHUD, 'renderHUD');
 }
+function needsPrayerOffer(m, pl, hc){
+  const E = m && m.engine; if(!E || !E.prayerOf || !pl || !hc) return false;
+  return !E.canPlay(pl, hc.defId, hc.uid) && E.isEcclesiaDef(hc.defId) && E.prayerOfferReady(pl) && pl.hand.length > 1 && E.canPlay(pl, hc.defId, hc.uid, 0, 1);
+}
 function discardZoneTitle(defId){
   if(defId){
     const {resource, amount} = pitchYieldOf(defId);
@@ -696,6 +1662,7 @@ function discardZoneTitle(defId){
   const generic = pitchYieldOf(null);
   return `Drag a card here to discard it for +${generic.amount} ${RESOURCE_LABEL[generic.resource]||generic.resource}. Discarded cards pile up here as your Graveyard.` + (pitchAllowedIn(matchState) ? ' ' + TX('ui.ui2-pitch-shift') : '');
 }
+function nodeBestRankS(mapId, nodeKey){ try{ return rankAtLeast(loadConquestProgress().ranks[conquestNodeId(mapId, nodeKey)], 'S'); }catch(e){ return false; } }
 async function dbgUpload(why, jj){
   const j = jj || dbgCur; if(!dbgOn() || !j || typeof sbClient === 'undefined' || !sbClient || !isSignedIn() || !cloudUserId) return false;
   if(dbgUpBusy){ if(why !== 'hidden') dbgUpNext = {why, j}; return false; }
@@ -843,6 +1810,15 @@ function glideBoardCardFrom(el, from, toRect){
   const d = Math.min(.34, .16 + Math.hypot(dx, dy)/2000 + Math.abs(s - 1)*.4);
   gsap.fromTo(el, {x:dx, y:dy, scale:Math.max(.6, Math.min(1.6, s))}, {x:0, y:0, scale:1, duration:layoutSec(sharpBoard() ? Math.min(.22, d) : d)  , ease:'power2.out', clearProps:'transform,translate,rotate,scale'});
 }
+function glideFromRect(el, from){
+  if(!el || !from || !el.isConnected || !hasGsap()) return;
+  const to = el.getBoundingClientRect();
+  let dx = (from.left + from.width/2) - (to.left + to.width/2), dy = (from.top + from.height/2) - (to.top + to.height/2);
+  if(Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+  const sc = (el.closest && el.closest('#battlefieldInner') && typeof battlefieldScale === 'number' && battlefieldScale > 0) ? bfEffScale() : 1;
+  dx /= sc; dy /= sc;
+  gsap.fromTo(el, {x:dx, y:dy}, {x:0, y:0, duration: layoutSec(sharpBoard() ? Math.min(.2, .08 + Math.hypot(dx, dy)/3200) : Math.min(.32, .12 + Math.hypot(dx, dy)/2200))  , ease: sharpBoard() ? 'power3.out' : 'power2.out', clearProps:'x,y'});
+}
 function settleStrayBoardCards(waited){
   try{ window.snapGuardWake && window.snapGuardWake(); }catch(e){}
   const m = matchState, alive = new Set();
@@ -907,6 +1883,13 @@ function revealBoardCardsAtEnd(){
     if(t && parseFloat(getComputedStyle(t).opacity) < 0.95){ t.style.opacity = '1'; }
     if(el.style.visibility === 'hidden') el.style.visibility = '';
   });
+}
+async function fightFallAndSign(m, p1dead, p2dead){
+  let castleFall = null;
+  if(m.winner===1 && p2dead && m.forcedWinner==null && m.mode!=='sandbox'){ try{ castleFall = castleCrumble(hqTileEl('B')).catch(()=>{}); m._crumbling = 'B'; await sleep(380); }catch(e){} }
+  else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } }
+  if(m.mode!=='sandbox') await showEndSign(m);
+  if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; }
 }
 async function resolveRoundCore(opts){
   const m = matchState; if(!m||m.over||m.resolving||m._coachWait) return;
@@ -1504,6 +2487,83 @@ async function roundEndSettle(m){
   const pause = roundEndPauseMs(m); if(pause > 0 && matchState === m) await sleep(pause);
 }
 function isTideDefApp(d){ const e = d && d.effects; return !!(e && (e.tide || e.swimmer)); }
+function skyToneOf(m, ph){
+  if(ph === 'night') return 'night';
+  if(ph === 'twilight') return 'dusk';
+  if(ph !== 'day') return null;
+  try{ const pm = m.engine.getPhaseMode ? m.engine.getPhaseMode() : 'cycle'; if(pm !== 'cycle' && pm !== 'nightFirst') return 'day';
+    const PL = m.engine.getPhaseLen ? m.engine.getPhaseLen() : 3; if(PL < 2) return 'day';
+    const zs = m.engine.getZeitStart ? m.engine.getZeitStart() : null, rr0 = zs != null ? Math.max(0, (m.round||1) - zs) : Math.max(1, m.round||1) - 1;
+    const si = m.engine.phaseStepInfo ? m.engine.phaseStepInfo(m.round||1) : null;
+    const rip = si ? si.idx : (rr0 % PL) + 1, len = si ? si.len : PL;
+    return rip === 1 && (m.round||1) > 1 ? 'dawn' : rip === len ? 'dusk' : 'day'; }catch(e){ return 'day'; }
+}
+function skyShadeOf(m, ph, tone){
+  if(tone !== 'night') return '';
+  try{ const pm = m.engine.getPhaseMode ? m.engine.getPhaseMode() : 'cycle'; if(pm !== 'cycle' && pm !== 'nightFirst') return '';
+    const PL = m.engine.getPhaseLen ? m.engine.getPhaseLen() : 3; if(PL < 2) return '';
+    const zs = m.engine.getZeitStart ? m.engine.getZeitStart() : null, rr0 = zs != null ? Math.max(0, (m.round||1) - zs) : Math.max(1, m.round||1) - 1, rip = (rr0 % PL) + 1;
+    return rip === 1 ? '1' : rip === PL ? '3' : '2'; }catch(e){ return ''; }
+}
+function skyClassFor(tone, shade){ return 'sky-fx tone-' + tone + (shade ? ' nstep-' + shade : ''); }
+function skyStepFamily(t){ return (t === 'dawn' || t === 'day' || t === 'dusk') ? 'day' : t === 'night' ? 'night' : null; }
+function bfPillHTML(cls, ico, name, small, tipHTML, aria, newKey, newAlias){
+  return `<button type="button" class="phase-pill bf-pill ${cls}" aria-expanded="false" aria-label="${escapeAttr(aria || name)}"><span aria-hidden="true">${ico}</span>${small ? `<small>${escapeHtml(small)}</small>` : ''}${newKey ? res3FieldNewHTML(newKey, newAlias)   : ''}<span class="tp-tip" role="tooltip">${tipHTML}</span></button>`;
+}
+function pillTipHTML(head, lines){ return `<b class="pt-h">${escapeHtml(head)}</b>${(lines||[]).filter(Boolean).map(t=> `<span class="pt-l">${keywordizeHTML(escapeHtml(t))}</span>`).join('')}`; }
+function liveWindState(pid){
+  try{ const m = (typeof matchState !== 'undefined') ? matchState : null; if(!m || m.over || !m.engine || (pid !== 1 && pid !== 2)) return null;
+    if(m.engine.isAshy && m.engine.isAshy()) return null;
+    const w = m._windNow; let tail, kind;
+    if(w) { if(!w.windy) return null; kind = w.kind || 'normal'; tail = (pid === 1) === !!w.mine; }
+    else { if(!m.engine.isWindy || !m.engine.isWindy()) return null; kind = (m.engine.getWindKind && m.engine.getWindKind()) || 'normal'; tail = m.engine.windSideOf(pid) === 'tail'; }
+    const heavy = kind === 'heavy' || kind === 'heavyCross';
+    if(kind === 'cross' || kind === 'heavyCross') return {k: 'cross', heavy, hp: heavy ? 5 : 2};
+    return tail ? {k: 'tail', heavy} : null;
+  }catch(err){ return null; }
+}
+function liveTideState(e){
+  const s = liveTideState0(e); if(!s) return s;
+  try{ if(tideEvadeLive(matchState) && !/Evasive/.test(s.bonus || '')) return Object.assign({}, s, {bonus: (s.bonus ? s.bonus + ', ' : '') + 'Evasive vs non-Tide (test)'}); }catch(err){}
+  return s;
+}
+function liveTideState0(e){
+  try{ const m = (typeof matchState !== 'undefined') ? matchState : null; if(!m || !m.engine || !m.engine.getTide || !matchHasTide(m)) return null;
+    const t = m.engine.getTide(); if(!t) return null;
+    if(e && e.tideGrant && typeof e.tideGrant === 'object' && !e.supremeTide){ const fl = grantText(e.tideGrant.flood) || 'nothing', eb = grantText(e.tideGrant.ebb) || 'nothing';
+      return t === 'ebb' ? {k:'ebb', name:'Ebb', bonus:eb} : t === 'high' ? {k:'high', name:'High Tide', bonus: fl + ', ' + eb} : {k:'flow', name:'Flood', bonus:fl}; }
+    const tn = typeof eng25TideN === 'function' ? eng25TideN(e) : 1;
+    const sw = e && e.swimmer ? (e.swimmer === true ? 'extraAttack' : e.swimmer) : null, up = (t === 'high' ? 2 : 1) * tn;
+    const rising = sw === 'extraAttack' ? [`+${up + 1} Attack`] : [`+${up} Attack`].concat(sw === 'quickAttack' ? ['Quick Attack'] : sw === 'evade' ? ['Evasive'] : []);
+    if(sw && e.swimmerGrant && typeof e.swimmerGrant === 'object' && Object.keys(e.swimmerGrant).length) rising.push(grantText(e.swimmerGrant));
+    if(t === 'ebb') return {k:'ebb', name:'Ebb', bonus:'+' + tn + ' Armor'};
+    if(t === 'high') return {k:'high', name:'High Tide', bonus: rising.concat('+' + (2 * tn) + ' Armor').join(', ')};
+    return {k:'flow', name:'Flood', bonus: rising.join(', ')};
+  }catch(err){ return null; }
+}
+function phasePillShows(m){ return !!(dayNightOn(m) && matchPhaseMatters(m) && m.engine.getPhase()); }
+function matchFieldTileHTML(def, cls, attrs, badges){
+  const html = cardTileHTML(def, {inPlay:true, size:'compact'  , extraClass:'match-field-tile ' + cls, extraAttrs: attrs});
+  return badges ? html.replace(/<\/div>\s*$/, badges + '</div>') : html;
+}
+function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(/^fk-/.test(key)) return (FIELD_KIND_LOOK[key.slice(3)] || [0, 'forest'])[1];   return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
+function fieldArtKeyOfRow(row, fr){
+  fr = fr || {}; const k = row && row.key;
+  if(row && row.as) return (FIELD_AS[row.as] || {}).art || null;
+  if(k === 'dark') return fr.dark === 'absolute' ? 'absolute' : fr.dark === 'pitch' ? 'pitch' : 'darkness';
+  if(k === 'permaTide') return fr.rapids ? 'rapids' : 'permatide';
+  if(k === 'boon' && row.selfish) return String(row.selfish).toLowerCase();
+  if(k === 'lumberEvery' && /every 2 rounds/.test(row.text || '')) return 'lumberrush';
+  const map = {gale:'gale', wind:'wind', cloudy:'cloudy', misty:'misty', night:'night', twilight:'twilight', highTide:'hightide', tideSpout:'tidespout',
+    swampFever:'swampfever', freezing:'freezing', frost:'frost', frostbite:'frostbite', sandstorm:'sandstorm', heatwave:'scorching', scorching:'scorching',
+    eruption:'eruption', lavaTide:'lavatide', petrify:'petrify', bossSurge:'surge', enemyOre:'mines', ashyAfter:'ashy', volcanoGlow:'volcanoglow', awash:'awash',
+    lumberEvery:'timber', midsummer:'midsummer', dusk:'dusk', restless:'restless', firstBlood:'firstblood', actions:'doubletime', collapse:'collapse'};
+  if(FIELD2[k]) return FIELD2[k].editor;
+  if(k === 'eruption'){ let v = false; try{ v = volcanoRulesOn(fr); }catch(e){} if(!v) return 'scorched'; }
+  return map[k] || null;
+}
+function fieldArtOf(key){ const a = key && FIELD_ART[key]; return a && a.art && !/^art\//.test(a.art) ? a.art : ''; }
+function fieldPipOf(row){ if(!row) return ''; if(FIELD_PIP[row.key]) return FIELD_PIP[row.key]; if(row.fkOn) return row.fkOn === 'round' ? '⏱' : row.fkOn === 'spawn' ? '⬆️' : '';   const g = row.bossGimmick && bossGimmickDefOf(row.bossGimmick); return g && g.every ? '⏱' : ''; }
 function setupEnemyBehaviour(m){
   if(m.enemyBehaviour!==undefined) return;
   if(!ENEMY_BEHAVIOUR_MODES.has(m.mode)){ m.enemyBehaviour = null; return; }
@@ -1514,6 +2574,58 @@ function setupEnemyBehaviour(m){
   m.enemyBehaviour = b;
   const lp = node && LOOP_PRESETS[node.loopUnits];
   m.players[2].loopCards = lp ? lp.ids.slice() : [];
+}
+function enemyIsSpent(m, events){
+  const e = m.players[2];
+  if(e.deck.length) return false;
+  if(e.hand.some(h=> m.engine.canPlay(e, h.defId, h.uid))) return false;
+  if(events.some(ev=> (ev.type==='hit' || ev.type==='hitHQ' || ev.type==='thorns') && ev.side==='B' && (ev.dmg||ev.amount||0) > 0)) return false;
+  if(['left','center','right'].some(s=> e.row[s].some(c=> c && !c.gap && c.hp>0 && (c.wait||0) > 0))) return false;
+  return true;
+}
+async function forfeitMatch(){
+  const m = matchState; if(!m || m.over || m.resolving || m.resultDecided || !FORFEIT_MODES.has(m.mode)) return;
+  if(m.coop && GD.kind !== 'solo') return gdLeaveAsk();
+  if(!(await bwConfirm({title:TX('dialog.forfeit-title'), body:TX('dialog.forfeit-body'), okLabel:TX('dialog.forfeit-ok'), focusCancel:true, centre:true}))) return;
+  if(matchState !== m || m.over) return;
+  if(m.coop) return m.resultDecided ? undefined : gdLeaveRun();
+  m.forcedWinner = 2; m.endReason = 'forfeit';
+  await resolveRound();
+}
+function animateOverdraw(ev){
+  const mine = ev.side==='A';
+  const from = document.getElementById(mine ? 'deckWidgetBottom' : 'deckWidgetTop');
+  if(!from) return;
+  const to = mine ? document.getElementById('dropDiscard') : null;
+  const fr = from.getBoundingClientRect();
+  if(mine && matchState && to){ ui16PitchToGrave(matchState, null, {defId: ev.defId, gains: [{amount: ev.lumber||1, glyph: PITCH_RESOURCE_META.lumber.glyph, pillId: PITCH_RESOURCE_META.lumber.pillId}], at: {x: fr.left + fr.width/2, y: fr.top + fr.height/2}}); return; }
+  const card = document.createElement('div');
+  card.className = 'overdraw-fly ' + cardBackClass(ev.defId, mine ? 1 : 2);
+  card.innerHTML = '<span>🌰</span>';
+  Object.assign(card.style, {left:(fr.left + fr.width/2 - 28)+'px', top:(fr.top + fr.height/2 - 38)+'px'});
+  document.body.appendChild(card);
+  let dx, dy;
+  if(to){ const tr = to.getBoundingClientRect(); dx = (tr.left + tr.width/2) - (fr.left + fr.width/2); dy = (tr.top + tr.height/2) - (fr.top + fr.height/2); }
+  else { dx = 60; dy = -40; }
+  const pop = ()=>{
+    const r = card.getBoundingClientRect();
+    const t = document.createElement('div');
+    t.className = 'overdraw-gain'; t.textContent = `+${ev.lumber||1} 🪵`;
+    Object.assign(t.style, {left:(r.left + r.width/2)+'px', top:(r.top)+'px'});
+    document.body.appendChild(t);
+    setTimeout(()=> t.remove(), 1200);
+    card.remove();
+  };
+  if(hasGsap()){
+    gsap.timeline({onComplete:pop})
+      .fromTo(card, {scale:.6, opacity:0, rotation:0}, {scale:1, opacity:1, duration:.15})
+      .to(card, {x:dx, y:dy, rotation:mine?-200:160, duration:.7, ease:'power2.inOut'})
+      .to(card, {opacity:0, scale:.5, duration:.15});
+  } else {
+    card.style.transition = 'transform .7s ease-in-out, opacity .2s .6s';
+    requestAnimationFrame(()=>{ card.style.transform = `translate(${dx}px,${dy}px) rotate(-200deg)`; card.style.opacity = '0'; });
+    setTimeout(pop, 800);
+  }
 }
 async function showFightSign(){
   const battlefield = document.querySelector('.battlefield');
@@ -1527,6 +2639,17 @@ async function showFightSign(){
   await sleep(ms);
   el.classList.add('fight-sign-out');
   setTimeout(()=> el.remove(), 220);
+}
+function coachHandEl(pred){
+  const m = matchState; if(!m) return null;
+  const me = m.players[1]; const defs = getCardDefs();
+  const hc = me.hand.find(h=> defs[h.defId] && pred(defs[h.defId], h));
+  return hc ? document.querySelector(`[data-handuid="${hc.uid}"]`) : null;
+}
+function coachBoardEl(pred, pid){
+  const m = matchState; if(!m) return null; const defs = getCardDefs();
+  for(const p of (pid ? [pid] : [1,2])){ const r = m.players[p].row; const c = [...r.left, ...r.center, ...r.right].find(c=> c.hp>0 && defs[c.defId] && pred(defs[c.defId], c)); if(c) return boardCardEl(c.uid); }
+  return null;
 }
 function tutorialScriptedCpuPlay(m, events){
   if(!m || m.mode !== 'tutorial' || (m.tutorialStage||1) >= 2 || coachSeen.has('g-combat') || !isSlotMatch(m)) return false;
@@ -1547,6 +2670,70 @@ function tutorialScriptedCpuPlay(m, events){
   const pick = units.slice().sort((a, b)=> pw(b) - pw(a))[0];
   return !!eng.placeCard(m.players, m.sideOf, 2, pick.uid, want, m.stats, events);
 }
+function passiveTipCandidates(){
+  const m = matchState; if(!m) return [];
+  const defs = getCardDefs(); const out = [];
+  const me = m.players[1];
+  out.push({id:'wait', html:'⏳ <b class="kw-jargon">Wait</b>: rounds until this card can attack. It goes down by 1 each round.', text:TX('coach.wait-rounds-until-this-card-can'),
+    anchor:()=>{ const b = coachBoardEl(d=> (d.wait||0)>0, 1); const bw = b && b.querySelector('.wait-ring, .waitbadge, [class*="wait"]'); if(bw) return bw; const h = coachHandEl(d=> (d.wait||0)>0); return (h && h.querySelector('.waitbadge')) || b || h; }});
+  out.push({id:'castle-passive', html:'🗼 Their bramble has a <b class="kw-jargon">passive</b> of its own. Rest your pointer on it (or press and hold) to read what it does.', text:TX('coach.their-castle-has-a-passive-of'),
+    anchor:()=>{ const c = m.players[2] && m.players[2].character; return (c && c.effects && Object.keys(c.effects).length) ? hqTileEl('B') : null; }});
+  out.push({id:'leader', text:TX('coach.your-leader-drag-it-onto-the'), anchor:()=> document.querySelector('#leaderWidget.summonable')});
+  out.push({id:'handLimit', text:TX('coach.you-can-hold-5-cards-extra'), anchor:()=> me.hand.length>=5 ? document.getElementById('handStrip') : null});
+  Registry.skills().filter(sd=> sd.key !== 'leader' && !sd.retired && !skillHiddenNow(sd.key)).forEach(sd=>{
+    let shown = null;
+    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = (v, e)=>{ try{ return p ? skillText(p, v, e || {}) : sd.desc(v); }catch(_e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return shown ? _t(at(sd.get(shown), shown)) : ui23NoNumbers(_t(at(1)), _t(at(2))); };
+    const dayNightLesson = /^(diurnal|nocturnal|crepuscular)/.test(sd.key);
+    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> !!(d.effects && sd.get(d.effects)!==undefined && (shown = d.effects)))});
+  });
+  STATUS_TIPS.forEach(t=> out.push({id:t.id, get text(){ return typeof t.text === 'function' ? t.text() : t.text; }, anchor:()=>{
+    for(const p of [1,2]){ const r = m.players[p].row; const c = [...r.left,...r.center,...r.right].find(c=> c.hp>0 && t.test(c)); if(c) return boardCardEl(c.uid); }
+    return null; }}));
+  return out;
+}
+function matchNumberOf(m){
+  if(m._matchNo) return m._matchNo;
+  let n = 0; try{ n = +localStorage.getItem(MATCH_NO_KEY) || 0; }catch(e){}
+  n++; try{ localStorage.setItem(MATCH_NO_KEY, String(n)); }catch(e){}
+  return (m._matchNo = n);
+}
+function firstUncommonEnemy(m){
+  const r = m.players[2].row, defs = getCardDefs(), unc = RARITY_TIER_BANDS.indexOf('uncommon');
+  return [...r.left, ...r.center, ...r.right].find(c=> c.hp > 0 && !c.gap && defs[c.defId] && defs[c.defId].cardType !== 'structure' && !((defs[c.defId].archetypes||[]).includes('Structure')) && RARITY_TIER_BANDS.indexOf(defs[c.defId].rarity || 'common') >= unc) || null;
+}
+function pitchLessonMine(m){ return m.players[viewerHandPid(m)]; }
+function pitchLessonCostly(m){ const me = pitchLessonMine(m); return coachHandEl(d=> (d.cost||0) > (me.lumber||0)); }
+function pitchLessonTip(m){
+  if(!m || m.mode==='tutorial' || m.mode==='sandbox' || m.adminTest || !pitchAllowedIn(m)) return null;
+  const next = PITCH_LESSON.find(t=> !coachSeen.has(t.id)); if(!next) return null;
+  if(activePlayerId(m) !== viewerHandPid(m) || m.awaitingPass) return null;
+  const me = pitchLessonMine(m);
+  if(next.id === 'pl-need'){
+    if(me.discardUsedThisTurn || !me.hand.length) return null;
+    if(!pitchLessonCostly(m)) return null;
+    if(!m._toldPitch){ m._toldPitch = true; try{ playDialogue(loadFactionChoice() === 'hummingbirds' ? 'pitch_lesson_h' : 'pitch_lesson_o'); }catch(e){} }
+  }
+  if(next.id === 'pl-do' && me.discardUsedThisTurn){ markCoachSeen('pl-do'); return PITCH_LESSON[2]; }
+  if(next.id === 'pl-do' && !me.hand.length) return null;
+  if(next.id === 'pl-do' && !pitchLessonSpare(m)){ if(m._plWaitRound === m.round) return null; m._plWaitRound = m.round; return PITCH_WAIT_TIP; }
+  return next;
+}
+function triggerLessonChip(m){
+  if(m._tlChip && m._tlChip.isConnected && !m._tlChip.classList.contains('is-spent')) return m._tlChip;
+  const hand = document.querySelector('#handStrip [data-handuid] .ab-trig:not(.is-spent)'); if(hand) return (m._tlChip = hand);
+  for(const p of [2, 1]){ const r = m.players[p].row;
+    for(const c of [...r.left, ...r.center, ...r.right]){ if(!(c.hp > 0)) continue; const el = boardCardEl(c.uid), chip = el && el.querySelector('.ab-trig:not(.is-spent)'); if(chip) return (m._tlChip = chip); } }
+  return null;
+}
+function triggerLessonTip(m){
+  if(!m || m.over || m.mode === 'tutorial' || m.mode === 'sandbox' || m.adminTest || m.fxLib) return null;
+  const next = TRIGGER_LESSON.find(t=> !coachSeen.has(t.id)); if(!next) return null;
+  return triggerLessonChip(m) ? next : null;
+}
+function peekGateTip(m){
+  if(coachSeen.has(PEEK_GATE.id) || m.mode==='tutorial' || m.adminTest) return null;
+  return firstUncommonEnemy(m) ? PEEK_GATE : null;
+}
 async function waitForBlockingCoach(m){
   if(!m || m.adminTest || !COACH_MODES.has(m.mode)) return;
   if(m.mode === 'liveRanked' || m.liveReplaying) return;
@@ -1557,6 +2744,22 @@ async function waitForBlockingCoach(m){
   try{ while(matchState === m && !m.over && m.forcedWinner == null && coachOpen && coachOpen.tip && (coachOpen.tip.block || coachOpen.tip.pause)) await sleep(150); }
   finally{ m._coachWait = false; document.documentElement.classList.remove('bw-coach-wait'); }
   await sleep(250);
+}
+function avatarHTML(av, size, extraCls){
+  const ch = AVATAR_CHARACTERS.find(c=>c.id===av.character) || AVATAR_CHARACTERS[0];
+  const col = (AVATAR_COLORS.find(c=>c.id===av.color) || AVATAR_COLORS[0]).hex;
+  const px = size || 56;
+  return `<span class="bw-avatar ${extraCls||''}" style="--av:${col}; width:${px}px; height:${px}px; font-size:${Math.round(px*0.56)}px;" aria-hidden="true">${ch.emoji}</span>`;
+}
+function avatarTitleLabel(av){ return (AVATAR_TITLES.find(t=>t.id===av.title) || AVATAR_TITLES[0]).label; }
+function ui16LookOf(kind, id){ const L = UI16_LOOKS[kind] || []; return L.find(x=> x.id === id) || L[0]; }
+function ui16LookAttrs(av, kinds){
+  av = av || {}; const want = kinds || ['bg', 'border', 'font'];
+  return want.map(k=> `data-ui16-${k}="${escapeAttr(ui16LookOf(k, av[k]).id)}"`).join(' ');
+}
+function ui16NameHTML(av, name){
+  av = av || {}; const p = ui16LookOf('prefix', av.prefix), s = ui16LookOf('suffix', av.suffix);
+  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${cos2NameFxHTML(av, name || '')  }</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
 }
 function cos2FightEnd(m){
   if(!m || m._cos2Done) return; m._cos2Done = true;
@@ -1574,11 +2777,96 @@ function cos2FightEnd(m){
   if(won && nd){ const f = findConquestNode(nd.mapId, nd.nodeId);
     if(baseKind(((f && f.node) || nd).kind || 'skirmish') === 'skirmish'){ const id = COS.skirmishDrop(cos2HighestMap()); if(id){ cos2Pending.push({id, kind: 'drop'}); cos2ShowSoon(); } } }
 }
+function cos2NameFxHTML(av, name){
+  const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
+  if(!fx) return escapeHtml(name);
+  let c = fx.colors || [];
+  if(fx.kind === 'gradient' && Array.isArray(av.nameGrad)){ const g = av.nameGrad.filter(x=> typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3); if(g.length > 1) c = g; }
+  const cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
+  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-g${i + 1}:${x}`).join(';');
+  return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
+}
+function p3WornFinish(d, copy){
+  const f = COS.myLook().finish, id = d && d.id, own = id ? (myCardCopies[id] || []) : []; if(!f || (copy && !own.includes(copy))) return '';
+  return (copy ? copy.foil || copyLevel(id, copy) >= 5 : own.some(c=> c && c.foil) || topCopyLevel(id) >= 5) ? 'is-holo holo-' + f.finish : ''; }
+function p3TileFinish(id){ const d = getCardDefs()[id], own = myCardCopies[id] || []; if(!d) return '';
+  const m = copyFinishClass(d, own.find(c=> c && c.foil && c.finish) || own.find(c=> c && c.foil)).match(/\bholo-([a-z]+)/); return m ? m[1] : ''; }
+function p3TileCls(id, where, pid, m){
+  const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
+  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') : '') + (f ? ' p3f-' + f : '');
+  const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
+  return (sk ? ' p3s p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
 function p3SideLook(el){ const pid = el.closest('#rowMine') ? 1 : el.closest('#rowEnemy') ? 2 : 0; return pid && lookModeOk(matchState) ? p3LookOf(pid) : null; }
 function p3Landed(el){
   if(!el || !fxAtLeast('low') || reducedMotion()) return;
   const t = el.querySelector('.card-tile.p3-skin'); if(t){ t.classList.remove('p3-pulse'); void t.offsetWidth; t.classList.add('p3-pulse'); setTimeout(()=> t.classList.remove('p3-pulse'), 400); }
   const a = (p3SideLook(el) || {}).arrival; if(a && window.FX && FX.V && FX.V.cardArrival) FX.V.cardArrival(el, p3Slug(a), p3FxOpts()); }
+function deckNameFromCounts(counts, rnd){
+  const defs = getCardDefs(); const ids = Object.keys(counts||{}).filter(id=> defs[id]).sort((a,b)=> (counts[b]-counts[a]) || ((defs[b].attack||0)+(defs[b].health||0)) - ((defs[a].attack||0)+(defs[a].health||0)));
+  const head = ids[0] ? defs[ids[0]].name.split(' ').slice(-1)[0] : 'Grove';
+  return `${head} ${VS_DECK_STYLES[Math.floor((rnd||Math.random)()*VS_DECK_STYLES.length)]}`;
+}
+function randomOpponentAvatar(rnd){
+  const r = rnd || Math.random; const chars = AVATAR_CHARACTERS.slice(0,3);
+  return {character: chars[Math.floor(r()*chars.length)].id, color: AVATAR_COLORS[Math.floor(r()*AVATAR_COLORS.length)].id, title: AVATAR_TITLES[Math.floor(r()*3)].id};
+}
+function showVsScreen(left, right){
+  return new Promise(resolve=>{
+    const el = document.createElement('div');
+    const raid = !!(left.allies && left.allies.length), bossy = raid || !!right.art;
+    el.className = 'vs-screen vs2' + (raid ? ' is-raid' : '') + (bossy ? ' is-boss' : ''); el.setAttribute('role','dialog'); el.setAttribute('aria-label', `${left.name} versus ${right.name}`);
+    const rowName = r=> r === 2 ? TX('ui.nv-vs-row-back') : r === 1 ? TX('ui.nv-vs-row-middle') : TX('ui.nv-vs-row-front');
+    const sideBR = left.raidSide || null, br = n=> `⚔ ${Math.max(0, Math.round(Number(n) || 0)).toLocaleString()}`;
+    const allyHTML = (a, i)=>{ const defs = getCardDefs(), ld = a.leaderId && defs[a.leaderId], av = randomOpponentAvatar(seededRng(hashStr('ally:' + (a.name || ''))));
+      const top = [...new Set(a.deck || [])].filter(id=> defs[id]).sort((x, y)=> ((defs[y].attack||0) + (defs[y].health||0)) - ((defs[x].attack||0) + (defs[x].health||0))).slice(0, 3);
+      const n = sideBR && sideBR.allies ? sideBR.allies[i] : a.level;
+      return `<li class="vs2-sb-row"><span class="vs2-sb-av">${avatarHTML(av, 38)}</span><span class="vs2-sb-txt"><b>${escapeHtml(a.name)}</b><small class="vs-ally-row">${escapeHtml(rowName(a.row))}${top.length ? ' · ' + top.map(id=> defs[id].icon || '').join('') : ''}</small>${ld ? `<small>${escapeHtml(TX('ui.nv-vs-ally-leader', {name: ld.name}))}</small>` : ''}<small>${escapeHtml(TX('ui.nv-vs-ally-bramble', {name: (a.castle || {}).name || ''}))}</small></span><b class="vs2-sb-br">${br(n)}</b></li>`; };
+    const sidePanel = ()=>{ if(!raid) return '';
+      const mine = sideBR ? sideBR.mine : null, parts = [mine].concat(left.allies.map((a, i)=> sideBR && sideBR.allies ? sideBR.allies[i] : a.level)).map(v=> Math.max(0, Number(v) || 0));
+      const total = sideBR ? sideBR.total : parts.reduce((t, v)=> t + v, 0), sum = parts.reduce((t, v)=> t + v, 0) || 1;
+      return `<div class="vs2-sidebr" title="${escapeAttr(TX('ui.raid-br-side-tip'))}">
+        <div class="vs2-sb-head">${escapeHtml(TX('ui.nv-vs-side'))}</div>
+        <div class="vs2-sb-bar" aria-hidden="true">${parts.map((v, i)=> `<i class="${i ? 'is-ally' : 'is-you'}" style="flex:${Math.max(0.02, v / sum).toFixed(3)}"></i>`).join('')}</div>
+        <ul class="vs2-sb-list">
+          <li class="vs2-sb-row is-you"><span class="vs2-sb-av">${avatarHTML(left.avatar, 38)}</span><span class="vs2-sb-txt"><b>${escapeHtml(TX('ui.nv-vs-you'))}</b><small class="vs-ally-row">${escapeHtml(rowName(0))}</small></span><b class="vs2-sb-br">${br(mine)}</b></li>
+          ${left.allies.map(allyHTML).join('')}
+        </ul>
+        <div class="vs2-sb-total"><span>${escapeHtml(TX('ui.nv-vs-side-total'))}</span><b>${br(total)}</b></div>
+        <small class="vs2-sb-note">${escapeHtml(TX('ui.nv-vs-leaders-x2'))}</small>
+      </div>`; };
+    const pLook = p=> !p.art && p.avatar ? ' ' + ui16LookAttrs(p.avatar) : '';
+    const card = (p, cls)=> `<div class="vs-side ${cls}"><div class="vs2-card${pLook(p) ? ' ui16-vs2' : ''}"${pLook(p)}>
+        ${p.art ? `<span class="vs2-boss-frame"><img class="vs-boss-art" src="${escapeAttr(p.art)}" alt=""></span>` : `<span class="vs2-portrait">${avatarHTML(p.avatar, 110)}</span>`}
+        <div class="vs2-id">${p.art ? `<div class="vs2-kicker">${escapeHtml(raid ? TX('ui.nv-vs-raid-boss') : TX('ui.nv-vs-boss'))}</div>` : ''}<div class="vs-name ui16-name">${p.avatar && !p.art ? ui16NameHTML(p.avatar, p.name) : escapeHtml(p.name)}</div>${p.avatar && p.avatar.title && !p.art ? `<div class="avatar-title-chip">${escapeHtml(avatarTitleLabel(p.avatar))}</div>`:''}<div class="vs-deck">🃏 ${escapeHtml(p.deck)}</div>${p.bramble ? `<div class="u3-bramble-line">${p.bramble.icon || '🏰'} ${escapeHtml(TX('ui.u3-bramble-vs', {name: p.bramble.name}))}</div>${raidBrambleAbsHTML(p.bramble.lines || [])}${p.bramble.shield ? `<div class="u3-bramble-line mx-raid-shield" title="${escapeAttr(p.bramble.shieldTip || '')}"><span aria-hidden="true">🔷</span> ${escapeHtml(p.bramble.shield)}</div>` : ''  }` : ''  }</div>
+      </div>${cls === 'vs-left' ? sidePanel() : ''}</div>`;
+    const waitMs = raid ? 9000 : 2800;
+    el.innerHTML = `${card(left,'vs-left')}<div class="vs-mid"><span class="vs-word">VS</span></div>${card(right,'vs-right')}<button type="button" class="vs-start"><i class="vs-start-fill" style="animation-duration:${waitMs}ms" aria-hidden="true"></i><span class="vs-start-txt">⚔️ ${escapeHtml(TX('ui.nv-vs-start'))}</span></button>`;
+    try{
+      const m = matchState, defs = getCardDefs();
+      const mine = left.level != null ? left.level : ui23MyBR();
+      let theirs = right.level;
+      if(theirs == null && m && m.players && m.players[2]){ const p2 = m.players[2], counts = {}; (p2.deck||[]).concat(p2.hand||[]).forEach(c=>{ const id = typeof c === 'string' ? c : c && c.defId; if(id) counts[id] = (counts[id]||0) + 1; }); theirs = deckLevelFrom(counts, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || defs[id]), []); }
+      const chip = (n, cls, who, p)=> p.brLabel ? `<div class="vs-lvl ${cls}" title="${escapeAttr(p.brTip || '')}"><small>${escapeHtml(p.brLabel)}</small><b>⚔ ${typeof n === 'number' ? n.toLocaleString() : n}</b></div>`
+        : `<div class="vs-lvl ${cls}" title="${who} battle rating"><small>${who} BR</small><b>⚔ ${n}</b></div>`;
+      const myChip = raid && sideBR ? `<div class="vs-lvl is-mine vs2-you" title="${escapeAttr(TX('ui.nv-vs-you-tip'))}"><small>${escapeHtml(TX('ui.nv-vs-your-br'))}</small><b>${br(sideBR.mine)}</b><span class="vs-row-tag">${escapeHtml(rowName(0))} · ${escapeHtml(TX('ui.nv-vs-you'))}</span></div>` : chip(mine || '?', 'is-mine', 'Your', left);
+      el.querySelector('.vs-left .vs2-id').insertAdjacentHTML('beforeend', myChip);
+      if(theirs) el.querySelector('.vs-right .vs2-id').insertAdjacentHTML('beforeend', chip(theirs, deckLevelGapClass(theirs, mine), 'Their', right));
+    }catch(e){}
+    document.body.appendChild(el);
+    const placeSeam = ()=>{ try{ const w = el.querySelector('.vs-word'); if(!w) return; const r = w.getBoundingClientRect(), b = el.getBoundingClientRect(); el.style.setProperty('--vs-split', Math.round(r.top - b.top + el.scrollTop + r.height / 2) + 'px'); }catch(e){} };
+    placeSeam(); requestAnimationFrame(placeSeam);
+    let done = false, timer = null;
+    const finish = ()=>{ if(done) return; done = true; clearTimeout(timer); el.classList.add('vs-out'); setTimeout(()=>{ el.remove(); resolve(); }, 320); };
+    el.addEventListener('click', finish);
+    if(raid) el.addEventListener('scroll', ()=>{ if(done) return; clearTimeout(timer); timer = setTimeout(finish, waitMs); const f = el.querySelector('.vs-start-fill'); if(f){ f.style.animation = 'none'; void f.offsetWidth; f.style.animation = ''; } }, {passive:true});
+    if(hasGsap()){
+      gsap.from(el.querySelector('.vs-left'), {x:-260, opacity:0, duration:.5, ease:'power3.out'});
+      gsap.from(el.querySelector('.vs-right'), {x:260, opacity:0, duration:.5, ease:'power3.out'});
+      gsap.from(el.querySelector('.vs-word'), {scale:3, opacity:0, rotation:-12, duration:.45, delay:.35, ease:'back.out(2)'});
+    }
+    timer = setTimeout(finish, waitMs);
+  });
+}
 function victoryParade(rowId, upOverride){
   if(!fxAtLeast('low') || reducedMotion()) return 0;
   const row = typeof rowId === 'string' ? document.getElementById(rowId) : rowId; if(!row) return 0;
@@ -1697,6 +2985,19 @@ async function showEndSign(m){
   el.classList.add('fight-sign-out');
   await sleep(220); el.remove();
 }
+async function showNextTurnBanner(){
+  const battlefield = document.querySelector('.battlefield');
+  if(!battlefield) return;
+  const el = document.createElement('div');
+  el.className = 'next-turn-sign vr2-sign';
+  { const b = document.createElement('b'); b.textContent = 'NEXT TURN'; el.appendChild(b); }
+  battlefield.appendChild(el);
+  const mult = (matchState && matchState.speedMult) || 1;
+  const ms = Math.max(500, Math.round(900/mult));
+  await Promise.race([sleep(ms), new Promise(res=>{ document.addEventListener('pointerdown', res, {capture:true, once:true}); setTimeout(()=> document.removeEventListener('pointerdown', res, true), ms + 50); })]);
+  el.classList.add('next-turn-sign-out');
+  setTimeout(()=> el.remove(), 220);
+}
 function vfxKindOf(ev){
   return ev.type==='statusFx' ? ('statusFx:'+ev.kind) : ev.type;
 }
@@ -1806,6 +3107,34 @@ function addMatchStatHit(totals, perUnitRound, ev){
     if(tot > totals[side].biggestHit) totals[side].biggestHit = tot;
   }
 }
+function eng24DefeatAdviceOk(){ try{ const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return tabOpen('deck') || (loadTutorialDone() && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
+function hint1Wire(m){
+  const box = document.querySelector('.winloss-card .hint1-body'); if(!box) return;
+  box.addEventListener('click', e=>{ const b = e.target.closest('[data-h1]'), h = m.hint1; if(!b || !h) return; const act = b.dataset.h1;
+    if(act === 'later'){ const s = hint1Load(); s.no = Date.now(); hint1Save(s); m.hint1 = null; box.closest('.loss-tip').remove(); return; }
+    if(act === 'undo'){ h.undo(); h.undo = null; }
+    else if(JSON.stringify(myDeckCounts) === h.was && !deckDraftActive()) h.undo = deckSwapApply({outs: h.out, in: h.card, n: 3});
+    else return;
+    box.innerHTML = hint1BodyHTML(h); const f = box.querySelector('[data-h1]'); if(f) f.focus({preventScroll: true});
+  });
+}
+function lossTipHTML(m){
+  if(m.hint1) return `<div class="loss-tip hint1"><div class="loss-tip-body"><div class="hint1-body">${hint1BodyHTML(m.hint1)}</div>${'<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>'}</div></div>`;
+  const enemy = m.players[2].hq, mine = m.players[1].hq;
+  const enemyLeft = enemy.maxHp ? enemy.hp / enemy.maxHp : 1;
+  let tip; const canDeck = eng24DefeatAdviceOk();
+  if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
+  else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
+  else if((m.round||0) <= 6) tip = TX('results.fh1-early');
+  else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
+  else tip = TX('results.try-building-a-new-deck-around');
+  return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
+}
+function defeatQuoteHTML(m){
+  const i = Math.abs(((currentMatchSeed||0) ^ ((m && m.round)||0) * 2654435761) >>> 0) % DEFEAT_QUOTES.length;
+  const [q, who] = DEFEAT_QUOTES[i];
+  return `<figure class="wl-quote"><blockquote>“${escapeHtml(_t(q))}”</blockquote><figcaption>— ${escapeHtml(who)}</figcaption></figure>`;
+}
 function rankLessonHTML(m){
   return '';
   if(!m || m.mode !== 'conquest' || !m.conquestRankEarned || m.adminTest) return '';
@@ -1834,6 +3163,15 @@ function gloryBadgesHTML(m){
   </div>`;
 }
 function rewardCastleDrops(m){ return ((m && m.conquestCastleDrops) || []).filter(x=> x && CHARACTER_DEFS[x.id]); }
+function res3FanHTML(tiles, kind){
+  const order = [], by = new Map();
+  (tiles || []).forEach(t=>{ if(!by.has(t.key)){ by.set(t.key, []); order.push(t.key); } by.get(t.key).push(t); });
+  const groups = order.map(k=>{ const g = by.get(k), n = g.length;
+    if(n === 1) return `<div class="res3-g">${g[0].html}</div>`;
+    const behind = Math.min(n - 1, 3), copy = g[0].copy || '';
+    return `<div class="res3-g is-stack" style="--c:${behind}" role="group" aria-label="${escapeAttr(g[0].name + ' ×' + n)}">${Array.from({length: behind}, (_, i)=> `<div class="res3-copy" style="--k:${behind - i}" aria-hidden="true">${copy}</div>`).join('')}${g[0].html}<b class="res3-n" aria-hidden="true">×${n}</b></div>`; });
+  return `<div class="rw-cards res3-fan res3-fan-${kind}" style="--g:${groups.length}">${groups.join('')}</div>`;
+}
 function rewardsPanelHTML(m){
   const secs = [];
   const reward = m.conquestRewardEarned;
@@ -2215,6 +3553,21 @@ function tut12LogMask(r){
   if(!names.size) return r;
   const esc = x=> x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp('(^|[^\\p{L}])(' + [...names].sort((a, b)=> b.length - a.length).map(esc).join('|') + ')(?![\\p{L}])', 'gu');
   const t = r.text.replace(re, '$1?'); return t === r.text ? r : Object.assign({}, r, {text: t}); }
+function ui32FieldLog(ev, nm){
+  const k = ev && ev.kind, n = ev && ev.amount, t = ()=> nm(ev.targetDefId);
+  switch(k){
+    case 'en20Soak': return ev.tide ? {cls:'', text: TX(UI32_LOG_FIELD.tide), fieldKey:'tide'} : {cls:'', text: TX('ui.ui32-log-soak', {name: t(), n: ev.total != null ? ev.total : n})};
+    case 'en20Dry': return ev.drain ? {cls:'', text: TX(UI32_LOG_FIELD.drain), fieldKey:'drain'} : {cls:'', text: TX('ui.ui32-log-dry', {name: t(), n: ev.total != null ? ev.total : 0})};
+    case 'en20Douse': return {cls:'', text: TX('ui.ui32-log-douse', {name: t()})};
+    case 'en20Ignite': return {cls:'', text: TX('ui.ui32-log-ignite', {name: t(), n: ev.total != null ? ev.total : n})};
+    case 'en20Roll': return {cls:'', text: TX('ui.ui32-log-roll', {name: t(), n: n || 1})};
+    case 'en20Thaw': return {cls:'', text: TX('ui.rules2-log-thaw', {name: t()})};
+    case 'en20Glean': return {cls:'heal', text: TX('ui.ui32-log-glean', {name: t(), n: n || 0})};
+    case 'crosswind': return {cls:'', text: TX('ui.ui32-log-cross', {n: n || 0}), fieldKey:'cross'};
+    case 'en20LumberFeast': return {cls:'gold', text: TX('ui.ui32-log-feast', {name: t(), n: n || 0})};
+  }
+  return null;
+}
 function logText(ev){
   if(emptyHealEvent(ev)) return null;
   if(ev && ev.type === 'climb') return null;
@@ -2670,6 +4023,11 @@ function pl2BrambleHitFx(el, tier, blocks){
 }
 function uip1Bones(d){ return !!d && (d.subtype === 'undead' || (d.species || []).includes('Undead')); }
 function uip1Riser(defId){ try{ const d = getCardDefs()[defId]; return !!d && (uip1Bones(d) || /worm|grub|maggot|mole|larva|burrow|meerkat|skeleton|revenant|ghoul|lich\b/i.test(String(d.animal || '') + ' ' + defId)); }catch(e){ return false; } }
+function fx9GuardUp(c){ return !!c && !(c.wait > 0) && !c.stunned && !(c.frozen > 0) && !(c.asleep > 0) && !(c.playingDead != null && c.playingDead !== false) && !c.petrified && !(c.bound > 0) && !c.chained && !c.hibernating && c.diveAloft == null; }
+function fx9GuardMem(c, up){ const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !c || c.uid == null) return up;
+  const mem = m._fx9Guard || (m._fx9Guard = new Map()), k = String(c.uid), was = mem.has(k) ? mem.get(k) : up; mem.set(k, up); return was; }
+function fx9GuardCls(c){ const up = fx9GuardUp(c), was = fx9GuardMem(c, up), anim = was !== up && fxLevel() !== 'none';
+  return (up ? '' : 'guard-down') + (anim ? (up ? ' gp-rise' : ' gp-fall') : ''); }
 function ui53Plate(t){ if(!t.classList.contains('card-tile')) return; const b = t.closest('.board-card.has-guard'); if(!b) return;
   for(const gp of b.children) if(gp.classList.contains('guard-plates')){ const v = t.style.transform || ''; if(gp.style.transform !== v) gp.style.transform = v; return; } }
 function floatText(el, text, cls, opts){
@@ -2806,12 +4164,124 @@ function animateAttacker(attUid, isMine, opts){
     }, windup);
   }
 }
+function bnHost(){
+  const bf = document.getElementById('battlefieldEl'); if(!bf) return null;
+  let h = bf.querySelector(':scope > .bn-host');
+  if(!h){ h = document.createElement('div'); h.className = 'bn-host'; h.id = 'battleNoticeHost'; h.setAttribute('role', 'status'); h.setAttribute('aria-live', 'polite'); bf.appendChild(h); }
+  if(BN.cur && BN.cur.el.parentNode !== h) h.appendChild(BN.cur.el);
+  return h;
+}
+function bnNext(){
+  clearTimeout(BN.t); BN.cur = null;
+  const n = BN.q.shift(); if(!n) return;
+  const h = bnHost(); if(!h) return;
+  const el = document.createElement('div'); el.className = 'bn-pill bn-' + (n.kind || 'info'); el.innerHTML = n.html;
+  h.textContent = ''; h.appendChild(el); BN.cur = {el, key: n.key};
+  const k = Math.max(0.5, (typeof matchState !== 'undefined' && matchState && matchState.speedMult) || 1), ms = Math.max(800, Math.round((n.ms || 1400) / Math.sqrt(k)));
+  BN.t = setTimeout(()=>{ el.classList.add('bn-out'); BN.t = setTimeout(()=>{ el.remove(); bnNext(); }, 200); }, ms);
+}
+function battleNotice(html, opts){
+  opts = opts || {}; const m = typeof matchState !== 'undefined' ? matchState : null;
+  if(!m || m.over || !document.getElementById('battlefieldEl')){ if(opts.text) showToast(opts.text, opts.kind); return false; }
+  const key = opts.key || opts.kind || 'info';
+  BN.q = BN.q.filter(x=> x.key !== key);
+  const n = {html, key, kind: opts.kind, ms: opts.ms};
+  if(BN.cur && BN.cur.key === key){ BN.q.unshift(n); bnNext(); }
+  else { BN.q.push(n); if(BN.q.length > 3) BN.q.shift(); if(!BN.cur) bnNext(); }
+  return true;
+}
 function battleNoticeClear(){ clearTimeout(BN.t); BN.q = []; BN.cur = null; document.querySelectorAll('.bn-host').forEach(e=> e.remove()); }
+function pitchCallout(gains, def){
+  if(!document.getElementById('battlefieldEl')) return;
+  const names = {lumber:'Lumber', grace:'Grace', stone:'Stone', devilry:'Dark Points'};
+  const label = gains.map(g=>{ const key = Object.keys(PITCH_RESOURCE_META).find(k=> PITCH_RESOURCE_META[k].pillId===g.pillId); return `<span class="pc-gain">+${g.amount} ${g.glyph}<small>${names[key]||''}</small></span>`; }).join('');
+  battleNotice(`<span class="pc-from">${def ? escapeHtml(def.name) + ' pitched' : 'Pitched'}</span>${label}`, {key:'pitch', kind:'ok', ms:1150});
+  try{ SoundKit.pitchChime(); }catch(e){}
+  gains.forEach(g=>{ const pill = document.getElementById(g.pillId); if(pill){ pill.classList.remove('pill-gain-pulse'); void pill.offsetWidth; pill.classList.add('pill-gain-pulse'); setTimeout(()=> pill.classList.remove('pill-gain-pulse'), 900); } });
+}
 function updateEnemyHandCount(m){
   const el = document.getElementById('enemyHandCount'); if(!el || !m || !m.players || !m.players[2]) return;
   const n = (m.players[2].hand || []).length, txt = `${n} 🃏`; if(EmojiStyle.textOf(el) === txt) return;
   el.textContent = txt; el.classList.toggle('is-zero', !n); el.title = `Cards in the enemy's hand: ${n}`; el.setAttribute('aria-label', `Enemy hand: ${n} card${n===1?'':'s'}`);
   el.classList.remove('ehc-bump'); void el.offsetWidth; el.classList.add('ehc-bump');
+}
+function enemyPitchSlotFx(cardHTML, at, opts){
+  opts = opts || {};
+  let landed = false; const land = ()=>{ if(landed) return; landed = true; try{ opts.onLand && opts.onLand(); }catch(e){} };
+  if(!at || !document.body.animate){ land(); return; }
+  const k = 1 / Math.max(0.25, Number(opts.speed) || 1), w = opts.w || 60, h = Math.round(w * 1.25), lift = Math.round(h * 0.55);
+  const host = document.createElement('div'); host.className = 'enemy-pitch-slot-fx'; host.setAttribute('aria-hidden', 'true');
+  host.style.cssText = `position:fixed; left:${at.x - w/2}px; top:${at.y - h}px; width:${w}px; height:${h}px; pointer-events:none; z-index:10040;`;
+  const slot = document.createElement('div'); slot.className = 'eps-slot'; host.appendChild(slot);
+  const card = document.createElement('div'); card.className = 'eps-card';
+  card.innerHTML = cardHTML || '<div class="card-tile"></div>';
+  const tile = card.firstElementChild; if(tile){ tile.style.width = '100%'; tile.style.height = '100%'; tile.style.margin = '0'; tile.style.boxSizing = 'border-box'; }
+  host.appendChild(card); document.body.appendChild(host);
+  const T = 1500 * k;
+  slot.animate([{opacity:0, transform:'scale(.9)'}, {opacity:1, transform:'scale(1)', offset:.16}, {opacity:1, transform:'scale(1)', offset:.74}, {opacity:0, transform:'scale(1.04)'}], {duration:T, easing:'ease-out', fill:'both'});
+  card.animate([
+    {transform:`translateY(${-lift}px) rotate(-6deg) scale(1.06)`, opacity:0, filter:'brightness(1)', offset:0},
+    {transform:`translateY(${-lift}px) rotate(-4deg) scale(1.06)`, opacity:1, filter:'brightness(1)', offset:.2},
+    {transform:'translateY(0) rotate(0deg) scale(1)', opacity:1, filter:'brightness(1)', offset:.42, easing:'ease-out'},
+    {transform:'translateY(0) rotate(0deg) scale(1.04, .95)', opacity:1, filter:'brightness(1)', offset:.47},
+    {transform:'translateY(0) rotate(0deg) scale(1)', opacity:1, filter:'brightness(1)', offset:.54},
+    {transform:'translateY(0) rotate(0deg) scale(1)', opacity:1, filter:'brightness(1.35)', offset:.68},
+    {transform:'translateY(0) rotate(0deg) scale(.96)', opacity:0, filter:'brightness(1.6)', offset:.9},
+    {transform:'translateY(0) rotate(0deg) scale(.96)', opacity:0, filter:'brightness(1.6)', offset:1},
+  ], {duration:T, easing:'cubic-bezier(.45,0,.55,1)', fill:'both'});
+  setTimeout(()=>{ slot.classList.add('is-hit'); }, T * 0.44);
+  setTimeout(()=>{
+    land();
+    const g = opts.gain;
+    if(g){ const t = document.createElement('div'); t.className = 'eps-gain'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = `+${g.amount} ${g.glyph}${g.name ? `<small>${escapeHtml(g.name)}</small>` : ''}`;
+      t.style.left = at.x + 'px'; t.style.top = (at.y - h/2) + 'px'; document.body.appendChild(t);
+      t.animate([{transform:'translate(-50%,-30%) scale(.5)', opacity:0}, {transform:'translate(-50%,-60%) scale(1.15)', opacity:1, offset:.22}, {transform:'translate(-50%,-80%) scale(1)', opacity:1, offset:.7}, {transform:'translate(-50%,-130%) scale(.95)', opacity:0}], {duration:1100 * k, easing:'ease-out', fill:'both'}).onfinish = ()=> t.remove();
+      setTimeout(()=> t.remove(), 1400 * k + 200); }
+  }, T * 0.88);
+  setTimeout(()=> host.remove(), T + 80);
+}
+function enemyPitchVfx(ev){
+  const m = matchState; if(!m || !ev || m.mode === 'pc') return;
+  const pid = ev.side === 'A' ? 1 : 2; if(pid === viewerHandPid(m)) return;
+  const res = PITCH_PILL_IDS[ev.resource] ? ev.resource : 'lumber', amt = Math.max(1, Number(ev.amount) || 1);
+  m._resHold = m._resHold || {}; const hold = m._resHold[pid] = m._resHold[pid] || {}; hold[res] = (hold[res] || 0) + amt;
+  try{ renderFieldResources(m); }catch(e){}
+  let done = false;
+  const land = ()=>{ if(done) return; done = true;
+    if(m._resHold && m._resHold[pid]){ m._resHold[pid][res] = Math.max(0, (m._resHold[pid][res] || 0) - amt); if(!m._resHold[pid][res]) delete m._resHold[pid][res]; }
+    if(matchState !== m) return;
+    try{ renderFieldResources(m); }catch(e){}
+    const pill = document.getElementById(PITCH_PILL_IDS[res] + 'Enemy');
+    if(pill){ pill.classList.remove('bing', 'pill-gain-pulse'); void pill.offsetWidth; pill.classList.add('bing', 'pill-gain-pulse');
+      setTimeout(()=>{ pill.classList.remove('bing'); }, 400); setTimeout(()=> pill.classList.remove('pill-gain-pulse'), 900);
+      try{ floatText(pill, `+${amt}`, 'quick'); }catch(e){} }
+    try{ SoundKit.gold(); }catch(e){}
+  };
+  setTimeout(land, 4000);
+  const box = document.getElementById('fieldResEnemy'), bf = document.getElementById('battlefieldEl');
+  if(!box || !bf || !fxAtLeast('low') || reducedMotion()){ land(); return; }
+  const br = bf.getBoundingClientRect(), r = box.getBoundingClientRect(), phone = window.innerWidth < 700, w = phone ? 44 : 60, h = Math.round(w * 1.25);
+  const x0 = (r.width > 0 ? r.left : br.left + 12) + w * 0.6, y0 = (r.height > 0 ? r.bottom : br.top + 36) + 10 + h;
+  const d = getCardDefs()[ev.defId] || {name: ev.defId};
+  const names = {lumber:'Lumber', stone:'Stone', metal:'Metal', grace:'Grace', devilry:'Dark Points'};
+  const glyph = ({lumber:'🪵', stone:'🪨', metal:'⚙️', grace:'🕊️', devilry:'★'})[res] || '🪵';
+  enemyPitchSlotFx(cardTileHTML(d, {inPlay:true}), {x: x0, y: y0}, {w, speed: m.speedMult || 1, gain:{amount: amt, glyph, name: names[res] || ''}, onLand: land});
+}
+function resourceGainVfx(fromRect, gains){
+  if(!fromRect || !gains || !gains.length) return;
+  gains.forEach((g, i)=>{
+    setTimeout(()=>{
+      const pillEl = document.getElementById(g.pillId);
+      if(pillEl){
+        if(g.glyph === '🪵' && matchState){ const pid = viewerHandPid(matchState); if(v4Logs(fromRect, matchState.sideOf(/Enemy$/.test(g.pillId) ? 3 - pid : pid), g.amount)) return; }
+        pillEl.classList.remove('bing'); void pillEl.offsetWidth;
+        pillEl.classList.add('bing');
+        setTimeout(()=> pillEl.classList.remove('bing'), 400);
+        floatText(pillEl, `+${g.amount}`, 'quick');
+        flyBetweenRects(fromRect, pillEl.getBoundingClientRect(), g.glyph);
+      }
+    }, i*100);
+  });
 }
 function hitStop(ms){
   if(!hasGsap() || reducedMotion()) return;
@@ -2976,6 +4446,13 @@ function vfx5EnvLive(ev){
   envCardsFire([ev], m);
 }
 function fieldGapMaxMs(events){ let g = 0; (events || []).forEach(ev=>{ if(ev && ev._fxGap > g) g = ev._fxGap; }); return g; }
+function showUpkeepChip(){
+  hideUpkeepChip();
+  const host = document.getElementById('battlefieldEl'); if(!host) return;
+  const c = document.createElement('div'); c.className = 'upkeep-chip'; c.id = 'upkeepChip'; c.setAttribute('role', 'status');
+  c.textContent = '⏳ Upkeep'; host.appendChild(c);
+}
+function hideUpkeepChip(){ document.querySelectorAll('#upkeepChip, .upkeep-chip').forEach(e=> e.remove()); }
 function labSkillFx(ev){
   const F = window.SkillFX; if(!F || !ev || reducedMotion() || !fxAtLeast('med')) return;
   const defs = getCardDefs(), el = uid=> uid == null ? null : boardCardEl(uid), fxOf = id=> ((defs[id]||{}).effects)||{};
@@ -3291,6 +4768,17 @@ function w2StatusBadges(c, badges){
   if(c.invincible>0) badges.push(`<span class="abadge invincible" title="Invincible: takes no damage this round">🌟</span>`);
   try{ const tn = matchState && matchState.engine && matchState.engine.turnNo ? matchState.engine.turnNo() : null; if(c.frightRound != null && c.frightRound === tn) badges.push(`<span class="abadge frightened" title="Frightened: it won't attack this round (Haunted)">👻</span>`); }catch(e){}
   if(c.consterned > 0) badges.push(`<span class="abadge consterned" title="Consternation: it lost ${c.consterned}/${c.consterned} in the hand, for good">😰</span>`);
+}
+function vis3PipOffset(img){
+  const e = /emoji-(\S+) emo e-(\S+)/.exec(img.className), key = e ? e[0] : img.complete && img.naturalWidth ? img.currentSrc || img.src : undefined;
+  if(key === undefined || VIS3_PIP_OFF.has(key)) return VIS3_PIP_OFF.get(key);
+  let off = null; const far = (fx, fy)=> Math.abs(fx) >= .04 || Math.abs(fy) >= .04 ? [fx, fy] : null;
+  if(e){ const t = EMOJI_ATLAS && EMOJI_ATLAS[e[1]], q = t && t.off && t.off[e[2]]; if(q) off = far(-q[0], -q[1]); }
+  else try{ const N = 48, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, N, N);
+    const d = g.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
+    for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(d[(y * N + x) * 4 + 3] > 60){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+    if(x1 >= 0) off = far((x0 + x1 + 1) / 2 / N - .5, (y0 + y1 + 1) / 2 / N - .5); }catch(err){}
+  VIS3_PIP_OFF.set(key, off); return off;
 }
 function eqLogText(ev, nm){
   switch(ev.type){
@@ -3972,7 +5460,6 @@ function vfx1207Round(ev){
   const run = atmo.concat(pick.filter((v, i, a)=> a.indexOf(v) === i)), sp = Math.max(1, m.speedMult || 1);
   run.forEach((id, i)=> fx1206Later(()=>{ if(matchState !== m || !vfx7Draws()) return; const bf = document.getElementById('battlefieldEl'), r = bf && bf.getBoundingClientRect(); if(r && r.width) vfx7Burst(id, r, {level:fxLevel(), speed:sp, salt:ev.round | 0}); }, 250 + i*350/sp));
 }
-function vfx7Speed(){ return Math.max(1, (matchState && matchState.speedMult) || 1); }
 function vfx7Land(el, hp, drawn){
   if(!el || !vfx7Draws()) return 0;
   if(!drawn) vfx7Later(el, r=>{ const x = r.left + r.width/2, y = r.bottom - r.height*.06, sp = vfx7Speed(), big = hp > 15 ? 3.4 : 2.4, S = v=> `scale(${v}, ${(v*.32).toFixed(2)})`;
@@ -3992,6 +5479,10 @@ function cd1Calm(){ return !hasGsap() || reducedMotion() || fxStyle() === 'minim
 function cd1Kill(ev){ const rc = ev && ev.type === 'hit' && matchState && matchState.replayCards && matchState.replayCards[ev.targetUid]; return !!(rc && rc.hp > 0 && (ev.dmg || 0) > 0 && rc.hp - ev.dmg <= 0); }
 function cd1IsSlam(ev, kill){ const d = (ev && ev.dmg) || 0; return !!(ev && ev.type === 'hit' && !ev.armorBlocked && d > 0 && (d >= CD1_SLAM_DMG || kill)); }
 function cd1StopMs(dmg, kill){ const d = dmg || 0; return (d >= 8 ? Math.min(150, 110 + (d - 8)*8) : d >= 4 ? 80 : 50) + (kill ? 15 : 0); }
+function v4Logs(from, side, n, wait){
+  const m = matchState, V = window.FX && FX.V; if(!m || !V || !V.pileOf || !(n > 0)) return 0; const pid = side === 'A' ? 1 : 2, mine = pid === viewerHandPid(m), id = 'hudLumberPill' + (mine ? '' : 'Enemy');
+  return vrLook('lumberGained', V.pileOf(mine), {from, n, wait, land: (i, k)=>{ if(matchState !== m) return; if(!document.getElementById(id)) renderFieldResources(m); const pill = document.getElementById(id); if(!pill) return;
+    const t = [...pill.childNodes].find(x=> x.nodeType === 3 && /\d/.test(x.data)), cur = t ? parseInt(t.data, 10) : NaN,   max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
 function cd1Fells(ev){
   const m = matchState; if(!m || !ev || ev.type !== 'hitHQ' || !m.displayHqHp || !m.players) return false;
   const pid = ev.targetSide === 'A' ? 1 : 2, hq = m.players[pid] && m.players[pid].hq, shown = m.displayHqHp[ev.targetSide];
@@ -4831,6 +6322,112 @@ function renderVfxForEvent(ev){
   if(ev.type==='play' && ev.leader && !ev.gladiator && ev.side !== (viewerHandPid(matchState)===1 ? 'A' : 'B')){ const at = enemyLeaderLandMs(); noteMatchFx(at + LEADER_THRONE_WAIT_MS); setTimeout(()=> leaderThroneVfx(ev.uid, {enemy:true, defId:ev.defId, landed:true}), at); }
   if(ev.type==='play' && !ev.reserve && ev.uid != null){ const u = ev.uid, dId = ev.defId, lead = !!ev.leader; setTimeout(()=>{ try{ if(!maybeBark(u, 'play', {defId:dId, leader:lead})) arriveCall(u, getCardDefs()[dId]); }catch(e){} }, lead ? 380 + LEADER_THRONE_FX_MS + 200 : 650); }
 }
+function opponentDeckFromMatch(m){
+  if(m.mode==='conquest' && m.conquestNode && m.conquestNode.deck) return Object.assign({}, m.conquestNode.deck);
+  if((m.mode==='raidOffline' || m.mode==='raidOnline') && m.raidBoss) return Object.assign({}, m.raidBoss.deck || (m.raidBoss.stats||{}).deck || {});
+  if(m.asyncGhost && m.asyncGhost.deck) return Object.assign({}, m.asyncGhost.deck);
+  const defs = getCardDefs(), out = {}, add = id=>{ if(id && defs[id] && !defs[id].token) out[id] = (out[id]||0)+1; };
+  const e = m.players[2];
+  (e.deck||[]).forEach(c=> add(typeof c==='string' ? c : c.defId));
+  (e.hand||[]).forEach(h=> add(h.defId));
+  (e.graveyard||[]).forEach(g=> add(g.defId));
+  ['left','center','right'].forEach(sd=> (e.row[sd]||[]).forEach(c=> c && !c.gap && add(c.defId)));
+  return out;
+}
+function recordRecentOpponent(entry){
+  if(!entry || !entry.deck || !Object.keys(entry.deck).length) return;
+  const list = loadRecentOpponents();
+  list.unshift(Object.assign({at: Date.now()}, entry));
+  try{ localStorage.setItem(RECENT_OPP_KEY, JSON.stringify(list.slice(0, 40))); }catch(e){}
+}
+function kitGrantsItemNode(m){ try{ const f = m && m.mode === 'conquest' && m.conquestNode && findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId); return !!(f && f.node && f.node.grantsItem); }catch(e){ return false; } }
+function kitUsesMax(m){ return KIT_USES_PER_FIGHT + (kitGrantsItemNode(m) ? 1 : 0); }
+function kitUsesUsed(m){ return m ? (m.itemsUsed|0) : 0; }
+function wildpathsOpen(){
+  try{ const m20 = mainConquestMaps()[WILDPATH_FROM_MAP - 1]; if(!m20) return false; const key = mapRewardNodeKey(m20);
+    return !!key && (loadConquestProgress().completed || []).includes(conquestNodeId(m20.id, key)); }catch(e){ return false; }
+}
+function packPicId(p){ const id = String((p && (p.pic   || p.baseId || p.id)) || '').replace(/^fp-/, ''); return PACK_TINT[id] ? id : 'plain'; }
+function packTint(p){ return PACK_TINT[packPicId(p)]; }
+function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed   ? k : ''}.webp?v=${PACK_V}`; }
+function fightPassEl(){ const b = document.getElementById('n3fPass'); return (b && !b.hidden && document.documentElement.dataset.layout !== 'B') ? b : document.getElementById('skipZone'); }
+function packPreload(pack){ new Image().src = packPic(packPicId(pack)); }
+function packRevealReady(){
+  const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
+  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov, .cos2-reveal'  )) return false; }
+  if(typeof matchState !== 'undefined' && matchState) return false;
+  if(document.querySelector('.winloss-overlay')) return false;
+  if(packHoldForReplay && Date.now() - packHoldForReplay < 6000) return false;
+  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && currentTab === 'play'   && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
+  return true;
+}
+function floatRewardPackUp(then){
+  const f = rewardPackFloat; rewardPackFloat = null;
+  if(!f || Date.now() - f.at > 10000 || reducedMotion() || !hasGsap()){ then(); return; }
+  const fly = document.createElement('div'); fly.className = 'rw-pack-fly'; fly.setAttribute('aria-hidden', 'true'); fly.innerHTML = f.html;
+  Object.assign(fly.style, {left: f.rect.left + 'px', top: f.rect.top + 'px', width: f.rect.width + 'px', height: f.rect.height + 'px'});
+  document.body.appendChild(fly);
+  const tx = innerWidth/2 - (f.rect.left + f.rect.width/2), ty = innerHeight*0.46 - (f.rect.top + f.rect.height/2), sc = Math.min(3.2, (Math.min(innerHeight*0.56*0.64, innerWidth*0.7, 300)) / Math.max(1, f.rect.width));
+  try{ SoundKit.pickup && SoundKit.pickup(); }catch(e){}
+  gsap.timeline({onComplete:()=>{ then(); setTimeout(()=> fly.remove(), 200); }})
+    .to(fly, {y:-18, scale:1.06, duration:.45, ease:'sine.out'})
+    .to(fly, {x:tx, y:ty, scale:sc * 0.8, rotation:-2, duration:1.05, ease:'sine.inOut'})
+    .to(fly, {opacity:0, duration:.16, ease:'none'}, '-=.02');
+}
+function factionRarityKey(r){ r = r || 'common'; if(r === 'starter') return 'common'; if(FACTION_RARITY_GATES[r] && r !== 'high') return r; return roadRarityStep(r) >= roadRarityStep('unique') ? 'high' : (FACTION_RARITY_GATES[ROAD_RARITY_ALIAS[r]] ? ROAD_RARITY_ALIAS[r] : 'common'); }
+function factionReceived(st){ st = st || loadFactionPool(); return Math.max(0, +st.received || 0); }
+function factionRarityOpen(rarity, ctx){
+  if(roadNever(rarity)) return false;
+  const g = FACTION_RARITY_GATES[factionRarityKey(rarity)]; if(!g) return false;
+  const map = ctx && ctx.map != null ? ctx.map : trackMapReached();
+  if(!(map >= g.map)) return false;
+  if(!g.side) return true;
+  if(ctx && Array.isArray(ctx.sides)) return ctx.sides.includes(g.side);
+  try{ return typeof conquestMapCleared === 'function' && conquestMapCleared(g.side); }catch(e){ return false; }
+}
+function isPlainCard(d){ return !!d && !Object.keys(d.effects || {}).length; }
+function factionTrackPick(ids, rnd, ctx, weightOf){
+  rnd = rnd || Math.random; const defs = getCardDefs();
+  let pool = ids.filter(id=> defs[id] && !isEquipmentDef(defs[id]) && !isEasterEgg(defs[id]) && factionRarityOpen(defs[id].rarity, ctx));
+  if(!pool.length) return null;
+  const map = ctx && ctx.map != null ? ctx.map : trackMapReached();
+  if(map <= PLAIN_REWARDS_UPTO_MAP){ const plain = pool.filter(id=> isPlainCard(defs[id])); if(plain.length) pool = plain; }
+  const own = id=> ctx && ctx.owned ? (ctx.owned[id] || 0) : copiesOwned(id);
+  const w = id=> (FACTION_RARITY_WEIGHT[factionRarityKey(defs[id].rarity)] || 1) * (own(id) ? 1 : FACTION_NEW_CARD_WEIGHT) * Math.max(0, weightOf ? +weightOf(id) || 0 : 1);
+  const tot = pool.reduce((t, id)=> t + w(id), 0); if(!(tot > 0)) return null;
+  let r = rnd() * tot; for(const id of pool){ r -= w(id); if(r <= 0) return id; } return pool[pool.length - 1];
+}
+function noteFactionReceived(n, st){ const own = !st; st = st || loadFactionPool(); st.received = factionReceived(st) + Math.max(0, n|0); if(own) saveFactionPool(st); return st.received; }
+function faction2Choice(){ let ch = null; try{ ch = loadFactionChoice(); }catch(e){} return ch === 'hummingbirds' || ch === 'both' ? ch : 'otters'; }
+function faction2Copies(d){ return (d && d.rarity || 'common') === 'common' ? 2 : 1; }
+function faction2TrackAt(step, choice){
+  choice = choice || faction2Choice(); const out = [];
+  FACTION2_TRACK.otters.forEach(([k], p)=>{ if(String(k) !== String(step)) return;
+    const side = choice === 'both' ? (p % 2 ? 'hummingbirds' : 'otters') : choice, e = (FACTION2_TRACK[side] || [])[choice === 'both' ? Math.floor(p / 2) : p]; if(e) out.push({side, id: e[1], step: k}); });
+  return out;
+}
+function faction2Reached(st){
+  let hi = -1, tut = 0;
+  try{ const p = loadConquestProgress(); mainConquestMaps().forEach((m, i)=>{ const k = mapRewardNodeKey(m); if(k && (p.completed || []).includes(conquestNodeId(m.id, k))) hi = Math.max(hi, i); }); }catch(e){}
+  if(st && st.trackTo != null) hi = st.trackTo;
+  try{ const o = JSON.parse(localStorage.getItem(TUT_FACTION_RW_KEY) || '{}') || {}; tut = (hi >= 0 || loadTutorial2Done() || Array.isArray(o[2])) ? 2 : (loadTutorialDone() || Array.isArray(o[1])) ? 1 : 0; }catch(e){}
+  return {tut, hi};
+}
+function faction2StepDone(step, r){ return step === 'T1' ? r.tut >= 1 : step === 'T2' ? r.tut >= 2 : step <= r.hi; }
+function faction2TrackAhead(r, choice){ r = r || faction2Reached(); const out = []; FACTION2_TRACK.otters.forEach(([step])=>{ if(!faction2StepDone(step, r)) out.push(...faction2TrackAt(step, choice)); }); return out; }
+function faction2Owed(st, r, choice){ const out = {}, defs = getCardDefs(); faction2TrackAhead(r || faction2Reached(st), choice).forEach(e=>{ out[e.id] = (out[e.id] || 0) + faction2Copies(defs[e.id]); }); return out; }
+function faction2SideIds(side){ const want = side === 'hummingbirds' ? 'tribes' : side === 'generic' ? 'shared' : '', defs = getCardDefs(); return factionPoolCardIds().filter(id=> ((cardSourceOf(defs[id]).side) || '') === want); }
+function factionTakeOut(st, id){ st.left[id] -= 1; st.collected = (st.collected|0) + 1; st.given = st.given || {}; st.given[id] = (st.given[id] || 0) + 1; noteFactionReceived(1, st); }
+function faction2Drawable(st, id, map, owed){ const d = getCardDefs()[id]; if(!d || !isFactionPoolDef(d) || faction2MapOf(id) > map || !factionRarityOpen(d.rarity, {map})) return 0; return Math.max(0, (st.left[id] | 0) - ((owed && owed[id]) | 0)); }
+function faction2Draw(st, ids, rnd, map, owed, taken){
+  if(map == null) map = trackMapReached(); if(!owed) owed = faction2Owed(st);
+  const live = ids.filter(id=> faction2Drawable(st, id, map, owed) > 0); if(!live.length) return null;
+  let pool = live; if(REWARD_NEW_FIRST){ const fresh = live.filter(id=> !copiesOwned(id) && !(st.given && st.given[id]) && !(taken || []).includes(id)); if(fresh.length) pool = fresh; }
+  const id = factionTrackPick(pool, rnd || Math.random, {map}, x=> faction2Drawable(st, x, map, owed)); if(!id) return null;
+  factionTakeOut(st, id); return id;
+}
+function packFrontHTML(pack){ const id = packPicId(pack); return `<img class="pk-pic" src="${packPic(id)}" style="background:url(${packPic(id, '-s')}) 0 0/100% 100%" alt="" draggable="false">`; }
+function packLabelHTML(pack, small){ return `<span class="po2-label">${packPicId(pack) === 'plain' ? `<span class="po2-ico">${pack.icon}</span>` : ''}<b>${escapeHtml(pack.name)}</b>${small ? `<small>${small}</small>` : ''}</span>`; }
 function collGainHTML(ids){ let n = 0; [...new Set(ids)].forEach(id=>{ n += cardPoints(id); }); return n ? `<p class="coll-gain">${escapeHtml(TX('ui.col-gain', {n}))}</p>` : ''; }
 function battleLightAt(el, dmgType, big){
   if(!battleWeather || !battleWeather.flash || !el) return;
@@ -4935,6 +6532,38 @@ function maybeSpeak(uid, bank, customTriggerKey){
   showSpeechBubble(el, line);
   SoundKit.voiceTone(Number(uid)||0);
 }
+function castleEmoteMuted(){ try{ return localStorage.getItem(CASTLE_MUTE_KEY) === '1'; }catch(e){ return false; } }
+function castleEmoteSide(m){ return localPid(m) === 2 ? 'B' : 'A'; }
+function castleCastOfCard(id){ const d = id && getCardDefs()[id], g = d && d.animal ? animalGroupOf(d.animal) : ''; return CASTLE_CAST_OF[id] || (id in CASTLE_CAST ? id : '') || CASTLE_CAST_OF[d && d.animal] || CASTLE_CAST_OF[g] || ''; }
+function castleFoeCast(m){ if(m._m1Cast) return m._m1Cast; const nd = m.conquestNode || {}, full = (()=>{ try{ const f = nd.mapId && findConquestNode(nd.mapId, nd.nodeId); return (f && f.node) || nd; }catch(e){ return nd; } })();
+  const any = ['frog', 'beetle', 'hedgehog', 'smoke-raccoon', 'prospector-mole', 'snow-ermine', 'salvager-hermit-crab', 'courier-pigeon'];
+  return m._m1Cast = castleCastOfCard(full.showcase) || any[hashStr('m1:' + castleFoeName(m)) % any.length]; }
+function castleEmotePic(e, skin){ const it = skin && CASTLE_EMOTE_SKIN[skin] === e[0] ? COS.item('emote:' + skin) : null; return it ? cos2GlyphHTML(it) : e[1]; }
+function castleEmotePaint(side){ const t = hqTileEl(side); if(!t) return; const b = t.querySelector('.m1-btn'); if(b) b.remove(); t.insertAdjacentHTML('beforeend', castleEmoteBtnHTML(side)); }
+function castleEmoteClear(){ document.querySelectorAll('.m1-wheel, .m1-em').forEach(x=> x.remove()); clearTimeout(castleFoeSay.t); }
+function castleCastSrc(who){ return `art/${CASTLE_CAST[who] ? 'portraits' : 'wayside'}/${who}.png`; }
+function castleEmoteIn(side, p, name){
+  const m = matchState, now = Date.now(); if(!m || !p || !castleEmotesOn() || castleEmoteMuted() || !castleEmoteOf(p.e) || ((m.over || m.resultDecided) && p.e === 'laugh')) return false;
+  const k = name || side, at = m._m1In || (m._m1In = {}); if(now - (at[k] || 0) < CASTLE_EMOTE_GAP_MS - 400) return false; at[k] = now;
+  if((side !== castleEmoteSide(m) || name) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(castleEmoteSide(m) === 'A' ? 'B' : 'A'); }
+  return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
+}
+function castleEmoteShow(side, o){
+  const tile = hqTileEl(side), e = castleEmoteOf(o.e); if(!tile || !e || document.hidden) return false;
+  const r = tile.getBoundingClientRect(); if(!r.width || r.bottom < 0 || r.top > innerHeight) return false;
+  document.querySelectorAll(`.m1-em[data-side="${side}"]`).forEach(x=> x.remove());
+  const s = Math.round(Math.max(60, Math.min(112, r.height * .74))), x = Math.round(r.right - s * .12), y = Math.round(r.bottom - s - r.height * .06), still = reducedMotion() || !fxAtLeast('low');
+  const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status');
+  el.style.cssText = `left:${x}px;top:${y}px;--s:${s}px;--gx:${Math.round(r.left + r.width / 2 - x - s / 2)}px;--gy:${Math.round(r.top + r.height * .6 - y - s / 2)}px`;
+  let drop = 0; try{ drop = CASTLE_CAST[o.who] && window.StoryUI ? StoryUI.portrait(o.who).drop / 128 : 0; }catch(e2){}
+  el.innerHTML = `<i class="m1-em-sh" aria-hidden="true"></i><span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt="" style="margin-top:${Math.round(drop * s)}px"></span><span class="m1-em-say">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-ico" aria-hidden="true">${castleEmotePic(e, o.skin)}</span><b>${escapeHtml(TX(e[2]))}</b></span>`;
+  document.body.appendChild(el); if(!still){ tile.classList.remove('m1-nod'); void tile.offsetWidth; tile.classList.add('m1-nod'); }
+  try{ SoundKit.at(tile, ()=> SoundKit.castleEmote(o.e, side !== (matchState && castleEmoteSide(matchState)))); }catch(e2){}
+  setTimeout(()=>{ el.remove(); tile.classList.remove('m1-nod'); }, CASTLE_EMOTE_SHOW_MS); return true;
+}
+function duelDropOld(){ if(!duelOld) return; if(standsN()) try{ duelOld.net.send({t:'gone', from: duelOld.D.me}); }catch(e){} STANDS.clear(); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
+function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } }
+function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }
 function barkLinesOf(d, kind){ const a = d && d.barks && d.barks[kind]; return Array.isArray(a) ? a.map(x=> String(x == null ? '' : x).trim()).filter(Boolean) : []; }
 function maybeBark(uid, kind, opts){
   opts = opts || {};
@@ -4963,4 +6592,6 @@ function maybeBark(uid, kind, opts){
   const text = lines[Math.floor(Math.random()*lines.length)].slice(0, BARK_MAX_LEN);
   return barkShow({uid:key, text, def:d, voice:barkVoiceFor(d), forced, kind, at:Date.now(), tries:0});
 }
+function arriveCall(uid, d){ const m = matchState, now = Date.now(); if(!m || !d || voiceLinesMode() === 'off') return false; if(arriveCalls.match !== m){ arriveCalls.match = m; arriveCalls.seen = new Set(); }
+  const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || arriveCalls.seen.has(f) || now - arriveCalls.at < 900 || now < barkBusyUntil) return false; const el = boardCardEl(uid); let ok = false; SoundKit.at(el, ()=>{ ok = barkCall(d); }); if(ok){ arriveCalls.seen.add(f); arriveCalls.at = now; } return ok; }
 __bwLateIn.appl00=1;

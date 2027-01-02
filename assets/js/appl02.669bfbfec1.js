@@ -5,17 +5,6 @@ function meiosisWarning(e){
   return others > 2 ? `Meiosis is for simple units only: this card has ${others} other skills (2 at most).` : '';
 }
 function skillIconHTML(k){ return SKILL_ICON_HTML[k] || SKILL_ICON[k] || ''; }
-function iconBarHTML(o){
-  const lab = {search: TX('ui.uiux1b-search'), sort: TX('ui.uiux1b-sort'), filters: TX('ui.uiux1b-filters'), more: TX('ui.uiux1a-more')};
-  const btn = (k, extra)=> `<button type="button" class="ib-btn" data-ib="${k}" ${k === 'filters' && o.filters.id ? `id="${o.filters.id}" ` : ''}aria-label="${escapeAttr(lab[k])}" title="${escapeAttr(lab[k])}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IB_SVG[k]}</svg>${extra || ''}</button>`;
-  return `<div class="ib-bar${o.search && o.search.open ? ' ib-search-open' : ''}">${o.primary ? `<div class="ib-primary">${o.primary}</div>` : ''}<div class="ib-icons">${o.search ? `<span class="ib-search">${o.search.html}</span>${btn('search')}` : ''}${o.sort ? btn('sort') : ''}${o.filters ? btn('filters', o.filters.count ? `<b class="cx-fcount ib-badge">${o.filters.count}</b>` : '') : ''}${o.overflow ? btn('more') : ''}</div></div>`;
-}
-function wireIconBar(root, h){
-  root.querySelectorAll('.ib-btn').forEach(b=>{
-    const k = b.dataset.ib, wasLong = wireLongPressLabel(b);
-    b.addEventListener('click', ()=>{ if(wasLong()) return; if(k === 'search'){ const bar = b.closest('.ib-bar'); bar.classList.toggle('ib-search-open'); const i = bar.querySelector('.ib-search input'); if(bar.classList.contains('ib-search-open') && i) i.focus(); } else if(h && h[k === 'more' ? 'overflow' : k]) h[k === 'more' ? 'overflow' : k](b); });
-  });
-}
 function filterSheet({title, sections, onClear, n}){
   bwSheetClose();
   const body = document.createElement('div'), homes = []; body.className = 'fs-body';
@@ -26,8 +15,6 @@ function filterSheet({title, sections, onClear, n}){
   filterSheetCur = {btn: sh.el.querySelector('.bws-actions [data-a="0"]'), n};
   return sh;
 }
-function skillIconFor(k, d){ if(d && Array.isArray(d.mysterySkills) && d.mysterySkills.includes(k)) return '❓';   if(k === 'transform'){ const tf = d && d.effects && d.effects.transform; if(tf && TRANSFORM_ICON[tf.name]) return TRANSFORM_ICON[tf.name]; }
-  return (k === 'fork' && isCrabDef(d)) ? '🦞' : (SKILL_ICON[k] || ''); }
 function bloom2Out(v){ const b = bloom2Value(v), w = [...new Set(b.when.filter(k=> BLOOM2_CONDS.includes(k)))]; if(!w.length) return null;
   const o = {when: w, mode: b.mode}; if(b.lumber > 0) o.lumber = b.lumber; return o; }
 function bloomLabel(bw){ bw = bw || {}; const w = (Array.isArray(bw.when) ? bw.when : [bw.when]).filter(Boolean).map(k=> BLOOM_COND_NAMES[k] || k), gr = bw.grant && typeof bw.grant === 'object' && Object.keys(bw.grant).length ? bw.grant : null;
@@ -45,10 +32,6 @@ function parseBloomText(v){ const raw = String(v||''), br = raw.match(/\{([^}]*)
   const when = Object.keys(BLOOM_COND_NAMES).filter(k=> new RegExp('\\b' + k + '\\b').test(t.replace(m ? m[0] : '', '')));
   if(!when.length) return null; const out = {when, mode: /\bor\b/.test(t) ? 'or' : 'and'}; const hasGrant = !!(grant && Object.keys(grant).length); if(hasGrant) out.grant = grant;
   if(m){ out.atk = Math.max(0, Number(m[1])||0); out.hp = Math.max(0, Number(m[2])||0); } else if(!hasGrant){ out.atk = 2; out.hp = 2; } return out; }
-function atSkillDefault(p, v){ const d = p && p.defaultValue; if(d == null || v == null) return false;
-  if(Array.isArray(d)){ const a = phaseVals(v); return d.every((x, i)=> (Number(a[i])||0) === (Number(x)||0)); }
-  return v === true || Number(v) === Number(d); }
-function skillValSuffix(p, v){ return atSkillDefault(p, v) ? '' : valSuffix(v); }
 function eng23CrepVals(v){ const n = x=> Math.max(0, Number(x)||0);
   if(Array.isArray(v)) return v.length >= 4 ? [n(v[0]), n(v[1]), n(v[2]), n(v[3])] : [n(v[0]), n(v[1]), n(v[0]), n(v[1])];
   return v === true ? [1, 0, 0, 1]   : [n(v), 0, n(v), 0]; }
@@ -68,7 +51,6 @@ function topLevelTriggerOptions(cur){
   return [...standalone, ...families];
 }
 function en6SeasonName(k){ return TX('ui.en6-season-' + (EN6_SEASONS_APP.includes(k) ? k : 'winter')); }
-function en7TipsOn(e, base){ return ['poison', 'bleed'].filter(st=> Object.keys(EN7_TIP_APP).some(k=> EN7_TIP_APP[k].base === base && EN7_TIP_APP[k].st === st && e && e[k])); }
 function eng27UnfortifyParts(v){ const out = {}; if(v === true) return {vulnerable: 1}; if(!v) return out;
   if(typeof v === 'object'){ ['vulnerable', 'health'].forEach(k=>{ const n = Math.abs(Math.round(Number(v[k])||0)); if(n > 0) out[k] = n; }); return out; }
   String(v).split(/[,;&]/).forEach(x=>{ const t = x.trim().toLowerCase(); if(!t) return; const m = /([+-]?\d+)/.exec(t), n = m ? Math.abs(Number(m[1])) : 1;
@@ -119,177 +101,14 @@ function liveAmountValue(mode, liveCard){
   if(mode==='health') return liveCard.hp;
   return null;
 }
-function kwGlossOf(key){
-  if(_kwG.has(key)) return _kwG.get(key);
-  const kw = keywordRegistry().list.find(x=> x.key === key); let g = null;
-  if(kw && kw.gloss) g = {name: kw.gloss.name, c: kw.gloss.c || kw.c, text: kw.gloss.text};
-  else if(kw && key.indexOf('res:') === 0 && KW_RES_TIP[key.slice(4)]) g = {name: key.slice(4), c: kw.c, text: TX(KW_RES_TIP[key.slice(4)])};
-  _kwG.set(key, g); return g;
-}
 function kwPopHide(){ if(kwPopEl) kwPopEl.classList.remove('on'); kwPopFor = null; }
-function abilityListHTML(lines, extra){
-  const {lines: ls, gloss} = keywordizeLines(lines);
-  const more = (extra || []).join('');
-  return `<ul>${ls.map(l=>`<li>${l}</li>`).join('')}</ul>` + (gloss.length || more ? `<div class="kw-gloss" role="note">${gloss.map(kw=> `<div>${kw.c ? `<b class="kw" style="--kw:${kw.c}">${kw.name}</b>` : `<b class="kw kw-term">${kw.name}</b>`}: ${kw.text}</div>`).join('')}${more}</div>` : '');
-}
 function sleepSkillText(v){ const c = Array.isArray(v) ? Number(v[0])||0 : 0, d = Array.isArray(v) ? Math.max(1, Number(v[1])||1) : 1, s = d === 1 ? '' : 's';
   return !c ? procSkillText('put the target to Sleep')(v) : c >= 100 ? TX('ui.sk-sleep-sure', {n: d, s, m: d + 1}) : TX('ui.sk-sleep-chance', {c, n: d, s, m: d + 1}); }
 function sknew2Mine(ev){ try{ const m = matchState; return !!m && ev.side === (viewerHandPid(m) === 2 ? 'B' : 'A'); }catch(e){ return false; } }
 function amoreLiveState(c){ const lc = c ? (currentCardByUidSafe(c.uid) || c) : null; return !lc ? 'single' : lc.amoreBroken ? 'broken' : lc.amoreWith != null ? 'love' : 'single'; }
 function pounceWords(v){ const m = pounceMode(v); return m === 'attack' ? '&lt;Att&gt;' : m === 'health' ? '&lt;Hp&gt;' : String(numOr(Array.isArray(v) ? v[1] : v, 1)); }
 function skTextHas(k){ return typeof txHas === 'function' && txHas(k); }
-function noteMapEnteredForReveal(mapId){ let n = null; try{ const em = typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS.find(x=> x.id === mapId) : null; if(!(em && em.endless && !em.sub)) n = mapNumberOf(mapId); }catch(e){} if(n == null) return;
-  const st = skillRevealState(); if(n > st.maxMap) st.maxMap = n;
-  try{ const mp = CONQUEST_MAPS.find(x=> x.id === mapId); if(DARK_MAPS.has(mapId) || (mp && subMapIsDark(mp))) Object.keys(SKILL_REVEAL_MAP).forEach(k=>{ if(SKILL_REVEAL_MAP[k].darkMap && !st.keys.includes(k)) st.keys.push(k); }); }catch(e){}
-  st.fresh = (st.fresh || []).filter(x=> !x.seen);
-  Object.keys(SKILL_REVEAL).forEach(k=>{ if(SKILL_REVEAL[k] <= n && !st.keys.includes(k)){ st.keys.push(k); if(!SKILL_NEW_SKIP.has(k) && !st.fresh.some(x=> x.k === k)) st.fresh.push({k, seen:false}); } }); skillRevealSave(st); }
-function skillHiddenNow(key){ try{ if((matchState && matchState.mode === 'rogue') || document.body.classList.contains('play-ex')  ) return false; }catch(e){}   if(key && !TUT12_SHOWN.has(key) && revealTut12()) return true;   return hiddenSkillSet().has(key); }
 function skillQChipHTML(){ return `<span class="skill-q" title="${escapeAttr(SKILL_Q_TIP)}" aria-label="${escapeAttr(SKILL_Q_TIP)}">?</span>`; }
-function describeEffects(def, liveCard, opt){
-  def = maskHiddenSkills(def);
-  const terse = !!(opt && opt.terse);
-  const lines = [];
-  if(!terse){ const sl = speciesLine(def); if(sl) lines.push(sl); }
-  const e = def.effects || {};
-  if(def.field){
-    const F = FIELD_TEXT;
-    const f = F[def.field.id] || {};
-    lines.push(`Field — ${f.name||def.field.id} for ${def.field.rounds||3} rounds: ${f.text||''}`); lines.push(TX('ui.de-field-replaces'));
-    lines.push(`A free extra action (one field card a turn): it doesn't use your play, and you draw a card.`);
-  }
-  if(def.cardType==='spell'){ lines.push(`✨ Spell — ${spellText(def)}`); lines.push(def.hazard ? TX('ui.eq-hz-how') : TX('ui.de-spell')); }
-  if(def.cardType==='materia') lines.push(`💠 Materia — a crafting material for the Blacksmith (Forge → Blacksmith). It can't go in a deck.`);
-  if(def.cardType==='equipment'){ const g = def.equip && def.equip.grant ? Object.entries(def.equip.grant).map(([k, v])=>{ const rs = eqResistText(k, v); if(rs) return '🔥 ' + rs;   const pd = PASSIVE_DEFS.find(p=> p.key===k); return `${SKILL_ICON[k] ? SKILL_ICON[k] + ' ' : ''}${pd ? pd.label : k}${valSuffix(v)}`; }).join(', ') : '';
-    lines.push(`⚒️ Equipment — ${g ? TX('ui.de-equip-grant', {a: def.attack||0, h: def.health||0, grant: g}) : TX('ui.de-equip', {a: def.attack||0, h: def.health||0})}`); lines.push(TX('ui.de-equip-note')); lines.push(TX('ui.eq2-dur-line', {n: eq2DurMax(def.id)}));
-    lines.push('⚔️🛡️ ' + TX('ui.c3-equip-time', {n: equipTimeOf(def)})); if(def.equip && def.equip.tamperProof) lines.push('🔒 ' + TX('ui.c3-tamper')); if(eqHardyOf(def) > 1) lines.push('💍 ' + TX('ui.e10-hardy', {n: eqHardyOf(def)})); }
-  { const q = eqDetailLine(liveCard); if(q) lines.push(q); }
-  if(def.hatchInto && def.hatchInto.defId){ const into = getCardDefs()[def.hatchInto.defId]; lines.push(`🥚 Egg — ${TX('ui.de-egg-into', {name: into ? into.name : 'creature inside'})}`); lines.push(TX('ui.de-egg-note')); }
-  else if(def.hatchInto){ lines.push(`🥚 Egg — ${['common','uncommon'].includes(def.rarity||'common') ? TX('ui.de-egg-random', {kind: eggKindLabel(def)}) : TX('ui.de-egg-random-up', {kind: eggKindLabel(def), rarity: def.rarity})}`); lines.push(TX('ui.de-egg-note')); }
-  if(def.graceCost) lines.push(`Also costs ${def.graceCost} grace to play.`);
-  if(def.prayerReq) lines.push(TX('ui.prayer-req', {n: def.prayerReq}));
-  if(def.exileCost) lines.push(def.exileCost.zone==='hand' ? `Offering ${def.exileCost.count} — to play this, exile ${def.exileCost.count} random card${def.exileCost.count===1?'':'s'} from your hand.` : `Also requires exiling ${def.exileCost.count} card${def.exileCost.count===1?'':'s'} from your ${def.exileCost.zone} to play.`);
-  if(def.devilryCost) lines.push(`Costs ${def.devilryCost} Darkness ★ to play. You gain 1 Darkness whenever one of your units perishes.`);
-  if(def.darkSummon) lines.push(`Dark Summon ⛧ — uses your Dark Summon for the turn (1 a turn), not your normal play.`);
-  if(e.devour){ const g = e.devour.grant ? Object.entries(e.devour.grant).map(([k, v])=> { const pd = PASSIVE_DEFS.find(p=> p.key===k); return `${pd ? pd.label : k}${valSuffix(v)}`; }).join(', ') : '';
-    lines.push(`Devour — ${g ? TX('ui.de-devour-grant', {a: e.devour.attack||0, h: e.devour.health||0, grant: g}) : TX('ui.de-devour', {a: e.devour.attack||0, h: e.devour.health||0})}`); }
-  if(e.beware) lines.push(`Beware ${e.beware} — while it's in your Removal Zone and you have ${e.beware}+ Darkness ★, you can cast it from there.`);
-  if(def.wait && !terse) lines.push(`⏳ Wait ${def.wait} — Can't attack for ${def.wait} round${def.wait===1?'':'s'} after it's played.`);
-  { const bn = bountyN(e); if(bn) lines.push(`🏆 ${TX('ui.skn-bounty')} ${bn} — ${TX('ui.sk-bounty', {n: bn})}`); }
-  if(e.explode) lines.push(`💣 Explode ${e.explode.time} — ${SKILL_TEXT.explode([e.explode.time, e.explode.damage])}`);
-  const ic = k=>{ const g = skillIconFor(k, def); return g ? g + ' ' : ''; };
-  const uo1R = [];
-  PASSIVE_DEFS.forEach(p=>{ const nL0 = lines.length; ((p)=>{ if(p.reserved) return;   if(p.key==='esprit'){ if(e.esprit || e.espritHp) lines.push(`${ic('esprit')}Esprit +${e.esprit||0}/+${e.espritHp||0}${e.espritWho === 'any' ? ' (Any)' : ''} — ${skillText(p, [e.esprit||0, e.espritHp||0, e.espritWho === 'any' ? 'any' : 'kin'], e)}`); return; }
-    const v = p.get ? p.get(e) : e[p.key]; if(!v) return;
-    if(skillNameOnlyNow(p.key)){ lines.push(`${ic(p.key)}${p.label} — ? <small>${escapeHtml(TX('ui.eng9-mystery-effect'))}</small>`); return; }
-    if(en8Mystery(def, p.key)){ lines.push(`❓ ? — ${escapeHtml(TX('ui.en8-mystery'))}`); return; }
-    if(p.key==='swimmerGrant' && e.swimmer) return;
-    if(p.key==='bounty') return;
-    if((p.key==='loyalGrant' && e.loyal) || (p.key==='usurperGrant' && e.usurper)) return;
-    if(p.key==='stemGrant' && e.chrysalis) return;
-    if(p.key==='rageGrant' && e.rage) return;
-    if(p.key==='ritual'){ const r = e.ritual || {}, cs = RITUAL_CONDS.filter(c=> r[c.k]), pg = liveCard && typeof rc1InRitual === 'function' && rc1InRitual(liveCard) ? rt1Conds(liveCard) : null;
-      lines.push(`<span class="ritual-line">${ic('ritual')}Ritual — ${escapeHtml(TX('ui.cx-ritual-short'))}${ritualShapeHTML(pg && pg.length === cs.length ? pg.map(q=> ({html: `<span class="rt1-tc${q.met ? ' is-lit' : ''}"><i class="rt1-tf" aria-hidden="true"></i>${q.ico}<b>${q.have}/${q.need}</b></span>`})) : cs.map(c=> ({html: `${c.ico}<b>${r[c.k]}</b>`})), {w: 124, h: 100, r: 40, cls: 'rs-card', label: TX('ui.de-ritual', {p: r.perished||0, d: r.drawn||0, c: r.castleDamage||0})})}</span>`); return; }
-    if(p.key==='transform'){ const tf = e.transform, lc = liveCard ? (currentCardByUidSafe(liveCard.uid) || liveCard) : null;
-      lines.push(`${ic('transform')}<span class="cx-head">${escapeHtml(transformHead(tf))}</span> — ${escapeHtml(TX('ui.sk-transform-short'))}${lc && lc.transformed ? ` <span class="atk-bonus">${escapeHtml(TX('ui.tf-done'))}</span>` : ''}`); return; }
-    if(p.key==='crepuscularGrant'){ const g = e.crepuscularGrant || {}; lines.push(`${ic('crepuscular')}${escapeHtml(TX('ui.eng23-crep-head', {day: grantText(g.day) || '–', night: grantText(g.night) || '–'}))  } — ${escapeHtml(TX('ui.sk-crepuscular-grant', {day: grantText(g.day) || TX('ui.cx-nothing'), night: grantText(g.night) || TX('ui.cx-nothing')}))}`); return; }
-    if(p.key==='seasonGrant' && e.season) return;
-    if(/Grant$/.test(p.key) && THR_APP[p.key.slice(0, -5)] && e[p.key.slice(0, -5)]) return;
-    if(THR_APP[p.key]){ const N = thrNApp(p.key, e); lines.push(`${ic(p.key)}${p.label} ${N} – {${escapeHtml(grantText(thrGrantApp(p.key, e)))}} — ${escapeHtml(THR_TX[p.key].line({n: N, skills: grantText(thrGrantApp(p.key, e))}))}`); return; }
-    if(EN6_BRAMBLE_APP[p.key] && e[EN6_BRAMBLE_APP[p.key].base]) return;
-    if(EN7_TIP_APP[p.key] && e[EN7_TIP_APP[p.key].base]) return;
-    if((p.key === 'shieldArmor' && e.shield) || (p.key === 'shellWhen' && e.shell)) return;
-    if(p.key === 'shield' && Number(e.shieldArmor) > 0){ lines.push(`${ic('shieldArmor')}${escapeHtml(TX('ui.skn-shield-armor'))}${valSuffix(v)} — ${skillText(p, v, e)}`); return; }
-    if(p.key==='season'){ lines.push(`${ic('season')}${escapeHtml(TX('ui.skn-season'))} (${EN6_SEASON_ICO[en6SeasonOfApp(e)]} ${escapeHtml(en6SeasonName(en6SeasonOfApp(e)))}) — ${skillText(p, v, e)}`); return; }
-    { const bk = Object.keys(EN6_BRAMBLE_APP).find(k=> EN6_BRAMBLE_APP[k].base === p.key), tips = en7TipsOn(e, p.key);
-      if((bk && e[bk]) || tips.length){ const br = !!(bk && e[bk]);
-        lines.push(`${ic(p.key)}${p.label}${valSuffix(v)}${br ? ` – ${escapeHtml(TX('ui.en6-bramble'))}` : ''}${tips.map(t=> ` – ${escapeHtml(TX('ui.en7-' + t))}`).join('')} — ${br ? escapeHtml(TX('ui.en6-shot-bramble-line', {n: numOr(v, 1)})) : skillText(p, v, e)}${tips.map(t=> ' ' + escapeHtml(TX('ui.en7-shot-' + t + '-line', {n: Math.max(1, numOr(e[t], 0))}))).join('')}`); return; } }
-    if(p.key==='arrowCount') return;
-    if(p.key==='devour') return;
-    if((p.key==='arrow' || p.key==='archer') && Number(e.arrowCount) > 1){ const f = {n: numOr(v, 1), k: Math.min(8, Math.round(Number(e.arrowCount)))};
-      lines.push(`${ic(p.key)}${escapeHtml(TX('ui.flurry-arrows', f))} — ${p.key === 'archer' ? escapeHtml(TX('ui.sk-flurry-archer', f)) : escapeHtml(TX('ui.sk-flurry', f))}`); return; }
-    if(p.key==='diurnalGrant' || p.key==='nocturnalGrant' || p.key==='fullMoonGrant'){ const g = e[p.key]; const nmZ = p.key==='diurnalGrant' ? 'Diurnal' : p.key==='nocturnalGrant' ? 'Nocturnal' : 'Full Moon';
-      const gl = escapeHtml(grantText(g) || 'nothing');
-      lines.push(`${ic(p.key)}${nmZ} — ${p.key==='diurnalGrant' ? `By day (and in Twilight) it has ${gl}` : p.key==='nocturnalGrant' ? `At night (and in Twilight) it has ${gl}` : `The first full moon over it gives it ${gl} for the rest of the fight`}.`); return; }
-    if(p.key==='tideGrant'){ const tg = e.tideGrant || {}, lt = liveCard ? liveTideState(e) : null;
-      lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('tide')}${lt.name} – ${lt.bonus}</span>` : `${ic('tide')}Tide — On Flood it has ${escapeHtml(grantText(tg.flood) || 'nothing')}; on Ebb, ${escapeHtml(grantText(tg.ebb) || 'nothing')}; at High Tide, both.`); return;   }
-    if(p.key==='tide' || p.key==='swimmer'){ if(p.key==='tide' && e.swimmer) return;
-      const lt = liveCard ? liveTideState(e) : null;
-      if(p.key==='swimmer'){ lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('swimmer')}Swimmer – ${lt.k === 'ebb' ? 'Ebb' : lt.k === 'high' ? 'High Tide' : 'On Tide'}, ${lt.bonus}</span>` : `${ic('swimmer')}${swimmerLine(e)}`); return; }
-      lines.push(lt ? `<span class="granted-skill tide-live tide-${lt.k}" title="The tide right now">${ic('tide')}${v > 1 ? 'Tide' + valSuffix(v) + ' – ' : ''}${lt.name} – ${lt.bonus}</span>` : `${ic('tide')}Tide${skillValSuffix(p, v)} — ${skillText(p, v, e)}`); return; }
-    if(p.key==='remember' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.rememberSpent){ lines.push(`<span class="sk-used" title="${escapeAttr(TX('ui.eng20-remember-used'))}">${ic('remember')}${p.label}${valSuffix(v)} — ${skillText(p, v, e)}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>`); return; } }
-    if(p.key==='pounce' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.pounceSpent){ lines.push(`<span class="sk-used" title="${escapeAttr(TX('ui.eng21-pounce-used'))}">${ic('pounce')}Pounce${pounceMode(e.pounce) ? '' : valSuffix(numOr(e.pounce, 1))} — ${TX('ui.sk-pounce', {n: lc.pounceN != null ? lc.pounceN : pounceWords(e.pounce)})}</span> <b class="sk-used-tag">${escapeHtml(TX('ui.eng20-used'))}</b>`); return; } }
-    if(p.key==='pounce' && !pounceMode(e.pounce)){ lines.push(`${ic('pounce')}Pounce${valSuffix(numOr(e.pounce, 1))} — ${SKILL_TEXT.pounce(e.pounce)}`); return; }
-    if(p.key==='pounce'){ const lc = liveCard ? (currentCardByUidSafe(liveCard.uid) || liveCard) : null;
-      const pm = pounceMode(e.pounce), now = lc ? (lc.pounceN != null ? lc.pounceN : pm === 'attack' ? (lc.atk||0) : (lc.hp||0)) : null;
-      const amt = now != null ? `<b class="atk-bonus" title="Worked out from its ${pm === 'attack' ? 'Attack' : 'Health'} as it landed">${now}</b>` : (pm === 'attack' ? '&lt;Att&gt;' : '&lt;Hp&gt;');
-      lines.push(`${ic('pounce')}Pounce ${amt} — ${TX('ui.sk-pounce', {n: amt})}`);   return; }
-    if(p.key==='supremeTide'){ lines.push(`${ic('supremeTide')}<span class="sk-supreme" title="A Supreme skill">Supreme Tide</span>${legendaryTagHTML(p)} — ${skillText(p, v, e)}`); return; }
-    if(p.key==='charge'){ const cp = chargeParts(e.charge) || {n:1}; lines.push(`${ic('charge')}${chargeLabel(e.charge)} — once it is Ready, every ${cp.n === 1 ? 'upkeep' : cp.n + ' upkeeps'}.`); return; }
-    if(p.key==='meiosis'){ const w = meiosisWarning(e); lines.push(`${ic('meiosis')}Meiosis${valSuffix(v)} — ${skillText(p, v, e)}${w ? ` <small class="sk-warn">⚠ ${w}</small>` : ''}`); return; }
-    if(p.key==='bloomCopy'){ const lc = liveCard ? (currentCardByUidSafe(liveCard.uid) || liveCard) : null;
-      const tag = lc && lc.bloomCopy ? ` <b class="sk-used-tag bl-copy-tag">${escapeHtml(TX('ui.eng15-bl-copy-none'))}</b>` : '';
-      const line = `${ic('bloomCopy')}${escapeHtml(bloomCopyLabel(e.bloomCopy))} — ${skillText(p, v, e)}`; lines.push(lc && lc.bloomCopy ? `<span class="sk-used">${line}</span>${tag}` : line + tag); return; }
-    if(p.key==='bloomWhen'){ const on = !!(liveCard && (currentCardByUidSafe(liveCard.uid) || liveCard).inBloom); lines.push(`${ic('bloomWhen')}${bloomLabel(e.bloomWhen)} — ${skillText(p, v, e)}${on ? ' <span class="atk-bonus">🌸 In bloom now.</span>' : ''}`); return; }
-    if(p.key==='pack' || p.key==='packLeader'){ const lc = liveCard ? (currentCardByUidSafe(liveCard.uid) || liveCard) : null; const pk = lc && lc.packChainBonus;
-      const head0 = p.key==='pack' ? `${p.label}${skillValSuffix(p, v === true ? 2 : v)}` : p.label;   lines.push(`${ic(p.key)}${head0} — ${skillText(p, v, e)}${pk && (p.key==='pack' || !e.pack) ? ` <span class="atk-bonus" title="Live pack bonus">🐺×${lc.packChain}: +${pk}/+${pk} now</span>` : ''}`); return; }
-    if(N1_PARAM_KEYS.has(p.key)) return;
-    { const h = n1Head(p.key, v, e); if(h){ lines.push(`${ic(p.key)}${escapeHtml(h)} — ${skillText(p, v, e)}`); return; } }
-    if(p.key==='deliveryRes' || p.key==='tribeDeliveryRes') return;
-    { const h22 = e22Head(p.key, v, e); if(h22){ lines.push(`${ic(p.key)}${escapeHtml(h22)} — ${skillText(p, v, e)}`); return; } }
-    const head = p.key==='hunter' ? giHunterHead(p, e)   : ZONE_SK[p.key] ? p.label + (ZONE_NO_N.has(ZONE_SK[p.key][0]) ? '' : ' ' + zoneParts(p.key, v, e).n)   : p.key==='attunement' ? s3bAttuneHead(p, e)   : p.key==='wave' ? `Wave${valSuffix(waveParts(v, e).n)}`   : p.kind==='number' && typeof v === 'number' ? `${p.label}${skillValSuffix(p, v)}`   : (p.key==='dynamite' && Array.isArray(v)) ? `${p.label} ${v[0]}`   : (p.key==='crepuscular' && Array.isArray(v)) ? eng23CrepHead(v)   : (p.kind==='twoNumber' && Array.isArray(v)) ? (atSkillDefault(p, v) ? p.label : `${p.label} +${v[0]}/+${v[1]}`)   : (p.key==='kinship' && v && v.type) ? `${p.label} ${v.type} +${v.atk||0}/+${v.hp||0}` : p.label;
-    const ans = (SKILL_COUNTERS[p.key]||[]).map(k=>{ const pd = PASSIVE_DEFS.find(x=> x.key===k); return pd ? `${ic(k)}${pd.label}` : SKILL_COUNTER_EXTRA[k] || k; });
-    const gr = Array.isArray(def.granted) && def.granted.includes(p.key);
-    lines.push(`${gr ? '<span class="granted-skill" title="Given by this fight">' : ''}${ic(p.key)}${head}${legendaryTagHTML(p)  } — ${skillText(p, v, e)}${gr ? ' <small>(given by this fight)</small></span>' : ''}`); void ans; })(p); if(lines.length > nL0){ const tg = skillNewTagHTML(p.key); if(tg) lines[nL0] += tg; uo1R.push([p.key, lines.slice(nL0)]); lines.length = nL0; } });
-  skillOrderSort(uo1R, r=> r[0]).forEach(r=> lines.push(...r[1]));
-  SKILL_DEFS_ONLY_LINES.forEach(k=>{ const sd = SKILL_DEFS.find(s=> s.key === k); if(!sd || !SKILL_TEXT[k]) return; let v; try{ v = sd.get(e); }catch(_){ v = undefined; } if(v === undefined || v === false) return;
-    if(k === 'thanatosis' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.thanatosisUsed){ lines.push(`<span class="sk-used" title="${escapeAttr(TX('ui.eng33-thanatosis-used'))}">${ic(k)}${sd.label} — ${SKILL_TEXT[k](v)}</span> <b class="sk-used-tag">used</b>`); return; } }
-    if(k === 'undead' && liveCard){ const lc = currentCardByUidSafe(liveCard.uid) || liveCard; if(lc && lc.revivedOnce){ lines.push(`<span class="sk-used" title="Already used: it came back once">${ic(k)}${sd.label} — ${SKILL_TEXT[k](v)}</span> <b class="sk-used-tag">used</b>`); return; } }
-    lines.push(`${ic(k)}${sd.label} — ${SKILL_TEXT[k](v)}`); });
-  if(e.onSpawnGold) lines.push(`On Emerge: gain ${e.onSpawnGold} lumber.`);
-  if(e.onSpawnGrace) lines.push(`On Emerge: gain ${e.onSpawnGrace} grace.`);
-  if(e.onReadyGold) lines.push(`On Ready (every round awake): gain ${e.onReadyGold} lumber.`);
-  if(e.onReadyGrace) lines.push(`On Ready (every round awake): gain ${e.onReadyGrace} grace.`);
-  if(e.onSpawnDevilry) lines.push(`On Emerge: gain ${e.onSpawnDevilry} Dark Point${e.onSpawnDevilry===1?'':'s'} (★ Devilry).`);
-  if(e.onReadyDevilry) lines.push(`On Ready (every round awake): generate ${e.onReadyDevilry} Dark Point${e.onReadyDevilry===1?'':'s'} (★ Devilry).`);
-  if(e.onDeathSpawn) lines.push(`${ic('onDeathSpawn')}Progeny — ${SKILL_TEXT.onDeathSpawn([e.onDeathSpawn.defId, e.onDeathSpawn.count||1])}`);
-  if(e.onAttackedSpawn) lines.push(`On Struck (and survives): spawns ${e.onAttackedSpawn.count||1}× ${cardName(e.onAttackedSpawn.defId)}.`);
-  if(e.onReadyDamage) lines.push(`On Ready: deals ${e.onReadyDamage.amount} ${e.onReadyDamage.dmgType||'physical'} damage to a random enemy.`);
-  if(e.missile){
-    const liveVal = e.missile.amount==='attack' ? liveAmountValue('attack', liveCard) : null;
-    const amt = liveVal!=null ? `<span class="live-stat-val">${liveVal}</span>` : (e.missile.amount==='attack' ? "its own Attack stat" : e.missile.amount);
-    lines.push(`${e.missile.trigger==='onReady'?'On Ready':'On Emerge'}: hits a random enemy for ${amt} damage.`);
-  }
-  if(e.render) lines.push(e.render.trigger==='onReady' ? `On Ready: lowers the opposing creature's Attack by ${e.render.amount}.` : `${ic('render')}Render${valSuffix(e.render.amount)} — ${SKILL_TEXT.render(e.render.amount)}`);
-  if(Array.isArray(e.triggers)) e.triggers.forEach(t=>{
-    const tDef = TRIGGER_DEFS.find(x=>x.key===t.on), aDef = ACTION_DEFS.find(x=>x.key===t.do);
-    if(!tDef||!aDef) return;
-    const preview = triggerPreviewText(t);
-    const commaIdx = preview.indexOf(', ');
-    let detail = commaIdx>=0 ? preview.slice(commaIdx+2) : preview;
-    detail = detail.charAt(0).toUpperCase() + detail.slice(1);
-    if(t.do === 'positionBeam') detail = elMark(DMG_ELEMENT[t.dmgType], detail);
-    if(liveCard){
-      const atkVal = liveAmountValue('attack', liveCard), hpVal = liveAmountValue('health', liveCard);
-      if(t.amount==='attack' && atkVal!=null) detail = detail.replace('its own Attack', `<span class="live-stat-val">${atkVal}</span>`);
-      if(t.amount==='health' && hpVal!=null) detail = detail.replace('its own Health', `<span class="live-stat-val">${hpVal}</span>`);
-    }
-    if(t.count!=null && t.do!=='spawnCard' && t.do!=='drawCard' && !/×\d/.test(detail)) detail = detail.replace(/\.$/, '') + ` ×${t.count}.`;
-    if(t.nameMatch) detail = detail.replace(/\.$/, '') + ` — only when the triggering card is named "${t.nameMatch}" (${t.matchMode==='exact'?'exact match':'contains'}).`;
-    lines.push(t.on === 'onSacrifice' ? `🦷 Sacrifice - ${detail}` : t.on === 'onPitch' ? `🃏 Scavenge - ${detail}` : (t.on === 'onSpawn' || t.on === 'onPlay' || eng28DeathTrig(t)) ? `${trigLeadIcon(t)} ${triggerName(t)}: ${detail}` : `${triggerName(t)}: ${detail}`);
-  });
-  if(def.dmgType && def.dmgType!=='physical' && !terse) lines.push(`Its attacks deal ${dmgWord(def.dmgType)}damage.`);
-  const resistCombined = [...new Set([...(def.resist||[]), ...(e.resist||[])])];
-  const core = [];
-  if(resistCombined.length) core.push(`<span class="core-line">🛡️ Resistance: ${resistCombined.map(resistOptionLabel).join(', ')}</span>`);
-  if(e.weakness && e.weakness.length) core.push(`<span class="core-line">💢 Weakness: ${e.weakness.map(resistOptionLabel).join(', ')}</span>`);
-  if(e.immune && e.immune.length) core.push(`<span class="core-line">✳️ Immune: ${e.immune.map(resistOptionLabel).join(', ')}</span>`);
-  if(core.length){ const at = lines.length && /^🧬/.test(lines[0]) ? 1 : 0; lines.splice(at, 0, ...core); }
-  if(def._hiddenSkills) lines.push(`<span class="skill-q-line">${skillQChipHTML()}<span class="uiq1-q-text">${escapeHtml(TX('ui.uiq1-locked'))}</span></span>`);
-  if(def.token) lines.push(`Token card — spawn-only, never appears in the draftable pool.`);
-  if(def.test) lines.push(`🧪 Dev-only`);
-  { const dl = darkMissLine(liveCard); if(dl) lines.push(dl); }
-  return lines;
-}
 function persistLocalCardOverlay(){
   try{ invalidateCardDefs(); }catch(e){}
   try{ localStorage.setItem(LOCAL_CARD_OVERLAY_KEY, JSON.stringify({liveCards, liveDeletes, liveTombstones})); }
@@ -302,14 +121,6 @@ function cheat2Flag(kind, detail){
   const f = {k: kind, d: detail || {}, at: now, b: cheat2Build()};
   st.flags.push(f); st.flags = st.flags.slice(-50); cheat2Put(st); cheat2SoonReport();
   return f;
-}
-function cheat2FightStart(deck){
-  const d = {}, lv = {}, missing = [], hero = typeof HERO_ID !== 'undefined' ? HERO_ID : 'hero', defs = typeof getCardDefs === 'function' ? getCardDefs() : {};
-  Object.keys(deck || {}).forEach(id=>{ const n = deck[id] | 0; if(n <= 0) return; d[id] = n; if(id === hero || /[~@]/.test(id)) return;
-    try{ if(typeof deckCopyEntries === 'function') lv[id] = deckCopyEntries(id, n).map(e=> e.gem ? [e.L, e.gem] : e.L); }catch(e){}
-    try{ if(typeof ownedCopiesOf === 'function' && defs[id] && ownedCopiesOf(id) === 0
-      && !(typeof isUnlimitedCard === 'function' && isUnlimitedCard(id))) missing.push(id); }catch(e){} });
-  cheat2Mem.fight = {at: Date.now(), deck: d, lv, missing};
 }
 async function cheat2Report(){
   if(cheat2Mem.sending || typeof sbClient === 'undefined' || !sbClient || typeof isSignedIn !== 'function' || !isSignedIn()) return 'skip';
@@ -351,7 +162,6 @@ function buildStandardDefs(){
   });
   return (_stdDefsCache = out);
 }
-function standardFormatOn(){ try{ return localStorage.getItem(STANDARD_FORMAT_KEY)==='1'; }catch(e){ return false; } }
 function standardPoolIds(){
   const defs = buildStandardDefs();
   return Object.keys(defs).filter(id=>{ const d = defs[id]; return !d.token && !d.test && !d.hero && !d.hallOfFame && d.cardType!=='materia' && !(SPELLS_SHELVED && d.cardType==='spell') && !/^dev|^event/.test(d.rarity||''); });
@@ -393,32 +203,9 @@ function cardMapUsage(){
   (typeof CONQUEST_MAPS!=='undefined' ? CONQUEST_MAPS : []).forEach(map=> (map.nodes||[]).forEach(n=> Object.keys(n.deck||{}).forEach(id=>{ if(!use[id]) use[id] = map.id; })));
   return (_mapUsageCache = use);
 }
-function easterEggsShown(){ return !!adminModeEnabled; }
 function rw3AllIds(){ return [...new Set(rw3Keys().flatMap(rw3List))]; }
 function basicPackTier0(d){ packsetOff = true; try{ return basicPackTierOf(d); } finally { packsetOff = false; } }
 function packTierCardIds(t, defs){ defs = defs || getCardDefs(); return Object.keys(defs).filter(id=> basicPackTierOf(defs[id]) === t); }
-function cardWhereToGetText(d){
-  if(isEasterEgg(d)) return easterEggsShown() ? TX('ui.ee-where') : 'Not obtainable yet';
-  if(isUnattainable(d)) return 'Not obtainable yet';
-  const src = cardSourceOf(d);
-  if(src.kind==='base') return src.tutorialReward ? 'Reward for winning the tutorial' : 'Available from the start';
-  if(src.kind==='map' && src.node){ const f = findConquestNode(src.id, src.node); return f ? `Win ${f.node.name} in ${f.map.name} (Conquest)` : 'A Conquest reward'; }
-  if(src.kind==='pack' && d.faction === 'base') return TX('ui.codex-base-tip');
-  if(src.kind==='pack' && Number(src.tier)===98) return TX('ui.packs4a-where-hamper');
-  if(src.kind==='pack' && (Number(src.tier)===99 || Number(src.tier) >= 11)) return Number(src.tier)===99 ? 'The Mystery Booster (from the wandering trader)' : TX('ui.rp-where-faction')  ;
-  if(typeof rw3IsReward === 'function' && rw3IsReward(d)) return TX('ui.rw3-elsewhere', {code: rw3CodeOf(d.derivedFrom || d.id)}); if(typeof rw3IsBaby === 'function' && rw3IsBaby(d)) return TX('ui.rw3-where-general');
-  { const pt = basicPackTierOf(d); if(pt) return packTierName(pt) ? TX('ui.rw5-where-pack', {name: packTierName(pt)})   : TX('ui.rw5-where-pack-later'); }
-  if(src.kind==='nest') return `The Nest: set ${({woodland:'a Woodland Egg', bird:'a Speckled Egg', otter:'a River Bundle', scaly:'a Leathery Egg', bug:'a Cocoon', water:'a Roe Pearl', beast:'a Den Bundle'})[src.egg] || 'an egg of this kind'} in a nest to get this egg card`;
-  if(src.kind==='event') return `Event: ${(src.name||src.theme||'coming soon')}`;
-  if(src.kind==='smith') return 'The Blacksmith: craft it at the Forge';
-  if(src.kind==='secret') return 'A secret somewhere on the road';
-  if(src.kind==='clan' && CLAN_TOKENS[src.id]) return TX('ui.sd1-where', {pack: CLAN_TOKENS[src.id].pack(), token: CLAN_TOKENS[src.id].token()});
-  if(src.kind==='starpath') return TX('ui.c18-where-starpath', {path: c18StarPathName(src.path)});
-  if(src.kind==='quest') return src.id === 'scale-trail' ? 'A hidden trail: follow the Dragon Scales' : 'A hidden quest on the road';
-  if(src.kind==='raid'){ const r = (typeof allRaidDefs === 'function' ? allRaidDefs() : []).find(x=> x.id === src.id); return TX('ui.rc-source-raid', {name: r ? r.name : TX('ui.rc-a-raid'), shards: r ? raidShardName(r) : TX('ui.rc-trophy-shards')}); }
-  if(typeof pzRewardOf === 'function' && pzRewardOf(d.id)) return TX('ui.pz-from');
-  return 'Not obtainable yet';
-}
 function mapIndexOf(mapId){ return (typeof CONQUEST_MAPS!=='undefined' ? CONQUEST_MAPS : []).findIndex(m=>m.id===mapId); }
 function codexSectionOf(d){
   const src = packViewSourceOf(d);
@@ -444,15 +231,6 @@ function codexSectionOf(d){
   }
   return {key:'unsorted', order:[9997,0,0,''], label: adminModeEnabled ? 'Unassigned' : TX('ui.cx-sec-other'), tip: adminModeEnabled ? 'Not obtainable yet: set where to get it in the card’s detail view' : ''};
 }
-function codexSmithSection(){ return {key:'smith', order:[9991,0,0,''], label:TX('ui.cx-sec-smith'), tip:TX('ui.cx-sec-smith-tip')}; }
-function codexGrouped(){ return codexSeparate == null ? adminModeEnabled : codexSeparate; }
-function speciesIcon(sp){ return PHYLUM_ICON[speciesPhylum(sp)] || '🧬'; }
-function phylaUnlocked(){
-  if(adminModeEnabled) return true;
-  try{ const sp = FEATURE_SPOTS.find(x=> x.key==='codex'), n = sp ? mapNumberOf(sp.map) : null; return n != null && playerMapReach() >= n + 5; }catch(e){ return false; }
-}
-function packSectionOf(src, pre){ const t = Number(src.tier) || 1; const k = t === 99 || t === 98 ? t : (t >= 11 && t <= 13) ? 11 : (t >= 1 && t <= 10 && typeof packTierName === 'function' && packTierName(t)) ? t : 10;
-  return Object.assign({key: pre + '-pk-' + k, order: k === 11 ? [-1, 0, 0, ''] : [2, k >= 98 ? k - 87 : k, 0, '']}, packPoolSection(k)); }
 function easterEggSectionOf(){ return {key:'easteregg', order:[9989,0,0,''], label:TX('ui.cx-sec-eggs'), tip:TX('ui.cx-sec-eggs-tip')}; }
 function cardPowerScore(d){
   const e = d.effects || {};
@@ -513,22 +291,6 @@ function sandGustLoop(sc, env){
 }
 function setMusicLevel(key, v){ try{ localStorage.setItem(key, String(Math.max(0, Math.min(1, v)))); }catch(e){} }
 function ui53StatusHTML(uid){ const c = currentCardByUid(uid); return c ? liveStatusGlossHTML(c) : ''; }
-function liveStatusGlossHTML(c){
-  if(!c) return '';
-  const rows = [];
-  LIVE_STATUS_ROWS.forEach(([f, k, name, text, showN])=>{
-    const v = c[f]; if(!(v === true || Number(v) > 0)) return;
-    const n = v === true ? 0 : Number(v) || 0, kw = k ? STATUS_KEYWORDS.find(x=> x.k === k) : null;
-    const head = `${name}${showN && n ? ' ' + n : ''}`;
-    const rounds = !showN && n > 0 && LIVE_STATUS_ROUNDS.has(f) ? ` <small>(${n} round${n === 1 ? '' : 's'})</small>` : '';
-    let t = ''; try{ t = text(n, c); }catch(e){ t = kw ? kw.text : ''; }
-    rows.push(`<div>${kw && kw.c ? `<b class="kw" style="--kw:${kw.c}">${head}</b>` : `<b class="kw kw-term">${head}</b>`}${rounds}: ${escapeHtml(t)}</div>`);
-  });
-  { const dn = (c.daunts || []).reduce((t, x)=> t + (x.n || 0), 0); if(dn > 0) rows.push(`<div><b class="kw kw-term">Daunted ${dn}</b>: deals ${dn} less Attack until the end of next round.</div>`); }
-  if(c.amoreWith != null) rows.push(c.amoreBroken ? `<div><b class="kw" style="--kw:#8a5a3b">Heartbroken</b>: its partner died. It keeps +0/+3; Regenerate 3 is gone.</div>` : `<div><b class="kw" style="--kw:#d6457a">In love</b>: +0/+3 and Regenerate 3 while its partner lives.</div>`);
-  try{ ui32CounterRows(c).forEach(r=> rows.push(r)); }catch(e){}
-  return rows.length ? `<div class="kw-gloss live-status-gloss" role="note" aria-label="Its statuses right now">${rows.join('')}</div>` : '';
-}
 function eng28PrintedDef(d){ try{ const id = d && d.printedFrom; const p = id ? getCardDefs()[id] : null; return p && p !== d ? p : null; }catch(e){ return null; } }
 function eng28HoverDef(d, liveCard){
   const pd = eng28PrintedDef(d); if(!pd) return null;
@@ -543,15 +305,6 @@ function eng28HoverDef(d, liveCard){
     .concat(linesOf(lost).map(l=> `<span class="sk-used">${l}</span>`));
   const back = Object.assign({}, eff, spent, lost); if(spent.triggers || lost.triggers) back.triggers = ct.concat(spent.triggers || [], lost.triggers || []);
   return {pd, spentLines, def: Object.assign({}, d, {attack: pd.attack, health: pd.health, effects: eff}), full: Object.assign({}, d, {attack: pd.attack, health: pd.health, effects: back})};
-}
-function lvl11LaterRows(d){ const b = (typeof copyBaseDef === 'function' && copyBaseDef(d.derivedFrom || d.id)) || d, ls = (b && b.levelSkills) || d.levelSkills; if(!ls) return [];
-  const L = Number.isFinite(Number(d.level)) ? Number(d.level) : cardBaseLevel(b); return ui18CardSkillKeys({levelSkills: ls}).filter(x=> x.lvl > L); }
-function eng28LaterSkillsHTML(d){
-  try{ const tip = TX('ui.lvl11-grows');
-    const rows = lvl11LaterRows(d); if(!rows.length) return '';
-    const say = TX('ui.bt3-learns-level', {n: Math.min(...rows.map(x=> x.lvl))}), t =   adminModeEnabled ? `${tip} (${rows.map(x=> `${(skillDefOf(x.key) || {}).label || x.key}, ${TX('ui.codex-skill-lvl', {n: x.lvl})}`).join('; ')})` : tip;
-    return `<div class="eng28-later-row"><span class="skill-q eng28-later" title="${escapeAttr(t)}" aria-label="${escapeAttr(say)}">?</span><span class="uiq1-q-text">${escapeHtml(say)}</span></div>`;
-  }catch(e){ return ''; }
 }
 function cardPopTextHTML(d){
   let lines = []; try{ lines = describeEffects(d, null, {terse:true}); }catch(e){}
@@ -601,19 +354,6 @@ function cardActionLogHTML(uid){
   if(!lines.length) return '';
   return `<div class="card-txn-log"><div class="card-txn-log-title">Battle log</div><ul>${lines.reverse().join('')}</ul></div>`;
 }
-function liveCardFromHoverEl(el){
-  const m = matchState; if(!m) return null;
-  const uidEl = el.closest('[data-uid]'); if(!uidEl) return null;
-  const uid = Number(uidEl.getAttribute('data-uid'));
-  for(const pid of [1,2]){
-    const pl = m.players[pid]; if(!pl) continue;
-    for(const side of ['left','center','right']){
-      const found = (pl.row[side]||[]).find(c=>c.uid===uid);
-      if(found) return found;
-    }
-  }
-  return null;
-}
 function fieldHoverHTML(){
   const m = matchState; if(!m || !m.engine || !m.engine.getField) return '';
   const f = m.engine.getField(); if(!f) return '';
@@ -655,42 +395,7 @@ function stickyControls(page, ids){
     const save = ()=> uiStickySave(page, {[id]: el.type === 'checkbox' ? el.checked : el.value});
     el.addEventListener('input', save); el.addEventListener('change', save); });
 }
-function cardKindOf(d){ if(!d) return 'base'; if(d.kind === 'baby') return 'baby'; return isFactionPoolDef(d) ? 'faction' : 'base'; }
 function cardSeriesLabel(k){ return k === 'factions' ? TX('ui.packs4c-factions') : /^series\d+$/.test(k) ? TX('ui.packs4c-series-n', {n: k.slice(6)}) : ''; }
-function subfactionOf(d){ return d && d.subfaction && SUBFACTIONS[d.subfaction] ? d.subfaction : ''; }
-function cardKindTip(k){ return k === 'baby' ? TX('ui.ui13-kind-tip-baby') : k === 'faction' ? TX('ui.ui13-kind-tip-faction') : TX('ui.ui13-kind-tip-base'); }
-function cardKindChipHTML(d){ const k = cardKindOf(d); return `<span class="cd-chip cd-kind kind-${k}" title="${escapeAttr(cardKindTip(k))}">${CARD_KIND_ICON[k]} ${escapeHtml(cardKindLabel(k))}</span>`; }
-function advancementKey(d){
-  const src = packViewSourceOf(d) || {}  , pad = n=> String(Math.max(0, Math.min(9999, n|0))).padStart(4, '0');
-  if(src.kind==='base') return '0';
-  if(src.kind==='map'){ const m = CONQUEST_MAPS.find(x=> x.id===src.id), num = mapNumberOf(src.id) ?? 999; const ni = m ? m.nodes.findIndex(n=> n.key===src.node) : 999;
-    return '1' + pad(num) + (m && m.sub ? '1' : '0') + pad(ni < 0 ? 999 : ni); }
-  if(src.kind==='pack'){ const t = Number(src.tier) || 1; return (t === 99 ? '3' : '2') + pad(t); }
-  if(src.kind==='event') return '4' + String(src.name || src.theme || '').toLowerCase();
-  return '9';
-}
-function codexShell(){
-  if(codexSubTab==='forge') return `<div id="codexBody"></div>`;
-  return `
-  <div class="cx-top${adminModeEnabled ? ' is-admin' : ''}"><div class="codex-sub-tabs">
-    ${cxTab('browse', '📇', 'Browse')}
-    ${cxTab('brambles', '🌿', 'Brambles')}
-    ${tabOpen('skillcodex') ? cxTab('skills', '📘', 'Skills') : ''}
-    ${tabOpen('mapcodex') ? cxTab('maps', '🗺️', 'Maps') : ''}
-    ${cxTab('halloffame', '🏛', 'Hall of Fame')}
-    ${cxTab('puzzles', '🧩', TX('ui.pz-codex-tab'))}
-    ${''  }
-    ${adminModeEnabled ? cxTab('reference', '📚', 'Reference') : ''}
-    ${adminModeEnabled ? cxTab('deleted', '🗑', 'Deleted') + cxTab('txns', '🧾', 'Log') : ''}
-    <!-- 2026-09-26 (#2, "add a quick button to codex from deck view... and same from codex to
-         deck"): a direct cross-nav shortcut in the same top-right corner Play's own sub-tab row
-         already uses for its Home/Settings pair (margin-left:auto pushes it right within this
-         same flex row — see .codex-sub-tabs's plain display:flex, no restructuring needed). -->
-    <button class="btn small ghost subnav-right-btn" id="codexToDeckBtn" title="${escapeAttr(TX('ui.uiux1b-go-deck'))}" aria-label="${escapeAttr(TX('ui.uiux1b-go-deck'))}">🃏</button>
-  </div><div class="cx-top-slot" id="cxTopSlot"></div></div>
-  <div id="codexBody"></div>
-  <div id="codexScore" class="cx-score-wrap"></div>`;  
-}
 function setFxStyle(v){
   try{ localStorage.setItem(FX_STYLE_KEY, FX_STYLES.includes(v) ? v : 'classic'); }catch(e){}
   fxStyleCache = null; applyFxLevel(); applyFxStyle();
@@ -705,243 +410,13 @@ function codexPageTurn(dir){
   try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){}
   setTimeout(()=> body.classList.remove('page-turn-' + dir), 560);
 }
-function codexStatsHTML(defs){
-  const list = Object.values(defs);
-  const n = list.length || 1;
-  if(!codexStatsOpen) return codexStatsBoxHTML(n, '');
-  const mechArchCounts = {};
-  list.forEach(d=>{ const label = MECH_LINE_LABEL[inferMechanicLine(d)] || 'None'; mechArchCounts[label] = (mechArchCounts[label]||0)+1; });
-  const animalCounts = {};
-  list.forEach(d=>{
-    const match = archetypesOf(d).find(t=>ANIMAL_TYPE_ARCHETYPES.includes(t));
-    const label = match || 'None (no broad animal type)';
-    animalCounts[label] = (animalCounts[label]||0)+1;
-  });
-  const geoCounts = {};
-  list.forEach(d=>{
-    const match = archetypesOf(d).find(t=>GEO_TYPE_ARCHETYPES.includes(t));
-    const label = match || 'None (no geographical type)';
-    geoCounts[label] = (geoCounts[label]||0)+1;
-  });
-  const waitCounts = {};
-  list.forEach(d=>{ const w = d.wait||0; const label = w>=4 ? '4+' : String(w); waitCounts[label]=(waitCounts[label]||0)+1; });
-  const atkBucket = v=> v<=2?'0–2' : v<=5?'3–5' : v<=8?'6–8' : v<=12?'9–12' : '13+';
-  const atkCounts = {}; list.forEach(d=>{ const b=atkBucket(d.attack||0); atkCounts[b]=(atkCounts[b]||0)+1; });
-  const costCounts = {}; list.forEach(d=>{ const c=d.cost||0; const label = c>=5?'5+':String(c); costCounts[label]=(costCounts[label]||0)+1; });
-  const goldBucket = v=> v<=0?'0 (none)' : v<=2?'1–2' : v<=5?'3–5' : '6+';
-  const goldCounts = {}; list.forEach(d=>{ const g=(d.effects&&d.effects.bounty)||0; const b=goldBucket(g); goldCounts[b]=(goldCounts[b]||0)+1; });
-  const ratioBucket = v=> v<0.25?'<0.25' : v<0.5?'0.25–0.5' : v<1?'0.5–1' : v<1.5?'1–1.5' : '1.5+';
-  const ratioCounts = {}; list.forEach(d=>{ const r=(d.attack||0)/Math.max(1,d.health||1); const b=ratioBucket(r); ratioCounts[b]=(ratioCounts[b]||0)+1; });
-  const skillCounts = {};
-  list.forEach(d=>{
-    const eff = d.effects||{};
-    SKILL_DEFS.forEach(s=>{
-      const v = s.get(eff);
-      const has = Array.isArray(v) ? v.length>0 : (v!==undefined && v!==null && v!==false && v!=='');
-      if(has) skillCounts[s.label] = (skillCounts[s.label]||0)+1;
-    });
-    if(Array.isArray(eff.triggers) && eff.triggers.length) skillCounts['Custom Trigger(s)'] = (skillCounts['Custom Trigger(s)']||0)+1;
-  });
-  const skillEntries = Object.entries(skillCounts).sort((a,b)=>b[1]-a[1]);
-  const topSkills = {}; let otherTotal=0;
-  skillEntries.forEach(([k,v],i)=>{ if(i<11) topSkills[k]=v; else otherTotal+=v; });
-  if(otherTotal>0) topSkills['Other (long tail)'] = otherTotal;
-  const rarityCounts = {}; list.forEach(d=>{ const r = (RARITY_DEFS.find(x=> x.key===(d.rarity||'common'))||{label:d.rarity||'Common'}).label; rarityCounts[r]=(rarityCounts[r]||0)+1; });
-  const hpBucket = v=> v<=3?'1–3' : v<=6?'4–6' : v<=10?'7–10' : v<=20?'11–20' : '21+';
-  const hpCounts = {}; list.forEach(d=>{ const b=hpBucket(d.health||0); hpCounts[b]=(hpCounts[b]||0)+1; });
-  const PEOPLE_LABEL = {legion:'Rivergate Legion', tribes:'Sunfeathers', road:'Road-folk', beast:'Beasts', hive:'The Hive', deep:'The Deep', folk:'Woodland folk'};
-  const peopleCounts = {}; list.forEach(d=>{ const ps = [...peopleOfCard(d)]; const label = PEOPLE_LABEL[ps[0]] || 'Woodland folk'; peopleCounts[label]=(peopleCounts[label]||0)+1; });
-  const SOURCE_LABEL = {base:'Starter / base', map:'Conquest maps', pack:'Card packs', event:'Events', unsorted:'Not obtainable yet'};
-  const sourceCounts = {}; list.forEach(d=>{ const k = (cardSourceOf(d)||{}).kind || 'unsorted'; const label = SOURCE_LABEL[k] || k; sourceCounts[label]=(sourceCounts[label]||0)+1; });
-  const CHARTS = [
-    ['rarity','Rarity', rarityCounts], ['people','People', peopleCounts], ['source','Where to get them', sourceCounts],
-    ['attack','Attack', atkCounts], ['health','Health', hpCounts], ['cost','Cost', costCounts], ['wait','Wait Time', waitCounts],
-    ['ratio','Attack / Health Ratio', ratioCounts], ['skills','Skills / Passive Abilities', topSkills],
-    ['animal','Type — Animal (broad classes)', animalCounts], ['geo','Type — Geographical', geoCounts],
-    ['arch','Archetype (Ecclesia / Scrapper / Devilry)', mechArchCounts], ['bounty','Lumber Given (Reward) on Kill', goldCounts],
-  ];
-  const avg = k=> (list.reduce((t,d)=> t + (d[k]||0), 0) / n).toFixed(1);
-  const pctOf = f=> Math.round(list.filter(f).length / n * 100) + '%';
-  const facts = [['Cards', list.length], ['Avg attack', avg('attack')], ['Avg health', avg('health')], ['Avg cost', avg('cost')],
-    ['Flying', pctOf(d=> (d.effects||{}).flying)], ['With abilities', pctOf(d=> Object.keys(d.effects||{}).some(k=> k!=='triggers') || ((d.effects||{}).triggers||[]).length)],
-    ['Unlocked by you', pctOf(d=> !d.locked && !isCardHiddenForPlayer(d))]];
-  const pick = CHARTS.find(c=> c[0]===codexStatsChart) || CHARTS[0];
-  return codexStatsBoxHTML(n, `<div class="cx-facts">${facts.map(([k,v])=> `<div class="cx-fact"><b>${v}</b><span>${k}</span></div>`).join('')}</div>
-      <label class="cx-chart-pick">Chart <select onchange="setCodexStatsChart(this.value)" aria-label="Choose a chart">${CHARTS.map(c=> `<option value="${c[0]}" ${c===pick?'selected':''}>${escapeHtml(c[1])}</option>`).join('')}</select></label>
-      <div class="pie-one">${svgPieChart(pick[1], pick[2])}</div>`);
-}
 function refreshCodexStats(){ const box = document.getElementById('codexStatsBox'); if(box) box.outerHTML = codexStatsHTML(codexStatsDefs || getCardDefs()); }
-function saveCodexFilters(){ const o = Object.assign({}, codexFilter); delete o.showTest; uiStickySave('codex', o); }
-function codexCardKind(d){
-  if(!d) return 'creature';
-  if(d.cardType === 'equipment') return 'equipment';
-  if(d.cardType === 'spell' || d.field) return 'spell';
-  if(d.isCastle || (d.archetypes || []).includes('Castle')) return 'bramble';
-  if(isStructure(d)) return 'structure';
-  return 'creature';
-}
-function codexKindCounts(ids, defs, brambles){
-  const out = {creature:0, structure:0, spell:0, equipment:0, bramble: brambles | 0};
-  (ids || []).forEach(id=>{ const k = codexCardKind(defs[id]); out[k] = (out[k] || 0) + 1; });
-  return out;
-}
-function codexShownDef(id, d){
-  if(!d || codexLevelMode() === 'best') return d;
-  const b = copyBaseDef(id); if(!b) return d;
-  let x = null; try{ x = copyDefAt(id, cardBaseLevel(b)); }catch(e){ x = null; }
-  if(!x) return d;
-  const o = Object.assign({}, x, {id: d.id, locked: d.locked});
-  if(d.derivedFrom == null) delete o.derivedFrom; else o.derivedFrom = d.derivedFrom;
-  if(d.copyOf == null) delete o.copyOf; else o.copyOf = d.copyOf;
-  return o;
-}
-function u4WireToggles(root){
-  if(!root) return;
-  root.querySelectorAll('.u4-switch input[type=checkbox]').forEach(i=>{ const sync = ()=>{ const l = i.closest('.u4-switch'); if(l) l.classList.toggle('is-on', i.checked); }; sync(); i.addEventListener('change', sync); });
-  U4_FILTER_SELECTS.forEach(id=>{ const s = root.querySelector('#' + id); if(s){ u4MarkSelect(s); s.addEventListener('change', ()=> u4MarkSelect(s)); } });
-}
 function codexClearFilters(){
   Object.assign(codexFilter, {archetype:'', animal:'', phylum:'', rarity:'', series:'', sub:'', mechLine:'', kind:'', skills:[]});
   ['cxArch', 'cxAnimal', 'cxPhylum', 'cxRarity', 'cxSeries', 'cxSub', 'cxMechLine'].forEach(id=>{ const e = document.getElementById(id); if(e){ e.value = ''; u4MarkSelect(e); } });
   document.querySelectorAll('[data-cxkind]').forEach(x=>{ const on = x.dataset.cxkind === ''; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   try{ codexSkillUI(); }catch(e){}
   codexFilterBadge(); renderCodexGrid();
-}
-function renderCodexGrid(keepPage){
-  if(keepPage !== true) codexPage = 0;
-  saveCodexFilters();
-  const defs = getCardDefs();
-  let ids = Object.keys(defs);
-  ids = ids.filter(id=> !!defs[id].test === !!codexFilter.showTest);
-  if(codexFilter.q){ const q = codexFilter.q.toLowerCase(); ids = ids.filter(id=> defs[id].name.toLowerCase().includes(q) || (defs[id].animal || '').includes(q)); }
-  if(codexFilter.archetype) ids = ids.filter(id=> taxIsA(defs[id], codexFilter.archetype));
-  if(codexFilter.mechLine) ids = ids.filter(id=> inferMechanicLine(defs[id])===codexFilter.mechLine);
-  if(codexFilter.phylum && phylaUnlocked()) ids = ids.filter(id=> phylumOf(defs[id]).split(' & ').includes(codexFilter.phylum));
-  if(codexFilter.animal) ids = ids.filter(id=> animalGroupOf(defs[id].animal) === codexFilter.animal);
-  if(codexFilter.rarity) ids = ids.filter(id=> (defs[id].rarity || 'common') === codexFilter.rarity);
-  if(codexFilter.sub) ids = ids.filter(id=> defs[id].subfaction === codexFilter.sub);
-  if(codexFilter.series) ids = ids.filter(id=> cardSeriesOf(defs[id]) === codexFilter.series);
-  { const want = codexSkillsChosen(); if(want.length){ ids = ids.filter(id=> want.every(k=> ui18CardMatchesPick(defs[id], k))); } }
-  const keyMemo = new Map(), memoKey = (kind, id, f)=>{ const k = kind + id; let v = keyMemo.get(k); if(v === undefined){ v = f(defs[id]); keyMemo.set(k, v); } return v; };
-  const numCmp = cfSortFn(codexFilter.sort, codexFilter.dir === 'asc' ? 'asc' : 'desc', defs);
-  function cmp(a,b){
-    const A=defs[a], B=defs[b];
-    let base;
-    if(codexFilter.sort==='name') base = A.name.localeCompare(B.name);
-    else if(codexFilter.sort==='phylum') base = (memoKey('p', a, phylumOf)||'~').localeCompare(memoKey('p', b, phylumOf)||'~') || ((A.species||[])[0]||'').localeCompare((B.species||[])[0]||'') || A.name.localeCompare(B.name);
-    else if(codexFilter.sort==='advance') base = memoKey('a', b, advancementKey).localeCompare(memoKey('a', a, advancementKey)) || B.name.localeCompare(A.name);
-    else return numCmp(a, b);
-    return codexFilter.dir==='asc' ? -base : base;
-  }
-  const visMemo = new Map();
-  const codexVisible = id=>{ let v = visMemo.get(id); if(v === undefined){ v = defs[id].cardType !== 'materia' && !(SPELLS_SHELVED && defs[id].cardType === 'spell') && (isEasterEgg(defs[id]) ? (easterEggsShown() || easterEggOwned(id)) : ((adminModeEnabled && codexShowUnseen) || (!isCardHiddenForPlayer(defs[id]) && codexRevealedForPlayer(id, defs[id])))); visMemo.set(id, v); } return v; };
-  if(codexFilter.q || codexSkillsChosen().length) ids = ids.filter(id=> !easterEggMasked(defs[id]));
-  ids = ids.filter(id=> !isHofVariant(defs[id]) && codexVisible(id));
-  const eggsOnly = !adminModeEnabled && !Object.keys(defs).some(id=> !defs[id].test && !isHofVariant(defs[id]) && !isEasterEgg(defs[id]) && codexVisible(id));
-  if(eggsOnly) ids = ids.filter(id=> !easterEggMasked(defs[id]));
-  { let nb = 0; try{ nb = Object.keys(CHARACTER_DEFS).length; }catch(e){}
-    codexKindRowUpdate(codexKindCounts(ids, defs, nb), ids.length);
-    if(codexFilter.kind && codexFilter.kind !== 'bramble') ids = ids.filter(id=> codexCardKind(defs[id]) === codexFilter.kind); }
-  const totalVisible = Object.keys(defs).filter(id=> !defs[id].test && !isHofVariant(defs[id]) && codexVisible(id) && !(eggsOnly && easterEggMasked(defs[id]))).length;
-  const unlockedCount = ids.filter(id=>!defs[id].locked).length;
-  document.getElementById('codexResultCount').textContent = `${ids.length} of ${totalVisible} cards (${unlockedCount} unlocked)`;
-  codexLadderUpdate(defs, Object.keys(defs), codexVisible); filterSheetSync(ids.length);
-  const view = !(codexGrouped() && codexSeparateAllowed()) ? 'all' : adminModeEnabled ? (codexFilter.groupBy || 'advance') : 'bands';
-  const groups = new Map();
-  vs1PlaceSwitch();
-  const shelf = vs1Shelf(), shelves = shelf ? vs1Shelves(defs, shelf, codexVisible) : null, progress = shelf ? loadConquestProgress() : null, reach = shelf ? playerMapReach() : 0;
-  ids.forEach(id=>{
-    const sec = shelf ? (isEasterEgg(defs[id]) ? codexViewSectionOf(defs[id], 'bands') : vs1Section(defs[id], shelf, progress, reach)) : codexViewSectionOf(defs[id], view);
-    if(!sec) return;
-    if(!groups.has(sec.key)) groups.set(sec.key, {sec, ids:[]});
-    groups.get(sec.key).ids.push(id);
-  });
-  if(view==='skirmish' && !shelf && adminModeEnabled && !codexFilter.q){
-    CONQUEST_MAPS.forEach((map, mi)=> map.nodes.forEach((node, ni)=>{
-      if(node.virtual || !node.deck) return;
-      const key = `sk-${map.id}-${node.key}`;
-      if(!groups.has(key)) groups.set(key, {sec:{key, order:[mi,ni,0,''], label:conquestNodeLabel(map.id, node.key), mapId:map.id, nodeKey:node.key}, ids:[]});
-    }));
-  }
-  if(codexFlatById){ groups.clear(); groups.set('all-by-id', {sec:{key:'all-by-id', order:[0], label:'All cards by number', bare:true}, ids:ids.slice()}); }
-  const ordered = [...groups.values()].sort((a,b)=> cmpOrder(a.sec.order, b.sec.order));
-  let tileEnv = ''; try{ tileEnv = (adminModeEnabled ? 'A' : '-') + EmojiStyle.active() + '|' + ((window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en') + '|' + [...hiddenSkillSet()].join(',') + '|'; }catch(e){ tileEnv = String(Math.random()); }
-  const pockets = {};
-  if(shelves && vs1Unfiltered() && !adminModeEnabled) shelves.slots.forEach(sec=>{ const miss = shelves.miss.get(sec.key) || []; if(!sec.place) return;
-    const g = groups.get(sec.key) || {sec, ids:[]}; if(!g.ids.length && !miss.length) return; g.miss = miss.map(m=> m.id); g.sec.total = g.ids.length + miss.length; miss.forEach(m=>{ pockets[m.id] = m.where; }); groups.set(sec.key, g); });
-  const shelved = [...groups.values()].sort((a,b)=> cmpOrder(a.sec.order, b.sec.order));
-  const tileFor = id=>{
-    if(id[0] === '?') return vs1PocketHTML(pockets[id]);
-    const d = codexShownDef(id, defs[id]);
-    const owned = (myCardCopies[id]||[]).length > 0;
-    const ghost = !owned && codexViewMode === 'album' && !adminModeEnabled, where = ghost ? cx5Where(d, shelf) : '';
-    let sig = ''; try{ const ra = cardRevealAfter(d); sig = tileEnv + (owned ? 'o' : ghost ? 'g' + where : '-') + (liveCards[id] ? 'e' : '-') + (ra ? (revealAfterMet(ra) ? 'R' : 'r') : '-') + '|' + ui18LateSkillFlags(id, d) + '|' + JSON.stringify(d); }catch(e){ sig = ''; }
-    if(easterEggMasked(d) && easterEggsShown()){ let mh = `<div class="cx-tile-wrap cx-unowned cx-ee-mask" title="${escapeAttr(TX('ui.ee-mask-tip'))}">${cardTileHTML(easterEggMaskDef(d), {lazyArt:true, extraClass:'ee-masked', size:'full'})}</div>`; try{ mh = EmojiStyle.htmlBlock(mh); }catch(e){} return mh; }
-    const hit = sig && codexTileCache.get(id);
-    if(hit && hit.sig === sig) return hit.html;
-    const tags = [];
-    if(adminModeEnabled && isEasterEgg(d)) tags.push(`<span class="cx-tag cx-tag-unob cx-tag-sym" title="${escapeAttr(TX('ui.ee-admin-tip'))}" aria-label="${escapeAttr(TX('ui.ee-tag'))}">🥚<span class="cx-tag-words"> ${escapeHtml(TX('ui.ee-tag'))}</span></span>`);
-    else if(adminModeEnabled && isUnattainable(d)) tags.push('<span class="cx-tag cx-tag-unob cx-tag-sym" title="Not obtainable yet: the card editor\'s Obtainable box" aria-label="Not obtainable">🚫<span class="cx-tag-words"> Not obtainable</span></span>');
-    const lateFlags = ui18LateSkillFlags(id, d);
-    const src = d.source && d.source.kind==='event' && d.source.name ? `<span class="cx-tag cx-tag-event">${escapeHtml(d.source.name)}</span>` : '';
-    let html = `<div class="cx-tile-wrap${owned ? '' : ' cx-unowned'}${ghost ? ' cx-ghost' : ''}${d.locked ? ' cx-locked' : ''}">${cardTileHTML(d, {editable:true, lazyArt:true, extraClass:'cx-editable' + (owned ? p3TileCls(id, 'tile') : '')  , size:'full'  })}${d.locked ? '<span class="cx-lock" aria-label="Locked">🔒</span>' : ''}${tags.join('')}${src}${lateFlags}${where ? `<small class="cx-where">${escapeHtml(where)}</small>` : ''}</div>`;
-    try{ html = EmojiStyle.htmlBlock(html); }catch(e){}
-    if(sig) codexTileCache.set(id, {sig, html});
-    return html;
-  };
-  { const gEl = document.getElementById('codexGrid'), album = codexViewMode === 'album';
-    gEl.classList.toggle('grid-view', !album); gEl.classList.toggle('al-host', album);
-    if(album){
-      const has = id=> (myCardCopies[id]||[]).length ? 0 : 1;
-      const sortG = g=> g.ids.slice().sort(codexFlatById ? ((x, y)=> (Number(defs[x].numericId)||1e9) - (Number(defs[y].numericId)||1e9) || x.localeCompare(y)) : codexFilter.sort === 'advance' && codexFilter.dir !== 'asc' ? ((x, y)=> has(x) - has(y) || cmp(x, y)) : cmp);
-      const gIds = {}; shelved.forEach(g=>{ gIds[g.sec.key] = g.ids; });
-      { const al = shelved.map(g=> ({sec:g.sec, ids:sortG(g).concat(g.miss || []), all:g.ids})); codexNavIds = al.flatMap(g=> g.ids).filter(id=> id[0] !== '?');   codexDrawAlbum(gEl, al, tileFor, gIds, keepPage === true, shelves && shelves.slots); }
-      cx5Line(defs, codexVisible);
-      return;
-    }
-    codexTurnFn = null; codexAlbumState = null; }
-  const pages = [];
-  { let cur = [], n = 0;
-    ordered.forEach(g=>{
-      const sorted = g.ids.slice().sort(codexFlatById ? ((x, y)=> (Number(defs[x].numericId)||1e9) - (Number(defs[y].numericId)||1e9) || x.localeCompare(y)) : cmp);
-      if(g.sec.bare || sorted.length > CODEX_PAGE_SIZE){ for(let i = 0; i < sorted.length; i += CODEX_PAGE_SIZE){ if(cur.length){ pages.push(cur); cur = []; n = 0; } pages.push([{sec:g.sec, ids:sorted.slice(i, i + CODEX_PAGE_SIZE), all:g.ids, cont:i > 0}]); } if(!sorted.length) cur.push({sec:g.sec, ids:[], all:g.ids}); return; }
-      if(cur.length && n + sorted.length > CODEX_PAGE_SIZE){ pages.push(cur); cur = []; n = 0; }
-      cur.push({sec:g.sec, ids:sorted, all:g.ids}); n += sorted.length; });
-    if(cur.length) pages.push(cur); }
-  if(codexPage >= pages.length) codexPage = Math.max(0, pages.length - 1);
-  codexNavIds = pages.flat().flatMap(g=> g.ids || []);
-  const {first: firstN, step: stepN} = codexChunkSizes(document.getElementById('codexGrid'));
-  const items = [];
-  (pages[codexPage] || []).forEach(({sec, ids:gIds, all, cont})=>{
-    const un = all.filter(id=>!defs[id].locked);
-    const editBtn = adminModeEnabled && sec.nodeKey ? `<button type="button" class="btn small ghost cx-edit-rewards" data-map="${escapeAttr(sec.mapId)}" data-node="${escapeAttr(sec.nodeKey)}">✏️ Edit rewards</button>` : '';
-    const getAll = adminModeEnabled && all.length ? `<button type="button" class="btn small ghost cx-get-all" data-getall="${escapeAttr(sec.key)}" title="Admin: add one copy of every card in this section to your collection">🎁 Get all</button>` : '';
-    if(!sec.bare){ const head = `<div class="cx-section-head${sec.event?' cx-section-event':''}"><span${sec.tip ? ` title="${escapeAttr(sec.tip)}"` : ''  }>${escapeHtml(sec.label)}${cont ? ' (cont.)' : ''}</span><span class="cx-section-right">${all.length ? `<span class="cx-section-count">${un.length}/${all.length} unlocked</span>` : '<span class="cx-section-count">No reward cards yet</span>'}${editBtn}${getAll}</span></div>`; items.push({tiles:0, html:()=> head}); }
-    gIds.forEach(id=> items.push({tiles:1, html:()=> tileFor(id)}));
-  });
-  const chunks = [];
-  { let cur = [], n = 0, lim = firstN;
-    items.forEach(it=>{ if(it.tiles && n >= lim){ chunks.push(cur); cur = []; n = 0; lim = stepN; } cur.push(it); n += it.tiles; });
-    if(cur.length) chunks.push(cur); }
-  const chunkHTML = c=> c.map(it=> it.html()).join('');
-  const pagerHTML = (where)=> pages.length > 1 ? `<div class="cx-pager cx-pager-${where}" role="navigation" aria-label="Codex pages${where === 'top' ? ' (top)' : ''}"><button type="button" class="btn small" data-cxpage="${codexPage - 1}" ${codexPage === 0 ? 'disabled' : ''}>‹ Back</button>${pages.map((_, i)=> `<button type="button" class="btn small ${i === codexPage ? 'primary' : 'ghost'}" data-cxpage="${i}" aria-current="${i === codexPage ? 'page' : 'false'}">${i + 1}</button>`).join('')}<button type="button" class="btn small" data-cxpage="${codexPage + 1}" ${codexPage >= pages.length - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
-  let html = '';
-  if(items.length) html = pagerHTML('top') + chunkHTML(chunks[0]) + (chunks.length > 1 ? '<div class="cx-more" aria-hidden="true"></div>' : '') + pagerHTML('bottom');
-  const groupIds = {}; ordered.forEach(g=>{ groupIds[g.sec.key] = g.ids; });
-  const hints = {
-    skirmish: 'Cards here are granted the first time a player clears that node. Edit a node with ✏️ Edit rewards, or set a card’s source in its detail view.',
-    pack: 'Shop packs can only unlock cards placed in a pack. Set a card’s source to Pack in its detail view.',
-    event: 'Event cards are grouped by theme. There’s no live event system yet, so these aren’t obtainable until one exists.',
-    unassigned: 'These locked cards can’t be obtained anywhere yet. Open one to choose where it comes from.',
-  };
-  const hint = adminModeEnabled && hints[view] ? `<div class="cx-view-hint">${hints[view]}</div>` : '';
-  const gridEl = document.getElementById('codexGrid');
-  if(gridEl._cxMore){ try{ gridEl._cxMore(); }catch(e){} gridEl._cxMore = null; }
-  gridEl.innerHTML = hint + (html ? html : `<div class="cx-view-hint">No cards in this view yet.</div>`);
-  const tok = gridEl._cxTok = (gridEl._cxTok || 0) + 1;
-  codexWireGridClick(gridEl);
-  wireCodexGrid(groupIds);
-  if(chunks.length > 1) codexDrawRest(gridEl, tok, chunks.slice(1).map(c=> ()=> chunkHTML(c)), groupIds, Math.ceil(12 / stepN));
 }
 function codexDrawRest(gridEl, tok, parts, groupIds, perIdle){
   const marker = gridEl.querySelector('.cx-more'); if(!marker) return;
@@ -970,15 +445,10 @@ function codexDrawRest(gridEl, tok, parts, groupIds, perIdle){
   }
   waitId = setTimeout(()=>{ if(live() && idleId == null) idleId = ric(onIdle); }, 900);
 }
-function codexSkillsChosen(){ return Array.isArray(codexFilter.skills) ? codexFilter.skills.filter(k=> typeof k === 'string') : []; }
 function cardHasSkill(d, key, p){
   const e = (d && d.effects) || {}; p = p === undefined ? skillDefOf(key) : p;
   try{ return p && p.get ? p.get(e) !== undefined : (e[key] != null && e[key] !== false); }catch(_){ return false; }
 }
-function ui18SeenSkillKeys(){ try{
-  const now = Date.now(), q = (adminModeEnabled ? 'A' : '-') + seenCardIds().size + ':' + coachSeen.size + ':' + Object.keys(myCardCopies || {}).length + ':' + Object.keys(liveCards || {}).length;
-  if(ui18SeenMemo && ui18SeenMemo.q === q && now - ui18SeenMemo.at < 400) return ui18SeenMemo.set;
-  const set = new Set(skillBookKeys()); ui18SeenMemo = {q, at: now, set}; return set; }catch(e){ return new Set(); } }
 function ui18MysteryCount(){ try{ if(adminModeEnabled) return 0; const defs = getCardDefs(), seen = ui18SeenSkillKeys(); let n = 0;
   Object.keys(defs).forEach(id=>{ const d = defs[id]; if(!d || d.test || d.token || easterEggMasked(d)) return; if(ui18CardHasMystery(d, seen)) n++; }); return n; }catch(e){ return 0; } }
 function ui18CardMatchesPick(d, pick){
@@ -989,16 +459,6 @@ function ui18CardMatchesPick(d, pick){
   Object.keys(d.levelSkills).forEach(L=>{ const o = d.levelSkills[L] || {}; Object.keys(o).forEach(k=>{ if(!UI18_NOT_SKILL.has(k) && !skillHiddenNow(k) && skillValOn(o[k]) && !(k in fx)){ fx[k] = o[k]; any = true; } }); });
   return any && cardMatchesSkillPick(Object.assign({}, m, {effects: fx}), pick);
 }
-function ui18LateSkillFlags(id, d){
-  try{ if(!d) return '';
-    const b = copyBaseDef(id) || d, ls = b.levelSkills; if(!ls) return '';
-    const seen = ui18SeenSkillKeys(), gated = (()=>{ const ra = cardRevealAfter(d); return !!(ra && !revealAfterMet(ra)); })(), rows = [];
-    ui18CardSkillKeys({levelSkills: ls}).forEach(x=>{ if(x.lvl < 1) return; const known = adminModeEnabled || (!gated && seen.has(x.key) && !skillHiddenNow(x.key)); rows.push({lvl:x.lvl, name: known ? (skillDefOf(x.key).label) : '?', icon: known ? (SKILL_ICON[x.key] || '') : ''}); });
-    if(!rows.length) return '';
-    const txt = r=> `${r.icon ? r.icon + ' ' : ''}${r.name} ${TX('ui.codex-skill-lvl', {n: r.lvl})}`, tip = rows.map(r=> `${r.name}: ${TX('ui.codex-skill-lvl-tip', {n: r.lvl})}`).join('\n');
-    return `<span class="cx-lvlsk" title="${escapeAttr(tip)}" aria-label="${escapeAttr(tip)}">${rows.slice(0, 2).map(r=> `<i>${escapeHtml(txt(r))}</i>`).join('')}${rows.length > 2 ? '<i>+' + (rows.length - 2) + '</i>' : ''}</span>`;
-  }catch(e){ return ''; }
-}
 function codexSkillName(key){ const p = skillDefOf(key); return (p && p.label) || key; }
 function codexSkillPanelHTML(){
   const list = codexSkillChoices(), on = new Set(codexSkillsChosen());
@@ -1006,26 +466,6 @@ function codexSkillPanelHTML(){
     + skillPickerChipsHTML(list, on);
 }
 function codexSetSkills(list){ codexFilter.skills = [...new Set(list)]; codexSkillUI(); renderCodexGrid(); }
-function wireCodexSkillFilter(){
-  const btn = document.getElementById('cxSkillBtn'), panel = document.getElementById('cxSkillPanel'), act = document.getElementById('cxSkillActive');
-  if(btn && panel) btn.addEventListener('click', ()=>{
-    if(!panel.dataset.built){ panel.innerHTML = codexSkillPanelHTML(); panel.dataset.built = '1'; }
-    panel.hidden = !panel.hidden; btn.setAttribute('aria-expanded', !panel.hidden); });
-  const onClick = e=>{ const t = e.target && e.target.closest ? e.target : null; if(!t) return;
-    const chip = t.closest('[data-cxskill]'), off = t.closest('[data-cxskilloff]'), clr = t.closest('[data-cxskillclear]');
-    if(chip){ const k = chip.dataset.cxskill, cur = codexSkillsChosen(); codexSetSkills(cur.includes(k) ? cur.filter(x=> x !== k) : cur.concat(k)); }
-    else if(off) codexSetSkills(codexSkillsChosen().filter(x=> x !== off.dataset.cxskilloff));
-    else if(clr) codexSetSkills([]); };
-  if(panel) panel.addEventListener('click', onClick); if(act) act.addEventListener('click', onClick);
-  codexSkillUI();
-}
-function txTypeOptionsHTML(defs, sel){
-  const sig = Object.keys(defs || {}).length + '|' + (adminModeEnabled ? 'A' : '-');
-  if(!txTypeMemo || txTypeMemo.sig !== sig) txTypeMemo = {sig, g: txTypeGroups(defs)};
-  const g = txTypeMemo.g, opt = o=> `<option value="${escapeAttr(o.name)}" ${sel===o.name?'selected':''}>${ARCHETYPE_ICON[o.name] || PHYLUM_ICON[o.name] || (TAXO && TAXO.isHabitat(o.name) ? '🗺️' : '🌰')} ${escapeHtml(o.name)} (${o.n})</option>`;
-  return `<option value="">${escapeHtml(TX('ui.tx-all-types'))}</option>`
-    + [['habitats', ()=> TX('ui.tx-type-habitats')], ['animals', ()=> TX('ui.tx-type-animals')], ['other', ()=> TX('ui.tx-type-other')]].map(([k, key])=> g[k].length ? `<optgroup label="${escapeAttr(key())}">${g[k].map(opt).join('')}</optgroup>` : '').join('');
-}
 function skillFamilies(){
   if(skillFamMemo) return skillFamMemo;
   const all = PASSIVE_DEFS.concat(SKILL_DEFS.filter(s=> !PASSIVE_DEFS.some(p=> p.key === s.key))), byKey = new Map(), byLabel = new Map(), fam = new Map();
@@ -1073,13 +513,6 @@ function skillPickerChipsHTML(list, on){
     + (list.length ? `<div class="cx-skill-chips">${list.map(s=> `<button type="button" class="chip cx-sk-chip" data-cxskill="${escapeAttr(s.key)}" aria-pressed="${on.has(s.key)}">${s.icon} ${s.key === 'fireBolt'   ? escapeHtml(s.name) : skillNameHTML(s.key, s.name)}</button>`).join('')}</div>` : `<p class="cx-skill-none">${escapeHtml(TX('ui.codex-skill-none'))}</p>`);
 }
 function cardLevelForSort(id){ try{ return Number(getCardLevel(id)) || 0; }catch(e){ return 0; } }
-function cfSortFn(sort, dir, defs){
-  defs = defs || getCardDefs(); const sgn = dir === 'asc' ? 1 : -1, memo = new Map();
-  const val = id=>{ let v = memo.get(id); if(v === undefined){ v = cfSortValue(sort, id, defs[id] || {}); memo.set(id, v); } return v; };
-  return (a, b)=>{ const A = defs[a], B = defs[b]; if(!A || !B) return 0;
-    if(sort === 'name') return -sgn * (A.name || '').localeCompare(B.name || '') || 0;
-    return sgn * (val(a) - val(b)) || ((A.cost||0) - (B.cost||0)) || (A.name || '').localeCompare(B.name || ''); };
-}
 function cfApply(ids, defs, f){ return ids.filter(id=> cfMatch(defs[id], f)); }
 function cfBarHTML(f, P, defs, extraSorts){
   defs = defs || getCardDefs(); const n = cfActiveCount(f), ns = (f.skills || []).length;
@@ -1104,89 +537,13 @@ function cfBarHTML(f, P, defs, extraSorts){
   </div>`;
 }
 function deckCfSave(){ try{ uiStickySave('deckTx', deckCfState); }catch(e){} }
-function albumLayout(){
-  const host = document.getElementById('codexBody'), w = (host && host.clientWidth) || window.innerWidth || 1200;
-  return w >= 960 ? {pages:2, cols:4, rows:4, key:'2x16'} : {pages:1, cols:4, rows:4, key:'1x16'};
-}
-function vs1Section(d, shelf, progress, reach){
-  const s = cardSourceOf(d), pt = basicPackTierOf(d), pack = pt > 100 ? pt - 100 : pt;
-  if(shelf === 'map'){
-    const rw = rw3IsReward(d) ? rw3MapOf(d.derivedFrom || d.id).split(':')[0] : '', first = pt ? cardFirstMapList(d) : null, loc = s.kind === 'map' ? s.id : rw || (first && first.loc);
-    let m = loc && CONQUEST_MAPS.find(x=> x.id === loc); if(m && m.sub) m = CONQUEST_MAPS.find(x=> x.id === m.parent);
-    const n = m && !m.reserved && !m.endless && isMapUnlocked(m, progress) ? mapNumberOf(m.id) : null;
-    if(n != null){
-      const code = s.kind === 'map' && s.node ? skirmishCode(s.id, s.node) : '';
-      return {key:'vs1-m-' + m.id, order:[-2, n, 0, ''], label:TX('ui.vs1-map-head', {n, name: m.name}), sign:m.icon, no:n, place:true,
-        where: code ? TX('ui.vs1-fight', {n: code.replace(/^\d+-/, '')}) : pack ? TX('ui.vs1-pack-n', {n: pack}) : TX('ui.vs1-reward'), rank: code || '~' + pack};
-    }
-  } else if(pack && packMapRange(pack)[0] >= 0 && packMapRange(pack)[0] <= reach){
-    const name = packTierName(pack);
-    return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
-  }
-  return codexViewSectionOf(d, 'bands');
-}
-function vs1PocketHTML(where){ return `<div class="al-slot cx-pocket" role="img" aria-label="${escapeAttr(TX('ui.vs1-pocket', {where}))}"><b aria-hidden="true">?</b><small aria-hidden="true">${escapeHtml(where)}</small></div>`; }
-function vs1PlaceSwitch(){
-  document.querySelectorAll('#view-codex .cx-shelf').forEach(e=> e.remove());
-  const mq = window.matchMedia('(max-width:560px)'), phone = mq.matches, host = phone ? document.querySelector('#codexBody .ib-bar') : document.getElementById('cxTopSlot');
-  if(!mq._vs1 && mq.addEventListener){ mq._vs1 = window._vs1mq = mq; mq.addEventListener('change', ()=>{ if(currentTab === 'codex' && codexSubTab === 'browse') renderCodex(); }); }
-  if(!host || codexViewMode !== 'album' || codexFlatById) return;
-  const on = vs1Shelf();
-  host.insertAdjacentHTML('afterbegin', `<div class="cx-shelf" role="group" aria-label="${escapeAttr(TX('ui.vs1-shelf'))}">${[['', 'ui.vs1-all', 'ui.vs1-all'], ['map', 'ui.vs1-map', 'ui.vs1-s-map'], ['pack', 'ui.vs1-pack', 'ui.vs1-s-pack']].map(([k, full, short])=> `<button type="button" class="btn small ghost${on === k ? ' cx-seg-on' : ''}" data-shelf="${k}" aria-pressed="${on === k}" aria-label="${escapeAttr(TX(full))}">${escapeHtml(TX(phone ? short : full))}</button>`).join('')}</div>`);
-  host.querySelectorAll('[data-shelf]').forEach(b=> b.addEventListener('click', ()=>{ const k = b.dataset.shelf; codexFilter.shelf = k; renderCodexGrid(); const now = document.querySelector('#view-codex [data-shelf="' + k + '"]'); if(now) now.focus(); }));
-}
-function albumPageHTML(p, i, side){
-  if(!p) return `<section class="al-page pg-${side} is-blank" aria-hidden="true"></section>`;
-  const S = codexAlbumState, per = S.L.cols * S.L.rows, parts = p.parts || [p], cols = S.L.cols;
-  let rowsUsed = 0; parts.forEach((q, k)=>{ rowsUsed += Math.ceil(q.ids.length / cols) + (k ? .5 : 0); });
-  const body = parts.map((q, k)=>{
-    const sec = q.sec, owned = q.all.filter(id=> (myCardCopies[id]||[]).length).length, last = k === parts.length - 1;
-    const editBtn = adminModeEnabled && sec.nodeKey ? `<button type="button" class="btn small ghost cx-edit-rewards" data-map="${escapeAttr(sec.mapId)}" data-node="${escapeAttr(sec.nodeKey)}">✏️ Edit rewards</button>` : '';
-    const getAll = adminModeEnabled && q.all.length ? `<button type="button" class="btn small ghost cx-get-all" data-getall="${escapeAttr(sec.key)}" title="Admin: add one copy of every card in this section to your collection">🎁 Get all</button>` : '';
-    const title = sec.bare ? TX('ui.codex-album-title') : sec.label + (q.cont ? ' ' + TX('ui.codex-cont') : '');
-    const rowEnd = Math.ceil(q.ids.length / cols) * cols - q.ids.length;
-    const fill = !last ? rowEnd : parts.length === 1 ? per - q.ids.length : rowEnd + Math.max(0, Math.floor(S.L.rows - rowsUsed)) * cols;
-    const sleeves = q.ids.map(id=> id[0] === '?' ? S.tileFor(id)   : `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
-    const jump = S.jump && !k && i === codexPage;
-    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec${jump ? ' al-jump' : ''}"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : ''  }>${escapeHtml(title)}${jump ? ` <span aria-hidden="true">▾</span><select class="pg-jump" data-pgjump aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><option value="">${escapeHtml(TX('ui.codex-go-to-section'))}</option>${S.jump.map(s=> `<option value="${s.page}">${escapeHtml(s.label)}</option>`).join('')}</select>` : ''}</span><span class="al-count">${q.cont ? '' : escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
-    <div class="al-grid" style="--al-cols:${cols}; --al-sar:${codexSleeveAR[S.L.key] || .66}">${sleeves}</div>`;
-  }).join('');
-  return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot" aria-live="polite">${escapeHtml(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}</footer></section>`;
-}
-function albumDraw(){
-  const S = codexAlbumState; if(!S || !S.gridEl.isConnected) return;
-  const {pages, L, gridEl} = S;
-  codexPage = Math.max(0, Math.min(codexPage, pages.length - 1)); codexPage -= codexPage % L.pages;
-  if(!pages.length){ gridEl.innerHTML = `<div class="cx-view-hint">${escapeHtml(TX('ui.codex-no-cards'))}</div>`; codexTurnFn = null; return; }
-  const sides = L.pages === 2 ? ['left', 'right'] : ['single'];
-  const sections = []; pages.forEach((p, i)=> (p.parts || [p]).forEach(q=>{ if(!q.cont && !q.sec.bare && !sections.some(s=> s.key === q.sec.key)) sections.push({key:q.sec.key, label:q.sec.label, page:i}); }));
-  const ribbons = L.pages === 2 && S.slots;
-  S.jump = !ribbons && sections.length > 1 ? sections : null;
-  gridEl.innerHTML = `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
-  gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
-  vs1SealCue(gridEl);
-  if(S.plated) cx5Plates(gridEl); else setTimeout(()=>{ if(codexAlbumState === S && gridEl.isConnected){ S.plated = true; cx5Plates(gridEl); } }, 80);
-  const measureAR = ()=>{
-  try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){}
-  };
-  if(!codexSleeveAR[L.key] && gridEl.querySelector('.al-slot')) measureAR(); else (window.requestAnimationFrame || (f=> setTimeout(f, 16)))(()=>{ if(codexAlbumState === S && gridEl.isConnected) measureAR(); });
-  gridEl.querySelectorAll('[data-turn]').forEach(b=> b.addEventListener('click', ()=> albumTurn(b.dataset.turn)));
-  { const j = gridEl.querySelector('[data-pgjump]'); if(j) j.addEventListener('change', ()=>{ if(j.value !== '') albumGo(+j.value); }); }
-  wireCodexGrid(S.groupIds);
-  codexTurnFn = albumTurn;
-  const ahead = pages.slice(codexPage + L.pages, codexPage + 2 * L.pages), ric = window.requestIdleCallback || (f=> setTimeout(f, 200));
-  if(ahead.length) ric(()=>{ if(codexAlbumState !== S) return; ahead.forEach(p=> p.ids.forEach(id=>{ try{ S.tileFor(id); }catch(e){} })); });
+function cx5Where(d, shelf){
+  const sec = vs1Section(d, shelf === 'pack' ? 'pack' : 'map', loadConquestProgress(), playerMapReach()); if(!sec || !sec.where) return '';
+  return !shelf && sec.no != null ? TX('ui.cx5-at', {n: sec.no, where: sec.where}) : sec.where;
 }
 function albumGo(page){
   const S = codexAlbumState; if(!S) return; const to = page - (page % S.L.pages); if(to === codexPage){ albumDraw(); return; }
   codexLeafTurn(S.gridEl, to > codexPage ? 1 : -1, ()=>{ codexPage = to; albumDraw(); codexKeepInView(S.gridEl); });
-}
-function codexEdgeTabsHTML(first, per, total){
-  const atStart = first <= 0, atEnd = first + per >= total;
-  const tab = (turn, cls, glyph, label, off)=> `<button type="button" class="pg-tab ${cls}" data-turn="${turn}" ${off ? 'disabled' : ''} aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}"><span aria-hidden="true">${glyph}</span></button>`;
-  const grp = 'role="group" aria-label="' + escapeAttr(TX('ui.codex-page-nav')) + '"';
-  return `<div class="pg-edge pg-edge-l" ${grp}><div class="pg-edge-in">${tab(-1, 'pg-corner pg-prev', '‹', TX('ui.codex-prev-page'), atStart)}${tab('first', 'pg-corner pg-first', '«', TX('ui.codex-first-page'), atStart)}</div></div>`
-    + `<div class="pg-edge pg-edge-r" ${grp}><div class="pg-edge-in">${tab(1, 'pg-corner pg-next', '›', TX('ui.codex-next-page'), atEnd)}${tab('last', 'pg-corner pg-last', '»', TX('ui.codex-last-page'), atEnd)}</div></div>`;
 }
 function hallOfFameTabHTML(){
   const defs = getCardDefs();
@@ -1207,19 +564,8 @@ function hallOfFameTabHTML(){
   return `<div class="panel hof-panel"><div class="hof-first">${list[0] ? entry(list[0]) : `<div class="hof-slot is-big" role="img" aria-label="${escapeAttr(TX('ui.codex2-hof-soon'))}">🏺</div>`}<p class="hof-soon">${escapeHtml(TX('ui.codex2-hof-soon'))}</p></div>
     <div class="hof-grid">${list.slice(1).map(entry).join('') + slot.repeat(waiting)}</div></div>`;
 }
-function art19Cls(id, m){
-  try{ art19Css(); }catch(e){}
-  id = ART19_REUSE[id] || id;
-  const fr = ART19_FRAME[id] ? ' bff bff-' + ART19_FRAME[id] : '';
-  if(!ART19_BF.has(id)) return sceneCls(id) + fr;
-  const n = 1 + (ART19_BF_ALT[id] || 0);
-  if(n > 1 && m && !m.bf19v) m.bf19v = 1 + Math.floor(performance.now()) % n;
-  const v = n > 1 && m ? m.bf19v : 1;
-  return ' bf19 bf19-' + id + (v > 1 ? '-' + v : '') + (ART_V['grounds/' + id] || TENT_FLOOR.has(id) ? ' bfg bfg-' + id : '') + fr;
-}
+function p3ArtOf(d, cls){ const a = /\bp3a-([\w-]+)/.exec(cls || ''), it = a && COS.item('card-skin:' + a[1]); return it && it.art ? Object.assign({}, d, {art: it.art, artPosY: null}) : d; }
 function shinyHue(id){ let h = 0; for(const ch of String(id||'')) h = (h*31 + ch.charCodeAt(0)) >>> 0; return 90 + (h % 181); }
-function shieldSVG(cls, magic){ const mark = (cls === 'amend-up' ? SHIELD_MARK.up : cls === 'amend-down' ? SHIELD_MARK.down : '') || (magic ? SHIELD_MARK.magic : '');
-  return `<svg class="sh${cls ? ' ' + cls : ''}" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 1.2 18.8 3.6V11c0 4.9-3.7 8.2-8.8 10-5.1-1.8-8.8-5.1-8.8-10V3.6z"/><path class="half" d="M10 1.2 18.8 3.6V11c0 4.9-3.700 8.200-8.800 10z"/>${mark}</svg>`; }
 function poisonTagHTML(d){
   const p = (d.effects||{}).poison;
   return p ? `<span class="poison-tag" title="Venomous: its hits add Poison">☠${p}</span>` : '';
@@ -1239,31 +585,6 @@ function pips3Zeit(m){ try{ return !(m.engine && m.engine.zeitPhase) || !!m.engi
 function pips3Hazard(m){ try{ const r = matchFieldRules(m) || {}, f = String(r.field || ''), eng = m.engine, hz = ['hail', 'freezing', 'wildfire', 'lavaSpout', 'eruption', 'volcano', 'landslide', 'icefall', 'ashRain', 'quicksand', 'terrain', 'frostbite', 'hotMap', 'coldMap'];
   if(f === 'frozen' || f === 'heatwave' || hz.some(k=> r[k])) return true; if(eng && eng.getField){ const g = eng.getField(); if(g && (g.id === 'frozen' || g.id === 'heatwave')) return true; }
   return matchHasDefWhere(m, '_hasHazard', e=> e.landslide || e.earthquake || e.avalanche || e.scorchedGround); }catch(e){ return true; } }
-function pips2State(k, c, e, lv){
-  const eng = (typeof matchState !== 'undefined' && matchState && matchState.engine) || null, ratio = c && c.maxHp > 0 ? c.hp / c.maxHp : 1;
-  if(PIPS2_ARRIVAL.has(k)) return {gone: true};
-  if(PIPS3_SPENT[k]) return PIPS3_SPENT[k](c) || (lv && lv[k + 'Spent']) ? {gone: true} : null;
-  if(k === 'delivery' || k === 'tribeDelivery') return c.readyDone ? {gone: true} : {};
-  if(k === 'devour') return c.devoured ? {gone: true} : {};
-  if(k === 'temper' || k === 'sharpen') return c.readyDone ? {gone: true} : {};
-  if(k === 'hibernate') return c.hibernating ? {on: true} : (c.hibernateLeft === 0 ? {gone: true} : null);
-  if(k === 'huge' || k === 'gorge'){ const pl = matchState && matchState.players && matchState.players[(lv && lv.pid) || 1]; return {on: !!(pl && (pl.hugeLock || pl.hugeOwed > 0) && pl.hugeOwedUid === c.uid)}; }
-  if(CP1_COUNT.has(k)){ const r = cp1Prog(matchState && matchState.players, (lv && lv.pid) || 1, c, k); if(r) return cp1Out(k, r); }
-  if(k === 'desperado') return {on: !!(c.hp > 0 && ratio <= 0.25)};
-  if(k === 'rage') return {on: !!(eng && eng.isRaging && eng.isRaging(c))};
-  if(k === 'chilli') return {on: !!(c.readyDone && !(c.wait > 0))};
-  if(k === 'shell') return {on: c.shellUntil != null && (c.shellArmor || 0) > 0};
-  if(ENG25_STATE_CHIPS.has(k) || k === 'diurnal' || k === 'nocturnal') return {on: zeitLitNow(k, {live: lv})};
-  if(k === 'bloomCopy'){ const bc = eng && eng.effectsOf ? eng.effectsOf(c).bloomCopy : null; return bc && eng.bloomCopyConds(bc).includes('death') ? {on: !!c.bloomDeath} : null; }
-  if(k === 'swarm'){ let n = 0; try{ n = liveSwarmBonus(c); }catch(err){ n = 0; } return n > 0 ? {n, on: true} : {grey: true}; }
-  if(k === 'momentum'){ const n = c.momentumKills || 0; return n > 0 ? {n} : {}; }
-  if(PIPS2_READY_ONLY.has(k)) return {on: !(c.wait > 0 || lv.wait > 0)};
-  return null;
-}
-function skillBookSig(){
-  try{ return [adminModeEnabled ? 'A' : '-', seenCardIds().size, Object.keys(myCardCopies || {}).length, coachSeen.size, (loadConquestProgress().completed || []).length,
-    localStorage.getItem(FIELD_ROWS_KEY) || '', [...hiddenSkillSet()].join(','), (window.BramblewoodI18n && window.BramblewoodI18n.current()) || 'en', Object.keys(liveCards || {}).length].join('|'); }catch(e){ return String(Math.random()); }
-}
 function plannedSkillEntries(){
   return PLANNED_SKILLS.slice().sort((a, b)=> a.name.localeCompare(b.name)).map(p=>{ const txt = p.tbc ? TX('ui.codexsk1-tbc') + ' ' + TX('ui.codexsk1-' + p.tbc) : TX('ui.codexsk1-' + p.id);
     return {ch:'pl', key:'planned-' + p.id, planned:true, fav:!!p.fav, icon:'🧭', name:p.name, html:escapeHtml(txt), ans:'', find:(p.name + ' ' + TX('ui.codexsk1-tag') + ' ' + txt).toLowerCase()}; });
@@ -1517,160 +838,7 @@ function ui14BroodEggHop(a, b, delayMs){
   setTimeout(()=> egg.remove(), 1600 + (delayMs || 0));
   return Math.round(dur * 1000) + (delayMs || 0);
 }
-function cardUsageStatsHTML(defId){
-  const s = cardUsageStats(defId);
-  if(!s.available){
-    if(s.reason==='signedout') return document.querySelector('.fxv-chest, .fxf-rcs') ? ''   : `<button type="button" class="btn small" id="cdSignInStatsBtn">Sign in to view stats</button>`;
-    const msg = s.reason==='loading' ? 'Loading your match history…' : 'Not played in a recorded match yet.';
-    return `<p class="panel-sub cd-stat-note">${msg}</p>`;
-  }
-  if(!s.everPlayed){
-    return `<p class="panel-sub cd-stat-note">Not played in any of your last ${s.matchesTotal} recorded matches yet.</p>`;
-  }
-  return `<div class="cd-stat-row">
-      <div class="cd-stat"><div class="cd-stat-n">${s.timesPlayed}</div><div class="cd-stat-l">Times played</div></div>
-      <div class="cd-stat"><div class="cd-stat-n">${s.winRate}%</div><div class="cd-stat-l">Win rate</div></div>
-      <div class="cd-stat"><div class="cd-stat-n">${s.contribution!=null?s.contribution+'%':'—'}</div><div class="cd-stat-l">Contribution</div></div>
-    </div>`;
-}
 function cardStatsTrim(r){ const a = (Array.isArray(r) ? r : []).map(x=> Math.max(0, Math.round(Number(x)) || 0)); let n = a.length; while(n && !a[n-1]) n--; return a.slice(0, n); }
-function tallyCardStats(side, stats, eventLists){
-  const defs = getCardDefs(), out = {}, N = CARD_STATS_FIELDS.length, IX = CARD_STATS_IX;
-  const row = id=>{ id = String(id || '').split('~')[0]; if(!id || !defs[id]) return null; return out[id] || (out[id] = new Array(N).fill(0)); };
-  Object.keys(stats || {}).forEach(key=>{ const s = stats[key]; if(!s || s.side !== side) return; const r = row(s.defId); if(!r) return;
-    CARD_STATS_FIELDS.forEach((f, i)=>{ if(f.stat) r[i] += Math.max(0, Math.round(Number(s[f.stat])) || 0); }); });
-  (eventLists || []).forEach(list=> (list || []).forEach(e=>{ if(!e || e.side !== side) return; let r;
-    switch(e.type){
-      case 'heal': if((r = row(e.attDefId))) r[IX.hl] += Math.max(0, Math.round(Number(e.amount)) || 0); break;
-      case 'revive': if((r = row(e.defId))) r[IX.rv]++; break;
-      case 'ready': if((r = row(e.defId))) r[IX.rd]++; break;
-      case 'arrow': case 'bolt': if((r = row(e.defId))) r[IX.sh]++; break;
-      case 'fireball': if((r = row(e.attDefId))) r[IX.sh]++; break;
-    } }));
-  Object.keys(out).forEach(id=>{ const r = out[id]; if(r.some(x=> x > 0)){ r[IX.mt] = 1; out[id] = cardStatsTrim(r); } else delete out[id]; });
-  return out;
-}
-function cardStatsLater(fn){ try{ if(typeof requestIdleCallback === 'function'){ requestIdleCallback(()=>{ try{ fn(); }catch(e){} }, {timeout:4000}); return; } }catch(e){} setTimeout(()=>{ try{ fn(); }catch(e){} }, 900); }
-function cardSocketDetailHTML(defId, d, one){
-  let ok = false; try{ ok = cardHasSocket(d); }catch(e){} if(!ok) return '';
-  const a = one ? [] : (myCardCopies[defId] || []).filter(c=> c && c.uid); let parts = [];
-  if(one && one.gem){ const k = socketKind(one.gem); parts.push(`<span class="h1-cd-gem mk-${escapeAttr(one.gem)}">${matIconHTML(one.gem, {size: 'sm', tap: false})} ${escapeHtml(socketGemName(one.gem))} <small>${escapeHtml(socketGemFx(one.gem))}</small></span>`); }
-  else if(a.length){ const n = {}; let empty = 0; a.forEach(c=>{ const g = socketGemOfCopy(defId, c); if(g) n[g] = (n[g] || 0) + 1; else empty++; });
-    parts = Object.keys(n).map(g=>{ const k = socketKind(g); return `<span class="h1-cd-gem mk-${escapeAttr(g)}">${matIconHTML(g, {size: 'sm', tap: false})} ${escapeHtml(socketGemName(g))}${a.length > 1 ? ' ×' + n[g] : ''} <small>${escapeHtml(socketGemFx(g))}</small></span>`; });
-    if(empty) parts.push(`<span class="h1-cd-empty">${escapeHtml(a.length > 1 ? TX('ui.h1-detail-empty-n', {n: empty}) : TX('ui.h1-socket-empty'))}</span>`); }
-  else parts.push(`<span class="h1-cd-empty">${escapeHtml(TX('ui.h1-socket-empty'))}</span>`);
-  return `<div class="cd-where cd-socket"${one ? '' : ` title="${escapeAttr(TX('ui.h1-detail-how'))}"`}><span class="cd-where-k">💎 ${escapeHtml(TX('ui.h1-detail-socket'))}</span> ${parts.join(' ')}</div>`;
-}
-function card2View(defId, opts){
-  const d0 = getCardDefs()[defId];
-  if(opts.unit){ const d = d0; return d && {kind:'unit', d, id: d.derivedFrom || defId, level: d.level != null ? Number(d.level) : cardBaseLevel(d)}; }
-  if(!d0) return null;
-  if(opts.shownLevel != null && isFinite(opts.shownLevel)) return {kind:'enemy', d: defAtShownLevel(defId, opts.shownLevel), id: defId, level: Number(opts.shownLevel)};
-  if(!opts.codex && !opts.generic){
-    try{ if(copyModelOn()) copyModelSync(defId); }catch(e){}
-    const a = (myCardCopies[defId] || []).filter(Boolean), c = (opts.copy && a.find(x=> x.uid === opts.copy)) || a[bestCopyIdx(defId)];
-    if(c){ const level = copyLevel(defId, c), gem = socketGemOfCopy(defId, c); return {kind:'copy', d: copyDefAt(defId, level, gem) || d0, id: defId, level, gem, copy: c}; }
-  }
-  const b = copyBaseDef(defId); if(!b) return {kind:'card', d: d0, id: defId};
-  const hi = card2MaxLevel(defId), lo = Math.min(cardBaseLevel(b), hi), pick = opts.level != null ? opts.level : codexLevelMode() === 'best' ? hi : lo, level = Math.max(lo, Math.min(hi, pick));
-  return {kind:'card', d: Object.assign({}, defAtShownLevel(defId, level), {locked: d0.locked}), id: defId, level, lo, hi};
-}
-function openCardDetail(defId, opts){
-  opts = opts || {};
-  const fromCodex = !!opts.codex, v = card2View(defId, opts), d0 = getCardDefs()[defId];
-  const d = v && v.d && (v.kind === 'unit'   ? maskHiddenSkills(bt3Foe(v.d)) : v.d), overlay = document.getElementById('cardDetailOverlay');
-  if(!d || !overlay) return;
-  if(cardDetailCtl){ try{ cardDetailCtl.destroy(); }catch(e){} cardDetailCtl = null; }
-  cardDetailOpenId = defId;
-  const ownsFoil = (typeof myCardCopies !== 'undefined') && (myCardCopies[defId] || []).some(c=>c && c.foil);
-  const isUnit = v.kind === 'unit', c2 = v.copy, baseId = v.id;
-  const worn = isUnit ? '' : (p3WornFinish(d, null).match(/holo-[a-z]+/) || [''])[0];
-  const foil = c2 ? !!c2.foil : !isUnit && ownsFoil;
-  const cdSt = {finish: worn || (foil ? holoClass(d).replace('is-holo','').trim().split(/\s+/)[0] : ''), shiny: c2 ? !!c2.shiny : !!(isUnit && opts.unit.shiny), slow: true  };
-  if(c2) cdSt.skin = c2.skin || null;
-  if(isUnit){ cdSt.skin = opts.unit.skin; cdSt.skins = []; cdSt.theirs = true; }
-  const lines = describeEffects(d, null, {terse:true});
-  const mechLine = inferMechanicLine(d);
-  const abilityHTML = lines.length
-    ? (mechLine!=='none'
-        ? `<div class="mech-wrap mech-${mechLine}"><span class="mech-tag">${mechLine==='grace'?'🕊️ Ecclesia · Grace':mechLine==='exile'?'🌫 Scrapper · Exile':mechLine==='evolution'?'🧬 ' + escapeHtml(TX('ui.arch-evomax'))  :'😈 Devilry'}</span>${abilityListHTML(lines, ui33TriggerGloss(d.effects))}</div>`
-        : `${abilityListHTML(lines, ui33TriggerGloss(d.effects))}`)
-    : '<p class="panel-sub">No special abilities — a plain stat card.</p>';
-  const noteHTML = d.creatorNote && (adminModeEnabled || !/\b20\d\d-\d\d-\d\d\b/.test(d.creatorNote))
-    ? `<p class="creator-note">“${escapeHtml(d.creatorNote).replace(/\n/g,'<br>')}” <span class="creator-note-sig">— Jz</span></p>`
-    : '';
-  const rar = rarityLabelOf(d.rarity || 'common');
-  const chips = [`<span class="cd-chip cd-rar rar-${escapeAttr(String(d.rarity||'common'))}">${escapeHtml(rar)}</span>`, cardKindChipHTML(d)  , ['series0', d.kind === 'baby' ? 0 : 'factions'].includes(cardSeriesOf(d)) ? '' : cardSeriesChipHTML(d)  ]
-    .concat((d.species||[]).slice(0,2).map(sp=> `<span class="cd-chip cd-species" title="${escapeAttr(SPECIES_PHYLUM[sp] && SPECIES_PHYLUM[sp] !== sp ? sp + ' · ' + SPECIES_PHYLUM[sp] : sp)}">${speciesIcon(sp)} ${escapeHtml(sp)}</span>`))
-    .concat(animalChipsHTML(d))
-    .concat(d.token ? ['<span class="cd-chip">Token</span>'] : [])
-    .concat((()=>{ const mo = d.mimicOf && getCardDefs()[d.mimicOf]; return mo ? [`<span class="cd-chip">🪞 ${escapeHtml(TX('ui.mimic-copying', {name: mo.name}))}</span>`] : []; })())
-    .concat(v.kind === 'card' && v.hi > v.lo || v.level == null ? [] : [`<span class="cd-chip c2-lv">${escapeHtml(TX('ui.nf-copy-level', {n: v.level}))}</span>`])
-    .concat(c2 ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-yours'))} · ${escapeHtml(forgeCopyTreatment(c2))}</span>`] : isUnit ? [`<span class="cd-chip c2-who">${escapeHtml(TX('ui.card2-theirs'))}</span>`] : []).join('');
-  const spawnIds = (()=>{ const defsAll = getCardDefs(), txt = JSON.stringify(d.effects||{}) + JSON.stringify(d.triggers||[]) + JSON.stringify(d.onDeath||'') + JSON.stringify(d.spawn||'');
-    return [...new Set((txt.match(/"([a-z0-9][a-z0-9-]{2,60})"/g)||[]).map(x=> x.slice(1, -1)))].filter(x=> x !== d.id && defsAll[x] && !defsAll[x].test).slice(0, 2); })();
-  const spawnHTML = spawnIds.length ? `<aside class="cd-spawns" aria-label="Cards it brings">${spawnIds.map(id=>{ const sd = getCardDefs()[id], sl = describeEffects(sd);
-      return `<div class="cd-spawn"><h3>Brings</h3>${cardTileHTML(sd, {inPlay:true})}${sl.length ? `<div class="cd-spawn-ab">${abilityListHTML(sl)}</div>` : '<p class="panel-sub">A plain stat card.</p>'}</div>`; }).join('')}</aside>` : '';
-  const usage = isUnit ? '' : cardUsageStatsHTML(baseId), record = isUnit ? '' : cardRecordHTML(baseId);
-  const statsHTML = (usage ? `<div class="cd-stats-block">${usage}</div>` : '') + record;
-  overlay.innerHTML = `<div class="modal card-detail-card ${spawnIds.length ? 'has-spawns' : ''} ${mechLine === 'devilry' || mechLine === 'grace' ? 'cd-grp-' + mechLine : ''}">
-      <button type="button" class="modal-close-btn cd-x-solo" id="cdCloseXBtn" title="Close" aria-label="Close">✕</button>
-      <div class="cd-grid">
-      ${''  }
-      <div class="card-pop-visual cd-dc"><div class="dc-slot"></div>${foil   ? '<span class="cd-foil-chip" title="You own a foil copy — move the pointer over the card (or tilt your phone)">✨ Foil</span>' : ''}${detailBarHTML(d, cdSt)}${card2LevelsHTML(v)}</div>
-      <div class="cd-info">
-      ${''  }
-      <h2 class="cd-name sr-only">${escapeHtml(d.name||'')}</h2>
-      <div class="cd-chips">${chips}</div>
-      ${creatureRankText(d) ? `<div class="cd-where cd-rank"><span class="cd-where-k">Rank</span> ${escapeHtml(creatureRankText(d))}</div>` : ''}
-      ${cardSocketDetailHTML(baseId, d, c2 ? {gem: v.gem} : isUnit ? {gem: d.socketGem || null} : null)  }
-      <div class="cd-abilities"><h3 class="sr-only">Abilities</h3>${abilityHTML}${eng28LaterSkillsHTML(d)  }</div>
-      ${fromCodex ? neCodexCopiesHTML(defId) : ''  }
-      ${d.flavor?`<div class="flavor">${d.flavor}</div>`:''}
-      ${noteHTML}
-      ${isUnit ? '' : chromaBtnHTML(defId)}
-      ${journeyStripHTML(v.id || defId)}
-      ${c2 ? `<button type="button" class="c2-generic" id="c2GenericBtn">${escapeHtml(TX('ui.card2-generic'))} ›</button>` : ''}
-      ${statsHTML ? `<details class="cd-stats-more"><summary>${escapeHtml(TX('ui.deck2-stats'))}</summary>${statsHTML}</details>` : ''}
-      ${isUnit ? '' : adminModeEnabled ? codexPlacementHTML(d) + artReviewDetailHTML(d0 || d)   : `<div class="cd-where"><span class="cd-where-k">Where to get it</span> ${escapeHtml(cardWhereToGetText(d))}</div>`}
-      </div>
-      ${spawnHTML}
-      </div>
-      ${adminModeEnabled && !isUnit ? '<div class="modal-actions"><button class="btn" id="cdEditBtn" type="button">✏️ Edit (Admin)</button><button class="btn" id="cdGetBtn" type="button" title="Admin: put a copy of this card in your Nest">🎁 Get this card</button></div>' : ''}
-    </div>`;
-  overlay.hidden = false;
-  const onKey = e=>{ if(e.key==='Escape') close(); }, outsideClick = e=>{ if(e.target===overlay) close(); };
-  if(cardDetailUnbind) cardDetailUnbind();
-  cardDetailUnbind = ()=>{ document.removeEventListener('keydown', onKey); overlay.removeEventListener('click', outsideClick); cardDetailUnbind = null; };
-  const close = ()=>{ overlay.hidden = true; overlay.innerHTML=''; cardDetailOpenId = null; if(cardDetailUnbind) cardDetailUnbind(); if(cardDetailCtl){ cardDetailCtl.destroy(); cardDetailCtl = null; }
-    try{ window.BramblewoodShaders && BramblewoodShaders.foilOff(); }catch(e){}
-    if(opts && opts.returnFocus && opts.returnFocus.isConnected && opts.returnFocus.focus) try{ opts.returnFocus.focus(); }catch(e){} };
-  document.addEventListener('keydown', onKey);
-  document.getElementById('cdCloseXBtn').addEventListener('click', close);
-  overlay.addEventListener('click', outsideClick);
-  const editBtn = document.getElementById('cdEditBtn');
-  if(editBtn) editBtn.addEventListener('click', ()=>{ close(); if(opts && opts.codex && codexNavIds.includes(defId)) ceNavSet(codexNavIds, 'codex');   openCardEditor(defId); });
-  { const gb = document.getElementById('cdGetBtn'); if(gb) gb.addEventListener('click', ()=>{ try{ unlockCardForPlayer(defId, 'adminGrant'); grantCardCopy && myUnlockedCardIds.has(defId); }catch(e){} invalidateCardDefs(); try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){} showToast(TX('toast.is-in-your-nest', {v1: (getCardDefs()[defId]||{}).name || defId}), 'ok'); }); }
-  cardDetailCtl = mountDetailView(overlay.querySelector('.cd-dc'), d, cdSt);
-  try{ window.BramblewoodShaders && BramblewoodShaders.foil(shadersEnabled() && fxAtLeast('med') ? overlay.querySelector('.cd-dc .dc-front .ico') : null, {tier: cardRarityTier(d), shiny: !!cdSt.finish || (c2 || isUnit ? cdSt.shiny : typeof myCardCopies !== 'undefined' && (myCardCopies[defId] || []).some(c=> c && c.shiny))}); }catch(e){}
-  overlay.querySelectorAll('[data-cdlv]').forEach(b=> b.addEventListener('click', ()=>{ const L = Number(b.dataset.cdlv); openCardDetail(defId, Object.assign({}, opts, {level: L})); const n = overlay.querySelector(`[data-cdlv="${L}"]`); if(n) n.focus({preventScroll:true}); }));
-  overlay.querySelectorAll('[data-j3]').forEach(b=> b.addEventListener('click', ()=> openCardDetail(b.dataset.j3, {codex: true, returnFocus: opts.returnFocus})));
-  { const g = overlay.querySelector('#collLookBtn'); if(g) g.addEventListener('click', ()=>{ if(chromaTap(defId, g)) openCardDetail(defId, opts); }); }
-  { const g = overlay.querySelector('#c2GenericBtn'); if(g) g.addEventListener('click', ()=> openCardDetail(defId, Object.assign({}, opts, {copy: null, codex: true}))); }
-  if(adminModeEnabled && !isUnit) wireCodexPlacement(defId);
-  if(adminModeEnabled && !isUnit) wireArtReviewDetail(defId, ()=>{ if(cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); });
-  if(adminModeEnabled && !bwDataReady('card-notes')){ let typed = false; overlay.addEventListener('input', ()=>{ typed = true; }, {once: true}); bwData('card-notes').then(()=>{ if(!typed && cardDetailOpenId === defId && !overlay.hidden) openCardDetail(defId, opts); }, ()=>{}); }
-  const signInBtn = document.getElementById('cdSignInStatsBtn');
-  if(signInBtn) signInBtn.addEventListener('click', ()=> requireSignIn('to track your usage stats', ()=> openCardDetail(defId, opts)));
-  overlay.querySelectorAll('[data-ne-cx-copy]').forEach(b=> b.addEventListener('click', ()=>{ try{ SoundKit.shelfPick && SoundKit.shelfPick(); }catch(e){} openCardDetail(defId, {copy: b.dataset.neCxCopy, returnFocus: opts.returnFocus}); }));
-  if(isSignedIn() && matchHistoryList===null){
-    loadMatchHistory().then(()=>{
-      if(cardDetailOpenId===defId && !overlay.hidden){
-        openCardDetail(defId, opts);
-      }
-    });
-  }
-}
 function neInspectDetailHTML(d){
   let lines = []; try{ lines = describeEffects(d, null, {terse:true}); }catch(e){}
   const rar = rarityLabelOf(d.rarity || 'common');
@@ -1688,50 +856,6 @@ function neInspectDetailHTML(d){
     ${d.flavor ? `<div class="flavor">${d.flavor}</div>` : ''}
     ${wherePill ? `<div class="pl2-where" aria-label="${escapeAttr(where)}">${wherePill}</div>` : ''}
   </aside>`;
-}
-function detailBarHTML(d, st, o){
-  o = o || {};
-  const finishes = adminModeEnabled ? [''].concat(CI_FINISHES) : [];
-  const skins = st.skins || [];
-  return `<div class="ci-bar dc-bar">
-      ${o.name ? `<b class="ci-name">${escapeHtml(d.name || '')}</b>` : ''}
-      <div class="ci-actions">${st.slow ? ''   : `<button type="button" class="btn small ci-spinbtn" data-dc-spin><span aria-hidden="true">↻</span> <span>${escapeHtml(_t('Spin'))}</span></button><button type="button" class="btn small ci-spinbtn" data-dc-flip><span aria-hidden="true">⇋</span> <span>${escapeHtml(TX('ui.csc-flip'))}</span></button>`}${skins.length ? '<button type="button" class="btn small ci-spinbtn ci-fxbtn">▶ Attack</button>' : ''}</div>
-      ${finishes.length > 1 ? `<div class="ci-finishes" role="group" aria-label="${'Finish'}">${finishes.map(f=> `<button type="button" class="ci-fin${f === st.finish ? ' is-on' : ''}" data-fin="${f}">${escapeHtml(CI_FINISH_NAMES[f] || f)}</button>`).join('')}</div>` : ''}
-      ${skins.length ? `<div class="ci-finishes ci-skins" role="group" aria-label="Skin"><button type="button" class="ci-fin ci-skin${!st.skin ? ' is-on' : ''}" data-skin="">Default</button>${skins.map(k=> `<button type="button" class="ci-fin ci-skin${k.id === st.skin ? ' is-on' : ''}" data-skin="${escapeAttr(k.id)}" title="${escapeAttr(k.blurb || '')}">${escapeHtml(k.icon || '')} ${escapeHtml(k.name)}${k.owned ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
-      <small class="ci-hint ci-skin-msg" aria-live="polite">${st.slow ? '' : escapeHtml(TX('ui.csc-hint'))}</small>
-    </div>`;
-}
-function mountDetailView(host, d, st){
-  const defId = d.id;
-  st.skins = st.skins || (window.UnitFX ? UnitFX.skinsFor(defId) : []);
-  if(st.skin === undefined) st.skin = window.UnitFX ? UnitFX.equippedSkin(defId) : null;
-  const faceHTML = ()=>{ const skinCls = st.skin && window.UnitFX && UnitFX.SKINS[st.skin] ? ' has-skin ' + (UnitFX.SKINS[st.skin].tileClass || '') : '';
-    return cardTileHTML(Object.assign({}, d, {locked:false}), {editable:false, size:'detail', extraClass:'ci-tile dc-tile' + (st.finish ? ' is-holo ' + st.finish + (st.finish === 'holo-cosmos' ? ' holo-starlight' : '') : '') + (st.shiny ? ' is-shiny' : '') + skinCls + (st.theirs ? '' : p3TileCls(defId, 'detail'))  }) + '<span class="ci-sheen" aria-hidden="true"></span>'; };
-  host.querySelector('.dc-slot').innerHTML = detailCardHTML(d, {tile: faceHTML(), shadow: true, cls: 'dc-main', alias: {stage: 'ci-stage-in', spin: 'ci-spin', face: 'ci-face', front: 'ci-front', back: 'ci-back'}});
-  const ctl = mountDetailCard(host.querySelector('.dc-slot'), {slow: st.slow});
-  const front = host.querySelector('.dc-front');
-  const redraw = ()=>{ ctl.setFront(faceHTML()); if(st.finish) try{ decorateHolo(front); }catch(e){} };
-  if(st.finish) try{ decorateHolo(front); }catch(e){}
-  host.querySelectorAll('[data-dc-spin]').forEach(b=> b.addEventListener('click', ()=> ctl.spinOnce()));
-  host.querySelectorAll('[data-dc-flip]').forEach(b=> b.addEventListener('click', ()=> ctl.flip(1)));
-  host.querySelectorAll('.ci-fin:not(.ci-skin)').forEach(b=> b.addEventListener('click', ()=>{ st.finish = b.dataset.fin || ''; host.querySelectorAll('.ci-fin:not(.ci-skin)').forEach(x=> x.classList.toggle('is-on', x === b)); ctl.show('front'); redraw(); }));
-  host.querySelectorAll('.ci-skin').forEach(b=> b.addEventListener('click', ()=>{
-    const id = b.dataset.skin || null, msg = host.querySelector('.ci-skin-msg'), k = id && st.skins.find(x=> x.id === id);
-    if(k && !k.owned && adminModeEnabled){ UnitFX.grantSkin(id); k.owned = true; b.textContent = EmojiStyle.textOf(b).replace(/ 🔒️?/u, ''); }
-    st.skin = id; host.querySelectorAll('.ci-skin').forEach(x=> x.classList.toggle('is-on', x === b)); ctl.show('front'); redraw();
-    if(!k || k.owned){ UnitFX.equipSkin(defId, id); if(msg) msg.textContent = id ? `You own ${k.name}: it dresses one copy. Put that copy in your deck at the Camp.` : 'The default look.'; }
-    else if(msg) msg.textContent = `Preview only: you don't own ${k.name} yet.`; }));
-  const fxb = host.querySelector('.ci-fxbtn');
-  if(fxb) fxb.addEventListener('click', ()=>{
-    const fx = UnitFX.resolve(Object.assign({}, d), false), sk = st.skin && UnitFX.SKINS[st.skin], tile = front.querySelector('.card-tile');
-    const kind = (sk && sk.fx && sk.fx.attack) || fx.attack, hit = (sk && sk.fx && sk.fx.hit) || fx.hit;
-    const r = ctl.el.getBoundingClientRect(), tgt = document.createElement('div');
-    tgt.style.cssText = `position:fixed; left:${Math.min(innerWidth - 60, r.right + 40)}px; top:${r.top + r.height * 0.3}px; width:40px; height:52px; pointer-events:none;`;
-    document.body.appendChild(tgt); setTimeout(()=> tgt.remove(), 1200);
-    ctl.show('front');
-    if(kind){ UnitFX.attackFx(kind, tile, tgt, 600); if(SoundKit[kind]) SoundKit[kind](600); }
-    else if(hit && hit !== 'blunt'){ UnitFX.hitMark(hit, tile); if(SoundKit[hit]) SoundKit[hit](); } });
-  return ctl;
 }
 function neInspectFlyIn(ov, from){
   if(reducedMotion() || !from || !from.getBoundingClientRect) return;
@@ -1972,38 +1096,6 @@ function stoneOnEitherBoard(m){
   }
   return false;
 }
-function saveMatchStats(s){ try{ localStorage.setItem('bramblewood_arena_stats', JSON.stringify(s)); }catch(e){} }
-function recordMatchResult(winner, mode){
-  const s = loadMatchStats();
-  s.played += 1;
-  if(winner===1){
-    s.wins += 1;
-    s.curStreak = s.curStreakType==='win' ? s.curStreak+1 : 1;
-    s.curStreakType = 'win';
-    if(s.curStreak > s.bestWinStreak) s.bestWinStreak = s.curStreak;
-    if(!mode || mode === 'ai'){ grantCurrency('gold', econPay('quickMatch', 'gold', 10)); grantCurrency('dust', econPay('quickMatch', 'dust', 2)); }
-  } else if(winner===2){
-    s.losses += 1;
-    s.curStreak = s.curStreakType==='loss' ? s.curStreak+1 : 1;
-    s.curStreakType = 'loss';
-  } else {
-    s.draws += 1;
-    s.curStreak = 0; s.curStreakType = null;
-  }
-  saveMatchStats(s);
-}
-function logMatchHistory(m){
-  if(!sbClient || !isSignedIn()) return;
-  const opponentLabel = (m.mode==='raidOnline' || m.mode==='raidOffline') ? ((m.raidBoss && m.raidBoss.name) || 'Raid Boss')
-    : ((m.mode==='async' || m.mode==='pvp') && m.asyncGhost) ? m.asyncGhost.name
-    : m.mode==='liveRanked' ? (m.liveOpponentName || 'Opponent')
-    : 'AI Opponent';
-  const result = m.winner===1 ? 'win' : (m.winner===2 ? 'loss' : 'draw');
-  sbClient.from('match_history').insert({
-    profile_id: cloudUserId, mode: m.mode, opponent_label: opponentLabel, result,
-    rounds: m.round, log: (m.log||[]).filter(myPlay).map(ev=> ({type: 'play', side: 'A', defId: ev.defId})),
-  }).then(({error})=>{ if(!error && Math.random() < 0.1) trimMatchHistory(); }, ()=>{});
-}
 async function trimMatchHistory(){
   if(!sbClient || !cloudUserId) return;
   try{
@@ -2153,6 +1245,61 @@ function authFormHTML(prefix){
     </form>
   </div>`;
 }
+function authErrorText(err, mode){
+  const raw = ((err && err.message) || '').toLowerCase();
+  if(!BW.google && /invalid login credentials|already (been )?registered|already exists/.test(raw)) return TX('ui.plat-login-help');
+  if(raw.includes('invalid login credentials')) return 'Wrong email or password. If you signed up with Google, use “Sign in with Google” — you can add a password from your Profile afterwards.';
+  if(raw.includes('already registered') || raw.includes('already been registered') || raw.includes('already exists')) return 'That email already has an account — use Login (or Sign in with Google if that’s how you signed up).';
+  if(raw.includes('email not confirmed')) return 'Check your inbox and confirm your email first, then Login.';
+  if(raw.includes('password')) return (err && err.message) || 'Password must be at least 8 characters.';
+  return (err && err.message) || (mode==='create' ? 'Could not create your account — try again.' : 'Login failed — try again.');
+}
+function wireAuthForm(prefix, onSuccess){
+  const msgEl = document.getElementById(prefix+'Msg');
+  const showMsg = (text, isError)=>{ if(!msgEl) return; msgEl.hidden = false; msgEl.textContent = text; msgEl.classList.toggle('error', !!isError); };
+  const formEl = document.getElementById(prefix + 'AuthForm'), gate = formEl && formEl.closest('#authGateOverlay'); let workingOn = false;
+  const working = on=>{ if(on === workingOn) return; workingOn = on; if(formEl) formEl.inert = on; if(gate) gate.hidden = on; cloudAuthBusyAdd(on ? 1 : -1);
+    if(on && !gate) showMsg(TX('ui.ui12-loading-save'), false); else if(!on && !gate && msgEl && !msgEl.classList.contains('error')) msgEl.hidden = true;
+    const sp = document.getElementById('splashScreen'); if(on && gate && (!sp || sp.hidden)) showToast(TX('ui.ui12-loading-save')); };
+  const g = document.getElementById(prefix+'GoogleBtn');
+  if(g) g.addEventListener('click', async ()=>{ if(g.disabled) return; try{ await cloudSignInWithGoogle(); }catch(err){ showMsg(authErrorText(err), true); } });
+  { const host = document.getElementById(prefix + 'GsiHost');
+    if(g && host && !g.disabled){ g.hidden = true;
+      gsiMountButton(host, ()=>{ working(false); onSuccess('login'); }, err=>{ working(false); showMsg(authErrorText(err), true); }, ()=> working(true)).then(ok=>{
+        if(!document.body.contains(g)) return;
+        if(ok){ g.classList.remove('gsi-btn'); g.classList.add('auth-other-link'); g.textContent = TX('ui.ui10-other-signin'); g.hidden = false; host.hidden = false; }
+        else { host.hidden = true; g.hidden = false; } }); } }
+  const vals = ()=> ({email:(document.getElementById(prefix+'Email')||{}).value?.trim()||'', password:(document.getElementById(prefix+'Password')||{}).value||''});
+  const form = document.getElementById(prefix+'EmailForm');
+  if(form) form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const {email, password} = vals();
+    if(!email || !password){ showMsg('Enter your email and password.', true); return; }
+    if(!(await bwAsk(TX('dialog.logging-in-loads-that-account-s')))) return;
+    working(true);
+    try{ await cloudSignIn(email, password); matchHistoryList = null; working(false); onSuccess('login'); }
+    catch(err){ working(false); showMsg(authErrorText(err,'login'), true); }
+  });
+  const create = document.getElementById(prefix+'CreateBtn');
+  if(create) create.addEventListener('click', async ()=>{
+    const {email, password} = vals();
+    if(!email || password.length<8){ showMsg('Enter an email and a password of 8+ characters.', true); return; }
+    working(true);
+    try{
+      const data = await cloudLinkEmail(email, password);
+      working(false);
+      if(data && data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){ showMsg(authErrorText({message:'already registered'}), true); return; }
+      if(data && !data.session && data.user && !data.user.email_confirmed_at){ showMsg(TX('ui.fix3-confirm-email'), false); return; }
+      onSuccess('create');
+    }catch(err){ working(false); showMsg(authErrorText(err,'create'), true); }
+  });
+}
+function requireSignIn(reason, onSuccess){
+  if(isSignedIn() || (/packs$/.test(reason) && packsOpen())){ onSuccess(); return; }
+  if(!BW.signIn){ showToast(TX('ui.plat-no-online'), 'warn'); return; }
+  authGatePendingAction = onSuccess;
+  openAuthGateModal(reason);
+}
 function authGateModalHTML(reason, opts){
   const reminder = !!(opts && opts.reminder);
   return `<div class="modal auth-gate-modal">
@@ -2183,6 +1330,7 @@ function updateRatingForRaid(rating, bossStrength, won){
   const delta = Math.round(K * ((won?1:0) - expected));
   return {newRating: rating + delta, delta};
 }
+function blossomsShown(){ try{ return blossomsOpen() || ((myCurrencies && myCurrencies.blossoms) || 0) > 0; }catch(e){ return false; } }
 function blossomWinPay(mapId, node){
   const k = node && node.kind, base = BRAMBLE_WIN_BLOSSOMS[k] || BRAMBLE_WIN_BLOSSOMS[typeof baseKind === 'function' ? baseKind(k) : k] || BRAMBLE_WIN_BLOSSOMS.skirmish;
   let n = 0; try{ n = mapNumberOf(mapId) || 0; }catch(e){}
@@ -2195,6 +1343,12 @@ function buyStamina(where){
   const c = P.costs[k]; if(!staminaAffordable(c)) return 'cost';
   myCurrencies.dust -= (c.dust||0); saveCurrencies(); Object.entries(c.mats||{}).forEach(([id, n])=> spendCopies(id, n));
   try{ localStorage.setItem(P.key, String(k + 1)); }catch(e){} return 'ok';
+}
+function profileUpgradesHTML(){
+  const rows = FACILITY_UPGRADE_PLACES.filter(f=> featureUnlockedSafe(f.place)).map(f=>{ const u = facilityUpgradeState(f.place);
+    return `<button type="button" class="pf-upg-row ${u.ready ? 'is-ready' : ''}" data-facility-upgrades="${f.place}" title="${escapeAttr(TX('ui.upg-sum-open'))}"><span class="pf-upg-ico" aria-hidden="true">${f.icon}</span><b>${escapeHtml(f.label)}</b><small>${escapeHtml(TX('ui.upg-sum-steps', {n: u.done, of: u.of}))}</small>${u.ready ? `<em>${escapeHtml(TX('ui.upg-sum-ready'))}</em>` : ''}<span class="pf-go" aria-hidden="true">›</span></button>`; }).join('');
+  if(!rows) return '';
+  return `<div class="panel pf-upgrades"><h3>${escapeHtml(TX('ui.upg-sum-title'))}</h3>${rows}</div>`;
 }
 function energyMarksEarned(){ return Math.min(ENERGY_UPGRADE_MAX, Math.floor(energyClears() / 20)); }
 function energyUpgradeCost(){ return UPGRADE_COSTS.energyUpgradeStep * (energyUpgradesBought() + 1); }
@@ -2233,39 +1387,15 @@ function levelStatMultiplier(level){
 function eng52AtBaseLevel(defs){ const out = Object.assign({}, defs);
   Object.keys(out).forEach(id=>{ const b = out[id]; if(!b) return; const L = cardBaseLevel(b); if(b.levelSkills || L < 1) out[id] = Object.assign({}, b, {effects: effectsAtLevel(b, L)}); });
   return out; }
-function getCardPrestige(defId){ return Math.max(0, Math.min(PRESTIGE_TIERS.length, myCardPrestige[defId]||0)); }
 function canAffordPrestige(defId){
   const tier = nextPrestigeTier(defId);
   if(!tier) return false;
   return myCurrencies.dust>=tier.cost.dust && myCurrencies.gold>=tier.cost.gold;
 }
-function lumberDrawNudges(m){
-  if(!m || m.over || m.adminTest || m.mode==='sandbox' || !pitchAllowedIn(m) || m.players[1] == null) return;
-  const me = m.players[viewerHandPid(m)] || m.players[1], defs = getCardDefs();
-  const costly = me.hand.filter(h=> ((defs[h.defId]||{}).cost||0) > (me.lumber||0));
-  if(!costly.length) return;
-  if(!loadDialogueFlags()[LUMBER_LESSON_FLAG] && !adminModeEnabled){ if(!PITCH_LESSON.every(t=> coachSeen.has(t.id))) return; setDialogueFlag(LUMBER_LESSON_FLAG, true); }
-  let n = 0; try{ n = +localStorage.getItem(LUMBER_NUDGE_KEY) || 0; }catch(e){}
-  if(n >= 8) return;
-  m._lumberNudged = m._lumberNudged || new Set();
-  costly.forEach(h=>{ if(m._lumberNudged.has(h.uid)) return; const el = document.querySelector(`#handStrip [data-handuid="${h.uid}"]`); if(!el) return;
-    m._lumberNudged.add(h.uid); n++; try{ localStorage.setItem(LUMBER_NUDGE_KEY, String(n)); }catch(e){}
-    const tag = document.createElement('span'); tag.className = 'lumber-nudge'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = '🪵 Needs Lumber';
-    el.appendChild(tag); setTimeout(()=> tag.remove(), 3600); });
-}
 function maybeLeaderRuleLesson(haveAny){
   if(loadDialogueFlags()[LEADER_RULE_FLAG]) return; setDialogueFlag(LEADER_RULE_FLAG, true);
   DIALOGUES.lesson_leader_rule = leaderRuleScript(haveAny);
   try{ playDialogue('lesson_leader_rule', {force:true}); }catch(e){}
-}
-function maybeRarityLesson(){
-  if(loadDialogueFlags()[RARITY_LESSON_FLAG]) return;
-  if(typeof matchState !== 'undefined' && matchState && !matchState.over) return;
-  if(typeof currentTab !== 'undefined' && currentTab !== 'codex') return; if(typeof codexSubTab !== 'undefined' && codexSubTab === 'forge') return;
-  const d = rarityLessonPick(); if(!d) return;
-  setDialogueFlag(RARITY_LESSON_FLAG, true);
-  DIALOGUES.lesson_rarity = rarityLessonScript(d);
-  try{ playDialogue('lesson_rarity', {force:true}); }catch(e){}
 }
 function receiveLockedCard(id, source){
   if(!id || myUnlockedCardIds.has(id) || myLockedReceivedCardIds.has(id)) return false;
@@ -2276,7 +1406,6 @@ function receiveLockedCard(id, source){
   logTxn({action:'receivedLocked', cardId:id, cardName:d.name, icon:d.icon, source: source||'Trade', before:null, after:null});
   return true;
 }
-function isUnlimitedCard(id){ return false; }
 function setCopyLevel(id, uid, L){
   copyModelSync(id); const c = copyByUid(id, uid); if(!c) return false;
   const was = copyLevel(id, c);
@@ -2285,59 +1414,10 @@ function setCopyLevel(id, uid, L){
   if(c.free && c.free > c.level) c.free = c.level;
   syncBestLevel(id); saveCardCopies(); saveCardLevels(); try{ invalidateCardDefs(); }catch(e){} return true;
 }
-function deckCopyLevels(id, n){
-  copyModelOn(); copyModelSync(id); const a = myCardCopies[id] || [], o = copyOrder(id), out = [];
-  let picks = []; try{ picks = typeof deckCopyPicks === 'function' ? deckCopyPicks(id) : []; }catch(e){ picks = []; }
-  if(picks.length){ const uids = deckCopyUidsFor(id, n); uids.forEach(u=>{ const c = a.find(x=> x && x.uid === u); out.push(c ? copyLevel(id, c) : copyBaseLevelOf(id)); });
-    while(out.length < n) out.push(copyBaseLevelOf(id)); return out.sort((x, y)=> y - x); }
-  for(let k = 0; k < n; k++) out.push(k < o.length ? copyLevel(id, a[o[k]]) : copyBaseLevelOf(id));
-  return out;
-}
-function copyDefAt(id, L, gem){
-  const full = getCardDefs()[id], b = copyBaseDef(id); if(!full || !b || (b.attack == null && b.health == null)) return null;
-  const fullGem = full.socketGem || null, want = gem === undefined ? fullGem : (gem || null), gemDiff = want !== fullGem;
-  const fullL = Number.isFinite(full.level) ? full.level : cardBaseLevel(b); if(L === fullL && !gemDiff) return null;
-  const now = statsAtLevel(b, fullL), at = statsAtLevel(b, L);
-  const o = Object.assign({}, full, {id: id + '~cp' + L + (gemDiff ? 'g' + (want || 'x') : ''), derivedFrom: id, copyOf: id, level: L, baseLevel: cardBaseLevel(b), locked: false});
-  if(full.attack != null && at.attack != null) o.attack = Math.max(0, full.attack - (now.attack || 0) + at.attack);
-  if(full.health != null && at.health != null) o.health = Math.max(1, full.health - (now.health || 0) + at.health);
-  if(gemDiff){ const e = fullGem && gemEnchant(fullGem);
-    if(e){ if(o.attack != null) o.attack = Math.max(0, o.attack - (e.atk || 0)); if(o.health != null) o.health = Math.max(1, o.health - (e.hp || 0));
-      if(e.fx && o.fx){ o.fx = Object.assign({}, o.fx); Object.keys(e.fx).forEach(k=> delete o.fx[k]); } }
-    delete o.enchant; delete o.socketGem;
-    if(want && gemValid(want) && cardHasSocket(o)) Object.assign(o, socketGemStats(o, want)); }
-  if(L < cardBaseLevel(b)) o.hatchling = true; else delete o.hatchling;
-  if((b.levelSkills || b.levelBonus || L < 1) && typeof effectsAtLevel === 'function') o.effects = effectsAtLevel(b, L, b.levelSkills ? null : o.effects);
-  return o;
-}
-function copySpareIdx(id, target){
-  const a = myCardCopies[id] || []; if(a.length < 2) return [];
-  const best = bestCopyIdx(id); if(target == null || target < 0) target = best;
-  return a.map((c, i)=> i).filter(i=> i !== best && i !== target && copyIsPlain(a[i]) && !(a[i] && a[i].m) && !copyPaidLevels(id, a[i]))
-    .sort((x, y)=> copyLevel(id, a[x]) - copyLevel(id, a[y]) || y - x);
-}
 function bestCopyClass(id, d){
   const copies = myCardCopies[id] || [];
   const foil = copies.find(c=> c && c.foil && c.finish) || copies.find(c=> c && c.foil);
   return [ownsShiny(id) ? 'is-shiny' : '', copyFinishClass(d, foil)].filter(Boolean).join(' ');
-}
-function canDisenchantCard(d){ if(!d || d.token || d.hero || d.cardType === 'materia') return false; const r = d.rarity || 'common'; return !(['base', 'clan'  ].includes(cardSourceOf(d).kind) || isFactionPoolDef(d)   || r === 'starter' || r === 'quest' || r === 'questunique' || isEventCard(d) || (d.source && d.source.kind === 'quest')); }
-function disenchantSummary(){
-  const defs = getCardDefs(); let copies = 0, dust = 0; const per = [];
-  Object.keys(myCardCopies).forEach(id=>{ const idx = disenchantableCopies(id); if(!idx.length) return; const d = defs[id]; const each = idx.reduce((t, i)=> t + disenchantValue(d, myCardCopies[id][i]), 0); copies += idx.length; dust += each; per.push({id, n:idx.length, dust:each}); });
-  return {copies, dust, per};
-}
-function meltCardValue(id, uid){
-  const d = getCardDefs()[id]; if(!d || !canDisenchantCard(d) || myCardPrestige[id]) return null;
-  const copies = myCardCopies[id] || []; if(!copies.length) return null;
-  const base = cardBaseLevel(forgeBaseDef(id));
-  if(!copyModelOn()) return null;
-  copyModelSync(id);
-  const c = copyByUid(id, uid), L = copyLevel(id, c), cr = forgeCreditOf(id), spare = disenchantableCopies(id, c && c.uid);
-  const spent = forgeSpentOn(id, L);
-  const copiesDust = spare.reduce((t, i)=> t + disenchantValue(d, copies[i]), 0);
-  const v = {dust: copiesDust + Math.round((spent.dust + cr.dust) * 0.97), gold: Math.round((spent.gold + cr.gold) * 0.97), copies: spare.length, level: L, base, uid: c && c.uid};
-  return (v.dust || v.gold) ? v : null;
 }
 function disenchantAllExtras(){
   const sum = disenchantSummary(); if(!sum.copies) return sum;
@@ -2345,16 +1425,6 @@ function disenchantAllExtras(){
   saveCardCopies(); grantCurrency('dust', sum.dust); saveCurrencies();
   return sum;
 }
-function cardRarityTier(d){ if(!d) return 'common'; const r = d.rarity || 'common'; if(LEVEL_COST_MULT[r] != null && r !== 'starter') return r; const as = (RARITY_DEFS.find(x=> x.key===r) || {}).as; return as || (r === 'starter' ? 'common' : 'common'); }
-function playerLevelCap(defId){ const d = forgeBaseDef(defId); return (d && d.kind === 'baby') ? 10   : isBaseLevelCapped(d) ? BASE_CARD_LEVEL_CAP : 10; }
-function levelCostTierMult(defId){ return LEVEL_COST_MULT[cardRarityTier(forgeBaseDef(defId))] || 1; }
-function levelCostMult(defId){
-  const d = forgeBaseDef(defId); if(!d) return 1;
-  let k = levelCostTierMult(defId);
-  if(d.hero) k *= UPGRADE_COSTS.modifiers.hero; else if(isEventCard(d)) k *= UPGRADE_COSTS.modifiers.event; else if(isBaseLevelCapped(d)) k *= (UPGRADE_COSTS.modifiers.base != null ? UPGRADE_COSTS.modifiers.base : 1);   else if(isQuestOrBaseCard(d)) k *= UPGRADE_COSTS.modifiers.questBase;
-  return k;
-}
-function forgeCreditOf(id, uid){ try{ copyModelOn(); }catch(e){} const c = myForgeCredit[id] || {}; return {dust: Math.max(0, c.dust||0), gold: Math.max(0, c.gold||0)}; }
 function addForgeCredit(id, v){ const c = forgeCreditOf(id); myForgeCredit[id] = {dust: c.dust + Math.max(0, v.dust|0), gold: c.gold + Math.max(0, v.gold|0)}; saveForgeCredit(); }
 function feedDuplicate(id, uid){
   const d = forgeBaseDef(id); if(!d || d.token || isFactionPoolDef(d)  ) return false;
@@ -2366,23 +1436,8 @@ function feedDuplicate(id, uid){
   noteDuplicateFed(id);
   return Object.assign({}, v, {uid: target.uid, level: copyLevel(id, target)});
 }
-function limitBreakDupsNeeded(d){ const r = (d && d.rarity) || 'common'; if(LIMIT_BREAK_DUPS[r] != null) return LIMIT_BREAK_DUPS[r]; const as = (RARITY_DEFS.find(x=> x.key===r) || {}).as; return LIMIT_BREAK_DUPS[as] || 10; }
 function duplicatesFed(id){ return myDupsFed[id]|0; }
-function canLimitBreakDef(d){ return !!(d && !d.token && !d.hero && !d.test && d.cardType !== 'materia' && cardMaxLevel(d) === 10 && !isBaseLevelCapped(d)); }
 function limitBreakCost(defId, uid){ const road = forgeSpentOn(defId, 10), raw = {dust: road.dust * LIMIT_BREAK_COST_MULT, gold: road.gold * LIMIT_BREAK_COST_MULT}, cr = forgeCreditOf(defId, uid); return {dust: Math.max(0, raw.dust - cr.dust), gold: Math.max(0, raw.gold - cr.gold), raw, credit: {dust: Math.min(cr.dust, raw.dust), gold: Math.min(cr.gold, raw.gold)}}; }
-function levelGateMap(toLevel){ return toLevel >= 11 ? 50 : toLevel >= 10 ? 31 : toLevel >= 9 ? 26 : toLevel >= 5 ? 16 : 0; }
-function levelGateNeed(toLevel){ if(adminModeEnabled) return 0; const need = levelGateMap(toLevel); return need && playerMapReach() < need ? need : 0; }
-function limitBreakState(defId, uid){
-  const d = forgeBaseDef(defId), L = forgeCopyLevel(defId, uid), dups = lifetimeDuplicates(defId), dupsNeed = limitBreakDupsNeeded(d);
-  if(!canLimitBreakDef(d)) return {ok:false, why:'none'};
-  const base = {dups, dupsNeed};
-  if(L >= LIMIT_BREAK_LEVEL) return Object.assign({ok:false, why:'done'}, base);
-  if(levelGateNeed(LIMIT_BREAK_LEVEL)) return Object.assign({ok:false, why:'map', need: levelGateNeed(LIMIT_BREAK_LEVEL)}, base);
-  if(L < 10) return Object.assign({ok:false, why:'level'}, base);
-  if(dups < dupsNeed) return Object.assign({ok:false, why:'dups'}, base);
-  const c = limitBreakCost(defId, uid);
-  return Object.assign({ok: (myCurrencies.dust||0) >= c.dust && (myCurrencies.gold||0) >= c.gold, why: 'cost', cost: c}, base);
-}
 function resetForgeProgress(){
   try{ copyModelOn(); }catch(e){}
   const ids = new Set(Object.keys(myCardLevels || {}).concat(Object.keys(myCardCopies || {})));
@@ -2406,15 +1461,6 @@ function strangeMateriaSourceText(){
   const who = [known.length ? `the boss${known.length > 1 ? 'es' : ''} of Map${known.length > 1 ? 's' : ''} ${list}` : '', more ? 'bosses beyond the charted maps' : ''].filter(Boolean).join(', and ');
   return `Strange Materia (${who} drop${many ? '' : 's'} it on the first clear)`;
 }
-function forgeTier(){
-  let t = 0; try{ t = +localStorage.getItem(FORGE_TIER_KEY) || 0; }catch(e){}
-  if(!t){
-    let hi = 0; try{ Object.keys(myCardCopies||{}).forEach(id=>{ const L = getCardLevel(id)||0; if(L > hi) hi = L; }); }catch(e){}
-    t = (FORGE_TIERS.find(x=> x.cap >= Math.min(10, hi)) || FORGE_TIERS[FORGE_TIERS.length-1]).tier;
-    try{ localStorage.setItem(FORGE_TIER_KEY, String(t)); }catch(e){}
-  }
-  return Math.max(1, Math.min(FORGE_TIERS.length, t));
-}
 function forgeTierInfo(t){ return FORGE_TIERS[(t || forgeTier()) - 1]; }
 function canUpgradeForge(){
   const next = FORGE_TIERS[forgeTier()]; if(!next) return {ok:false, why:'max'};
@@ -2432,18 +1478,6 @@ function upgradeForge(){
   fxHook('forgeTierUp', c.next);
   return c.next;
 }
-function canAffordLevelUp(currentLevel, defId, uid){
-  if((currentLevel||0) >= playerLevelCap(defId)) return false;
-  if(levelGateNeed((currentLevel||0) + 1)) return false;
-  if(forgeTierFor(defId, (currentLevel||0) + 1)) return false;
-  const cost = levelUpCost(currentLevel, defId, uid);
-  return myCurrencies.dust>=cost.dust && myCurrencies.gold>=cost.gold && Object.entries(cost.mats||{}).every(([id, n])=> ownedCount(id) >= n);
-}
-function castleUnlocked(ch){
-  if(ch && ch.drop) return ownedDropCastles().has(ch.id);
-  if(!ch || !ch.unlockMap) return true;
-  try{ const m = CONQUEST_MAPS.find(x=> x.id===ch.unlockMap); const b = mapEnderNodeOf(ch.unlockMap); return !!(b && (loadConquestProgress().completed||[]).includes(conquestNodeId(m.id, b.key))); }catch(e){ return false; }
-}
 function castleLevelMats(L){ const out = {}; if(L >= CASTLE_MAX_LEVEL){ out['ember-core'] = 1 + Math.floor((L - CASTLE_MAX_LEVEL) / 2); if(L === CASTLE_LIMIT_MAX - 1) out['dragon-scale'] = 1; } return out; }
 function castleDupsOf(id){ return Math.max(0, (loadJSONKey(CASTLE_DUPS_KEY)[id])|0); }
 function castleRoadCost(id){ let blossoms = 0, dust = 0, gold = 0; for(let L = 0; L < CASTLE_MAX_LEVEL; L++){ const c = castleLevelUpCost(L, id); blossoms += c.blossoms || 0; dust += c.dust; gold += c.gold; } return {blossoms, dust, gold}; }
@@ -2454,7 +1488,6 @@ function fuseCastleDuplicates(id){
   const c = castleCreditOf(id); castleCreditSave(id, {blossoms: c.blossoms + v.blossoms, dust: c.dust + v.dust, gold: c.gold + v.gold});
   return v;
 }
-function spareDuplicatesTotal(){ if(!copyModelOn()) return 0; let n = 0; const defs = getCardDefs(); Object.keys(myCardCopies||{}).forEach(id=>{ const d = defs[id]; if(!d || d.token) return; copyModelSync(id); n += fuseAllCountFor(id, maxCopiesForRarity(d.rarity)); }); return n; }
 function fuseAllPlan(){
   const defs = getCardDefs(), per = []; let copies = 0, dust = 0, gold = 0;
   if(!copyModelOn()) return {copies, dust, gold, per};
@@ -2633,22 +1666,12 @@ function renderBrambleGrid(){
   const cl = document.getElementById('brClear'); if(cl) cl.onclick = ()=>{ brambleFilter = {q:'', origin:'', fx:'', own:'', sort:''}; uiStickySave('brambles', brambleFilter); renderCodex(); };
   try{ wireCardTileFlourish(grid); }catch(e){}
 }
-function deckSlotsOwned(){
-  let n = 0; try{ n = parseInt(localStorage.getItem(DECK_SLOTS_KEY) || '0', 10) || 0; }catch(e){}
-  const have = (typeof myDecks !== 'undefined' && myDecks) ? myDecks.length : 1;
-  if(n < Math.max(1, have)){ n = Math.max(1, have); try{ localStorage.setItem(DECK_SLOTS_KEY, String(n)); }catch(e){} }
-  return n;
-}
 function deckSlotFree(){ return adminModeEnabled || myDecks.length < deckSlotsOwned(); }
-function deckSlotAffordable(step){ const c = step && step.cost; return !!c && (myCurrencies.dust||0) >= (c.dust||0) && (myCurrencies.gold||0) >= (c.gold||0) && Object.entries(c.mats||{}).every(([id, n])=> ownedCount(id) >= n); }
 function buyDeckSlot(){
   const st = nextDeckSlotStep(); if(!st) return 'full'; if(deckSlotMapGate(st)) return 'locked'; if(!deckSlotAffordable(st)) return 'cost';
   const c = st.cost; myCurrencies.dust -= (c.dust||0); myCurrencies.gold -= (c.gold||0); saveCurrencies(); Object.entries(c.mats||{}).forEach(([id, n])=> spendCopies(id, n));
   try{ localStorage.setItem(DECK_SLOTS_KEY, String(st.slot)); }catch(e){} return 'ok';
 }
-function wireDeckSlots(root, rerender){ (root || document).querySelectorAll('[data-deck-slot-buy]').forEach(b=> b.onclick = ()=>{ const r = buyDeckSlot();
-  if(r === 'ok'){ neSlotJustOpened = Date.now(); setTimeout(()=>{ neSlotJustOpened = 0; }, 1500); showToast(TX('toast.ui4-slot-bought', {n: deckSlotsOwned()}), 'ok'); try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e){} rerender && rerender(); }
-  else { denyShake(b); showToast(r === 'locked' ? TX('toast.ui4-slot-locked') : TX('toast.ui4-slot-cost'), 'warn'); } }); }
 function createNewDeck(){
   const n = myDecks.length + 1;
   const d = {id: genDeckId(), name: `Deck ${n}`, characterId: 'castle', leaderId: null, counts: {}};
@@ -2682,16 +1705,6 @@ function heroGainXp(n, why, src){
     const pts = heroPointsFree(myHero), skill = HERO_SKILL_LEVELS.some(l=> l > before && l <= after);
     setTimeout(()=> showToast(TX('toast.reached-level-deck-hero', {name: escapeHtml(myHero.name), after, v3: pts>0 ? ` ${pts} stat point${pts===1?'':'s'} to spend` : '', v4: skill ? ' · a new skill to pick' : ''}), 'ok'), 700);
   } else if(why) showToast(TX('toast.hero-xp', {n, why}), 'ok');
-}
-function heroAwardBattle(m){
-  if(!myHero || !m || !(myDeckCounts && myDeckCounts[HERO_ID] > 0)) return;
-  let inFight = !!(m.stats && m.stats[statKeyFor('A', HERO_ID)]);
-  if(!inFight){ try{ inFight = /"hero"/.test(JSON.stringify(m.players && m.players[1] || {})); }catch(e){} }
-  if(!inFight) return;
-  const played = !!(m.stats && m.stats[statKeyFor('A', HERO_ID)] && m.stats[statKeyFor('A', HERO_ID)].played > 0);
-  const won = m.winner === 1;
-  myHero.battles = (myHero.battles||0) + 1; if(won) myHero.wins = (myHero.wins||0) + 1;
-  heroGainXp((won ? 30 : 10) + (won && played ? 10 : 0), won ? 'victory' : 'experience', 'battle');
 }
 function materiaBurstVfx(kind){
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2759,30 +1772,11 @@ function craftMateria(){
   try{ materiaBurstVfx(k); }catch(e){}
   return k;
 }
-function deckSignature(d){
-  const defs = getCardDefs(), counts = d.counts || {};
-  let n = 0, atk = 0, hp = 0, cost = 0; const arch = {};
-  Object.entries(counts).forEach(([id, c])=>{
-    const x = defs[id]; if(!x || !(c > 0)) return;
-    n += c; atk += (x.attack||0)*c; hp += (x.health||0)*c; cost += (x.cost||0)*c;
-    (x.archetypes||[]).forEach(a=>{ if(a && a!=='Misc') arch[a] = (arch[a]||0) + c; });
-  });
-  const archetypes = Object.entries(arch).sort((a,b)=> b[1]-a[1]).filter(([,c])=> c >= Math.max(3, n*0.15)).slice(0,3).map(([a])=> a);
-  const fmt = v=> n ? (Math.round(v/n*10)/10).toFixed(1) : '–';
-  return {n, archetypes, avgAtk: fmt(atk), avgHp: fmt(hp), avgCost: fmt(cost)};
-}
 function deckCardsStripHTML(d){
   const defs = getCardDefs(), counts = d.counts || {};
   const ids = Object.keys(counts).filter(id=> defs[id] && counts[id] > 0).sort((a,b)=> (defs[a].cost||0)-(defs[b].cost||0) || (defs[a].name||'').localeCompare(defs[b].name||''));
   if(!ids.length) return '<p class="panel-sub dm-empty">No cards yet. Edit the deck to add some.</p>';
   return `<div class="dm-cards" aria-label="Cards in this deck">${ids.map(id=> cardChipHTML(defs[id], {n: counts[id], extraClass:'dm-card'})).join('')}</div>`;
-}
-function deckTypeEmojisHTML(d, sig){
-  const defs = getCardDefs(), counts = (d && d.counts) || {}; sig = sig || deckSignature(d);
-  const icons = (sig.archetypes || []).slice(0, 2).map(a=>{ let best = null, bn = 0;
-    Object.entries(counts).forEach(([id, n])=>{ const c = defs[id]; if(c && n > bn && (c.archetypes || []).includes(a) && c.icon){ best = c; bn = n; } });
-    return best ? {a, icon: best.icon} : null; }).filter(Boolean);
-  return icons.length ? `<div class="dmp-types" aria-hidden="true">${icons.map(x=> `<span class="dmp-type-emo" title="${escapeAttr(x.a)}">${escapeHtml(x.icon)}</span>`).join('')}</div>` : '';
 }
 function deckShowcaseHTML(d, opts){
   opts = opts || {};
@@ -2809,29 +1803,6 @@ function deckShowcaseHTML(d, opts){
     </div>
   </div>`;
 }
-function deckLevelFrom(counts, levelOf, leaders, cap){
-  const defs = getCardDefs();
-  const one = id=>{ const k = String(id).split('~')[0], d = defs[k]; if(!d) return 0; return ratingWeightOf(d) * ratingLevelFactor(levelOf(k), cap); };
-  let t = 0;
-  Object.keys(counts||{}).forEach(id=>{ t += (counts[id]||0) * one(id); });
-  (leaders||[]).filter(Boolean).forEach(id=>{ t += 2 * one(id); });
-  return Math.max(0, Math.round(t));
-}
-function enemyDeckLevel(node){
-  if(!node || !node.deck) return 0;
-  const defs = getCardDefs(); let road = 0;
-  try{ road = roadEnemyLevel(edRealNode(node)); }catch(e){}
-  const lv = id=>{ const set = node.cardLevels && node.cardLevels[id]; const b = cardBaseLevel(CARD_DEFS_BASELINE[id] || defs[id]); return set != null && set !== '' ? Number(set) : Math.max(b, road || b); };
-  const n = Object.values(node.deck).reduce((a, b)=> a + (b||0), 0) || 1;
-  const leaders = skirmishLeadersOf(node);
-  const cap = node.levelCap || 11;
-  const body = deckLevelFrom(node.deck, lv, [], cap) * (DECK_SIZE / n), lead = deckLevelFrom({}, lv, leaders, cap);
-  return Math.round(body + lead);
-}
-function ui23MyBR(){ const m = matchState;
-  if(m && m.refDeck && m.players && m.players[1]){ const p1 = m.players[1], counts = {}; (p1.deck || []).concat(p1.hand || []).forEach(c=>{ const id = typeof c === 'string' ? c : c && c.defId; if(id) counts[id] = (counts[id] || 0) + 1; });
-    return deckLevelFrom(counts, ()=> m.refDeck.level || 0, [m.leaderDefId]); }
-  return mainDeckLevel(myDeckCounts, myLeaderId); }
 function b64EncodeUnicode(str){ return btoa(unescape(encodeURIComponent(str))); }
 function b64DecodeUnicode(str){ return decodeURIComponent(escape(atob(str))); }
 function __tieredHoverRefreshIfActive(){ if(__tieredHoverActiveRefresh) __tieredHoverActiveRefresh(); }
@@ -2923,6 +1894,10 @@ async function replayLiveIntent(intent){
   } finally { m.liveReplaying = false; }
   broadcastLiveState();
 }
+function liveFlipSeats(v, k){
+  if(Array.isArray(v)) return v.map(x=> liveFlipSeats(x, k)); if(v && typeof v === 'object'){ const o = {}; Object.keys(v).forEach(q=>{ o[q] = liveFlipSeats(v[q], q); }); return o; }
+  if(/side$/i.test(k)) return v === 'A' ? 'B' : v === 'B' ? 'A' : v; return /(pid|owner|winner|active)$/i.test(k) && (v === 1 || v === 2) ? 3 - v : v; }
+function liveFlipSnapshot(s){ const o = liveFlipSeats(s, ''), turn = x=> x && {1: x[2], 2: x[1]}; ['players', 'turnDone', 'deckTotals'].forEach(k=>{ if(o[k]) o[k] = turn(o[k]); }); [1, 2].forEach(i=>{ if(o.players && o.players[i] && o.players[i].id) o.players[i].id = i; }); return o; }
 function applyLiveStateSnapshot(snapshot){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='peer' || !snapshot) return;
@@ -2931,6 +1906,27 @@ function applyLiveStateSnapshot(snapshot){
   if(m._peerRound){ m._peerRound.state = snapshot; if(m._peerRound.held) livePeerDone(m); return; }
   liveTakeState(m, snapshot);
 }
+function liveBoardTake(m, snapshot){
+  const whole = p=> !!(p && p.hq && typeof p.hq.hp === 'number' && p.row && ['left', 'center', 'right'].every(s=> Array.isArray(p.row[s])) && ['hand', 'deck', 'graveyard', 'exile'].every(k=> Array.isArray(p[k])));
+  if(!snapshot || !snapshot.players || !whole(snapshot.players[1]) || !whole(snapshot.players[2])) return false;
+  [1, 2].forEach(i=>{ snapshot.players[i] = liveBound(snapshot.players[i], '', 0, 400, 999); snapshot.players[i].character = m.players[i].character; }); return true; }
+function liveRoundEvents(list){
+  const defs = getCardDefs(); if(!Array.isArray(list)) return [];
+  return list.slice(0, LIVE_ROUND_EVENTS).map(ev=>{ if(!ev || typeof ev !== 'object' || Array.isArray(ev) || !/^[a-zA-Z0-9]{2,32}$/.test(ev.type) || ev.type === 'matchResult') return null;
+    const e = liveBound(ev, '', 0, 24, 9999); Object.keys(e).forEach(k=>{ if(k[0] === '_') delete e[k]; });
+    return Object.keys(e).some(k=> /defId$/i.test(k) && e[k] != null && !Object.prototype.hasOwnProperty.call(defs, e[k])) ? null : e; }).filter(Boolean); }
+async function liveRoundIn(p){
+  const m = matchState; if(!m || m.mode !== 'liveRanked' || m.liveRole !== 'peer' || m.over || m.resolving || m._peerRound || document.hidden || !p || !p.before || !p.after || !Number.isInteger(p.n) || p.n < (m.round || 1) || p.n > 999 || p.n <= (m._peerRoundN || 0)) return;
+  let before = p.before, after = p.after, events = liveRoundEvents(p.events); if(m.liveNetSeat === 2){ before = liveFlipSnapshot(before); after = liveFlipSnapshot(after); events = liveFlipSeats(events, ''); }
+  if(!liveBoardTake(m, before) || !liveBoardTake(m, after)) return;
+  m._peerRoundN = p.n; const r = m._peerRound = {state: null, held: false, t: setTimeout(()=> livePeerDone(m), Math.min(240000, 25000 + events.length * 3500))}, log = m.log;
+  before.log = log; before.over = false; before.round = p.n; liveTakeState(m, before); await waitForBoardEntrances(1400); await sleep(180); if(matchState !== m || m._peerRound !== r) return;
+  const gone = ()=> matchState !== m || m._peerRound !== r;
+  await resolveRound({run: evs=>{ if(gone()) return false; m.players = after.players; events.forEach(e=> evs.push(e)); return !!p.over; }, settle: async over=>{
+    if(gone()){ if(matchState === m && !m._peerRound){ m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m); renderPlay(); } return; }
+    const d = [1, 2].map(i=> m.players[i].hq.hp <= 0); if(over && (d[0] || d[1])){ m.winner = d[0] && d[1] ? 0 : d[0] ? 2 : 1; await fightFallAndSign(m, d[0], d[1]); }
+    if(!gone()) livePeerDone(m); }});
+  if(!gone() && !r.held) livePeerDone(m); }
 function cleanupLiveMatch(){
   if(liveMatchSub){ try{ sbClient.removeChannel(liveMatchSub); }catch(e){} liveMatchSub = null; }
 }
@@ -3005,16 +2001,7 @@ function livePushRaidAttempt(a, onDone){
     .then(({error})=>{ if(liveTableMissing(error)) LiveData.available = false; onDone && onDone(!error); }, ()=> onDone && onDone(false));
 }
 function setDialogueSpeed(v){ try{ localStorage.setItem(DIALOGUE_SPEED_KEY, DIALOGUE_SPEEDS[v] ? v : 'medium'); }catch(e){} }
-function dialogueSpeedMul(){ return DIALOGUE_SPEEDS[dialogueSpeed()] || 1; }
-function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const done = tapped=>{ clearTimeout(t); if(dialogueAdvance === done) dialogueAdvance = null; res(!!tapped); };
-  const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); }
-function dialogueMaxLines(){ return window.innerWidth < 700 ? 1 : 2; }
 function expandDialogueDock(){ if(!dialogueDockCollapsed) return; dialogueDock(); const dock = document.getElementById('dialogueDock'); if(dock && dock._setCollapsed) dock._setCollapsed(false); else dialogueDockCollapsed = false; }
-function speakerPortraitHTML(sp){
-  if(sp.art) return `<img class="dlg-portrait" src="${sp.art}" alt="">`;
-  const d = sp.card && getCardDefs()[sp.card];
-  return d && d.art ? `<img class="dlg-portrait" src="${d.art}" alt="">` : `<span class="dlg-portrait dlg-portrait-ico">${sp.icon||'💬'}</span>`;
-}
 function afkLineFor(who){ let h = 0; String(who||'').split('').forEach(ch=> h = (h*31 + ch.charCodeAt(0)) >>> 0); return AFK_LINES[h % AFK_LINES.length]; }
 function performDialogueAct(act){
   if(!act || (typeof matchState !== 'undefined' && matchState && !matchState.over)) return;
@@ -3033,11 +2020,6 @@ function performDialogueAct(act){
       playSubTab = 'conquest'; conquestSelectedMap = v; conquestSelectedNodeKey = null; switchTab('play'); }
     else if(k === 'spot'){ const sp = FEATURE_SPOTS.find(x=> x.key === v); if(sp && featureUnlocked(sp.key)) sp.go(); }
   }catch(e){}
-}
-function dialogueScript(id){
-  const base = DIALOGUES[id]; if(!base) return null; const ed = dialogueEdits[id]; if(!ed) return base;
-  return Object.assign({}, base, {lines: base.lines.map((l, i)=>{ const e = ed[i]; if(!e) return l; const o = Object.assign({}, l); if(e.text != null) o.text = e.text; if(e.who) o.who = e.who;
-    if(e.options && Array.isArray(o.options)) o.options = o.options.map((op, k)=> e.options[k] != null ? Object.assign({}, op, {label: e.options[k]}) : op); return o; })});
 }
 function dlgTipPlace(on){ const d = document.getElementById('dialogueDock'); if(!d) return; d.classList.toggle('is-tip', on); if(on){ d.style.removeProperty('top'); d.style.removeProperty('bottom'); } document.body.classList.toggle('dlg-tip', on);
   if(on && !d._ro){ d._ro = new ResizeObserver(()=> document.body.style.setProperty('--dlg-tip-h', Math.ceil(d.getBoundingClientRect().bottom) + 'px')); d._ro.observe(d); } }
@@ -3116,14 +2098,6 @@ function visitSmallCave(el){
   if(!mapTapGate(el, 2600)) return;
   pzCall('waySmallCave', el);
 }
-function cpuAiAutoLevel(mapId, node){
-  if(!node) return 1;
-  if(node.tower) return CPU_AI_MAX;
-  const n = mapNumberOf(mapId); if(n == null) return 1;
-  if(n >= CPU_SMARTEST_FROM_MAP) return 2;
-  return n >= CPU_SMART_FROM_MAP && CPU_SMART_KINDS.has(node.kind || 'skirmish') ? 1 : 0;
-}
-function cpuAiLevelForNode(mapId, node){ const k = node && CPU_AI_KEYS.indexOf(node.ai); return k >= 0 ? k : cpuAiAutoLevel(mapId, node); }
 function nodePatchFor(mapId, key){ const e = nodeEdits[mapId] = nodeEdits[mapId] || {}; e.patches = e.patches || {}; e._localAt = Date.now(); return e; }
 function raidDefScaled(def){ if(!def) return def; const R = (typeof RaidM !== 'undefined' && RaidM) || {}, ok = v=> v != null && v !== '' && isFinite(Number(v));
   const sh = v=> Number(v) > 0 ? brambleHp(Number(v)) : Number(v);
@@ -3141,33 +2115,11 @@ function armourLayerNow(layers, left){
   for(let k = 0; k < layers.length; k++){ if(left <= below + layers[k]) return {k, inLayer: left - below, size: layers[k]}; below += layers[k]; }
   const k = layers.length - 1; return {k, inLayer: layers[k], size: layers[k]};
 }
-function earlyHomeBramble(node, ch){
-  const m = mapOfNode(node), no = m && !m.sub ? mapNumberOf(m.id) : null; if(!ch || no == null || no > EARLY_BRAMBLE_LAST_MAP) return ch;
-  const total = skirmishCastle(node).total;
-  if(node.homeBrambleLead != null) return Object.assign({}, ch, {health: total + (Number(node.homeBrambleLead) || 0)});
-  const h = earlyBrambleHp(ch.health, total); return h > (Number(ch.health) || 0) ? Object.assign({}, ch, {health: h}) : ch;
-}
 function castleLineHTML(node, adminEdit){ const sc = skirmishCastle(node), L = sc.layers || [], k = L.length - 1;
   const gem = k >= 0 ? `<b class="cl-num">${L[k]}</b><i class="armour-gem" style="--g1:${ARMOUR_LAYER_COLOURS[k][0]}; --g2:${ARMOUR_LAYER_COLOURS[k][1]}" title="${escapeAttr(k > 0 ? `Armour layer ${k+1} (${sc.shield} in all)` : 'Armour')}" aria-label="Armour"></i>` : '';
   if(adminEdit) return `<button type="button" class="castle-line is-admin-edit" data-bramble-edit="1" title="Admin: edit this bramble's Health and effect" aria-label="Edit this bramble"><b class="cl-num">${sc.hp}</b><span class="cl-heart" aria-hidden="true">❤️</span>${gem}<span class="cl-pencil" aria-hidden="true">✏️</span></button>`;
   return `<span class="castle-line"><b class="cl-num">${sc.hp}</b><span class="cl-heart" title="Bramble Health" aria-label="Health">❤️</span>${gem}</span>`; }
 function brambleEffectText(ch){ try{ const d = document.createElement('div'); d.innerHTML = ch ? characterDescHTML(ch) : ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }catch(e){ return ''; } }
-function prepareLeaderGrants(node){
-  const g = node && (node.leaderGrant || (node.rules && node.rules.leaderGrant)); if(!g || !Object.keys(g).length) return null;
-  const defs = getCardDefs(), map = {};
-  skirmishLeadersOf(node).forEach(id=>{ const d = defs[id]; if(!d) return; const did = id + '~grant';
-    matchDefsOverlay[did] = Object.assign({}, d, {id: did, derivedFrom: id, effects: Object.assign({}, d.effects || {}, g), granted: Object.keys(g), locked: false});
-    map[id] = did; });
-  return map;
-}
-function applySkirmishSetup(players, node){
-  const sc = skirmishCastle(node);
-  players[2].hq.shield = sc.shield; players[2].hq.maxShield = sc.shield; players[2].hq.shieldLayers = sc.layers;
-  const defs = getCardDefs();
-  const leaders = skirmishLeadersOf(node).map(id=> (matchLeaderGrantMap && matchLeaderGrantMap[id]) || id).filter(id=> defs[id]);
-  if(leaders.length) players[2].reserveLeaders = leaders.slice();
-  if(node && baseKind(node.kind || '') === 'elite' && node.kind !== 'dungeon') players[2].openingExtra = node.kind === 'miniboss' ? 2 : 1;
-}
 function skirmishTargetWinRate(mapId, node){
   const rc = roadCurveTarget(mapId, node); if(rc) return rc.t;
   const bk = baseKind(node.kind); if(bk==='elite') return .45; if(bk==='boss' || bk==='finalboss') return .35; if(bk==='raidboss') return .2;
@@ -3207,8 +2159,6 @@ function maybeTerrainIntro(m){
       setTimeout(()=>{ const c2 = document.getElementById('fieldCondCard'); if(c2){ c2.classList.remove('is-landing'); void c2.offsetWidth; c2.classList.add('is-landing'); setTimeout(()=> c2.classList.remove('is-landing'), 700); } }, 600); }, 5200);
     setTimeout(()=> b.remove(), 6000); }, 900);
 }
-function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
-function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; }   if(matchState && matchState.mode === 'rogue') return 'known';   if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 function volcanoEruptionHit(r){ const n = Number(r && r.eruption); return n > 0 ? Math.min(3, n) : 2; }
 function scorchedGroundText(){ return TX('ui.fx-scorched'); }
 function fieldKindDefsOf(...counts){ const d = getCardDefs(); return [...new Set(counts.flatMap(c=> Object.keys(c || {})))].map(id=> d[id]).filter(Boolean); }
@@ -3218,7 +2168,6 @@ function boonCountOfMatch(m){ try{ return m && m.engine && m.engine.boonState ? 
 function boonTheme(id){ return TX('ui.pl1-boon-theme-' + id); }
 function boonShortText(id){ return TX('ui.pl1-boon-' + id) + ' ' + TX('ui.pl1-boon-theirs', {theme: boonTheme(id)}); }
 function boonRowWithCount(row, st){ if(!row || !st) return row; row.short = row.selfish ? boonTheme(row.selfish)     : boonCountLine(st); row.boonOn = !!st.on; return row; }
-function fieldUnrevealedMap(mapId){ try{ return mapId != null && mapNumberOf(mapId) === 0; }catch(e){ return false; } }
 function revealGateTip(ra){ try{ if(!ra) return '';
   if(ra.mapNum != null) return Number(ra.mapNum) > 20 ? TX('ui.rel2-gate-later') : TX('ui.reveal-gate-mapnum', {n: Number(ra.mapNum)});
   if(ra.map){ const n = mapNumberOf(ra.map); return n != null && n > 20 ? TX('ui.rel2-gate-later') : TX('ui.reveal-gate-map', {n: n != null ? n : ra.map}); } }catch(e){} return ''; }
@@ -3233,14 +2182,6 @@ function skirmishFieldHTML(mapId, node){
     return `<li class="cnp-fpill ${hid ? 'is-unknown' : ''} ${st === 'new' ? 'is-new' : ''}${row.selfish ? ' is-selfish' : ''}" tabindex="0" aria-expanded="false"><span>${row.icon} ${escapeHtml(row.name)}</span>${hid ? '<b class="fcr-q" aria-hidden="true">?</b>' : ''}${res3FieldNewHTML(row.key)}<span class="sr-only">: ${escapeHtml(tip)}</span><span class="tp-tip" role="tooltip">${pillTipHTML(row.name, [tip])}</span></li>`; }).join('')}</ul>`;
 }
 function legacyGainOfLevel(L){ return gainTableAt(LEGACY_LEVEL_GAIN, L); }
-function levelMixDeck(deck, level){
-  const mx = levelMix(level), out = []; let carry = 0;
-  Object.entries(deck || {}).forEach(([id, k])=>{ k = k | 0; if(k <= 0) return;
-    if(!mx.frac){ out.push([id, k, mx.lo]); return; }
-    const want = k * mx.frac + carry, hiN = Math.max(0, Math.min(k, Math.round(want))); carry = want - hiN;
-    if(k - hiN > 0) out.push([id, k - hiN, mx.lo]); if(hiN > 0) out.push([id, hiN, mx.hi]); });
-  return out;
-}
 function referenceDeckFor(mapId, node){
   const m = mapOfNode(node) || CONQUEST_MAPS.find(x=> x.id === mapId) || null;
   const built = Object.keys(WINRATE_REF_DECKS.road).map(Number).filter(Number.isFinite).sort((a, b)=> a - b), top = built.length ? built[built.length - 1] : 0;
@@ -3335,12 +2276,6 @@ function pl1XpOnMapShow(){
   const done = ()=>{ setTimeout(()=>{ el.classList.add('is-out'); setTimeout(()=>{ el.remove(); refreshLevelBadge(); }, 400); }, calm ? 1600 : 1100); };
   if(!calm) setTimeout(()=>{ try{ SoundKit.xpFill(); }catch(e){} }, 300);
   Promise.resolve(window.FX.F.xpBarFill(bar, spec, {calm, delay:.25, sound: k=>{ try{ SoundKit[k] && SoundKit[k](); }catch(e){} }})).then(done, done);
-}
-function rewardXpBarHTML(m){
-  if(!resultsShowXpBar(m) || pl1XpOnMap(m)) return '';
-  const shown = m.xpShown != null ? m.xpShown : m.xpBefore, spec = xpBarSpec(m.xpBefore, shown);
-  const at = xpBarSpec(shown, shown); at.gainText = spec.gainText; at.gainShown = m.xpShown != null;
-  return `<div class="wl-xp">${window.FX.F.xpBarHTML(at)}</div>`;
 }
 function dopa2AchvStamp(ids, rush, done){
   if(!dopa2On('achvStamp')) return false;
@@ -3829,19 +2764,6 @@ function conquestRankFor(m, node){
   let lost = 0; Object.values(m.stats||{}).forEach(st=>{ if(st && st.side==='A') lost += (st.deaths||0); });
   return lost === 0 ? 'SSS' : 'SS';
 }
-function deckLevelGapClass(enemy, mine){
-  enemy = Math.max(0, +enemy||0); mine = Math.max(0, +mine||0);
-  if(mine > 0 && enemy > 0){
-    if(mine >= enemy*3) return 'lv-ltpink';
-    if(mine >= enemy*2.5) return 'lv-pink';
-    if(mine >= enemy*2) return 'lv-ltgreen';
-  }
-  const base = Math.max(mine, 0.0001);
-  if(enemy > base*1.75) return 'lv-darkred';
-  if(enemy > base*1.25) return 'lv-red';
-  if(enemy > base*1.10) return 'lv-orange';
-  return 'lv-green';
-}
 function mfxPlay(cue, el, arg, key){
   if(!mfxSoundOk(key || cue)) return false;
   try{ if(SoundKit[cue]) SoundKit.at(el || 0, ()=> SoundKit[cue](arg)); }catch(e){}
@@ -3904,7 +2826,6 @@ function wireRewardZoom(root){
     el.addEventListener('focus', ()=> show(el)); el.addEventListener('blur', hide);
   });
 }
-function fmtDropPct(p){ const v = p * 100; return (v >= 10 ? Math.round(v) : Math.round(v * 100) / 100) + '%'; }
 function rollSRankFind(mapId, rank, rng){
   if(!rankAtLeast(rank, 'S')) return null;
   const map = CONQUEST_MAPS.find(x=> x.id === mapId); if(!map) return null;
@@ -4047,18 +2968,6 @@ function battleRecommendation(node){
   if(!tips.length) tips.push('a balanced mix — no single obvious lean to play around.');
   return tips.slice(0,2).join(' ');
 }
-function mapPawnRoute(graph, positions, map, fromKey, toKey){
-  if(fromKey === toKey) return {path:[fromKey], len:0};
-  const len = pts=>{ let s = 0; for(let i = 1; i < pts.length; i++) s += Math.hypot(pts[i].x - pts[i-1].x, pts[i].y - pts[i-1].y); return s; };
-  const dist = {[fromKey]:0}, prev = {}, done = new Set();
-  for(;;){
-    let u = null; Object.keys(dist).forEach(k=>{ if(!done.has(k) && (u === null || dist[k] < dist[u])) u = k; });
-    if(u === null) return null; if(u === toKey) break; done.add(u);
-    (graph[u] || []).forEach(e=>{ const nd = dist[u] + len(e.pts); if(dist[e.to] == null || nd < dist[e.to]){ dist[e.to] = nd; prev[e.to] = u; } });
-  }
-  const path = [toKey]; while(path[0] !== fromKey) path.unshift(prev[path[0]]);
-  return {path, len: dist[toKey]};
-}
 function toggleConquestImmersive(body){
   const on = !document.body.classList.contains('conquest-immersive');
   document.body.classList.toggle('conquest-immersive', on);
@@ -4116,9 +3025,7 @@ function dungeonTicketLineHTML(map){
   const s = loadDungeonTickets(), f = dungeonFloorProgress(map), best = dungeonBestFloor(map.id), h = Math.max(1, Math.round(dungeonNextTicketMs() / 3600000));
   return `<p class="dungeon-ticket-line ${s.n > 0 ? '' : 'is-empty'}" title="${escapeAttr(dungeonKeyRuleText())}"><span>${escapeHtml(TX('ui.dungeon-keys-count', {n: s.n, cap: dungeonKeyCap()}))}</span> · ${f.done ? `<span class="dtl-run">${escapeHtml(TX('ui.dungeon-keep-climbing', {floor: f.done + 1}))}</span>` : `<span>${escapeHtml(TX('ui.dungeon-each-floor-key'))}</span>`}${best ? ` · <span>${escapeHtml(TX('ui.dungeon-best-floor', {floor: best}))}</span>` : ''} · <span>${escapeHtml(TX('ui.dungeon-refill-in', {h}))}</span></p>`;
 }
-function fix9DungeonMembers(){ let n = 0; try{ if(dailyDungeonsOpen()) n += (DAILY_DUNGEONS || []).length; }catch(e){} try{ if(groupDungeonCardHTML()) n += 1; }catch(e){} return n; }
 function sw2ArenaPane(){ return pl2ArenaPane === 'casual' ? 'casual' : 'modes'; }
-function gdThemedName(id){ id = id || 'hollow'; const d = CoopM && CoopM.DUNGEONS[id], k = GD_THEMED_NAME[id] || (d && d.nameKey); return k ? TX(k) : TX('ui.ar-group-name'); }
 function gdType(id){ return CoopM ? CoopM.typeOf(id || GD.typeId || 'hollow') : null; }
 function gdLocalPeerId(){ try{ let id = sessionStorage.getItem(GD_PEER_KEY); if(!id){ id = 'tab-' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem(GD_PEER_KEY, id); } return id; }catch(e){ return 'tab-' + Math.random().toString(36).slice(2, 10); } }
 function gdCastleHp(){ try{ const ch = brambleChar(CHARACTER_DEFS[myCharacterId] || CHARACTER_DEFS['castle']); return Math.max(1, Number(ch && ch.health) || 20); }catch(e){ return 20; } }
@@ -4133,12 +3040,6 @@ function gdPartyCastle(seats){
 }
 function gdDeps(){ return {makeSimEngine, defs: gdDefs(), defsHash: GD.defsHash, partyCastle: gdPartyCastle, brambleHp}; }
 function gdSeatName(i){ const r = GD.s && GD.s.room, x = r && r.seats[i]; if(!x) return TX('ui.ar3-seat-empty'); return x.cpu ? TX('ui.coop2-cpu-name') : (x.name || TX('ui.ar3-you')); }
-function gdPeopleHTML(opt){ opt = opt || {}; const size = opt.size || gdPlayers(); let icons = '', label;
-  if(opt.fixed){ icons = Array.from({length: size}, ()=> '<i class="gd-p is-on">👤</i>').join(''); label = TX('ui.coop2-players-n', {n: size}); }
-  else { const humans = opt.humans || 0, cpu = opt.cpu || 0;
-    for(let i = 0; i < size; i++) icons += i < humans ? '<i class="gd-p is-on">👤</i>' : i < humans + cpu ? '<i class="gd-p is-cpu">🤖</i>' : '<i class="gd-p is-free">👤</i>';
-    label = TX('ui.en5-gd-players-in', {n: humans + cpu, size}); }
-  return `<span class="gd-people" role="img" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">${icons}<small>${escapeHtml(opt.fixed ? label : `${(opt.humans || 0) + (opt.cpu || 0)} / ${size}`)}</small></span>`; }
 function groupDungeonCardsHTML(){ const ids = gdOpenTypes(); return (ids.length ? ids : ['hollow']).map(id=> groupDungeonCardHTML(id)).join(''); }
 function gdEnergyOk(){ if(currentEnergy() >= gdCost()) return true; showToast(TX('ui.ar3-no-energy', {n: gdCost()}), 'warn'); return false; }
 function gdCodeClean(v){ return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
@@ -4511,79 +3412,7 @@ function openDeckSwapSheet(outId){
   draw();
   return bwSheet({title: TX('ui.deck2-suggest'), body: el});
 }
-function openMultiDeckSwap(item){
-  const defs = getCardDefs();
-  if(!swapTutorialDone()) return false;
-  const first = !loadDialogueFlags()[MULTI_SWAP_FIRST_FLAG];
-  if(!first && swapOffersShown() >= SWAP_OFFERS_MAX) return false;
-  const pack = (item.multi || []).slice(), done = new Set(), outGone = new Set();
-  const candsFor = inId=> multiSwapCandidates(inId, myDeckCounts, defs).filter(k=> !outGone.has(k)).slice(0, 3);
-  const live = ()=>{ const out = [];
-    pack.forEach((inId, i)=>{ if(done.has(i) || out.some(j=> pack[j] === inId)) return; const d = defs[inId];
-      if(!d || ((d.cost||0) > 0 && !pitchingUnlocked())) return;
-      if(deckCopyLimit(inId, defs) - (myDeckCounts[inId]||0) <= 0) return;
-      if(!candsFor(inId).length) return; out.push(i); });
-    return out.slice(0, 3); };
-  let offer = live();
-  if(!offer.length) return false;
-  if(offer.length === 1){
-    if(!dominatedDeckCard(pack[offer[0]])) return false;
-    pendingDeckSwap = pendingDeckSwap || []; pendingDeckSwap.unshift({id: pack[offer[0]], natural:true}); return false; }
-  if(first) setDialogueFlag(MULTI_SWAP_FIRST_FLAG, true); else noteSwapOfferShown();
-  let inSel = offer[0], outList = candsFor(pack[inSel]), outSel = outList[0], swapped = [];
-  const tile = id=> cardTileHTML(defs[id], {inPlay:true});
-  const colHTML = side=>{ const list = side === 'out' ? outList : offer, sel = side === 'out' ? outSel : inSel, many = list.length > 1, idOf = x=> side === 'out' ? x : pack[x];
-    return `<div class="ds2-col is-${side}" data-col="${side}"><div class="ds2-col-h">${escapeHtml(TX(side === 'out' ? 'ui.ui4-swap-your-deck' : 'ui.ui4-swap-from-pack'))}</div>
-      <div class="ds2-pick">${many ? `<button type="button" class="ds2-nav" data-nav="${side}" data-dir="-1" aria-label="${escapeAttr(TX(side === 'out' ? 'ui.ui4-swap-prev' : 'ui.fx4-swap-prev-pack'))}">‹</button>` : ''}<div class="ds2-${side === 'out' ? 'old' : 'new'}">${tile(idOf(sel))}</div>${many ? `<button type="button" class="ds2-nav" data-nav="${side}" data-dir="1" aria-label="${escapeAttr(TX(side === 'out' ? 'ui.ui4-swap-next' : 'ui.fx4-swap-next-pack'))}">›</button>` : ''}</div>
-      ${many ? `<div class="ds2-thumbs">${list.map((x, i)=> `<button type="button" class="ds2-thumb ${x === sel ? 'is-on' : ''}" data-pick="${side}" data-id="${escapeAttr(String(x))}" aria-label="${escapeAttr(defs[idOf(x)].name)}" aria-pressed="${x === sel}"${x === sel ? ' aria-disabled="true"' : ''}>${tile(idOf(x))}${''  }</button>`).join('')}</div>` : ''}</div>`; };
-  const sayHTML = ()=>{ const dIn = defs[pack[inSel]], dOut = defs[outSel];
-    return `<b>${escapeHtml(TX(swapped.length ? 'ui.fx4-swap-say-again' : 'ui.fx4-swap-say', {n: offer.length}))}</b><br><span>${escapeHtml(TX('ui.fx4-swap-q', {out: dOut.name, in: dIn.name}))} ⚔${dOut.attack||0} ❤${dOut.health||0} → ⚔${dIn.attack||0} ❤${dIn.health||0}</span>`; };
-  const actionsHTML = again=> again
-    ? `<button type="button" class="btn ghost small" id="dsKeep">${escapeHtml(TX('ui.fx4-swap-done'))}</button><button type="button" class="btn primary big ds4-again" id="dsAgain">🔁 ${escapeHtml(TX('ui.fx4-swap-again'))}</button>`
-    : `<button type="button" class="btn ghost small" id="dsKeep">${escapeHtml(TX(swapped.length ? 'ui.fx4-swap-done' : 'ui.ui4-swap-keep'))}</button><button type="button" class="btn primary big" id="dsSwap">🔁 ${escapeHtml(TX('ui.ui4-swap-tick'))}</button>`;
-  const ov = document.createElement('div'); ov.id = 'deckSwapOverlay'; ov.className = 'ds2-overlay is-multi';
-  let busy = false;
-  const draw = again=>{
-    ov.innerHTML = `<div class="ds2 ds4" role="dialog" aria-modal="true" aria-label="${escapeAttr(TX('ui.ui4-swap-title'))}">
-      <div class="ds2-stage">${colHTML('out')}<span class="ds2-arrows" aria-hidden="true">⇄</span>${colHTML('in')}</div>
-      <p class="ds2-say">${sayHTML()}</p>
-      <div class="ds2-actions">${actionsHTML(false)}</div></div>`;
-    if(again) ov.querySelector('.ds2').style.animation = 'none';
-    wire(); };
-  const redrawCol = side=>{ const col = ov.querySelector(`[data-col="${side}"]`); if(!col) return; col.outerHTML = colHTML(side); const say = ov.querySelector('.ds2-say'); if(say) say.innerHTML = sayHTML();
-    const nc = ov.querySelector(`[data-col="${side}"] .ds2-${side === 'out' ? 'old' : 'new'}`); if(nc && hasGsap() && !reducedMotion()) gsap.fromTo(nc, {scale:.9, opacity:.4}, {scale:1, opacity:1, duration:.25, ease:'back.out(2)'}); };
-  const choose = (side, x)=>{ if(busy) return; if(String(x) === String(side === 'out' ? outSel : inSel)) return ds2Here(ov, side);
-    if(side === 'out'){ if(!outList.includes(x) || x === outSel) return; outSel = x; redrawCol('out'); }
-    else { x = +x; if(!offer.includes(x) || x === inSel) return; inSel = x; outList = candsFor(pack[inSel]); if(!outList.includes(outSel)) outSel = outList[0]; redrawCol('in'); redrawCol('out'); }
-    try{ SoundKit.quick && SoundKit.quick(); }catch(e){} };
-  const close = ()=>{ ov.classList.add('is-out'); setTimeout(()=>{ ov.remove(); setTimeout(maybeOfferDeckSwap, 300); }, reducedMotion() ? 60 : 240); };
-  const finish = ()=>{ try{ if(swapped.length > 1) showToast(TX('toast.ui4-swapped-n', {n: swapped.length}), 'ok'); else if(swapped.length === 1) showToast(TX('toast.is-in-your-deck-in-place', {name: defs[swapped[0].in].name, name2: defs[swapped[0].out].name}), 'ok'); }catch(e){} close(); };
-  const doSwap = ()=>{ if(busy) return; const tIn = pack[inSel], tOut = outSel;
-    if(!(myDeckCounts[tOut] > 0) || !swapOutAllowed(tOut, tIn)) return; busy = true;
-    myDeckCounts[tOut] -= 1; if(myDeckCounts[tOut] <= 0) delete myDeckCounts[tOut]; myDeckCounts[tIn] = (myDeckCounts[tIn]||0) + 1; saveMyDeck(); pl1NoteSwappedOut(tOut);
-    done.add(inSel); outGone.add(tOut); swapped.push({in: tIn, out: tOut});
-    try{ SoundKit.draw && SoundKit.draw(); }catch(e){}
-    ov.querySelector('.ds2-stage').classList.add('is-swapped'); ds2CrossSwap(ov);
-    { const say = ov.querySelector('.ds2-say'); if(say) say.innerHTML = '<b class="ds2-nice">' + escapeHtml(TX('ui.ui4-swap-nice')) + '</b>'; }
-    ov.querySelectorAll('.ds2-actions .btn').forEach(b=> b.disabled = true);
-    const rm = reducedMotion(); offer = live();
-    if(!offer.length){ setTimeout(()=> ov.classList.add('is-happy'), rm ? 0 : 420); setTimeout(finish, rm ? 200 : 1000); return; }
-    setTimeout(()=>{ if(!ov.isConnected) return; const a = ov.querySelector('.ds2-actions'); if(!a) return; a.innerHTML = actionsHTML(true); a.classList.add('is-again'); busy = false; wire();
-      try{ ov.querySelector('#dsAgain').focus(); }catch(e){} }, MULTI_SWAP_AGAIN_MS);
-  };
-  const again = ()=>{ if(busy) return; inSel = offer[0]; outList = candsFor(pack[inSel]); outSel = outList[0]; if(!outSel){ finish(); return; } draw(true);
-    const st = ov.querySelector('.ds2-stage'); if(st && hasGsap() && !reducedMotion()) gsap.fromTo(st, {x:24, opacity:.3}, {x:0, opacity:1, duration:.3, ease:'power2.out', clearProps:'transform,opacity'});
-    try{ SoundKit.quick && SoundKit.quick(); }catch(e){} setTimeout(()=>{ try{ ov.querySelector('#dsSwap').focus(); }catch(e){} }, 60); };
-  const wire = ()=>{ const k = ov.querySelector('#dsKeep'); if(k) k.onclick = ()=>{ if(!swapped.length){ try{ localStorage.setItem(SWAP_DECLINES_KEY, String((+localStorage.getItem(SWAP_DECLINES_KEY) || 0) + 1)); }catch(e){} } if(swapped.length) finish(); else close(); };
-    const sw = ov.querySelector('#dsSwap'); if(sw) sw.onclick = doSwap;
-    const ag = ov.querySelector('#dsAgain'); if(ag) ag.onclick = again; };
-  ov.addEventListener('click', e=>{ const nv = e.target.closest('[data-nav]'); if(nv){ const side = nv.dataset.nav, list = side === 'out' ? outList : offer, cur = side === 'out' ? outSel : inSel; choose(side, list[(list.indexOf(cur) + (+nv.dataset.dir) + list.length) % list.length]); return; }
-    const pk = e.target.closest('[data-pick]'); if(pk) choose(pk.dataset.pick, pk.dataset.id); });
-  ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); const k = ov.querySelector('#dsKeep'); if(k && !k.disabled) k.click(); } });
-  document.body.appendChild(ov); draw(false);
-  setTimeout(()=>{ try{ ov.querySelector('#dsSwap').focus(); }catch(e){} }, 60);
-  return true;
-}
+function ds2Here(ov, side){ const c = ov.querySelector(side === 'out' ? '.ds2-old' : '.ds2-new'); if(c && !reducedMotion()) c.animate([{scale: 1}, {scale: 1.06}, {scale: 1}], {duration: 220, easing: 'ease-out'}); }
 function pl1NoteSwappedOut(id){ try{ const s0 = pl1SwappedOut(); s0.add(id); localStorage.setItem(PL1_SWAPPED_OUT_KEY, JSON.stringify([...s0].slice(-200))); }catch(e){} }
 function openSweepMenu(anchor, map, node, energyCost, body, how){
   document.getElementById('sweepMenu')?.remove();
@@ -4633,6 +3462,7 @@ function settleOfflineRaidAfterMatch(m){
   if(d>0) grantCurrency('dust', d);
   m.raidRewardEarned = {gold:g, dust:d};
 }
+function activeRaidDef(){ const live = liveRaidDefs(); return live.find(d=> d.id === selectedRaidId) || live[0] || null; }
 function raidTabLabel(){ const live = liveRaidDefs(); return live.length >= 2 ? 'Raids' : (live[0] && live[0].name) || 'Raid'; }
 async function liveRefreshRaidParts(raidId, cycle){
   if(!sbClient || LiveData.available===false) return false;
@@ -4807,6 +3637,90 @@ function raidTicketChipHTML(tickets, nextMs){
 function raidClaimRowHTML(c, i, raidId){
   const kill = c.reward.kind === 'kill';
   return `<div class="r2-claim">🎁 ${escapeHtml(kill ? TX('ui.raid-claim-kill') : TX('ui.raid-claim-held'))}${c.reward.strong ? ` <span class="r2-strong">${escapeHtml(TX(c.reward.leading ? 'ui.raid-leading' : 'ui.raid-strong'))}</span>` : ''}${c.rank ? ' ' + raidRankBadgeHTML(c.rank.rank, c.rank.won) : ''}${raidTotalRankBadgeHTML(c.mine) ? ' ' + raidTotalRankBadgeHTML(c.mine) : ''  } <button type="button" class="btn small primary" data-raid-claim="${i}"${raidId ? ` data-raid-id="${escapeAttr(raidId)}"` : ''}>${escapeHtml(TX('ui.raid-claim'))}</button></div>`;
+}
+function raidPanelHTML(){
+  if(!RaidM) return '';
+  const def = activeRaidDef(); if(!def) return '';
+  const st = currentRaidStateFor(def);
+  Promise.all([liveRefreshRaidParts(def.id, st.cycle), raidLastCycle(def, st.cycle)]).then(x=> x.some(Boolean)).then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); });
+  try{ ensureGuildSkillsForRaid().then(ch=>{ if(ch && playSubTab==='raid' && !matchState && document.querySelector('.raid2-panel')) renderRaidSubTab(document.getElementById('playSubBody')); }).catch(()=>{}); }catch(e){}
+  const daysLeft = Math.max(1, Math.ceil(((st.cycle+1)*RaidM.CYCLE_MS - Date.now()) / (24*3600*1000)));
+  const me = myGhostOwnerId(), mine = st.contributors[me] || 0, tier = RaidM.contributionTier(st, me);
+  const tierLabel = {top1:TX('ui.i2-top-n', {n: 1}), top10:TX('ui.i2-top-n', {n: 10}), top50:TX('ui.i2-top-n', {n: 50}), participant:'Participant'}[tier] || '';
+  const myTries = currentRaidAttempts(def, st.cycle).filter(a=> a.owner === me).length;
+  const claims = raidClaimsFor(def);
+  const tickets = currentRaidPoints(), tkNext = msUntilNextRaidPointTick(), part = RaidM.participationOf(def, st, me), pr = part.rules;
+  const costOf = id=> RaidM.attemptCost(def, id, st.stage), tkCost = costOf((st.parts[0] || {}).id).tickets;
+  const noTickets = tkCost > 0 && tickets < tkCost;
+  const cost = def.cost || {}, sc = def.scoring || {}, rw = def.rewards || {}, G = CURRENCY_META.gold.glyph;
+  const pct = st.total ? Math.ceil(st.remaining / st.total * 100) : 0, ground = raidGroundOf({raidDef: def});
+  const kill = Object.entries(rw.kill || {}).filter(([k, v])=> typeof v === 'number' && v > 0).map(([k, v])=> `${v} ${(CURRENCY_META[k] || {}).glyph || k}`).join(' ');
+  const tierTxt = t=> Object.entries((rw.tiers || {})[t] || {}).map(([k, v])=> k === 'title' ? `title “${escapeHtml(v)}”` : `+${v} ${(CURRENCY_META[k] || {}).glyph || k}`).join(' ');
+  const rcCards = Math.max(0, Math.round(rw.cards != null ? Number(rw.cards) : 1)), rcShards = rw.shards != null ? Math.max(0, Math.round(Number(rw.shards) || 0)) : ((RaidM.RAID_REWARD_TABLE || {}).participant || {}).shards || 0;
+  const gated = st.parts.filter(ps=> (ps.def.lockedUntil || []).length), free = st.parts.filter(ps=> !(ps.def.lockedUntil || []).length);
+  const shown = gated.length && free.length && free.every(ps=> ps.defeated) ? gated : free.length ? free : st.parts;
+  const myRaidRank = RaidM.raidTotalRank ? RaidM.raidTotalRank(Math.max(0, Math.round(Number(mine) || 0))) : null, nx = RaidM.raidTotalRankNext ? RaidM.raidTotalRankNext(mine) : null;
+  const raidRankNext = nx ? TX('ui.raid-total-rank-next', {n: Math.round(nx.need).toLocaleString(raidLocale()), nextRank: nx.rank}) : TX('ui.raid-total-rank-top');
+  const rwTypes = (()=>{ const out = [], seen = new Set(), add = (k, icon, name)=>{ if(!seen.has(k)){ seen.add(k); out.push({icon, name}); } };
+    [rw.kill || {}, ...Object.values(rw.tiers || {})].forEach(o=> Object.entries(o).forEach(([k, v])=>{ if(typeof v === 'number' && v > 0 && CURRENCY_META[k]) add(k, CURRENCY_META[k].glyph, CURRENCY_META[k].label); }));
+    if(rcCards > 0 || raidCardIds(def).length) add('cards', '🃏', TX('ui.raid2-rw-cards'));
+    if(rcShards > 0) add('shards', raidShardIcon(def), raidShardName(def));
+    return out; })();
+  const allyNames = (def.allyDecks || []).map(a=> a.name).filter(Boolean);
+  return `<div class="panel raid2-panel raid3 map-theme-${escapeAttr(ground)}">
+    <button type="button" class="btn small ghost r3-back" data-raid-hub>${escapeHtml(TX('ui.raid-all-raids'))}</button>
+    <div class="r3-hero">
+      <div class="r3-boss-card" aria-hidden="true">${raidBossIconHTML(def, '🐙')}<span class="r3-boss-glow"></span></div>
+      <div class="r3-boss-info">
+        <h2>${escapeHtml(def.name)} ${st.stage ? `<span class="r2-stage" title="${escapeAttr(raidStageText(st.stage) || st.stage.name)}">${escapeHtml(st.stage.name)}</span>` : ''}</h2>
+        <div class="r3-hp-row">
+          <div class="r2-total"><div class="raid-boss-hp-bar r3-hp"><div class="raid-boss-hp-bar-fill" style="width:${Math.round(st.fraction*100)}%"></div></div>
+            <span class="r2-total-line"><span>🐙 <b>${Math.ceil(st.remaining).toLocaleString(raidLocale())}</b> / ${st.total.toLocaleString(raidLocale())}</span>${st.defeated ? raidRespawnHTML(def, st)   : `<span class="r2-days">⏳ ${daysLeft}d</span>`}</span></div>
+          <div class="r3-mine" role="group" title="${escapeAttr(TX('ui.raid-total-rank-tip', {n: Math.round(mine).toLocaleString(raidLocale()), next: raidRankNext}))}">${myRaidRank ? `<span class="rank-hex rank-${escapeAttr(myRaidRank)}" aria-label="${escapeAttr(TX('ui.raid-total-rank', {raidRank: myRaidRank}))}"><i></i><b>${escapeHtml(myRaidRank)}</b></span>` : ''}<span class="r3-mine-dmg"><b>${Math.round(mine).toLocaleString(raidLocale())}</b><small>${escapeHtml(TX('ui.raid2-damage'))}</small></span></div>
+          ${raidTicketChipHTML(tickets, tkNext)}
+        </div>
+      </div>
+      ${adminModeEnabled ? `<div class="r3-admin"><button type="button" class="btn small" id="raidEditBtn">✏️ Edit raid</button><button type="button" class="btn small" data-raid-admin-dmg="0.1" title="Admin: take 10% of the boss's total Health off its open parts">💥 Deal 10%</button><button type="button" class="btn small" data-raid-admin-dmg="0.5" title="Admin: take 50% of the boss's total Health off its open parts">💥 Deal 50%</button><button type="button" class="btn small" data-raid-restart title="${escapeAttr(TX('ui.raid-restart-tip'))}">${escapeHtml(TX('ui.raid-restart'))}</button></div>` : ''}
+    </div>
+    ${claims.map((c,i)=> raidClaimRowHTML(c, i)).join('')}
+    <div class="r3-me" role="group">
+      ${st.instance > 1 ? `<span class="r3-chip r3-inst" title="${escapeAttr(TX('ui.raid-instance-tip'))}"><small>${escapeHtml(TX('ui.raid-instance-label'))}</small><b>${st.instance}</b></span>` : ''}
+      ${raidAutoOpen(def) ? `<span class="r3-chip r3-auto"><small>🤖</small><b>${escapeHtml(TX('ui.raid-auto-open'))}</b></span>` : ''}
+      ${(()=>{   let t = ''; try{ t = guildRaidBonusText(); }catch(e){} return t ? `<span class="r3-chip gsk-raid" title="${escapeAttr(t)}"><small>🌳</small><b>${escapeHtml(t)}</b></span>` : ''; })()}
+    </div>
+    ${(()=>{ const cap = raidLeaderCapOf(def); if(!cap) return ''; 
+      const lid = matchLeaderId(), lc = raidLeaderCapCheck(def, lid); if(lc.ok) return '';
+      return `<p class="r3-hint r3-leader-cap is-over"><b>${escapeHtml(lc.text)}</b> <button type="button" class="btn small" data-raid-leader>${TX('ui.raid-change-leader')}</button></p>`; })()}
+    ${noTickets ? `<p class="r3-hint r3-no-tickets" role="status">${escapeHtml(raidNoTicketsText())} ${raidTicketUseBtnHTML()  }</p>` : ''}
+    <h3 class="r3-h">${escapeHtml(TX('ui.raid2-pick'))}</h3>
+    <div class="r2-parts${shown.length === 1 ? ' is-one' : ''}">${shown.map(ps=>{ const p = ps.def;
+      const waits = (p.lockedUntil||[]).map(id=> (def.parts.find(x=> x.id===id)||{}).name || id).join(', ');
+      return `<div class="r2-part ${ps.locked?'is-locked':''} ${ps.defeated?'is-down':''}">
+        <div class="r2-part-head"><span class="r2-part-ico">${p.icon||'🎯'}</span><b>${escapeHtml(p.name)}</b><span class="r2-part-num">${ps.total ? Math.ceil(ps.remaining / ps.total * 100) : 0}%</span></div>
+        ${raidBarsHTML(ps, {simple: true})}
+        <div class="r2-part-foot">${ps.defeated ? '💀' : ps.locked ? `🔒 ${escapeHtml(waits)}` : `<button type="button" class="btn small primary${noTickets ? ' is-blocked' : ''}" data-raid-part="${escapeAttr(p.id)}"${noTickets ? ` aria-disabled="true" title="${escapeAttr(raidNoTicketsText())}"` : ''}>⚔️ ${escapeHtml(TX('ui.raid2-fight'))} (${costOf(p.id).tickets}🎫 ${costOf(p.id).energy}⚡)</button>`}</div>
+      </div>`; }).join('')}</div>
+    <div class="r3-info">
+      <section class="r3-field"><h3>${ground === 'mabyss' ? 'Down in the deep' : 'The field'}</h3>
+        <div class="ar2-fields r3-fields">${raidFieldCardsHTML(RaidM.fieldRulesFor ? RaidM.fieldRulesFor(def, null, RaidM.stageRules(st.stage, raidStageOpts())) : raidFieldRulesOf(def, null))}</div></section>
+      <section class="r3-rewards"><h3>${escapeHtml(TX('ui.raid2-rewards'))}</h3>
+        <ul class="r3-rw-types">${rwTypes.map(t=> `<li>${t.icon}<span>${escapeHtml(t.name)}</span></li>`).join('')}</ul></section>
+    </div>
+  </div>`;
+}
+function wireRaidPanel(){
+  const def = activeRaidDef(); if(!def) return;
+  document.querySelectorAll('[data-raid-part]').forEach(b=> b.addEventListener('click', ()=>{ if(b.classList.contains('is-blocked')){ showToast(raidNoTicketsText(), 'error'); return; } startRaidPartMatch(def, b.dataset.raidPart); }));
+  document.querySelectorAll('.raid2-panel [data-raid-hub]').forEach(b=> b.addEventListener('click', ()=>{ raidView = 'hub'; renderRaidSubTab(document.getElementById('playSubBody')); }));
+  document.querySelectorAll('.raid2-panel [data-raid-restart]').forEach(b=> b.addEventListener('click', async ()=>{ if(await confirmAdminRestartRaid(def)) renderRaidSubTab(document.getElementById('playSubBody')); }));
+  document.querySelectorAll('[data-raid-leader]').forEach(b=> b.addEventListener('click', ()=> openLoadoutPicker('leader', {raidDef: def})));
+  const claims = raidClaimsFor(def);
+  document.querySelectorAll('.raid2-panel [data-raid-claim]').forEach(b=> b.addEventListener('click', ()=>{ claimRaidReward(def, claims[+b.dataset.raidClaim]); renderRaidSubTab(document.getElementById('playSubBody')); }));
+  const eb = document.getElementById('raidEditBtn'); if(eb) eb.addEventListener('click', ()=> openRaidEditor(def.id));
+  document.querySelectorAll('[data-raid-admin-dmg]').forEach(b=> b.addEventListener('click', async ()=>{ if(!adminModeEnabled) return; b.disabled = true;
+    try{ const r = await adminRaidDamage(def, Number(b.dataset.raidAdminDmg)); showToast(TX('toast.admin-raid-damage-dealt', {toLocaleString: r.dealt.toLocaleString(raidLocale()), v2: r.live ? ' (live)' : ' (this browser only)'}), 'ok'); }catch(e){ showToast((TX('toast.admin-damage-failed') + ' ') + ((e && e.message) || e), 'error'); }
+    renderRaidSubTab(document.getElementById('playSubBody')); }));
+  try{ fxHook('raidPanel', document.querySelector('.raid2-panel'), def); }catch(e){}
 }
 function trenchAttackText(a){
   return a.pattern==='column' ? `${escapeHtml(a.name||'Column attack')}: ${a.trenchDmg != null ? a.trenchDmg : (a.dmg||0)  } to a whole column every ${a.every} turn${a.every===1?'':'s'} (telegraphed)`
@@ -5200,6 +4114,22 @@ function settleRaidPartAfterMatch(m){
   m.raidRemainingAfter = r.remainingAfter;
   m.raidTotalAfter = r.myTotal;
 }
+function renderRaidSubTab(body){
+  try{ if(loadDialogueFlags()['raidgate_note']) setDialogueFlag('raidgate_note', false); }catch(e){}
+  const wrapEl = document.getElementById('appWrap');
+  if(wrapEl) wrapEl.classList.remove('wide-map');
+  body.innerHTML = `
+    ${(RaidM && activeRaidDef()) ? (raidView === 'raid' ? raidPanelHTML() : raidHubHTML()) : offlineRaidPanelHTML()  }
+    ${ONLINE_RAID_VISIBLE ? `<details class="online-raid-details"><summary>🌐 Online Raid (needs sign-in)</summary><div id="onlineRaidBody"></div></details>` : ''}
+    <section class="rh-later"><h3>${escapeHtml(TX('ui.uiswarm1-raid-later'))}</h3>
+      <ul>${RAID_PREVIEWS.map(p=> `<li title="${escapeAttr(p.blurb)}"><i aria-hidden="true">${p.icon}</i><span>${p.name}</span></li>`).join('')}</ul>
+    </section>`; 
+  const onlineBody = document.getElementById('onlineRaidBody');
+  if(onlineBody) renderOnlineRaidPanel(onlineBody);
+  const orBtn = document.getElementById('offlineRaidFightBtn');
+  if(orBtn) orBtn.addEventListener('click', startOfflineRaidMatch);
+  if(raidView === 'raid') wireRaidPanel(); else wireRaidHub(body);
+}
 function saveTutorialDone(){ try{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); }catch(e){} }
 function saveTutorial2Done(){ try{ localStorage.setItem(TUTORIAL2_KEY, '1'); }catch(e){} }
 function sharedBasicIds(){ const defs = getCardDefs(); return Object.keys(defs).filter(id => defs[id].basic && defs[id].basicSet==='shared').sort(); }
@@ -5344,10 +4274,6 @@ function eggHatchPool(d){
     && (()=>{ try{ return ['map', 'pack'].includes(cardSourceOf(x).kind); }catch(e){ return false; } })()
     && (h.any || (x.species || []).some(t=> want.has(t)) || (x.archetypes || []).some(t=> want.has(t))));
 }
-function lossTitle(m){
-  try{ const h = m.players[2].hq; if(h.hp / h.maxHp <= 0.25) return TX('results.better-luck-next-time'); }catch(e){}
-  return 'Defeat!';
-}
 function pickGladiatorLeader(deckCounts, preferredId, targetPower){
   const defs = getCardDefs();
   if(preferredId && defs[preferredId]) return {defId:preferredId, fromDeck:false};
@@ -5374,14 +4300,6 @@ async function prefetchFightTicket(mode, nodeKey){
     if(error || !row || row.seed == null){ delete fightTickets[key]; return; }
     fightTickets[key] = {id: row.session_id, seed: Number(row.seed)>>>0, at: Date.now()};
   }catch(e){ delete fightTickets[mode + '|' + (nodeKey||'')]; }
-}
-function takeFightTicket(mode, nodeKey){
-  try{ if(typeof cheat2FightStart === 'function') cheat2FightStart(typeof myDeckCounts !== 'undefined' ? myDeckCounts : null); }catch(e){}
-  const key = mode + '|' + (nodeKey||''); const t = fightTickets[key];
-  if(!t || t.pending || !t.id) return null;
-  delete fightTickets[key];
-  forcedNextSeed = t.seed;
-  return t.id;
 }
 function fightPayPut(v){ try{ if(Object.keys(v).length) localStorage.setItem(FIGHT_PAY_KEY, JSON.stringify(v)); else localStorage.removeItem(FIGHT_PAY_KEY); }catch(e){} }
 function advanceDungeonWave(m, carry){
@@ -5430,20 +4348,6 @@ function legacyLevelForGain(g){ if(!(g > 0)) return 1; const pts = LEGACY_LEVEL_
 function bosslvl1Bonus(no){ return bosslvl1StepDust(no >= 1 ? 2 + Math.floor((no - 1) / 10) : 2); }
 function bosslvl1Exp(L){ let e = 0, l = 0; for(; l + 1 <= L; l++) e += bosslvl1StepDust(l); return e + (L - l) * bosslvl1StepDust(l); }
 function bosslvl1LevelOf(e){ let l = 0; while(l < 10 && e >= bosslvl1StepDust(l)){ e -= bosslvl1StepDust(l); l++; } return l >= 10 ? 10 : Math.round((l + e / bosslvl1StepDust(l)) * 100) / 100; }
-function bosslvl1Boss(node){
-  let m = null; try{ m = node && mapOfNode(node); }catch(e){} if(!m || m.sub || m.endless || m.tower || m.reserved) return null; const no = mapNumberOf(m.id); if(no == null) return null;
-  const fl = roadCurveFights(m), hard = fl.filter(n=> roadFightHardness(n) === 1), boss = hard.filter(n=> baseKind(n.kind || 'skirmish') !== 'skirmish').pop() || hard.pop(); if(!boss || boss.key !== node.key) return null;
-  const sk = fl.filter(n=> n !== boss && baseKind(n.kind || 'skirmish') === 'skirmish'); if(!sk.length) return null;
-  const avg = sk.reduce((t, n)=> t + (roadEnemyLevelExact(n) || 0), 0) / sk.length, lead = skirmishLeadersOf(node, m.id);
-  return {ids: lead.length ? lead : [nodeShowcaseId(node)].filter(Boolean), level: Math.max(roadEnemyLevelExact(node) || 0, bosslvl1LevelOf(bosslvl1Exp(avg) + bosslvl1Bonus(no))), avg};
-}
-function fitEnemyDeckRankCaps(node, deck){
-  if(!deck || typeof Ghosts === 'undefined' || !Ghosts || !Ghosts.fitDeckToRankCaps) return deck;
-  try{ const defs = Object.assign({}, CARD_DEFS_BASELINE, liveCards), leaders = skirmishLeadersOf(node).filter(Boolean);
-    if(!BramblewoodBudget.deckRankOver(deck, defs, leaders).length) return deck;
-    return Ghosts.fitDeckToRankCaps(defs, deck, leaders).deck;
-  }catch(e){ return deck; }
-}
 function expeditionLoad(){ let raw = null; try{ raw = localStorage.getItem(BramblewoodRogue.KEY); }catch(e){} return BramblewoodRogue.parseSave(raw); }
 function expeditionArmyDeck(run, base, overlay){
   const out = {};
@@ -5507,29 +4411,6 @@ function expeditionV4Deal(engine, f, stats, events){
   if(f.boss && f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events);
   return P;
 }
-function peopleOfDeck(deck){
-  const defs = getCardDefs(), tally = {};
-  let otters = 0;
-  Object.entries(deck||{}).forEach(([id, n])=>{ const d = defs[id]; if(d && (d.archetypes||[]).includes('Otter')) otters += n; });
-  Object.entries(deck||{}).forEach(([id, n])=>{
-    const d = defs[id]; if(!d) return;
-    peopleOfCard(d).forEach(p=>{
-      if(p==='legion' && !(d.archetypes||[]).includes('Otter') && !otters) p = 'deep';
-      tally[p] = (tally[p]||0) + n;
-    });
-  });
-  const best = Object.entries(tally).sort((a,b)=> b[1]-a[1])[0];
-  return best ? best[0] : 'folk';
-}
-function rivalTauntFor(map, node){
-  if(node.taunt) return node.taunt;
-  const bkd = baseKind(node.kind||''); const kind = /boss/.test(bkd) ? (bkd==='raidboss' ? 'raidboss' : 'boss') : (bkd==='elite' ? 'elite' : 'skirmish');
-  const people = node.people || peopleOfDeck(node.deck);
-  const pb = PEOPLE_TAUNTS[people] || {};
-  const bank = (pb[kind==='raidboss' ? 'boss' : kind] && pb[kind==='raidboss' ? 'boss' : kind].length) ? pb[kind==='raidboss' ? 'boss' : kind] : RIVAL_TAUNTS[kind]; let h = 0; const k = (map ? map.id : '') + ':' + node.key;
-  for(let i=0;i<k.length;i++) h = (h*31 + k.charCodeAt(i)) >>> 0;
-  return bank[h % bank.length];
-}
 function cd1BossMap(node){ try{ const all = typeof CONQUEST_MAPS !== 'undefined' ? CONQUEST_MAPS : [], mid = matchState && matchState.conquestNode && matchState.conquestNode.mapId;
   return all.find(m=> (m.nodes || []).includes(node)) || all.find(m=> mid && m.id === mid) || null; }catch(e){ return null; } }
 function cd1BossLife(card, ms){
@@ -5541,6 +4422,8 @@ function cd1BossLife(card, ms){
   return end;
 }
 function bossForm(node){ const m = typeof matchState !== 'undefined' && matchState, k = ((m && m.conquestNode && m.conquestNode.mapId) || '') + ':' + (node.key || node.name); if(BOSS_MET.has(k)) return 'short'; BOSS_MET.add(k); return node.kind === 'miniboss' ? 'mini' : ''; }
+function bossGroundOf(node){ try{ if(window.FX && FX.V && FX.V.bossFamily && FX.V.bossFamily(node) === 'sea') return 'water'; const map = cd1BossMap(node), B = typeof MAP_BIOME_OF !== 'undefined' ? MAP_BIOME_OF : {}; return BOSS_GROUND[B[map.id] || (map.parent && B[map.parent])] || BOSS_GROUND[FX.G.themeOf({id: map.id})] || 'dust'; }catch(e){ return 'dust'; } }
+function bossWinArtHTML(m){ const cn = m.mode === 'conquest' && m.conquestNode, sp = cn && BOSS_SPLASH[conquestNodeId(cn.mapId, cn.nodeId)]; return sp ? `<div class="bb-win" style="--bb:url('${sp.art}'); --bp:${sp.at}" aria-hidden="true"></div>` : ''; }
 function bossWhenFree(node, lair, m, n, art){ if(!m || matchState !== m || m.over) return; if(storyWindowUp() || document.querySelector('.vs-opener, .vs-screen')){ if((n || 0) < 20) setTimeout(()=> bossWhenFree(node, lair, m, (n || 0) + 1, art), 300); return; }
   const sp = bossSplashOf(node);
   if(!art && (sp ? !sp.ready : !bossArtNow(node) && bossFace(node))){ Promise.race([sp ? bossSplashLoad(sp) : bossArt(node), new Promise(r=> setTimeout(r, 900))]).then(()=> bossWhenFree(node, lair, m, n, 1)); return; }
@@ -5974,7 +4857,6 @@ function ui29Draw(ov, key, keepPicker){
   try{ wireRewardZoom(main); }catch(e){}
   try{ const on = nav.querySelector('.is-on'); if(on && on.scrollIntoView && nav.scrollWidth > nav.clientWidth) on.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){}
 }
-function ui29ShopBarHTML(){ return adminModeEnabled ? `<div class="ui29-shop-bar"><button type="button" class="btn small" data-ui29-open="starter" title="${escapeAttr(TX('ui.ui29-btn-tip'))}">${escapeHtml(TX('ui.ui29-shop-btn'))}</button></div>` : ''; }
 function flairLairNodeHTML(){ return '<span class="fl1-node-ring" aria-hidden="true"></span><span class="fl1-node-crown" aria-hidden="true">👑<i>🔥</i></span>'; }
 function flairLairEntranceHTML(){ return '<span class="fl1-entry-ring" aria-hidden="true"></span><span class="fl1-entry-crown" aria-hidden="true">👑</span>'; }
 function flairLairBannerHTML(){ return `<div class="fl1-banner" aria-hidden="true"><span class="fl1-kicker">${escapeHtml(TX('ui.fl1-kicker'))}</span><b class="fl1-title">${escapeHtml(TX('ui.fl1-title'))}</b><span class="fl1-sub">${escapeHtml(TX('ui.fl1-sub'))}</span></div>`; }
@@ -6082,14 +4964,6 @@ function renderCardDecorator(host){
 function sandboxResolveRound(){
   const m = matchState; if(!m || m.mode!=='sandbox' || m.resolving || m.over) return;
   resolveRound();
-}
-function renderSandboxResults(){
-  const el = document.getElementById('sbxResults'); if(!el) return;
-  el.innerHTML = sandboxResultsHTML();
-  el.querySelectorAll('.sbx-pick').forEach(row=>{
-    row.addEventListener('click', ()=> sandboxSpawn(row.getAttribute('data-sbxdef')));
-    row.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); sandboxSpawn(row.getAttribute('data-sbxdef')); } });
-  });
 }
 function testKitSavePrefs(){
   if(!testKit) return;
@@ -6459,6 +5333,37 @@ function onlineRaidBossCardHTML(boss){
     <button class="btn small primary cn-fight" data-bossid="${escapeHtml(boss.id)}">${locked?'🔒 Sign in to fight':`⚔️ Fight (${escapeHtml(rankLabel('collection'))})`}</button>
   </div>`;
 }
+function renderOnlineRaidFeed(){
+  const el = document.getElementById('onlineRaidFeed');
+  if(!el) return;
+  const rows = cloudRecentRaidAttempts;
+  el.innerHTML = (rows===null) ? `<div class="empty-hint">Loading recent attempts…</div>`
+    : (rows.length ? rows.map(raidAttemptRowHTML).join('') : `<div class="empty-hint">No attempts logged yet — be the first!</div>`);
+  if(rows && rows.length) try{ fxHook('raidFeed', el); }catch(e){}
+}
+function renderOnlineRaidPanel(body){
+  const rp = currentRaidPoints();
+  const rpNextMs = msUntilNextRaidPointTick();
+  const rpLine = rpNextMs===null ? `${rp}/${RAID_POINTS_MAX}` : `${rp}/${RAID_POINTS_MAX} ${clockText(rpNextMs)}`;
+  body.innerHTML = `
+    <div class="panel online-raid-panel">
+      <h2>🌐 Online Raid</h2>
+      <p class="panel-sub">Fixed-strength Raid Bosses, open to everyone right away — your rank: <b>${escapeHtml(rankLabel('collection'))}</b>. Each attempt costs ${RAID_POINTS_COST}🎫 Raid Point and ${ENERGY_COST.onlineRaid}⚡ Energy.</p>
+      <div class="energy-pill raid-points-pill ${rp<RAID_POINTS_COST?'energy-low':''}" title="Raid Points: needed for Online Raid attempts. Refills 1 every 6 hours.">${rpLine.replace(/^(\d+\/\d+)/, '$1🎫')}</div>
+      ${cloudRaidBosses===null ? `<div class="empty-hint">Loading raid bosses…</div>`
+        : (cloudRaidBosses.length ? `<div class="conquest-nodes" id="onlineRaidNodeList">${cloudRaidBosses.map(onlineRaidBossCardHTML).join('')}</div>`
+          : `<div class="empty-hint">${cloudRaidBossesError ? 'Couldn’t reach the raid server right now — try again shortly.' : 'No raid is open right now. The next one is on its way — see “Coming Up” below.'}</div>`)}
+    </div>
+    <div class="panel online-raid-feed-panel"><h2>📜 Recent Attempts</h2>
+      <div id="onlineRaidFeed" class="raid-attempts-feed"><div class="empty-hint">Loading recent attempts…</div></div>
+    </div>`;
+  document.querySelectorAll('#onlineRaidNodeList .cn-fight').forEach(btn=>{
+    const bossId = btn.getAttribute('data-bossid');
+    btn.addEventListener('click', ()=> requireSignIn('to fight in Online Raid', ()=> startRaidMatch(bossId)));
+  });
+  setCloudPill(cloudReady, cloudReady ? (isSignedIn()?'Cloud sync active':'Playing as guest — sign in to sync and fight') : '');
+  loadRecentRaidAttempts();
+}
 function logRaidAttempt(boss, won, rounds, damageDealt){
   if(!sbClient) return;
   const row = {
@@ -6487,13 +5392,7 @@ function ownedForDeck(id){
   if((myDeckCounts||{})[id] > 0) return true;
   return (myCardCopies[id]||[]).length > 0 || !!(myUnlockedCardIds && myUnlockedCardIds.has(id));
 }
-function shinyCopiesOwned(id){ return (myCardCopies[id]||[]).filter(c=> c && c.shiny).length; }
 function lookLabel(id, key){ if(key === 'shiny') return '✦ Shiny'; const sk = key.slice(5), k = window.UnitFX && UnitFX.SKINS[sk]; return '🎨 ' + ((k && k.name) || 'Alt art'); }
-function lookStock(id){
-  const total = ownedCopiesOf(id), shiny = Math.min(shinyCopiesOwned(id), total === Infinity ? 99 : total), skins = {};
-  skinsOwnedFor(id).forEach(k=> skins[k.id] = 1);
-  return {total, shiny, skins, plain: total === Infinity ? Infinity : Math.max(0, total - shiny)};
-}
 function deckLookCount(l){ return Object.values(l || {}).reduce((a, b)=> a + (b|0), 0); }
 function lookTileClass(id, key){ if(key === 'shiny') return 'is-shiny'; if(key && key.startsWith('skin:')){ const k = window.UnitFX && UnitFX.SKINS[key.slice(5)]; return 'has-skin ' + ((k && k.tileClass) || ''); } return ''; }
 function stackHTML(tile, depth, badge, extra, limitChip){
@@ -6587,27 +5486,6 @@ function fieldEffectById(id){
   const m = /^ground-(\w+)-(\d)$/.exec(id || ''); if(m) return groundEffect(m[1], +m[2]);
   return FIELD_EFFECTS.find(f=> f.id === id) || null;
 }
-function dailyPortent(day){
-  const dt = new Date(day * 86400000), mmdd = String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
-  const hol = PORTENT_HOLIDAYS[mmdd];
-  if(hol) return {day, holiday: hol.name, holidayIcon: hol.icon, strange: false, effects: hol.fx.map(fieldEffectById).filter(Boolean)};
-  const r = seededRng(hashStr('portent:' + day));
-  const strange = r() < 1/7, maxWeird = strange ? 4 : 3;
-  const x = r(); let slots = x < 0.2 ? 1 : x < 0.8 ? 2 : 3;
-  const pool = FIELD_EFFECTS.filter(f=> !f.editorOnly && f.weird <= maxWeird)
-    .concat(PORTENT_GROUNDS.map(b=> groundEffect(b, r() < 0.6 ? 1 : 2))).filter(Boolean);
-  const picks = [], groups = new Set();
-  const take = f=>{ picks.push(f); groups.add(f.group); slots -= f.cost; };
-  if(strange){ const w4 = pool.filter(f=> f.weird === 4); take(w4[Math.floor(r() * w4.length)]); slots = Math.max(slots, 1); }
-  for(let tries = 0; slots > 0 && tries < 40; tries++){
-    const f = pool[Math.floor(r() * pool.length)];
-    if(!f || groups.has(f.group) || f.cost > slots || (!strange && f.weird === 4)) continue;
-    take(f);
-  }
-  if(!picks.length) take(fieldEffectById('daynight'));
-  return {day, holiday: null, strange, effects: picks};
-}
-function arenaThemeFor(day){ return portentRuleset(dailyPortent(day)); }
 function pvpPortentHTML(){
   let today, next; try{ const day = arenaDayNumber(); today = todaysArenaRuleset(); next = dailyPortent(day + 1); }catch(e){ return ''; }
   const p = today.portent; if(!p) return '';
@@ -6618,11 +5496,6 @@ function pvpPortentHTML(){
     <span class="pvp-portent-icons">${p.effects.map(f=> `<i class="pp-fx pp-w${f.weird}">${f.icon}</i>`).join('')}</span>
     <span class="pvp-portent-next" title="${escapeAttr('Tomorrow: ' + next.effects.map(f=> f.name).join(', '))}">next in ${hrs}h ${next.effects.map(f=> f.icon).join('')}</span>
   </span>`;
-}
-function todaysArenaRuleset(d){
-  const day = arenaDayNumber(d);
-  try{ const forced = localStorage.getItem('bramblewood_arena_ruleset'); const f = ARENA_RULESETS.find(r=> r.id===forced); if(f) return Object.assign({battleMode:'open'}, f); }catch(e){}
-  return arenaThemeFor(day);
 }
 function arenaAllRows(rs){
   const r = (rs && rs.rules) || {}, rows = [];
@@ -6639,98 +5512,6 @@ function arenaRuleCardsHTML(rs){
 function arenaRulesetPillHTML(rs){
   if(!rs) return '';
   return `<div class="arena-rules-pill" title="${escapeAttr(rs.name + ': ' + rs.text)}"><span aria-hidden="true">${rs.icon}</span><b>${escapeHtml(rs.name)}</b><small>${escapeHtml(rs.text)}</small></div>`;
-}
-function startMatchInner(mode, opts, standardDeck){
-  const myDeckCounts = standardDeck || window.__bwMainDeck();
-  if(deckTotal(myDeckCounts)!==DECK_SIZE){
-    showToast(TX('toast.your-main-deck-has-cards-it-3', {v1: deckTotal(myDeckCounts), DECK_SIZE}), 'warn');
-    return;
-  }
-  if(!deckRankOkOrWarn(myDeckCounts, deckLeaderIds())) return;
-  const arenaRuleset = todaysArenaRuleset();
-  const arenaMode = opts.caged ? 'open' : (arenaRuleset.battleMode || 'open');
-  const myFightDeck = standardDeck ? myDeckCounts : ownedDeckForMatch(myDeckCounts);
-  let asyncGhost = null, asyncStage = null;
-  if(mode==='pvp'){
-    if(!Ghosts) return;
-    if(!usePvpTicket()){ if(standardDeck){ standardMatchActive = false; _stdDefsCache = null; } showToast(TX('toast.no-pvp-tickets-left-one-comes', {PVP_TICKETS_PER_DAY}), 'warn'); return; }
-    asyncStage = pvpStageForRating(rankPoolRating());
-    try{ fxHook('pvpTicketUsed'); }catch(e){}
-    try{ dialogueDock(); const dk = document.getElementById('dialogueDock'); if(dk && dk._setCollapsed) dk._setCollapsed(true); }catch(e){}
-    setDialogueFlag('rel2_pvp_seen', true);
-    asyncGhost = pickPvpStranger(currentMatchSeed, standardDeck || null).opponent;
-    if(asyncGhost && !standardDeck) asyncGhost = pvpLevelStranger(asyncGhost, mainDeckLevel(myDeckCounts, matchLeaderId()));
-    recordMyPvpDeck(standardDeck || null);
-  }
-  if(mode==='async' && Ghosts){
-    const run = loadAsyncRun() || Ghosts.newAsyncRun(Date.now());
-    asyncStage = run.wins;
-    asyncGhost = Ghosts.pickOpponent(asyncStagePool(asyncStage), currentMatchSeed, run.faced);
-    if(asyncGhost){ run.faced = (run.faced||[]).concat([asyncGhost.owner]); saveAsyncRun(run); }
-  }
-  const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, rules: arenaRuleset.rules, battleMode: arenaMode});
-  const sideOf = id=> id===1?'A':'B';
-  const myCharacter = myCastleDef();
-  const DEFAULT_DECK = {'otter-centurion':3,'bee-knight':5,'bee-drone':3,'dolphin-knight':3,'caustic-scorpion':3,'ent':1,'yeti':1,'scraper-of-skies':1}  ;
-  const players = {
-    1: engine.newPlayer(1, myFightDeck, myCharacter),
-    2: null,
-  };
-  players[2] = engine.newPlayer(2, (mode==='ai'||mode==='gauntlet') ? randomAiDeck() : (asyncGhost ? asyncGhost.deck : DEFAULT_DECK), brambleChar(CHARACTER_DEFS['castle']));
-  if(asyncGhost && Array.isArray(asyncGhost.leaders) && asyncGhost.leaders.length && canLeadDef(getCardDefs()[asyncGhost.leaders[0]])) dealPlayerLeader(players[2], asyncGhost.leaders[0], getCardDefs());
-  const deckTotals = {1: players[1].deck.length, 2: players[2].deck.length};
-  const stats = {};
-  engine.draw(players[1], 3, 'A', stats, []);
-  engine.draw(players[2], 3, 'B', stats, []);
-  if(arenaRuleset.secondDraw || (arenaRuleset.rules && arenaRuleset.rules.actions > 1)){ const second = mode==='pvp' ? 1 : 2; engine.applySecondPlayerBonus(players[second], second===1 ? 'A' : 'B', stats, []); }
-  let caged = null;
-  if(opts.caged){
-    const myLeader = matchLeaderId() || 'wandering-traveller';
-    const enemyCounts = Object.fromEntries(players[2].deck.concat(players[2].hand.map(h=> h.defId)).reduce((mm, id)=> mm.set(id, (mm.get(id)||0)+1), new Map()));
-    const A = mainDeckLevel(myDeckCounts, myLeader), B = deckLevelFrom(enemyCounts, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || getCardDefs()[id]), []);
-    const level = Math.max(0, Math.min(10, Math.round((A + B) / 100))), hp = engine.cageHpForLevel(level);
-    engine.placeCage(players, id=> id===1?'A':'B', 2, 1, 4, myLeader, hp, []);
-    if(mode==='pc') engine.placeCage(players, id=> id===1?'A':'B', 1, 2, -4, 'wandering-traveller', hp, []);
-    caged = {level, hp, A, B};
-  }
-  storyBeforeFight();
-  matchState = {engine, players, sideOf, stats, over:false, winner:0, selectedUid:null, log:[], round:1, resolving:false, arenaRuleset, caged, battleMode: arenaMode,
-    mode: mode==='pc' ? 'pc' : (mode==='async' ? 'async' : (mode==='pvp' ? 'pvp' : (mode==='gauntlet' ? 'gauntlet' : 'ai'))), active:1, turnDone:{1:false,2:false}, awaitingPass:false, deckTotals, speedMult:1,
-    standard: !!standardDeck, leaderDefId: standardDeck ? null : matchLeaderId(), leaderUid: null, asyncGhost, asyncStage, pvpGhost: mode==='pvp' ? asyncGhost : null, pvpStage: mode==='pvp' ? asyncStage : null};
-  if(mode==='pvp') rankOpen('collection', matchUidOf(matchState), asyncGhost && asyncGhost.source === 'player' ? asyncGhost.owner : null);
-  lastBoardSig = {1:null, 2:null};
-  knownBoardUids = new Set();
-  if(mode==='async' || mode==='pc' || mode==='ai' || mode==='gauntlet' || mode==='pvp'){
-    const r = seededRng(currentMatchSeed ^ 0x5eed);
-    const me = {name: (myProfile && myProfile.name) || 'You', deck: (getActiveDeck()||{}).name || 'My Deck', avatar: loadAvatar()};
-    if(standardDeck) try{ me.level = deckLevelFrom(standardDeck, id=> cardBaseLevel(CARD_DEFS_BASELINE[id] || getCardDefs()[id]), []); me.deck = 'Standard deck'; }catch(e){}
-    const oppDeckCounts = Object.fromEntries(matchState.players[2].deck.concat(matchState.players[2].hand).map(c=> typeof c==='string' ? c : c.defId).reduce((mm,id)=> mm.set(id,(mm.get(id)||0)+1), new Map()));
-    const opp = mode==='pc'
-      ? {name:'Player 2', deck: deckNameFromCounts(DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)}
-      : asyncGhost ? {name: asyncGhost.name, deck: deckNameFromCounts(asyncGhost.deck, r) + (mode==='pvp' && asyncGhost.rating ? ` · ${rankPtsLabel(rankFromRating(asyncGhost.rating))} · Lv ${asyncGhost.deckLevel||'?'}` : ''), avatar: asyncGhost.avatar || randomOpponentAvatar(r)}
-      : {name: (mode==='ai'||mode==='gauntlet') ? 'Computer' : VS_OPPONENT_NAMES[Math.floor(r()*VS_OPPONENT_NAMES.length)], deck: deckNameFromCounts((mode==='ai'||mode==='gauntlet') ? oppDeckCounts : DEFAULT_DECK, r), avatar: randomOpponentAvatar(r)};
-    if(mode==='pc') me.name = (myProfile && myProfile.name) ? myProfile.name+' (P1)' : 'Player 1';
-    matchState.opponentName = opp.name;
-    showVsScreen(me, opp).then(()=>{ if(matchState && matchState.mode==='pvp') aiActNow(); renderPlay(); const mm = matchState; if(mm && mm.aiArrivalEvents) waitForBoardEntrances(1400).then(()=> replayAiArrivalEvents(mm)); });
-    return;
-  }
-  renderPlay();
-}
-function restoreMatchReturnSpot(){
-  const s = matchReturnSpot; if(!s) return;
-  const apply = ()=>{ if(matchState) return;
-    matchReturnSpot = null;
-    if(currentTab !== s.tab || playSubTab !== s.sub || (s.map && conquestSelectedMap !== s.map)) return;
-    const main = document.querySelector('#view-play .conquest-main'), sub = document.querySelector('#playSubBody');
-    if(main && s.mainTop != null){ main.scrollTop = s.mainTop; main.scrollLeft = s.mainLeft || 0; }
-    if(sub && s.subTop != null) sub.scrollTop = s.subTop;
-    window.scrollTo(0, s.y); };
-  setTimeout(()=> requestAnimationFrame(apply), 30);
-}
-function noteMatchFx(ms, m){
-  m = m || (typeof matchState !== 'undefined' ? matchState : null); if(!m) return;
-  const until = performance.now() + Math.max(0, ms || 0);
-  if(!(m._fxBusyUntil > until)) m._fxBusyUntil = until;
 }
 async function attemptSummonLeader(preferredLane){
   const m = matchState; if(!m||m.resolving) return;
@@ -7033,23 +5814,6 @@ function rt1RiteMarkup(conds, o){ o = o || {}; const n = conds.length, pts = rt1
   const shape = n >= 3 ? `<polygon points="${pts.map(p=> f(p[0]) + ',' + f(p[1])).join(' ')}"/>` : n === 2 ? `<line x1="${f(pts[0][0])}" y1="${f(pts[0][1])}" x2="${f(pts[1][0])}" y2="${f(pts[1][1])}"/>` : '';
   const candles = conds.map((q, i)=>{ const le = (o.litEl || [])[i]; return `<i class="rt1-candle${q.met ? ' is-lit' : ''}${q.met && le != null ? ' rt1-catch' : ''}" data-k="${q.k}" style="left:${f(pts[i][0])}%; top:${f(pts[i][1])}%; --i:${i}${q.met && le != null ? `; --rt1-lit-el:${-Math.round(le)}ms` : ''}">${EN20_CANDLE_SVG}<b class="rt1-flame"></b></i>`; }).join('');
   return `<div class="rt1-rite${o.enterEl != null ? ' rt1-enter' : ''}" data-sig="${conds.map(q=> q.met ? 1 : 0).join('')}" style="--rt1-n:${n}; --rt1-t:${T}ms; --rt1-el:${-Math.round(o.enterEl || 0)}ms" aria-hidden="true"><i class="rt1-veil"></i><svg class="rt1-shape" viewBox="0 0 100 100" preserveAspectRatio="none">${shape}</svg>${candles}</div>`; }
-function waitBadgeHTML(waitRemaining, waitTotal, frost){
-  const total = Math.max(1, waitTotal||waitRemaining||1);
-  const frac = Math.max(0, Math.min(1, waitRemaining/total));
-  const r = 8, circumference = 2*Math.PI*r;
-  const offset = (circumference * (1-frac)).toFixed(2);
-  if(frost > 0) return `<div class="waitbadge is-icy" data-wait-total="${Math.max(total, waitRemaining)}" title="Frozen: ${frost} freeze counter${frost===1?'':'s'} on the clock (${waitRemaining} in all). Each upkeep melts one instead of the Wait ticking.">
-      <svg class="wait-ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="wait-ring-bg" cx="10" cy="10" r="${r}"></circle><circle class="wait-ring-fg" cx="10" cy="10" r="${r}" style="stroke-dasharray:${circumference.toFixed(2)}; stroke-dashoffset:0"></circle></svg>
-      <span class="wait-num">${waitRemaining}</span><span class="frost-mark" aria-hidden="true">❄</span>
-    </div>`;
-  return `<div class="waitbadge" data-wait-total="${total}" title="Wait — ${waitRemaining} more turn${waitRemaining===1?'':'s'} until it can act">
-      <svg class="wait-ring" viewBox="0 0 20 20" aria-hidden="true">
-        <circle class="wait-ring-bg" cx="10" cy="10" r="${r}"></circle>
-        <circle class="wait-ring-fg" cx="10" cy="10" r="${r}" style="stroke-dasharray:${circumference.toFixed(2)}; stroke-dashoffset:${offset}"></circle>
-      </svg>
-      <span class="wait-num">${waitRemaining}</span>
-    </div>`;
-}
 function liveEngineCardByUid(uid){ const m = matchState; if(!m || !m.players) return null; for(const pid of [1,2]){ const pl = m.players[pid]; if(!pl || !pl.row) continue; const c = [...pl.row.left, ...pl.row.center, ...pl.row.right].find(x=> x && x.uid === uid); if(c) return c; } return null; }
 function fb2PermafrostChip(c){ const t = TX('ui.fb2-permafrost-tip', {n: c.permafrost}); return `<span class="abadge permafrost" title="${escapeAttr(t)}" aria-label="${escapeAttr(t)}">🧊${c.permafrost}</span>`; }
 function fogPeekGet(m, c, d){
@@ -7085,7 +5849,6 @@ function ui30StackGo(uid, kind, left){
   if(!(left > 0) && ui30TickOn()){ try{ if(kind === 'bleed') bleedFadeDropVfx(uid); else { const el = boardCardEl(uid); if(el && window.FX && FX.D && FX.D.poisonDrop) FX.D.poisonDrop(el, {pip: true}); } }catch(e){} }
   try{ updateCardStatusDisplay(uid); }catch(e){}
   if(left > 0) ui30StackTick(uid, kind); }
-function myPidInMatch(m){ return m.mode==='pc' ? (m.active||1) : (m.mode==='liveRanked' ? (m.liveMySeat||1) : 1); }
 function isEvoluteCardApp(d){ const e = (d && d.effects) || {}; return !!(e.evolute || e.evoluteAlpha || e.evoluteOmega); }
 function evoLegalBaseUids(m, defId){ try{ const pl = m.players[viewerHandPid(m)]; return (m.engine.evoBasesFor ? m.engine.evoBasesFor(pl, defId) : []).map(c=> c.uid); }catch(e){ return []; } }
 function evolvePlayOnto(handUid, targetUid, dropPoint){
@@ -7133,43 +5896,11 @@ function trCrownVfx(ev){
       .to(sp, {x: (b.left + b.width / 2) - (a.left + a.width / 2), y: b.top - a.top - 6, scale: 1, duration: .55, ease: 'power2.inOut'}); }
   else land();
 }
-function unplayableReason(pl, d){
-  if(d.cardType==='equipment') return pl.playedThisTurn ? 'Already played this turn' : ((d.cost||0) > (pl.lumber||0) ? `Need ${(d.cost||0) - (pl.lumber||0)} more 🪵 Lumber · drag onto a unit to equip` : '⚒️ Drag onto one of your units to equip it');
-  if(d.cardType==='materia') return 'Materia: for crafting only';
-  if((pl.skipTurns||0) > 0) return '🔔 Stunned: you skip this turn';
-  if(d.darkSummon) return (pl.darkUsed||0) >= 1 && (pl.devilry||0) >= (d.devilryCost||0) ? 'Dark Summon already used this turn' : `Need ${Math.max(0, (d.devilryCost||0) - (pl.devilry||0))} more ★ Darkness`;
-  if(pl.playedThisTurn) return pl.hugeLock ? TX('ui.bloom2-why-huge')   : 'Already played this turn';
-  const need = [], short = (want, have, glyph, word)=>{ if((want||0) > (have||0)) need.push(`${want - (have||0)} more ${word || glyph}`); };
-  { const pr = Math.max(0, pl.pearls||0), gl = Math.max(0, (d.cost||0) - (pl.lumber||0)), gs = Math.max(0, (d.stoneCost||0) - (pl.stone||0));
-    if(pr > 0 && gl + gs > 0){ if(gl + gs > pr) need.push(TX('ui.en8-need-pearls', {n: gl + gs - pr})); }
-    else { short(d.cost, pl.lumber, '🪵', 'Lumber'); short(d.stoneCost, pl.stone, '🪨', 'Stone'); } }
-  short(d.graceCost, pl.grace, '🕊️', 'Grace');
-  try{ const pr = matchState.engine.prayerOf(pl); if((d.prayerReq||0) > pr) need.push(`${d.prayerReq - pr} more 🙏 Prayer`); }catch(e){}
-  short(d.devilryCost, pl.devilry, '★', 'Darkness ★');
-  short(d.metalCost, pl.metal, '🔩', 'Metal');
-  short(d.uraniumCost, pl.uranium, '☢️', 'Uranium');
-  if(need.length) return `Need ${need.join(' + ')}`;
-  if(isEvoluteCardApp(d)) return '🧬 ' + TX('ui.evo-no-base');
-  return 'Can’t play this right now';
-}
 function dangerQuota(step){ return step + 2; }
 function saveDangerState(st){ try{ localStorage.setItem(DANGER_STATE_KEY, JSON.stringify(st)); }catch(e){} }
 function dangerLevel(){ return dangerState().step; }
 function setDangerFrom(v){ try{ localStorage.setItem(DANGER_FROM_KEY, v); localStorage.removeItem(DANGER_STATE_KEY); }catch(e){} }
 function fix9WetShown(){ try{ return document.documentElement.classList.contains('fix9-show-wet'); }catch(e){ return false; } }
-function en20StatusFx(ev, el, rc){ try{
-  const k = ev.kind; if(!/^en20|^crosswind$/.test(k || '')) return;
-  if(k === 'en20Soak'){ if(rc) rc.water = ev.total; if(el && fix9WetShown()) floatText(el, '💧', 'buff'); }
-  else if(k === 'en20Dry'){ if(rc) rc.water = ev.total; if(el && fix9WetShown()) floatText(el, '−💧', 'debuff'); }
-  else if(k === 'en20Ignite'){ if(rc) rc.burn = ev.total; if(el) floatText(el, '🔥 ' + TX('ui.eng20-float-burn'), 'debuff'); }
-  else if(k === 'en20Douse'){ if(rc) rc.burn = 0; if(el) floatText(el, '💧 ' + TX('ui.eng20-float-douse'), 'heal'); }
-  else if(k === 'en20Thaw'){ if(rc){ rc.frozen = 0; rc.permafrost = 0; } if(el) floatText(el, '🔥 ' + TX('ui.rules2-float-thaw'), 'buff'); }
-  else if(k === 'en20Roll'){ if(rc) rc.wait = (rc.wait||0) + (ev.amount||1); if(el){ floatText(el, '🤸 ' + TX('ui.eng20-float-roll'), 'quick'); try{ if(hasGsap() && !reducedMotion() && fxAtLeast('low')) gsap.fromTo(el, {rotation:0}, {rotation:360, duration:.6, ease:'power2.inOut', clearProps:'rotation'}); }catch(e){} } }
-  else if(k === 'en20Glean'){ (ev.from || []).forEach(f=>{ const r = matchState && matchState.replayCards && matchState.replayCards[f.uid]; if(r) r.sk2Berries = 0; const fe = boardCardEl(f.uid); if(fe) floatText(fe, '🫐−' + f.n, 'debuff'); }); if(el) floatText(el, '🫐→💠' + ev.amount, 'buff'); }
-  else if(k === 'en20LumberFeast'){ if(rc){ rc.atk = (rc.atk||0) + ev.amount; rc.hp = (rc.hp||0) + ev.amount; rc.maxHp = (rc.maxHp||0) + ev.amount; } if(el) floatText(el, `🪵−${ev.amount} +${ev.amount}/+${ev.amount}`, 'buff'); try{ updateCardAtkDisplay(ev.targetUid); updateCardHpDisplay(ev.targetUid); }catch(e){} }
-  else if(k === 'crosswind'){ if(el) floatText(el, '🌬️ +0/' + ev.amount, 'buff'); }
-  updateCardStatusDisplay(ev.targetUid);
-}catch(e){} }
 function fullMoonFieldUp(m){ try{ const f = m && m.engine && m.engine.getField && m.engine.getField(); return !!(f && f.id === 'moon'); }catch(e){ return false; } }
 function moonHowlVfx(){
   if(!hasGsap() || reducedMotion() || !fxAtLeast('low')) return;
@@ -7398,7 +6129,6 @@ async function eng23AfterAct(m, pid){
 }
 function autoTier(t){ return adminModeEnabled || mapsPassed() >= AUTO_TIERS[t]; }
 function autoSNodes(){ try{ return new Set(JSON.parse(localStorage.getItem(AUTO_S_KEY) || '[]')); }catch(e){ return new Set(); } }
-function nodeBestRankS(mapId, nodeKey){ try{ return rankAtLeast(loadConquestProgress().ranks[conquestNodeId(mapId, nodeKey)], 'S'); }catch(e){ return false; } }
 function runSweep(mapId, nodeKey, count){
   const f = findConquestNode(mapId, nodeKey); if(!f) return null; const node = f.node, map = f.map || CONQUEST_MAPS.find(x=> x.id === mapId);
   const cost = nodeEnergyCost(map, node) || 1; let wins = 0, played = 0, gold = 0, dust = 0, blossoms = 0, keys = 0;
@@ -7530,6 +6260,7 @@ function biomePuff(el){
   if(!glyphs && matchState && fieldEffectOf(matchState)==='frozen') glyphs = BIOME_PUFF[5];
   leafPuff(el, glyphs);
 }
+function leaderBow(el){ try{ const row = el.closest('.board-row'), x0 = el.getBoundingClientRect().left; [...row.querySelectorAll('.board-card[data-uid]')].filter(c=> c !== el).slice(0, 10).forEach(c=>{ const t = c.querySelector('.card-tile'), s = c.getBoundingClientRect().left < x0 ? 1 : -1; if(t && t.animate) t.animate([{translate: '0 0', rotate: '0deg'}, {translate: `${s*3}px 3px`, rotate: `${s*4}deg`, offset: .3, easing: 'ease-out'}, {translate: `${s*3}px 3px`, rotate: `${s*4}deg`, offset: .6}, {translate: '0 0', rotate: '0deg'}], {duration: 420/vfx7Speed(), delay: 60, composite: 'add'}); }); }catch(e){} }
 function deckRiffleFx(deck){
   if(!deck || !deck.isConnected || deck.classList.contains('is-empty') || !hasGsap() || typeof Flip === 'undefined' || !window.ProcFX || !ProcFX.flipShuffle) return false;
   if(!fxAtLeast('med') || reducedMotion()) return false;
@@ -7596,48 +6327,19 @@ function pixelShatterVfx(el, ms){
   gsap.set(el, {opacity:0});
   return true;
 }
-function glideFromRect(el, from){
-  if(!el || !from || !el.isConnected || !hasGsap()) return;
-  const to = el.getBoundingClientRect();
-  let dx = (from.left + from.width/2) - (to.left + to.width/2), dy = (from.top + from.height/2) - (to.top + to.height/2);
-  if(Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
-  const sc = (el.closest && el.closest('#battlefieldInner') && typeof battlefieldScale === 'number' && battlefieldScale > 0) ? bfEffScale() : 1;
-  dx /= sc; dy /= sc;
-  gsap.fromTo(el, {x:dx, y:dy}, {x:0, y:0, duration: layoutSec(sharpBoard() ? Math.min(.2, .08 + Math.hypot(dx, dy)/3200) : Math.min(.32, .12 + Math.hypot(dx, dy)/2200))  , ease: sharpBoard() ? 'power3.out' : 'power2.out', clearProps:'x,y'});
-}
 function irrSkillName(p){ if(!p) return 'a skill'; if(p.key === 'trigger') return 'a trigger'; const pd = PASSIVE_DEFS.find(x=> x.key === p.key); return pd ? pd.label : p.key; }
 function matchHasMoonCards(m){ return matchHasDefWhere(m, '_hasMoon', e=> e.moonborn || e.fullMoon || e.fullMoonGrant || (e.transform && transformCondsOf(e.transform).includes('fullmoon'))); }
-function skyShadeOf(m, ph, tone){
-  if(tone !== 'night') return '';
-  try{ const pm = m.engine.getPhaseMode ? m.engine.getPhaseMode() : 'cycle'; if(pm !== 'cycle' && pm !== 'nightFirst') return '';
-    const PL = m.engine.getPhaseLen ? m.engine.getPhaseLen() : 3; if(PL < 2) return '';
-    const zs = m.engine.getZeitStart ? m.engine.getZeitStart() : null, rr0 = zs != null ? Math.max(0, (m.round||1) - zs) : Math.max(1, m.round||1) - 1, rip = (rr0 % PL) + 1;
-    return rip === 1 ? '1' : rip === PL ? '3' : '2'; }catch(e){ return ''; }
-}
-function skyStepFamily(t){ return (t === 'dawn' || t === 'day' || t === 'dusk') ? 'day' : t === 'night' ? 'night' : null; }
 function skyStepApply(sky, cls, elapsed){
   const d = SKY_STEP_MS + 'ms steps(24)';
   sky.style.transition = `background-color ${d}, box-shadow ${d}`; sky.style.transitionDelay = elapsed > 0 ? `-${Math.round(elapsed)}ms` : '0ms';
   sky.className = cls;
   setTimeout(()=>{ if(sky.className === cls){ sky.style.transition = ''; sky.style.transitionDelay = ''; } if(skyStepEase && skyStepEase.to === cls && performance.now() - skyStepEase.t0 >= SKY_STEP_MS) skyStepEase = null; }, Math.max(0, SKY_STEP_MS - (elapsed||0)) + 120);
 }
-function pillTipHTML(head, lines){ return `<b class="pt-h">${escapeHtml(head)}</b>${(lines||[]).filter(Boolean).map(t=> `<span class="pt-l">${keywordizeHTML(escapeHtml(t))}</span>`).join('')}`; }
 function phaseTipLines(phase, m){
   if(phase === 'night') return [skillHiddenNow('nocturnal') ? 'Night falls over the field.' : 'Nocturnal units get stronger at night.'];
   if(phase === 'twilight') return [skillHiddenNow('nocturnal') || skillHiddenNow('diurnal') ? 'Neither day nor night.' : 'Nocturnal and Diurnal units are both strong.'];
   if(phase === 'dawn') return ['Both sides draw a card.'];
   return [skillHiddenNow('diurnal') ? 'The sun is up.' : 'Diurnal units get stronger in the Day.'];
-}
-function liveWindState(pid){
-  try{ const m = (typeof matchState !== 'undefined') ? matchState : null; if(!m || m.over || !m.engine || (pid !== 1 && pid !== 2)) return null;
-    if(m.engine.isAshy && m.engine.isAshy()) return null;
-    const w = m._windNow; let tail, kind;
-    if(w) { if(!w.windy) return null; kind = w.kind || 'normal'; tail = (pid === 1) === !!w.mine; }
-    else { if(!m.engine.isWindy || !m.engine.isWindy()) return null; kind = (m.engine.getWindKind && m.engine.getWindKind()) || 'normal'; tail = m.engine.windSideOf(pid) === 'tail'; }
-    const heavy = kind === 'heavy' || kind === 'heavyCross';
-    if(kind === 'cross' || kind === 'heavyCross') return {k: 'cross', heavy, hp: heavy ? 5 : 2};
-    return tail ? {k: 'tail', heavy} : null;
-  }catch(err){ return null; }
 }
 function syncWindBadges(){
   try{ const bf = document.getElementById('battlefieldEl'); if(!bf) return; const defs = getCardDefs();
@@ -7653,44 +6355,9 @@ function syncWindBadges(){
       if(pips[1]) slot.insertAdjacentHTML('afterend', `<span class="abadge">${pips[1]}</span>`); });
   }catch(err){}
 }
-function liveTideState(e){
-  const s = liveTideState0(e); if(!s) return s;
-  try{ if(tideEvadeLive(matchState) && !/Evasive/.test(s.bonus || '')) return Object.assign({}, s, {bonus: (s.bonus ? s.bonus + ', ' : '') + 'Evasive vs non-Tide (test)'}); }catch(err){}
-  return s;
-}
-function liveTideState0(e){
-  try{ const m = (typeof matchState !== 'undefined') ? matchState : null; if(!m || !m.engine || !m.engine.getTide || !matchHasTide(m)) return null;
-    const t = m.engine.getTide(); if(!t) return null;
-    if(e && e.tideGrant && typeof e.tideGrant === 'object' && !e.supremeTide){ const fl = grantText(e.tideGrant.flood) || 'nothing', eb = grantText(e.tideGrant.ebb) || 'nothing';
-      return t === 'ebb' ? {k:'ebb', name:'Ebb', bonus:eb} : t === 'high' ? {k:'high', name:'High Tide', bonus: fl + ', ' + eb} : {k:'flow', name:'Flood', bonus:fl}; }
-    const tn = typeof eng25TideN === 'function' ? eng25TideN(e) : 1;
-    const sw = e && e.swimmer ? (e.swimmer === true ? 'extraAttack' : e.swimmer) : null, up = (t === 'high' ? 2 : 1) * tn;
-    const rising = sw === 'extraAttack' ? [`+${up + 1} Attack`] : [`+${up} Attack`].concat(sw === 'quickAttack' ? ['Quick Attack'] : sw === 'evade' ? ['Evasive'] : []);
-    if(sw && e.swimmerGrant && typeof e.swimmerGrant === 'object' && Object.keys(e.swimmerGrant).length) rising.push(grantText(e.swimmerGrant));
-    if(t === 'ebb') return {k:'ebb', name:'Ebb', bonus:'+' + tn + ' Armor'};
-    if(t === 'high') return {k:'high', name:'High Tide', bonus: rising.concat('+' + (2 * tn) + ' Armor').join(', ')};
-    return {k:'flow', name:'Flood', bonus: rising.join(', ')};
-  }catch(err){ return null; }
-}
 function tideEvadeLive(m){ try{ return !!(m && m.engine && m.engine.tideEvadeOn && m.engine.tideEvadeOn()); }catch(e){ return false; } }
 function mistHidesMoon(m){ try{ return !!(m && matchHasMoonCards(m)); }catch(e){ return false; } }
 function refreshBfPills(m){ const el = document.getElementById('bfPills'); if(!el || !m) return; const t = document.createElement('div'); t.innerHTML = bfPillsHTML(m); const n = t.firstElementChild; if(n) el.innerHTML = n.innerHTML; }
-function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(/^fk-/.test(key)) return (FIELD_KIND_LOOK[key.slice(3)] || [0, 'forest'])[1];   return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
-function fieldArtKeyOfRow(row, fr){
-  fr = fr || {}; const k = row && row.key;
-  if(row && row.as) return (FIELD_AS[row.as] || {}).art || null;
-  if(k === 'dark') return fr.dark === 'absolute' ? 'absolute' : fr.dark === 'pitch' ? 'pitch' : 'darkness';
-  if(k === 'permaTide') return fr.rapids ? 'rapids' : 'permatide';
-  if(k === 'boon' && row.selfish) return String(row.selfish).toLowerCase();
-  if(k === 'lumberEvery' && /every 2 rounds/.test(row.text || '')) return 'lumberrush';
-  const map = {gale:'gale', wind:'wind', cloudy:'cloudy', misty:'misty', night:'night', twilight:'twilight', highTide:'hightide', tideSpout:'tidespout',
-    swampFever:'swampfever', freezing:'freezing', frost:'frost', frostbite:'frostbite', sandstorm:'sandstorm', heatwave:'scorching', scorching:'scorching',
-    eruption:'eruption', lavaTide:'lavatide', petrify:'petrify', bossSurge:'surge', enemyOre:'mines', ashyAfter:'ashy', volcanoGlow:'volcanoglow', awash:'awash',
-    lumberEvery:'timber', midsummer:'midsummer', dusk:'dusk', restless:'restless', firstBlood:'firstblood', actions:'doubletime', collapse:'collapse'};
-  if(FIELD2[k]) return FIELD2[k].editor;
-  if(k === 'eruption'){ let v = false; try{ v = volcanoRulesOn(fr); }catch(e){} if(!v) return 'scorched'; }
-  return map[k] || null;
-}
 function fieldCondHoverHTML(key){
   const m = matchState; if(!m) return '';
   const fr = matchFieldRules(m) || {}, rows = matchFieldCondRows(m, fr).filter(r=> !key || r.key === key);
@@ -7721,57 +6388,11 @@ function showDrawOffer(m){
   el.querySelector('#doClose').onclick = ()=> el.remove();
   el.querySelector('#doAccept').onclick = ()=>{ el.remove(); acceptDrawOffer(); };
 }
-function animateOverdraw(ev){
-  const mine = ev.side==='A';
-  const from = document.getElementById(mine ? 'deckWidgetBottom' : 'deckWidgetTop');
-  if(!from) return;
-  const to = mine ? document.getElementById('dropDiscard') : null;
-  const fr = from.getBoundingClientRect();
-  if(mine && matchState && to){ ui16PitchToGrave(matchState, null, {defId: ev.defId, gains: [{amount: ev.lumber||1, glyph: PITCH_RESOURCE_META.lumber.glyph, pillId: PITCH_RESOURCE_META.lumber.pillId}], at: {x: fr.left + fr.width/2, y: fr.top + fr.height/2}}); return; }
-  const card = document.createElement('div');
-  card.className = 'overdraw-fly ' + cardBackClass(ev.defId, mine ? 1 : 2);
-  card.innerHTML = '<span>🌰</span>';
-  Object.assign(card.style, {left:(fr.left + fr.width/2 - 28)+'px', top:(fr.top + fr.height/2 - 38)+'px'});
-  document.body.appendChild(card);
-  let dx, dy;
-  if(to){ const tr = to.getBoundingClientRect(); dx = (tr.left + tr.width/2) - (fr.left + fr.width/2); dy = (tr.top + tr.height/2) - (fr.top + fr.height/2); }
-  else { dx = 60; dy = -40; }
-  const pop = ()=>{
-    const r = card.getBoundingClientRect();
-    const t = document.createElement('div');
-    t.className = 'overdraw-gain'; t.textContent = `+${ev.lumber||1} 🪵`;
-    Object.assign(t.style, {left:(r.left + r.width/2)+'px', top:(r.top)+'px'});
-    document.body.appendChild(t);
-    setTimeout(()=> t.remove(), 1200);
-    card.remove();
-  };
-  if(hasGsap()){
-    gsap.timeline({onComplete:pop})
-      .fromTo(card, {scale:.6, opacity:0, rotation:0}, {scale:1, opacity:1, duration:.15})
-      .to(card, {x:dx, y:dy, rotation:mine?-200:160, duration:.7, ease:'power2.inOut'})
-      .to(card, {opacity:0, scale:.5, duration:.15});
-  } else {
-    card.style.transition = 'transform .7s ease-in-out, opacity .2s .6s';
-    requestAnimationFrame(()=>{ card.style.transform = `translate(${dx}px,${dy}px) rotate(-200deg)`; card.style.opacity = '0'; });
-    setTimeout(pop, 800);
-  }
-}
-function coachBoardEl(pred, pid){
-  const m = matchState; if(!m) return null; const defs = getCardDefs();
-  for(const p of (pid ? [pid] : [1,2])){ const r = m.players[p].row; const c = [...r.left, ...r.center, ...r.right].find(c=> c.hp>0 && defs[c.defId] && pred(defs[c.defId], c)); if(c) return boardCardEl(c.uid); }
-  return null;
-}
 function tutLessonBoard(m){
   if(!m || m.mode !== 'tutorial' || (m.tutorialStage||1) >= 2 || m._aiActedRound !== m.round) return false;
   const mine = allCardsOnBoard(m.players[1]).filter(c=> c.hp > 0 && !c.gap); if(mine.length < 2) return false;
   let faced = 0, open = 0; mine.forEach(c=>{ const f = facingOf(m, c.uid); if(f && f.foes.length) faced++; else open++; });
   return faced >= 1 && open >= 1;
-}
-function matchNumberOf(m){
-  if(m._matchNo) return m._matchNo;
-  let n = 0; try{ n = +localStorage.getItem(MATCH_NO_KEY) || 0; }catch(e){}
-  n++; try{ localStorage.setItem(MATCH_NO_KEY, String(n)); }catch(e){}
-  return (m._matchNo = n);
 }
 function toughestEnemyCard(m){
   const r = m.players[2].row, defs = getCardDefs();
@@ -7779,46 +6400,19 @@ function toughestEnemyCard(m){
   const val = c=>{ const d = defs[c.defId] || {}; return (c.atk||0)*1.5 + (c.hp||0) + Object.keys(d.effects||{}).length*2 + (d.cost||0); };
   return all.sort((a, b)=> val(b) - val(a))[0] || null;
 }
-function pitchLessonMine(m){ return m.players[viewerHandPid(m)]; }
 function pitchLessonSpare(m){
   const me = pitchLessonMine(m), defs = getCardDefs(), costly = me.hand.find(h=> defs[h.defId] && (defs[h.defId].cost||0) > (me.lumber||0));
   const others = me.hand.filter(h=> h !== costly); if(!others.length) return null;
   const pick = others.find(h=> m.engine.canPlay && m.engine.canPlay(me, h.defId, h.uid)) || others[0];
   return document.querySelector(`#handStrip [data-handuid="${pick.uid}"]`) || true;
 }
-function pitchLessonTip(m){
-  if(!m || m.mode==='tutorial' || m.mode==='sandbox' || m.adminTest || !pitchAllowedIn(m)) return null;
-  const next = PITCH_LESSON.find(t=> !coachSeen.has(t.id)); if(!next) return null;
-  if(activePlayerId(m) !== viewerHandPid(m) || m.awaitingPass) return null;
-  const me = pitchLessonMine(m);
-  if(next.id === 'pl-need'){
-    if(me.discardUsedThisTurn || !me.hand.length) return null;
-    if(!pitchLessonCostly(m)) return null;
-    if(!m._toldPitch){ m._toldPitch = true; try{ playDialogue(loadFactionChoice() === 'hummingbirds' ? 'pitch_lesson_h' : 'pitch_lesson_o'); }catch(e){} }
-  }
-  if(next.id === 'pl-do' && me.discardUsedThisTurn){ markCoachSeen('pl-do'); return PITCH_LESSON[2]; }
-  if(next.id === 'pl-do' && !me.hand.length) return null;
-  if(next.id === 'pl-do' && !pitchLessonSpare(m)){ if(m._plWaitRound === m.round) return null; m._plWaitRound = m.round; return PITCH_WAIT_TIP; }
-  return next;
-}
-function triggerLessonTip(m){
-  if(!m || m.over || m.mode === 'tutorial' || m.mode === 'sandbox' || m.adminTest || m.fxLib) return null;
-  const next = TRIGGER_LESSON.find(t=> !coachSeen.has(t.id)); if(!next) return null;
-  return triggerLessonChip(m) ? next : null;
-}
 function skipTriggerLesson(){ TRIGGER_LESSON.forEach(t=> markCoachSeen(t.id)); markCoachSeen('tl-when'); markCoachSeen('trig-off'); markCoachSeen('trig-on'); }
 function basicTutorialTipIds(){ return GUIDED_STEPS.concat(PITCH_LESSON, TRIGGER_LESSON, [PITCH_WAIT_TIP, PEEK_GATE]).map(t=> t.id).concat(['wait', 'leader', 'handLimit', 'castle-passive', 'tl-when', 'trig-off', 'trig-on']); }
-function peekGateTip(m){
-  if(coachSeen.has(PEEK_GATE.id) || m.mode==='tutorial' || m.adminTest) return null;
-  return firstUncommonEnemy(m) ? PEEK_GATE : null;
-}
 function battleEditCardId(el){
   const defs = getCardDefs(); let id = el && el.getAttribute('data-defid'); if(!id) return null;
   if(!defs[id]){ const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay && matchDefsOverlay[id]) || null; id = (ov && ov.derivedFrom) || String(id).split('~')[0]; }
   return defs[id] ? id : null;
 }
-function avatarTitleLabel(av){ return (AVATAR_TITLES.find(t=>t.id===av.title) || AVATAR_TITLES[0]).label; }
-function ui16LookOf(kind, id){ const L = UI16_LOOKS[kind] || []; return L.find(x=> x.id === id) || L[0]; }
 function ui16LookUnlocked(o){
   if(!o) return false;
   try{
@@ -7836,10 +6430,6 @@ function ui16LookHint(o){
   if(o.firstWin) return TX('ui.ui16-hint-first-win');
   if(o.cards) return TX('ui.ui16-hint-cards', {n: o.cards});
   return TX('ui.ui16-hint-free');
-}
-function ui16NameHTML(av, name){
-  av = av || {}; const p = ui16LookOf('prefix', av.prefix), s = ui16LookOf('suffix', av.suffix);
-  return `${p.id !== 'none' ? `<span class="ui16-pre">${escapeHtml(TX('ui.ui16-prefix-' + p.id))}</span> ` : ''}<span class="ui16-nm">${cos2NameFxHTML(av, name || '')  }</span>${s.id !== 'none' ? ` <span class="ui16-suf">${escapeHtml(TX('ui.ui16-suffix-' + s.id))}</span>` : ''}`;
 }
 function ui16PlayerCardHTML(av, name, opts){
   av = av || {}; opts = opts || {};
@@ -7884,15 +6474,6 @@ function wireAvatarCustomizer(){
 }
 function cos2HighestMap(){ let h = -1; try{ mainConquestMaps().forEach((m, i)=>{ if(conquestMapCleared(m.id)) h = i; }); }catch(e){} return h; }
 function cos2RarColor(r){ const d = RARITY_DEFS.find(x=> x.key === r); return d ? d.color : '#8a8f98'; }
-function cos2NameFxHTML(av, name){
-  const it = av && typeof av.nameFx === 'string' ? COS.item('name-effect:' + av.nameFx) : null, fx = it && it.fx;
-  if(!fx) return escapeHtml(name);
-  let c = fx.colors || [];
-  if(fx.kind === 'gradient' && Array.isArray(av.nameGrad)){ const g = av.nameGrad.filter(x=> typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 3); if(g.length > 1) c = g; }
-  const cc = c.length === 2 ? [c[0], c[1], c[0]] : c;
-  const vars = cc.length === 1 ? `color:${cc[0]}` : cc.map((x, i)=> `--tfx-g${i + 1}:${x}`).join(';');
-  return vars ? `<span class="cos2-nfx" style="${vars}">${textFxHTML(name, fx.kind)}</span>` : textFxHTML(name, fx.kind);
-}
 function cos2DecoHTML(av){
   av = av || {}; const out = [];
   (Array.isArray(av.decor) ? av.decor : []).slice(0, 3).forEach((slug, i)=>{ const it = typeof slug === 'string' ? COS.item('decor:' + slug) : null; if(it) out.push(`<span class="cos2-deco is-d${i + 1}" aria-hidden="true">${cos2GlyphHTML(it)}</span>`); });
@@ -7925,6 +6506,15 @@ function econ4Buy(id){
 function cos2AchvChipsHTML(achvId){
   return COS.items().filter(it=> it.source.kind === 'achievement' && it.source.achievement === achvId)
     .map(it=> `<span class="hud-pill cos2-achv-chip" style="--cos-r:${cos2RarColor(it.rarity)}" role="img" aria-label="${escapeAttr(_t(it.name))}" title="${escapeAttr(_t(it.name))}">${cos2GlyphHTML(it)}</span>`).join('');
+}
+function cos2OpenWardrobe(tab){
+  if(tab && COS2_CAT_TX[tab]) cos2Tab = tab;
+  let ov = document.getElementById('cos2Overlay');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'cos2Overlay'; ov.className = 'modal-overlay cos2-overlay'; document.body.appendChild(ov);
+    ov.addEventListener('click', cos2WardrobeClick); ov.addEventListener('change', cos2WardrobeChange);
+    ov.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); cos2CloseWardrobe(); } }); }
+  ov.hidden = false; cos2RenderWardrobe();
+  setTimeout(()=>{ const t = ov.querySelector('.cos2-tab.is-on'); if(t){ try{ t.scrollIntoView({block: 'nearest', inline: 'center'}); }catch(e){} t.focus({preventScroll: true}); } }, 30);
 }
 function cos2CloseWardrobe(){ const ov = document.getElementById('cos2Overlay'); if(!ov) return; ov.hidden = true; ov.innerHTML = ''; if(currentTab === 'profile') renderProfile(); }
 function cos2Host(){ const o = document.getElementById('cos2Overlay'); return o && !o.hidden ? o : document.getElementById('cos2Inline'); }
@@ -7975,11 +6565,6 @@ function cos2WardrobeChange(e){
   else return;
   try{ livePushProgress(false); }catch(err){}
 }
-function p3TileCls(id, where, pid, m){
-  const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
-  if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') : '') + (f ? ' p3f-' + f : '');
-  const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
-  return (sk ? ' p3s p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') + (move ? ' p3s-move' : '') : '') + (f ? ' p3-sheen holo-' + f : ''); }
 function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
 function p3Farewell(el){
   const f = el && fxAtLeast('low') && !reducedMotion() ? (p3SideLook(el) || {}).farewell : null; if(!f || !window.FX || !FX.V || !FX.V.cardFarewell) return -1;
@@ -7992,23 +6577,6 @@ function p3RivalLookIn(p){
   try{ if(!m.resolving && !m.over) renderMatchUI(); }catch(e){} }
 function p3Preview(el, it){ if(!el || !it || !fxAtLeast('low') || reducedMotion() || !window.FX || !FX.V || !FX.V.cardArrival) return;
   if(it.category === 'arrival') FX.V.cardArrival(el, p3Slug(it)); else if(it.category === 'farewell') FX.V.cardFarewell(el, p3Slug(it)); }
-function randomOpponentAvatar(rnd){
-  const r = rnd || Math.random; const chars = AVATAR_CHARACTERS.slice(0,3);
-  return {character: chars[Math.floor(r()*chars.length)].id, color: AVATAR_COLORS[Math.floor(r()*AVATAR_COLORS.length)].id, title: AVATAR_TITLES[Math.floor(r()*3)].id};
-}
-async function showNextTurnBanner(){
-  const battlefield = document.querySelector('.battlefield');
-  if(!battlefield) return;
-  const el = document.createElement('div');
-  el.className = 'next-turn-sign vr2-sign';
-  { const b = document.createElement('b'); b.textContent = 'NEXT TURN'; el.appendChild(b); }
-  battlefield.appendChild(el);
-  const mult = (matchState && matchState.speedMult) || 1;
-  const ms = Math.max(500, Math.round(900/mult));
-  await Promise.race([sleep(ms), new Promise(res=>{ document.addEventListener('pointerdown', res, {capture:true, once:true}); setTimeout(()=> document.removeEventListener('pointerdown', res, true), ms + 50); })]);
-  el.classList.add('next-turn-sign-out');
-  setTimeout(()=> el.remove(), 220);
-}
 function evNamesUid(e, u){
   if(!e) return false;
   if(String(e.uid) === u || String(e.targetUid) === u || String(e.attUid) === u || String(e.nearUid) === u || String(e.fromUid) === u || String(e.thrownBy) === u) return true;
@@ -8021,18 +6589,15 @@ function avatarUnlockIds(){
   try{ return [...Registry.avatarCharacters().filter(c=>c.isUnlocked && c.unlocked).map(c=>'char:'+c.id), ...Registry.avatarTitles().filter(t=>t.isUnlocked && t.unlocked).map(t=>'title:'+t.id)]; }catch(e){ return []; }
 }
 function snapshotUnlocks(){ return {fights: visibleFightKeys(), maps: unlockedMapIds(), av: avatarUnlockIds()}; }
-function eng24DefeatAdviceOk(){ try{ const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return tabOpen('deck') || (loadTutorialDone() && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
-function lossTipHTML(m){
-  if(m.hint1) return `<div class="loss-tip hint1"><div class="loss-tip-body"><div class="hint1-body">${hint1BodyHTML(m.hint1)}</div>${'<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>'}</div></div>`;
-  const enemy = m.players[2].hq, mine = m.players[1].hq;
-  const enemyLeft = enemy.maxHp ? enemy.hp / enemy.maxHp : 1;
-  let tip; const canDeck = eng24DefeatAdviceOk();
-  if(!canDeck) tip = TX((m.round||0) <= 6 ? 'results.fh1-early' : enemyLeft < 0.25 ? 'results.fh1-close' : 'results.fh1-far');
-  else if(enemyLeft > 0.7) tip = TX('results.your-cards-barely-reached-their-castle');
-  else if((m.round||0) <= 6) tip = TX('results.fh1-early');
-  else if(enemyLeft < 0.25) tip = TX('results.so-close-swap-your-two-or');
-  else tip = TX('results.try-building-a-new-deck-around');
-  return `<div class="loss-tip"><span class="loss-tip-ico" aria-hidden="true">💡</span><div class="loss-tip-body"><div>${tip}</div>${canDeck ? ('<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>') : ''}</div></div>`;
+function hint1Save(s){ try{ localStorage.setItem(HINT1_KEY, JSON.stringify(s)); }catch(e){} }
+function hint1BodyHTML(h){
+  const defs = getCardDefs(), tile = id=> cardTileHTML(defs[id], {inPlay: true, size: 'compact'}), name = _t(defs[h.card].name);
+  const btn = (act, key, cls)=> `<button type="button" class="btn small ${cls}" data-h1="${act}">${escapeHtml(TX(key))}</button>`;
+  if(h.undo) return `<p role="status">✓ ${escapeHtml(TX('ui.hint1-done', {n: h.deck[h.card], name}))}</p><div class="hint1-acts">${btn('undo', 'ui.deck2-undo', '')}</div>`;
+  const fig = (id, key, k, cls)=> `<figure class="${cls}">${tile(id)}<figcaption><span>${escapeHtml(TX(key))}</span> ×${k}</figcaption></figure>`;
+  return `<p>${escapeHtml(TX('ui.hint1-why', {n: h.have, name}))}</p>
+    <div class="hint1-row">${fig(h.card, 'ui.deck2-in', 3, 'is-in')}${Object.entries(h.out).map(([id, k])=> fig(id, 'ui.deck2-out', k, 'is-out')).join('')}</div>
+    <div class="hint1-acts">${btn('put', 'ui.hint1-put', 'primary')}${btn('later', 'ui.hint1-later', '')}</div>`;
 }
 function towerResultsFloor(m){
   if(!m || !m.conquestNode) return 0;
@@ -8049,21 +6614,6 @@ function chest1NodeOf(m){ return m.conquestNode && ((findConquestNode(m.conquest
 function creativityTip(n){ return TX('ui.creativity-tip', {n}); }
 function prayerTokenTip(n){ return TX('ui.prayer-token-tip', {n}); }
 function exposedTip(n){ return TX('ui.exposed-tip', {n, s: n === 1 ? '' : 's'}); }
-function ui32FieldLog(ev, nm){
-  const k = ev && ev.kind, n = ev && ev.amount, t = ()=> nm(ev.targetDefId);
-  switch(k){
-    case 'en20Soak': return ev.tide ? {cls:'', text: TX(UI32_LOG_FIELD.tide), fieldKey:'tide'} : {cls:'', text: TX('ui.ui32-log-soak', {name: t(), n: ev.total != null ? ev.total : n})};
-    case 'en20Dry': return ev.drain ? {cls:'', text: TX(UI32_LOG_FIELD.drain), fieldKey:'drain'} : {cls:'', text: TX('ui.ui32-log-dry', {name: t(), n: ev.total != null ? ev.total : 0})};
-    case 'en20Douse': return {cls:'', text: TX('ui.ui32-log-douse', {name: t()})};
-    case 'en20Ignite': return {cls:'', text: TX('ui.ui32-log-ignite', {name: t(), n: ev.total != null ? ev.total : n})};
-    case 'en20Roll': return {cls:'', text: TX('ui.ui32-log-roll', {name: t(), n: n || 1})};
-    case 'en20Thaw': return {cls:'', text: TX('ui.rules2-log-thaw', {name: t()})};
-    case 'en20Glean': return {cls:'heal', text: TX('ui.ui32-log-glean', {name: t(), n: n || 0})};
-    case 'crosswind': return {cls:'', text: TX('ui.ui32-log-cross', {n: n || 0}), fieldKey:'cross'};
-    case 'en20LumberFeast': return {cls:'gold', text: TX('ui.ui32-log-feast', {name: t(), n: n || 0})};
-  }
-  return null;
-}
 function handFlightProxy(el, uid, origin){
   if(!el || !origin || !hasGsap() || reducedMotion() || playGoTo()) return false;
   const tile = el.querySelector('.card-tile'); if(!tile) return false;
@@ -8175,9 +6725,6 @@ function fx9CardHost(el, ms, cls){
   card.appendChild(h); setTimeout(()=> h.remove(), ms || 1200); return h;
 }
 function fx9Piece(host, cls, css){ const i = document.createElement('i'); i.className = 'fx9 fx9-' + cls; if(css) i.style.cssText = css; host.appendChild(i); return i; }
-function fx9GuardUp(c){ return !!c && !(c.wait > 0) && !c.stunned && !(c.frozen > 0) && !(c.asleep > 0) && !(c.playingDead != null && c.playingDead !== false) && !c.petrified && !(c.bound > 0) && !c.chained && !c.hibernating && c.diveAloft == null; }
-function fx9GuardMem(c, up){ const m = typeof matchState !== 'undefined' ? matchState : null; if(!m || !c || c.uid == null) return up;
-  const mem = m._fx9Guard || (m._fx9Guard = new Map()), k = String(c.uid), was = mem.has(k) ? mem.get(k) : up; mem.set(k, up); return was; }
 function afterSettle(uid, fn){ const el0 = boardCardEl(uid), r0 = el0 ? ui23Rect(el0.getBoundingClientRect()) : null, row0 = el0;
   setTimeout(()=>{ const el = boardCardEl(uid), r = el && ui23Rect(el.getBoundingClientRect()); if(r) fn(el, r); else if(r0) fn(null, r0, row0); }, 60); }
 function washPushVfx(ev){
@@ -8217,31 +6764,6 @@ function dnFitBatch(el, f, place){
   const flush = ()=>{ const q = dnFitQueue.splice(0), m = q.map(([e, n])=>{ try{ return n.isConnected ? [e.offsetWidth || e.getBoundingClientRect().width, n.offsetWidth] : null; }catch(err){ return null; } });
     q.forEach(([e, n, go], i)=>{ try{ if(m[i]) go(m[i][0], m[i][1]); }catch(err){} }); };
   if(typeof queueMicrotask === 'function') queueMicrotask(flush); else Promise.resolve().then(flush);
-}
-function bnNext(){
-  clearTimeout(BN.t); BN.cur = null;
-  const n = BN.q.shift(); if(!n) return;
-  const h = bnHost(); if(!h) return;
-  const el = document.createElement('div'); el.className = 'bn-pill bn-' + (n.kind || 'info'); el.innerHTML = n.html;
-  h.textContent = ''; h.appendChild(el); BN.cur = {el, key: n.key};
-  const k = Math.max(0.5, (typeof matchState !== 'undefined' && matchState && matchState.speedMult) || 1), ms = Math.max(800, Math.round((n.ms || 1400) / Math.sqrt(k)));
-  BN.t = setTimeout(()=>{ el.classList.add('bn-out'); BN.t = setTimeout(()=>{ el.remove(); bnNext(); }, 200); }, ms);
-}
-function resourceGainVfx(fromRect, gains){
-  if(!fromRect || !gains || !gains.length) return;
-  gains.forEach((g, i)=>{
-    setTimeout(()=>{
-      const pillEl = document.getElementById(g.pillId);
-      if(pillEl){
-        if(g.glyph === '🪵' && matchState){ const pid = viewerHandPid(matchState); if(v4Logs(fromRect, matchState.sideOf(/Enemy$/.test(g.pillId) ? 3 - pid : pid), g.amount)) return; }
-        pillEl.classList.remove('bing'); void pillEl.offsetWidth;
-        pillEl.classList.add('bing');
-        setTimeout(()=> pillEl.classList.remove('bing'), 400);
-        floatText(pillEl, `+${g.amount}`, 'quick');
-        flyBetweenRects(fromRect, pillEl.getBoundingClientRect(), g.glyph);
-      }
-    }, i*100);
-  });
 }
 function deckCardClick(e, id, counts, poolSel, deckListSel, onChange, enforceRarityLimit){
   const remove = !!e.shiftKey;
@@ -8444,12 +6966,6 @@ function groundBoilVfx(ev){
 }
 function bossGimmickRowKey(id){ return 'boss-' + id; }
 function vfx5TideSame(m, ev){ const was = m._vfx5Tide; m._vfx5Tide = ev.tide; return was === ev.tide; }
-function showUpkeepChip(){
-  hideUpkeepChip();
-  const host = document.getElementById('battlefieldEl'); if(!host) return;
-  const c = document.createElement('div'); c.className = 'upkeep-chip'; c.id = 'upkeepChip'; c.setAttribute('role', 'status');
-  c.textContent = '⏳ Upkeep'; host.appendChild(c);
-}
 function quickStrikeCastle(attEl, targetSide){
   if(!attEl || !window.SkillFX || !SkillFX.quickStrike) return;
   const a = attEl.getBoundingClientRect(), rib = document.querySelector(`.battlefield .bf-hp[data-hpribbon="${targetSide}"]`);
@@ -8479,17 +6995,6 @@ function drawLightningBolt(ev){
   }catch(e){}
 }
 function electricityImpactMs(ev){ const n = Math.max(1, electricChain(ev).length - 1); return (n - 1)*152 + 70; }
-function vis3PipOffset(img){
-  const e = /emoji-(\S+) emo e-(\S+)/.exec(img.className), key = e ? e[0] : img.complete && img.naturalWidth ? img.currentSrc || img.src : undefined;
-  if(key === undefined || VIS3_PIP_OFF.has(key)) return VIS3_PIP_OFF.get(key);
-  let off = null; const far = (fx, fy)=> Math.abs(fx) >= .04 || Math.abs(fy) >= .04 ? [fx, fy] : null;
-  if(e){ const t = EMOJI_ATLAS && EMOJI_ATLAS[e[1]], q = t && t.off && t.off[e[2]]; if(q) off = far(-q[0], -q[1]); }
-  else try{ const N = 48, cv = document.createElement('canvas'); cv.width = N; cv.height = N; const g = cv.getContext('2d', {willReadFrequently: true}); g.drawImage(img, 0, 0, N, N);
-    const d = g.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
-    for(let y = 0; y < N; y++) for(let x = 0; x < N; x++) if(d[(y * N + x) * 4 + 3] > 60){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
-    if(x1 >= 0) off = far((x0 + x1 + 1) / 2 / N - .5, (y0 + y1 + 1) / 2 / N - .5); }catch(err){}
-  VIS3_PIP_OFF.set(key, off); return off;
-}
 function vis5HzArm(ev){
   try{ const m = matchState; if(!m || !ev || !(ev.n > 0) || (ev.hidden && tiles1Hidden(ev.bySide === 'B' ? 2 : 1))) return;
     const e = m.vis5Hz[k] || (m.vis5Hz[k] = {h: {}, t: 0}); e.h[ev.kind] = ev.n; e.t = Date.now();
@@ -8511,11 +7016,6 @@ function zoneTileHTML(f){
   return `<span class="eq-floor eq-floor-${f.kind}${z ? ' zn' : ''} zn-${f.once ? 'once' : f.rounds == null ? 'fight' : 'rounds'}"${z ? ` style="--zn:${z.c}"` : ''} role="img" aria-label="${escapeAttr(tip)}" title="${escapeAttr(tip)}">${sg ? `<i class="zn-sign" aria-hidden="true">${sg}</i>` : ''}${z ? `<span class="zn-ico">${zoneSignHTML(f.kind)}</span>` : EQ_FLOOR_ICON[f.kind] || '⚠️'}${f.rounds != null ? `<small>${f.rounds}</small>` : ''}</span>`; }
 function zonePeek(tile){ zonePeekOff(); const r = tile.getBoundingClientRect(), p = zonePeekEl = document.createElement('div'); p.className = 'u3-chip-peek zn-peek'; p.setAttribute('role', 'tooltip'); p.textContent = tile.getAttribute('aria-label') || ''; { const k = (/eq-floor-(\w+)/.exec(tile.className) || [])[1], s = zoneSignHTML(k); if(s) p.insertAdjacentHTML('afterbegin', s); } document.body.appendChild(p);
   const w = p.offsetWidth, h = p.offsetHeight; p.style.left = Math.max(w / 2 + 8, Math.min(innerWidth - w / 2 - 8, r.left + r.width / 2)) + 'px'; p.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px'; setTimeout(()=>{ if(zonePeekEl === p) zonePeekOff(); }, 4000); }
-function eqDetailLine(liveCard){
-  const m = matchState, u = liveCard ? (eqLiveUnit(m, liveCard.uid) || liveCard) : null; if(!u || !u.equipment) return null;
-  const d = getCardDefs()[u.equipment] || {}, g = eqGrantText((d.equip || {}).grant);
-  return u.equipOn ? TX('ui.eq-equipped', {name: d.name || u.equipment, a: d.attack || 0, h: d.health || 0, grant: g ? ', ' + g : ''}) : TX('ui.eq-equipping', {name: d.name || u.equipment});
-}
 function zoneSnd(kind){ const g = (ZONE_LOOK[kind] || {}).good, k = kind === 'curse' || kind === 'bounty' ? 'zoneBad' : g === 1 ? 'zoneGood' : g === 0 ? 'zoneMove' : 'zoneBad'; zoneCue(k); }
 function zoneCue(k){ const now = performance.now(); if(now - (zoneSndAt[k] || -1e9) < 140) return; zoneSndAt[k] = now; try{ FX.V.zoneCue(k); }catch(e){} }
 function zoneReplay(ev){ const c = currentCardByUid(ev.uid); if(!c) return;
@@ -8560,6 +7060,10 @@ function tf20Rings(ev, color, mud){
     if(mud){ if(!u) cd1MudSplat(el); return; }
     tf20Ring(el, color, 90*i + 40*(pid - 1)); }));
 }
+function n1RevengeVfx(ev){ const to = boardCardEl(ev.targetUid), r = zoneFellAt(ev.attUid); try{ SoundKit.lastBlow && SoundKit.lastBlow(); }catch(e){} if(!to) return;
+  const ms = r ? vrLook('lastBlow', to, {from: r}) || 0 : 0, m = matchState, c = currentCardByUid(ev.targetUid);
+  const land = ()=>{ if(matchState !== m) return; const el = boardCardEl(ev.targetUid); if(el){ const kill = !!(c && !(c.hp - ev.dmg > 0)); if(vrLook('contact', el, {dmg:ev.dmg, type:ev.dmgType, stop:60, kill}) && vfx7Draws()) cd1Flash(el, kill, ev.dmgType, ev.dmg); dnFloat(el, ev.dmg, {type:ev.dmgType, mods:ev.mods}); } zoneHp(ev.targetUid, -(ev.dmg || 0)); };
+  if(ms > 0) setTimeout(land, ms); else land(); }
 function w2Later(ms, fn){ setTimeout(()=>{ try{ fn(); }catch(e){} }, ms); }
 function devilPulse(el){
   if(!el || typeof el.getBoundingClientRect !== 'function' || reducedMotion() || fxLevel() === 'none') return;
@@ -8704,6 +7208,8 @@ function fx1206FoeSlot(){ const p = document.getElementById('hudDevilryPillEnemy
 function vfx7Later(el, draw){ vfx7Q.a.push([el, draw]); if(vfx7Q.a.length > 1) return;
   Promise.resolve().then(()=>{ const q = vfx7Q.a.splice(0), rs = q.map(([e])=>{ const t = (e.querySelector && e.querySelector('.card-tile')) || e; return t.getBoundingClientRect(); });
     q.forEach(([e, d], k)=>{ if(rs[k].width) try{ d(rs[k]); }catch(err){} }); }); }
+function v3Stun(ev, el){ SoundKit.stunTone(); if(!el || vrLook('stunPix', el, {n: ev.amount})) return; shakeEl(el); floatText(el, '💫 Stunned!', 'debuff'); }
+function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 function cd1Slam(ev, el, kill){
   if(!el || !cd1IsSlam(ev, kill)) return 0;
   if(vfx7Draws()) cd1Kick(el, ev.dmg, kill);
@@ -8752,24 +7258,6 @@ function vfxfLook(fam, a, t, bonus, hit){
   return n;
 }
 function av1CineArrivalIdx(events, m){ return (events || []).findIndex(e=> av1CinePlan(m, av1CineOf(e))); }
-function opponentDeckFromMatch(m){
-  if(m.mode==='conquest' && m.conquestNode && m.conquestNode.deck) return Object.assign({}, m.conquestNode.deck);
-  if((m.mode==='raidOffline' || m.mode==='raidOnline') && m.raidBoss) return Object.assign({}, m.raidBoss.deck || (m.raidBoss.stats||{}).deck || {});
-  if(m.asyncGhost && m.asyncGhost.deck) return Object.assign({}, m.asyncGhost.deck);
-  const defs = getCardDefs(), out = {}, add = id=>{ if(id && defs[id] && !defs[id].token) out[id] = (out[id]||0)+1; };
-  const e = m.players[2];
-  (e.deck||[]).forEach(c=> add(typeof c==='string' ? c : c.defId));
-  (e.hand||[]).forEach(h=> add(h.defId));
-  (e.graveyard||[]).forEach(g=> add(g.defId));
-  ['left','center','right'].forEach(sd=> (e.row[sd]||[]).forEach(c=> c && !c.gap && add(c.defId)));
-  return out;
-}
-function recordRecentOpponent(entry){
-  if(!entry || !entry.deck || !Object.keys(entry.deck).length) return;
-  const list = loadRecentOpponents();
-  list.unshift(Object.assign({at: Date.now()}, entry));
-  try{ localStorage.setItem(RECENT_OPP_KEY, JSON.stringify(list.slice(0, 40))); }catch(e){}
-}
 function matchLogKind(o){ return MATCH_LOG_PVP_MODES.has(o && o.mode) ? 'pvp' : 'pve'; }
 function openMatchDeckView(pid){
   const m = matchState; if(!m) return;
@@ -9045,35 +7533,6 @@ function renderSimResults(){
     document.getElementById('resultsTable').querySelector('tbody').innerHTML = rows.map(simResultsRowHTML).join('');
   }));
 }
-function forgeUid(id){ if(!id || forgeCopyPick.id !== id || !forgeCopyPick.uid) return null; return (myCardCopies[id]||[]).some(c=> c && c.uid === forgeCopyPick.uid) ? forgeCopyPick.uid : null; }
-function forgeCopyDef(id, sel){ if(!sel || !copyModelOn() || !(myCardCopies[id]||[]).length) return sel; const uid = forgeUid(id), L = forgeCopyLevel(id, uid); let gem; try{ gem = socketGemOfCopy(id, copyByUid(id, uid)); }catch(e){ gem = undefined; } const d = copyDefAt(id, L, gem); return d ? Object.assign({}, d, {id}) : sel; }
-function forgeCopyPickerHTML(id){
-  if(!copyModelOn()) return ''; const a = myCardCopies[id] || []; if(a.length < 2) return '';
-  const groups = forgeCopyGroups(id), cur = forgeAnvilCopyUid(id), g = groups.find(x=> x.uids.includes(cur)) || groups[0];
-  if(forgeMode !== 'refine' && forgeMode !== 'upgrade' && forgeMode !== 'enchant') return `<div class="forge-copy-picker ux-fcp" role="group" aria-label="${escapeAttr(TX('ui.nf-copies-title'))}">
-    <span class="ux-fcp-k"><b>${escapeHtml(TX('ui.nf-copies-title'))}</b> <b class="ux-fcp-n">×${a.length}</b></span>
-    <span class="ux-fcp-cur"><b>${escapeHtml(TX('ui.fg-copies-all-level', {n: g ? g.level : forgeCopyLevel(id, null)}))}</b> <small>${escapeHtml(forgeCopyBreakdown(id))}</small></span>
-    <button type="button" class="btn small ux-fcp-open" data-forge-copy-sheet="${escapeAttr(id)}" aria-haspopup="dialog">🃏 ${escapeHtml(TX('ui.ux-copy-change'))}</button></div>`;
-  return `<div class="forge-copy-picker ux-fcp" role="group" aria-label="${escapeAttr(TX('ui.nf-copies-title'))}">
-    <span class="ux-fcp-k"><b>${escapeHtml(TX('ui.nf-copies-title'))}</b> <b class="ux-fcp-n">×${a.length}</b></span>
-    ${g ? `<span class="ux-fcp-cur"><small>${escapeHtml(TX('ui.ux-copy-on-anvil'))}</small> <b>${escapeHtml(TX('ui.nf-copy-level', {n: g.level}))}</b> <small>${escapeHtml(g.label)}</small></span>` : ''}
-    <button type="button" class="btn small ux-fcp-open" data-forge-copy-sheet="${escapeAttr(id)}" aria-haspopup="dialog">🃏 ${escapeHtml(TX('ui.ux-copy-change'))}</button></div>`;
-}
-function forgeCopyBreakdown(id){
-  const m = new Map(); ((typeof myCardCopies !== 'undefined' && myCardCopies[id]) || []).forEach(c=>{ const t = forgeCopyTreatment(c); m.set(t, (m.get(t) || 0) + 1); });
-  return [...m.entries()].sort((x, y)=> y[1] - x[1]).map(([t, n])=> t + ' ×' + n).join(', ');
-}
-function wireForgeCountBadges(root){
-  if(!root) return;
-  root.querySelectorAll('[data-ux-count]').forEach(b=>{ if(b._ux) return; b._ux = 1; let t = null;
-    const show = ()=>{ try{ showSpeechBubble(b, b.getAttribute('aria-label'), 'ux-count-bubble', {hold: 2.4}); }catch(e){} };
-    b.addEventListener('pointerdown', e=>{ if(e.pointerType === 'mouse') return; clearTimeout(t); t = setTimeout(()=>{ t = null; b._lp = Date.now(); show(); }, 420); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(k=> b.addEventListener(k, ()=>{ clearTimeout(t); t = null; }));
-    b.addEventListener('contextmenu', e=> e.preventDefault());
-    b.addEventListener('click', e=>{ e.stopPropagation(); if(Date.now() - (b._lp || 0) < 600) return; show(); });
-    b.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); show(); } });
-  });
-}
 function openForgeCopySheet(id){
   const defs = getCardDefs(), d = defs[id], a = myCardCopies[id] || []; if(!d || a.length < 2) return;
   const groups = forgeCopyGroups(id); if(!groups.length) return;
@@ -9105,175 +7564,13 @@ function openForgeCopySheet(id){
     close(); renderForge(); });
   setTimeout(()=>{ const f = ov.querySelector('.ux-fcs-g.on') || ov.querySelector('.ux-fcs-g'); if(f) try{ f.focus({preventScroll:false}); f.scrollIntoView({block:'nearest'}); }catch(e){} }, 30);
 }
-function forgeSortCmp(defs, rIdx){ const nm = (a, b)=> defs[a].name.localeCompare(defs[b].name);
-  return (a, b)=>{ const A = defs[a], B = defs[b];
-    switch(forgeSort){
-      case 'level': return getCardLevel(b) - getCardLevel(a) || nm(a, b);
-      case 'rarity': return rIdx(b) - rIdx(a) || nm(a, b);
-      case 'cost': return (A.cost||0) - (B.cost||0) || nm(a, b);
-      case 'wait': return (A.wait||0) - (B.wait||0) || (A.cost||0) - (B.cost||0) || nm(a, b);
-      case 'attack': return (B.attack||0) - (A.attack||0) || nm(a, b);
-      case 'health': return (B.health||0) - (A.health||0) || nm(a, b);
-      default: return nm(a, b);
-    } }; }
-function forgeStatsAt(id, level){
-  const b = forgeBaseDef(id) || {}; const st = statsAtLevel(b, level);
-  return {attack: b.attack!=null ? st.attack : null, health: b.health!=null ? st.health : null};
-}
-function dressForgePlace(root){
-  root.classList.add('forge-scene');
-  root.dataset.sign = '⚒️ ' + (window.i18 ? i18('The Forge') : 'The Forge');
-  if(!root.querySelector(':scope > .forge-sparks')) root.insertAdjacentHTML('afterbegin', '<div class="forge-sparks" aria-hidden="true">' + Array.from({length:12}, (_, k)=> `<i style="left:${(k*37)%92 + 4}%; animation-delay:${(k*0.53)%4}s; animation-duration:${3 + (k*0.71)%2.5}s"></i>`).join('') + '</div>');
-  try{ Ambience.play('forge'); }catch(e){}
-  scheduleForgeFlareUp();
-  if(!forgeEnteredAt){
-    forgeEnteredAt = Date.now();
-    if(!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) placeOverlay('forge-flare', '', 900);
-  }
-}
-function scheduleForgeFlareUp(){
-  if(forgeFlareTimer) return;
-  forgeFlareTimer = setTimeout(()=>{ forgeFlareTimer = null; if(forgeOnScreen()){ forgeFlareUp(); scheduleForgeFlareUp(); } }, 45000 + Math.random()*30000);
-}
+function matPopClose(){ const p = document.getElementById('matPop'); if(p) p.remove(); }
+function matTap(e){ const el = e.target && e.target.closest && e.target.closest('.mat-tap'); if(!el){ matPopClose(); return; } e.stopPropagation(); e.preventDefault(); matPop(el); }
 function matKey(e){ if(e.key === 'Escape'){ matPopClose(); return; } if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('mat-tap')){ e.preventDefault(); e.stopPropagation(); matPop(e.target); } }
 function forgeMateriaBenchHTML(){
   const n = MATERIA_KINDS.map(k=> matIconHTML(k.id, {n: materiaStore()[k.id]||0})).join('');
   const heroLine = myHero ? ` and +${MATERIA_HERO_XP} XP for ${escapeHtml(myHero.name)}` : '';
   return `<div class="forge-materia-bench"><span class="fmb-icon">💎</span><div class="fmb-text"><b>Materia bench</b><small>${MATERIA_DUST_COST} ✨ → one random crystal${heroLine}</small><span class="fg-tags">${n}</span></div><button type="button" class="btn primary small" data-fmb="craft" ${(myCurrencies.dust||0) < MATERIA_DUST_COST ? 'disabled' : ''}>💎 Craft · ${MATERIA_DUST_COST} ✨</button></div>`;
-}
-function wireForgeMateriaBench(root){
-  root.querySelectorAll('[data-fmb]').forEach(b=>{ if(b._fmb) return; b._fmb = 1; b.addEventListener('click', ()=>{
-    if(b.dataset.fmb === 'hero'){ switchTab(tabOpen('stomp') ? 'stomp' : 'deck'); return; }
-    if(b.dataset.fmb === 'open' || b.dataset.fmb === 'close'){ forgeBenchOpen = b.dataset.fmb === 'open'; renderForge(); return; }
-    if(craftMateria()) renderForge();
-  }); });
-}
-function forgeToolbarHTML(readyCount){
-  const chip = (k, l)=> `<button type="button" class="chip forge-chip ${forgeFilter===k?'on':''}" data-forgefilter="${k}" aria-pressed="${forgeFilter===k}">${l}</button>`;
-  const up = forgeMode === 'upgrade', n = spareDuplicatesTotal();
-  const primary = `<div class="forge-chips" role="group" aria-label="Filter">${chip('all','All')}${chip('ready', `${FORGE_MODES[forgeMode].icon} ${_t('Ready')}${readyCount?` (${readyCount})`:''}`)}${forgeMode==='fuse' ? `<button type="button" class="btn small" id="forgeFuseAllBtn" ${n ? '' : 'aria-disabled="true"'} title="${escapeAttr(TX('ui.fg-fuse-all-tip'))}" aria-label="${escapeAttr(TX('ui.fg-fuse-all-btn'))}">🧩 <span class="fg-wide">${escapeHtml(TX('ui.fg-fuse-all-btn'))}</span>${n ? ` (${n})` : ''}</button>` : ''}</div>`;
-  const count = (forgeDeckScope !== 'all' ? 1 : 0) + (forgeFilter === 'max' || forgeFilter === 'leveled' ? 1 : 0);
-  return iconBarHTML({primary, search: {open: !!forgeSearch || (document.activeElement || {}).id === 'forgeSearch', html: `<input data-text-filter autocomplete="off" type="search" id="forgeSearch" class="forge-search" placeholder="Search cards…" value="${escapeAttr(forgeSearch)}" aria-label="Search cards">`}, sort: true, filters: {count}})
-    + `<div hidden><select id="forgeSort" class="forge-sort" aria-label="Sort cards">${FORGE_SORTS.map(([k,l])=> `<option value="${k}" ${forgeSort===k?'selected':''}>Sort: ${l}</option>`).join('')}</select>
-      <div id="forgeFilterBox"><select id="forgeDeckScope" class="forge-sort forge-deck-scope ${forgeDeckScope !== 'all' ? 'is-on' : ''}" aria-label="Show cards from">${FORGE_DECK_SCOPES.map(([k, l])=> `<option value="${k}" ${forgeDeckScope===k?'selected':''}>${k === 'all' ? '🗂️' : k === 'main' ? '⭐' : '🃏'} ${l}</option>`).join('')}</select>${up ? chip('leveled','Levelled') + chip('max','Max') : ''}</div>
-</div>`;
-}
-function renderForge(){
-  const root = document.getElementById('view-forge'); if(!root) return;
-  setTimeout(()=>{ const r = document.getElementById('view-forge'); if(r){ dressForgePlace(r); wireForgeMateriaBench(r); wireStamina(r, renderForge); } }, 0);
-  setTimeout(()=>{ const r = document.getElementById('view-forge'); if(r && !loadDialogueFlags()['seen:forge_cobble_intro'] && r.offsetParent !== null) playDialogue('forge_cobble_intro', {once:true}); }, 700);
-  const defs = getCardDefs();
-  if(!res3ForgeTabOpen(forgeMode)) forgeMode = 'upgrade';
-  let ids = getDraftableIds().filter(id=> !defs[id].locked && !defs[id].token && id!==HERO_ID);
-  if(forgeMode==='refine') ids = ids.filter(id=> (myCardCopies[id]||[]).length);
-  if(forgeMode==='enchant') ids = ids.filter(id=> cardHasSocket(defs[id]) && (myCardCopies[id]||[]).length);
-  if(forgeMode==='fuse') ids = ids.filter(id=> id === forgeSelectedId || fuseSpareCount(id) > 0);
-  if(forgeSelectedId && !ids.includes(forgeSelectedId)) forgeSelectedId = null;
-  const forgeReady = forgeReadyFor;
-  const readyCount = ids.filter(forgeReady).length;
-  const q = forgeSearch.trim().toLowerCase();
-  let shown = ids.filter(id=> !q || defs[id].name.toLowerCase().includes(q));
-  uiStickySave('forge', {filter: forgeFilter, q: forgeSearch, sort: forgeSort, deck: forgeDeckScope});
-  if(forgeDeckScope !== 'all'){ const inDecks = forgeDeckIds(forgeDeckScope); shown = shown.filter(id=> inDecks.has(id)); }
-  if(forgeFilter==='ready') shown = shown.filter(forgeReady);
-  if(forgeFilter==='max') shown = shown.filter(id=> getCardLevel(id)>=10);
-  if(forgeFilter==='leveled') shown = shown.filter(forgeLevelled);
-  const rIdx = id=> RARITY_TIER_BANDS.indexOf(defs[id].rarity||'common');
-  shown.sort(forgeSortCmp(defs, rIdx));
-  { const pk = [forgeMode, forgeFilter, q, forgeSort, forgeDeckScope].join('|'); if(pk !== forgePageKey){ forgePageKey = pk; forgePage = 0; } }
-  const forgePages = Math.max(1, Math.ceil(shown.length / FORGE_PAGE_SIZE)); if(forgePage >= forgePages) forgePage = forgePages - 1; if(forgePage < 0) forgePage = 0;
-  const forgePagerHTML = where=> forgePages > 1 ? `<div class="cx-pager cx-pager-${where} forge-pager" role="navigation" aria-label="Forge pages${where === 'top' ? ' (top)' : ''}"><button type="button" class="btn small" data-forgepage="${forgePage - 1}" ${forgePage === 0 ? 'disabled' : ''}>‹ Back</button>${Array.from({length: forgePages}, (_, i)=> `<button type="button" class="btn small ${i === forgePage ? 'primary' : 'ghost'}" data-forgepage="${i}" aria-current="${i === forgePage ? 'page' : 'false'}">${i + 1}</button>`).join('')}<button type="button" class="btn small" data-forgepage="${forgePage + 1}" ${forgePage >= forgePages - 1 ? 'disabled' : ''}>Next ›</button></div>` : '';
-  const pageIds = shown.slice(forgePage * FORGE_PAGE_SIZE, (forgePage + 1) * FORGE_PAGE_SIZE);
-  const sel0 = forgeSelectedId ? defs[forgeSelectedId] : null, sel = sel0 && (forgeMode === 'upgrade' || forgeMode === 'fuse') ? forgeCopyDef(forgeSelectedId, sel0) : sel0;
-  const L = sel ? forgeCopyLevel(forgeSelectedId, forgeUid(forgeSelectedId)) : 0;
-  const maxed = L>=10 || (sel && L >= playerLevelCap(forgeSelectedId));
-  const metal = myCurrencies.metal||0;
-  root.innerHTML = `
-    <!-- 2026-12-25 (UISWARM1-FORGE): no hero box; the sign names the place, each tab's blurb is its tooltip -->
-      <div class="forge-wallet" aria-label="Forge currencies">
-        <span class="forge-coin dust" title="Magic Dust">✨ ${myCurrencies.dust||0}</span>
-        <span class="forge-coin gold" title="Maple Leaves">${mapleLeafIconHTML()} ${myCurrencies.gold||0}</span>
-        ${metal ? `<span class="forge-coin metal" title="${escapeAttr(TX('ui.ore1-forge-tip'))}">🔶 ${metal}</span>` : ''}
-        ${forgeMode === 'castles' ? `<span class="forge-coin blossoms" data-cur-kind="blossoms" title="${escapeAttr(TX('ui.econ1-blossoms-tip'))}">${CURRENCY_META.blossoms.glyph} ${myCurrencies.blossoms||0}</span>` : ''  }
-    </div>
-    <div class="forge-modes" role="tablist" aria-label="Forge">${Object.keys(FORGE_MODES).filter(k=> res3ForgeTabShown(k)).map(k=> !res3ForgeTabOpen(k) ? res3ForgeLockedTabHTML(k) : `<button type="button" role="tab" class="chip forge-mode ${forgeMode===k?'on':''} ${k === 'facility' && facilityUpgradeState('forge').ready ? 'has-ready' : ''}${k === 'raid' && forgeRaidAnyReady() ? ' has-ready' : ''  }" data-forgemode="${k}" aria-selected="${forgeMode===k}" title="${escapeAttr(FORGE_MODES[k].blurb)}"><span class="fg-mi" aria-hidden="true">${FORGE_MODES[k].icon}</span> <span>${FORGE_MODES[k].label}</span></button>`).join('')}</div>
-    ${forgeMode === 'facility' ? `<div class="facility-upgrades" id="forgeUpgradesTab">${forgeUpgradeHTML() + staminaPanelHTML('forge') + dungeonKeyRingHTML()}</div>` : ''  }
-    ${forgeMode==='enchant' ? forgeMateriaBenchHTML() : ''}
-    ${forgeMode==='smith' ? blacksmithHTML() : ''}
-    ${forgeMode==='castles' ? forgeCastlesHTML() : ''}
-    ${forgeMode==='raid' ? forgeRaidHTML() : ''  }
-    <div class="forge-layout" ${forgeMode==='smith' || forgeMode==='castles' || forgeMode==='facility' || forgeMode==='raid' ? 'hidden' : ''}>
-      <div class="forge-pool-panel">
-        <div class="forge-toolbar">${forgeToolbarHTML(readyCount)}</div>
-        ${forgePagerHTML('top')}<div class="pool-grid forge-pool show-levels ${forgeFilter==='ready'?'only-ready':''}" id="forgePool">${shown.length ? '' : `<p class="panel-sub forge-empty">${forgeMode==='fuse' && !ids.length ? escapeHtml(TX('ui.fg-fuse-empty-pool')) : forgeFilter==='ready' ? 'Nothing you can afford right now — win a few fights for Dust and Maple Leaves.' : forgeDeckScope !== 'all' ? `No cards ${forgeDeckScope === 'main' ? 'in your main deck' : 'in your decks'} match.` : 'No cards match.'}</p>`}</div>${forgePagerHTML('bottom')}${forgeMode === 'upgrade' ? forgeDisBtnHTML() : ''}
-      </div>
-      <div class="forge-anvil" id="forgeDetail">${sel ? (forgeMode==='refine' ? refineAnvilHTML(forgeSelectedId, sel) : forgeMode==='fuse' ? fuseAnvilHTML(forgeSelectedId, sel) : forgeMode==='enchant' ? enchantAnvilHTML(forgeSelectedId, sel) : forgeAnvilHTML(forgeSelectedId, sel, L, maxed)) : `
-        <div class="forge-anvil-empty">
-          <div class="anvil-art" aria-hidden="true"></div>
-          <p class="fg3-ask">${escapeHtml(TX(forgeMode==='fuse' ? 'ui.fg-fuse-pick' : 'ui.fg3-pick'))}</p>
-          ${readyCount && !forgeReadyUsed ? `<button type="button" class="btn small ghost" id="forgePickReady">🔨 Show the ${readyCount} I can temper</button>` : ''}
-        </div>`}
-      </div>
-    </div>`;
-  const poolEl = document.getElementById('forgePool');
-  const tileCls = id=> (id===forgeSelectedId?'selected ':'') + (forgeMode==='refine' ? bestCopyClass(id, defs[id]) : '');
-  if(shown.length) poolEl.innerHTML = pageIds.map(id=> `<div class="forge-tile ${forgeReady(id)?'is-ready':''}">${cardTileHTML(defs[id], {extraClass: tileCls(id), size:'full'  })}${forgeReady(id)?`<span class="forge-ready-badge" title="You can do this now">${FORGE_MODES[forgeMode].icon}</span>`:''}${forgeCountBadgeHTML(id)  }</div>`).join('');
-  poolEl.querySelectorAll('.card-tile').forEach(el=> el.addEventListener('click', ()=>{ if(forgeBusy) return; const was = forgeSelectedId; forgeSelectedId = el.getAttribute('data-defid'); renderForge();
-    const an = document.getElementById('forgeDetail'); if(an && an.getBoundingClientRect().top < 0) an.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'});
-    if(forgeSelectedId !== was && forgeCopiesWorthASheet(forgeSelectedId)) openForgeCopySheet(forgeSelectedId); }));
-  wireForgeCountBadges(poolEl);
-  root.querySelectorAll('[data-forge-copy-sheet]').forEach(b=> b.addEventListener('click', ()=>{ if(!forgeBusy) openForgeCopySheet(b.dataset.forgeCopySheet); }));
-  { const sheet = (title, id)=> filterSheet({title, n: shown.length, sections: [{nodes: [document.getElementById(id)]}]});
-    wireIconBar(root, {sort: ()=> sheet(TX('ui.uiux1b-sort'), 'forgeSort'), filters: ()=> sheet(TX('ui.uiux1b-filters'), 'forgeFilterBox')}); }
-  const search = document.getElementById('forgeSearch');
-  search.addEventListener('input', ()=>{ forgeSearch = search.value; const pos = search.selectionStart; renderForge(); const s2 = document.getElementById('forgeSearch'); s2.focus(); try{ s2.setSelectionRange(pos, pos); }catch(e){} });
-  root.querySelectorAll('[data-forgefilter]').forEach(b=> b.addEventListener('click', ()=>{ forgeFilter = b.dataset.forgefilter; bwSheetClose(); renderForge(); }));
-  root.querySelectorAll('[data-forgepage]').forEach(b=> b.addEventListener('click', ()=>{ forgePage = +b.dataset.forgepage; renderForge(); const t = document.querySelector('#view-forge .forge-toolbar'); if(t) t.scrollIntoView({block:'start', behavior: reducedMotion() ? 'auto' : 'smooth'}); }));
-  document.getElementById('forgeSort').addEventListener('change', e=>{ forgeSort = e.target.value; bwSheetClose(); renderForge(); });
-  { const ds = document.getElementById('forgeDeckScope'); if(ds) ds.addEventListener('change', e=>{ forgeDeckScope = e.target.value; forgePage = 0; bwSheetClose(); renderForge(); }); }
-  const pr = document.getElementById('forgePickReady'); if(pr) pr.onclick = ()=>{ try{ SoundKit.gadget(); }catch(e){} forgeReadyUsed = true; pr.classList.add('is-fading'); setTimeout(()=>{ forgeFilter = 'ready'; renderForge(); }, 380); };
-  { const tn = document.getElementById('forgeToNestBtn'); if(tn) tn.onclick = ()=>{ nestNurturePrefill = forgeSelectedId; switchTab('nest'); }; }
-  const lvlBtn = document.getElementById('forgeLevelUpBtn');
-  if(lvlBtn) lvlBtn.addEventListener('click', ()=> forgeTemper(lvlBtn));
-  root.querySelectorAll('[data-forge-copy]').forEach(b=> b.addEventListener('click', ()=>{ if(forgeBusy) return; forgeCopyPick = {id: forgeSelectedId, uid: b.dataset.forgeCopy}; forgeMeltArmed = null; try{ SoundKit.gadget && SoundKit.gadget(); }catch(e){} renderForge(); }));
-  const disBtn = document.getElementById('forgeDisBtn');
-  if(disBtn) disBtn.onclick = ()=> openForgeBulk('dis', disBtn);
-  const faBtn = document.getElementById('forgeFuseAllBtn');
-  if(faBtn) faBtn.onclick = ()=> openForgeBulk('fuse', faBtn);
-  wireForgeRaid(root);
-  root.querySelectorAll('[data-rf-pick]').forEach(b=> b.addEventListener('click', ()=>{ if(forgeBusy) return; reinforcePick = b.dataset.rfPick; try{ SoundKit.gadget && SoundKit.gadget(); }catch(e){} renderForge(); }));
-  { const rb = document.getElementById('fgReinforceBtn'); if(rb) rb.addEventListener('click', ()=> forgeReinforce(rb)); }
-  { const f1 = document.getElementById('fgFuseOneBtn'), fa = document.getElementById('fgFuseAllBtn'), gf = document.getElementById('forgeGoFuseBtn');
-    if(f1) f1.addEventListener('click', ()=> forgeFuse(f1, false)); if(fa) fa.addEventListener('click', ()=> forgeFuse(fa, true));
-    if(gf) gf.addEventListener('click', ()=>{ if(forgeBusy) return; forgeMode = 'fuse'; renderForge(); }); }
-  root.querySelectorAll('[data-fuse-castle]').forEach(b=> b.addEventListener('click', ()=>{ const id = b.dataset.fuseCastle, v = fuseCastleDuplicates(id); if(!v){ denyShake(b); return; } renderForge(); showToast(TX('toast.fused-spare-castle-of-credit', {n: v.n, s: v.n===1?'':'s', dust: v.dust}), 'ok'); }));
-  { const fe = document.getElementById('forgeTierEditBtn'); if(fe) fe.addEventListener('click', openForgeTierEditor); }
-  const fuBtn = document.getElementById('forgeUpgradeBtn');
-  if(fuBtn) fuBtn.addEventListener('click', ()=>{ const t = upgradeForge(); if(!t){ denyShake(fuBtn); return; } try{ SoundKit.forgeUpgrade(); }catch(e){} an36Hammer(); renderForge(); showToast(TX('toast.the-forge-is-now-the-lv', {name: t.name, cap: t.cap}), 'ok'); });
-  const lbBtn = document.getElementById('forgeLimitBreakBtn');
-  if(lbBtn) lbBtn.addEventListener('click', ()=> forgeLimitBreak(lbBtn));
-  const meltBtn = document.getElementById('forgeMeltBtn');
-  if(meltBtn) meltBtn.addEventListener('click', async ()=>{
-    const id = forgeSelectedId;
-    if(forgeMeltArmed !== id){ forgeMeltArmed = id; renderForge(); setTimeout(()=>{ if(forgeMeltArmed === id){ forgeMeltArmed = null; try{ renderForge(); }catch(e){} } }, 6000); return; }
-    forgeMeltArmed = null; const uid = forgeUid(id);
-    await sync2ReadBeforeSpend([id]);
-    if(uid && !(myCardCopies[id] || []).some(c=> c && c.uid === uid)){ renderForge(); return; }
-    const v = meltCard(id, uid); if(!v){ denyShake(meltBtn); renderForge(); return; }
-    fxHook('forgeMelt', document.querySelector('#anvilStage .forge-preview'), v);
-    try{ SoundKit.disenchant(); }catch(e){} renderForge(); showToast(TX('toast.melted-down-back', {dust: v.dust, v2: v.gold ? ' and ' + v.gold + ' Maple Leaves' : ''}), 'ok'); });
-  const preBtn = document.getElementById('forgePrestigeBtn');
-  if(preBtn) preBtn.addEventListener('click', ()=> forgePrestige(preBtn));
-  root.querySelectorAll('[data-promote]').forEach(b=> b.addEventListener('click', ()=>{ if(forgeBusy) return; forgePromotePick = b.dataset.promote; renderForge(); }));
-  const proBtn = document.getElementById('forgePromoteBtn');
-  if(proBtn) proBtn.addEventListener('click', ()=> forgePromote(proBtn));
-  root.querySelectorAll('[data-forgemode]').forEach(b=> b.addEventListener('click', ()=>{ if(forgeBusy) return; forgeMode = b.dataset.forgemode; if(forgeFilter==='max' || forgeFilter==='leveled') forgeFilter = 'all'; renderForge(); }));
-  const rfBtn = document.getElementById('forgeRefineBtn');
-  if(rfBtn) rfBtn.addEventListener('click', ()=> forgeRefine(rfBtn));
-  root.querySelectorAll('[data-enchant]').forEach(b=> b.addEventListener('click', ()=> forgeEnchant(b)));
-  root.querySelectorAll('[data-gem-fuse]').forEach(b=> b.addEventListener('click', ()=> forgeGemFuse(b)));
-  { const sr = document.getElementById('forgeSocketRemoveBtn'); if(sr) sr.addEventListener('click', ()=> forgeSocketRemove(sr)); }
-  if(forgeMode==='smith') wireBlacksmith(root);
 }
 function claimScaleTrailFinale(){
   if(!scaleTrailClaimable()) return null;
@@ -9314,6 +7611,7 @@ function fuseCandidates(){
     .sort((a,b)=> ownedCount(b) - ownedCount(a));
 }
 function fuseTargetRarity(r){ const i = FUSE_LADDER.indexOf(r || 'common'); return i >= 0 && i < FUSE_LADDER.length - 1 ? FUSE_LADDER[i + 1] : null; }
+function fusePool(to){ const defs = getCardDefs(); return Object.keys(defs).filter(x=> defs[x].rarity === to && !defs[x].token && !defs[x].test && defs[x].cardType !== 'materia' && !isEasterEgg(defs[x])   && ['pack','map'].includes(cardSourceOf(defs[x]).kind) && !isUnattainable(defs[x]) && !isClanOwn(defs[x])  ); }
 function blacksmithHTML(){
   const vis = visibleSmithIdx(); if(vis.length && !vis.includes(smithSel)) smithSel = vis[0];
   const defs = getCardDefs(), r = SMITH_RECIPES[Math.min(smithSel, SMITH_RECIPES.length - 1)], out = vis.length ? defs[r.out] : null;
@@ -9425,14 +7723,6 @@ function skirmishOwnDropOdds(mapId, node){
   const own = ids.map(id=> ({id, p: SKIRMISH_OWN_REPEAT_DROP / ids.length}));
   return {all, own, pack: Math.max(0, all - own.reduce((t, x)=> t + x.p, 0))};
 }
-function forgeReadyFor(id){
-  if(forgeMode==='smith' || forgeMode==='facility' || forgeMode==='raid') return false;
-  if(forgeMode==='fuse'){ const d = getCardDefs()[id]; return !!d && fuseAllCountFor(id, maxCopiesForRarity(d.rarity)) > 0; }
-  if(forgeMode==='refine'){ const i = bestCopyIndex(id); if(i < 0) return false; const nx = REFINE_LADDER[copyRefineRank(myCardCopies[id][i]) + 1]; return !!(nx && refineStepOpen(nx) && canAffordCost(nx.cost)); }
-  if(forgeMode==='enchant'){ const d = getCardDefs()[id]; if(!d || !cardHasSocket(d)) return false; socketsNormalize(id); const st = materiaStore(), m = myCardSockets[id] || {};
-    const cap = socketSlotsOf(d); return (myCardCopies[id]||[]).some(c=> c && c.uid && gemParts(m[c.uid]).length < cap) && socketGemChoices().some(k=> (st[k.id]||0) > 0) && canAffordCost(socketCost(d, 'apply')); }
-  const L = getCardLevel(id); return L < 10 ? canAffordLevelUp(L, id) : (limitBreakState(id).ok || (nextPrestigeTier(id) ? canAffordPrestige(id) : false));
-}
 function raidRecipeOf(raid, id){ const d = getCardDefs()[id] || {}; return RaidM.raidRecipeFor(raid, id, d.rarity || 'common'); }
 function raidRecipeReady(raid, id){ const d = getCardDefs()[id]; return !!d && raidCardRevealed(id, d) && !RaidM.raidRecipeShort(myCurrencies, raid.id, raidRecipeOf(raid, id)).length; }
 function forgeRaidCostHTML(raid, cost){
@@ -9452,30 +7742,6 @@ function forgeGemFuse(btn){
   an36Hammer(); renderForge();
   showToast(TX('toast.c3-fused', {gem: socketGemName(r.into)}), 'ok');
 }
-function forgeCurveStripHTML(id, L){
-  const b = forgeBaseDef(id) || {}; if(b.attack == null && b.health == null) return '';
-  const from = cardBaseLevel(b), top = canLimitBreakDef(b) ? LIMIT_BREAK_LEVEL : 10, cells = []; let prev = statsAtLevel(b, from);
-  for(let l = from + 1; l <= top; l++){
-    const st = statsAtLevel(b, l), da = (st.attack || 0) - (prev.attack || 0), dh = (st.health || 0) - (prev.health || 0), k = LEVEL_STEPS[l]; prev = st;
-    const tag = k === 'major' ? TX('ui.forge-curve-major') : k === 'minor' ? TX('ui.forge-curve-minor') : '';
-    cells.push(`<li class="fc-lv${k ? ' is-' + k : ''}${l <= L ? ' done' : ''}${l === L + 1 ? ' next' : ''}" title="${escapeAttr('Lv ' + l + (tag ? ' · ' + tag : ''))}"><b>${l}</b><span>${da ? `<i class="atk">+${da}⚔</i>` : ''}${dh ? `<i class="hp">+${dh}❤</i>` : ''}${!da && !dh ? `<i class="none" aria-label="${escapeAttr(TX('ui.forge-curve-none'))}">·</i>` : ''}</span></li>`);
-  }
-  if(!cells.length) return '';
-  return `<details class="forge-curve"><summary>${escapeHtml(TX('ui.forge-curve-title'))}</summary><p class="forge-note">${escapeHtml(TX('ui.forge-curve-help'))}</p><ol class="forge-curve-list" aria-label="${escapeAttr(TX('ui.forge-curve-aria', {from: from + 1, to: top}))}">${cells.join('')}</ol></details>`;
-}
-function forgeDupMeltHTML(id, L){
-  const d = forgeBaseDef(id); if(!d || d.token || d.hero) return '';
-  const uid = forgeUid(id), cr = forgeCreditOf(id, uid), spares = fuseSpareCount(id), spare = spares > 0, dv = duplicateValue(id), melt = meltCardValue(id, uid);
-  return `<div class="forge-dup">
-    ${(cr.dust || cr.gold) ? `<p class="forge-note">🧩 ${escapeHtml(TX('ui.fg-card-credit', {dust: cr.dust, gold: cr.gold}))}</p>` : ''}
-    <div class="forge-dup-row">
-      <button type="button" class="btn small" id="forgeGoFuseBtn" ${spare ? '' : 'disabled'} title="${escapeAttr(TX('ui.fg-fuse-blurb'))}">🧩 ${escapeHtml(TX('ui.fg-go-fuse', {n: spares}))} <small>+✨${dv.dust}</small></button>
-      ${melt ? `<button type="button" class="btn small ghost ${forgeMeltArmed===id?'is-armed':''}" id="forgeMeltBtn" title="${escapeAttr(`Melts ${melt.copies} spare cop${melt.copies===1?'y':'ies'} back to level ${melt.base}. 97% of level costs return.`)}">${forgeMeltArmed===id ? `Confirm: melt for ✨ ${melt.dust}${melt.gold ? ' · ' + melt.gold + ' Leaves' : ''}` : `🔥 Melt down <small>✨${melt.dust}</small>`}</button>` : ''}
-    </div>
-    ${spare ? '' : `<p class="forge-note">${escapeHtml(isFactionPoolDef(d) ? TX('ui.fx2-limited')   : TX('ui.fg-fuse-no-spare'))}</p>`}
-  </div>`;
-}
-function fuseSpareCount(id){ try{ if(!copyModelOn() || isFactionPoolDef(getCardDefs()[id])  ) return 0; copyModelSync(id); return copySpareIdx(id).length; }catch(e){ return 0; } }
 function fuseCreditReach(id, L, credit){
   const c = {dust: Math.max(0, (credit && credit.dust) | 0), gold: Math.max(0, (credit && credit.gold) | 0)}; let to = L | 0;
   if(to < 1) return {to, pct: 0};
@@ -9584,49 +7850,6 @@ function raidRecipeRows(raid, id){
     {kind:'dust', icon:'✨', name: TX('ui.fg-dust'), need: cost.dust, have: myCurrencies.dust || 0},
     {kind:'gold', icon: mapleLeafIconHTML(), name: TX('ui.fg-leaves'), need: cost.gold, have: myCurrencies.gold || 0, html: true}].filter(r=> r.need > 0);
 }
-function wireRaidViewer(v){
-  if(!v || v._rv) return; v._rv = 1;
-  const card = v.querySelector('.fg-rv-card'), front = v.querySelector('.fg-rv-front .card-tile'); if(!card) return;
-  const rm = ()=> reducedMotion();
-  let face = 0, rx = 0, ry = 0, drag = null;
-  const set = (x, y, gx, gy)=>{ rx = x; ry = y; { const fc = Math.cos(y * Math.PI / 180) < -0.000001 ? 'back' : 'front'; if(card.dataset.facing !== fc) card.dataset.facing = fc; }   card.style.setProperty('--rvx', x.toFixed(2) + 'deg'); card.style.setProperty('--rvy', y.toFixed(2) + 'deg');
-    if(gx != null){ card.style.setProperty('--gx', gx.toFixed(1) + '%'); card.style.setProperty('--gy', gy.toFixed(1) + '%');
-      if(front){ front.style.setProperty('--hx', gx.toFixed(1) + '%'); front.style.setProperty('--hy', gy.toFixed(1) + '%'); front.style.setProperty('--hbx', (50 + (gx - 50) * .6).toFixed(1) + '%'); front.style.setProperty('--hby', (50 + (gy - 50) * .6).toFixed(1) + '%'); } } };
-  const showFace = ()=> v.classList.toggle('is-back', Math.round(((face % 360) + 360) % 360) === 180);
-  const turn = by=>{ face += by; card.classList.remove('is-live', 'is-drag'); set(0, face); showFace(); try{ SoundKit.gadget && SoundKit.gadget(); }catch(e){} };
-  v.addEventListener('pointermove', e=>{
-    const r = card.getBoundingClientRect(); if(!r.width) return;
-    const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-    if(drag){ const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx)); if(rm()) return;
-      set(Math.max(-28, Math.min(28, drag.rx - dy * .3)), drag.ry + dx * .65, px * 100, py * 100); return; }
-    if(e.pointerType === 'touch' || rm()) return;
-    card.classList.add('is-live'); set((.5 - py) * 20, face + (px - .5) * 28, px * 100, py * 100);
-  });
-  v.addEventListener('pointerleave', ()=>{ if(drag) return; card.classList.remove('is-live'); set(0, face); });
-  v.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return; drag = {x: e.clientX, y: e.clientY, rx, ry, moved: 0, id: e.pointerId}; card.classList.add('is-drag'); try{ v.setPointerCapture(e.pointerId); }catch(err){} });
-  const end = ()=>{ if(!drag) return; const d = drag; drag = null; card.classList.remove('is-drag', 'is-live');
-    if(rm()){ if(d.moved > 40) face += 180; } else face = Math.round(ry / 180) * 180;
-    set(0, face); showFace(); };
-  v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
-  v.addEventListener('keydown', e=>{ if(e.key === 'ArrowLeft'){ e.preventDefault(); turn(-180); } else if(e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' '){ e.preventDefault(); turn(180); } });
-  const tb = v.querySelector('[data-rv-turn]'); if(tb) tb.addEventListener('click', e=>{ e.stopPropagation(); turn(180); });
-}
-function promotionTargets(id){ const d = getCardDefs()[id], defs = getCardDefs(); return d && Array.isArray(d.promotesTo) ? d.promotesTo.filter(t=> defs[t]) : []; }
-function forgePromotionHTML(id, sel, L){
-  const targets = promotionTargets(id); if(!targets.length) return '';
-  if(!PROMOTION_PAGE_LIVE) return `<div class="forge-promote is-soon"><div class="fp-head">⬆ ${escapeHtml(TX('ui.tu2-promo-title'))} <span class="tu2-soon-chip">${escapeHtml(TX('ui.tu2-coming-soon'))}</span></div><p class="forge-note">${escapeHtml(TX('ui.tu2-promo-forge-note'))}</p><button type="button" class="btn small" data-go-promotion>${escapeHtml(TX('ui.tu2-promo-open'))}</button></div>`;
-  const defs = getCardDefs(), at = Math.max(1, Number(sel.promoteAt)||3);
-  if(L < at) return `<div class="forge-promote is-locked"><div class="fp-head">⬆ ${escapeHtml(_t('Promotion at Lv {n}', {n:at}))}</div><p class="forge-note">${targets.map(t=> `${defs[t].icon||''} ${escapeHtml(defs[t].name)}`).join(' · ')}</p></div>`;
-  if(!targets.includes(forgePromotePick)) forgePromotePick = null;
-  const afford = myCurrencies.gold >= PROMOTE_COST.gold && myCurrencies.dust >= PROMOTE_COST.dust;
-  const pick = forgePromotePick && defs[forgePromotePick];
-  return `<div class="forge-promote">
-    <div class="fp-head">⬆ ${escapeHtml(_t('Promote'))}</div>
-    <p class="forge-note">${escapeHtml(_t('Pick what it becomes. Your decks get the new card; this one goes back to level 0.'))}</p>
-    <div class="fp-choices">${targets.map(t=> `<button type="button" class="fp-choice ${t===forgePromotePick?'selected':''}" data-promote="${escapeAttr(t)}" aria-pressed="${t===forgePromotePick}">${cardTileHTML(defs[t], {inPlay:true})}${myUnlockedCardIds.has(t) ? '<span class="fp-owned">✓</span>' : ''}</button>`).join('')}</div>
-    <button type="button" class="btn primary forge-act" id="forgePromoteBtn" ${pick && afford ? '' : 'aria-disabled="true"'}>⬆ ${pick ? escapeHtml(_t('Promote to {name}', {name:pick.name})) : escapeHtml(_t('Pick a promotion'))}${btnCostHTML(PROMOTE_COST)}</button>
-  </div>`;
-}
 function adminReelOpen(){
   if(!adminModeEnabled) return Promise.resolve();
   return ensureGroup('vfxreel').then(()=>{ if(adminModeEnabled && window.BwVfxReel) BwVfxReel.open(); }).catch(()=> showToast('The effects reel did not load.', 'warn'));
@@ -9648,7 +7871,6 @@ function shopRaidTicketShelfHTML(i, selected){
   const k = 'raidticket:1', full = shopRaidTicketFull(), tilt = ((i*37) % 7) - 3, name = raidTicketItemName();
   return `<button type="button" class="shelf-item is-kit ${full?'is-off':''} ${k===selected?'is-selected':''}" data-shelfitem="${k}" aria-pressed="${k===selected}" aria-label="${escapeAttr(name)}"><span class="shelf-kit" aria-hidden="true"><span class="sk-ico">${raidTicketItemIcon()}</span></span><span class="shelf-tape" style="--tilt:${tilt}deg">${escapeHtml(name)}</span><span class="shelf-tag">${shopRaidTicketStock() < 1 ? escapeHtml(TX(shopRaidTicketSoldOut() ? 'ui.rw3-rt-sold-out' : 'ui.rw3-rt-not-today')) : full ? escapeHtml(TX('ui.rename-ticket-full-tag')) : shelfPriceHTML(RAID_TICKET_ITEM_COST)  }</span></button>`;
 }
-function kitUsesUsed(m){ return m ? (m.itemsUsed|0) : 0; }
 function itemResultText(id, r){
   r = r || {}; const k = r.k || 0, s = k === 1 ? '' : 's';
   switch(id){
@@ -9784,17 +8006,12 @@ function tavernRecruitHTML(){
       return `<div class="tr-offer">${cardTileHTML(d, {inPlay:true})}<button type="button" class="btn small primary" data-tv-recruit="${escapeAttr(id)}" ${ok ? '' : 'aria-disabled="true"'}>Recruit${btnCostHTML(c, [{icon:'🍺', need:1, have:myCurrencies.beer||0, label:'Beer'}])}</button></div>`; }).join('')}</div>`
       : '<p class="tr-empty"><b>No one at the bar today.</b><br><small>Cards you meet on the road may turn up here.</small></p>'}</section>`;
 }
-function adminEntryVisible(){
-  if((LAUNCH_BUILD || BW.packed) && !isDevHost()) return false;
-  return !!(cloudCardAdmin || devModeEnabled || adminModeEnabled || /^(file:|https?:\/\/(localhost|127\.0\.0\.1))/.test(location.href));
-}
 function commitDeckDraft(){
   deckDraftOn = false;
   try{ saveMyDeck(); saveMyCharacter(); saveMyLeader(); } finally { deckDraftOn = !!deckEditingId; }
   deckDirty = false; refreshDeckSaveBar();
   try{ SoundKit.deckSave(); }catch(e){}
 }
-function endDeckDraft(){ deckDraftOn = false; deckDirty = false; document.getElementById('deckSaveBar')?.remove(); }
 function deckLeaveGuard(then){
   if(!deckDirty){ then(); return true; }
   const d = getActiveDeck();
@@ -9923,55 +8140,6 @@ function renderHeroHall(body){
   document.getElementById('heroCraftBtn').addEventListener('click', ()=>{ if(craftMateria()) heroHallRerender(); });
   heroHallLevelFlourish(body);
 }
-function addTentPoles(root){ if(root && !root.querySelector(':scope > .tent-pole')) root.insertAdjacentHTML('afterbegin', '<span class="tent-pole left" aria-hidden="true"></span><span class="tent-pole right" aria-hidden="true"></span>'); }
-function dlFourCards(d, defs){
-  const counts = d.counts || {}, lead = d.leaderId && defs[d.leaderId] ? d.leaderId : null;
-  const rest = Object.keys(counts).filter(id=> counts[id] > 0 && defs[id] && id !== lead).sort((a, b)=> counts[b] - counts[a] || swapStrength(defs[b]) - swapStrength(defs[a]) || a.localeCompare(b));
-  return (lead ? [lead] : []).concat(rest).slice(0, 3);
-}
-function dlTileHTML(d){
-  const defs = getCardDefs(), main = d.id === mainDeckId, total = deckTotal(d.counts||{}), leader = d.leaderId && defs[d.leaderId];
-  const ch = CHARACTER_DEFS[d.characterId] || CHARACTER_DEFS.castle, lc = castleLeveled(ch, castleLevelOf(ch.id));
-  const cards = [matchCastleTileHTML(lc, lc.health, lc.health, 'preview', '')].concat(dlFourCards(d, defs).map(id=> cardTileHTML(defs[id], {inPlay:true})));
-  const four = [0, 1, 2, 3].map(i=> `<span class="dl-c${i ? '' : ' is-bramble'}">${cards[i] || '<i class="dl-blank"></i>'}</span>`).join('');
-  const star = TX(main ? 'ui.ui4-main-deck' : 'ui.deck2-make-main');
-  return `<div class="dl-row ${main ? 'is-main' : ''}" data-deckrow="${escapeAttr(d.id)}">
-    <div class="dl-acts"><button type="button" data-dl-share>📤 ${escapeHtml(TX('ui.deck2-share'))}</button><button type="button" class="dl-del" data-dl-del>🗑 ${escapeHtml(TX('ui.ui51-deck-delete'))}</button></div>
-    <div class="dl-face">
-      <button type="button" class="dl-open" data-editdeck="${escapeAttr(d.id)}" aria-label="${escapeAttr((main ? TX('ui.ui4-main-deck') + ': ' : '') + TX('ui.deck2-edit') + ' ' + d.name)}">
-        <b class="dl-name">${escapeHtml(d.name)}</b>
-        <span class="dl-four" aria-hidden="true">${four}</span>
-        <span class="dl-meta">${total === DECK_SIZE ? `<span>🃏 ${total}/${DECK_SIZE}</span>` : `<em class="dl-short">🃏 ${total}/${DECK_SIZE}</em>`}<span title="${escapeAttr(TX('ui.deck2-rating'))}">⚔ ${mainDeckLevel(d.counts||{}, d.leaderId)}</span>${deckTypeEmojisHTML(d, deckSignature(d))}</span>
-        <span class="dl-lead">${leader ? '👑 ' + escapeHtml(leader.name) : '&nbsp;'}</span>
-      </button>
-      <button type="button" class="dl-star" data-dl-main aria-pressed="${main}" aria-label="${escapeAttr(star)}" title="${escapeAttr(star)}">${main ? '★' : '☆'}</button>
-      <button type="button" class="dl-more" data-dl-more aria-expanded="false" aria-label="${escapeAttr(TX('ui.deck2-more', {name: d.name}))}">⋯</button>
-    </div>
-  </div>`;
-}
-function wireDeckRows(grid){
-  let shown = null;
-  const set = (row, on)=>{ row.classList.toggle('is-open', on); row.dlMore.setAttribute('aria-expanded', on); };
-  const open = (row, on)=>{ if(shown && shown !== row) set(shown, false); set(row, on); shown = on ? row : null; };
-  grid.querySelectorAll('[data-deckrow]').forEach(row=>{
-    const id = row.dataset.deckrow, face = row.querySelector('.dl-face'), deck = ()=> myDecks.find(d=> d.id === id);
-    row.dlMore = row.querySelector('[data-dl-more]');
-    let x0 = null, y0 = 0, x = 0, y = 0, raf = 0, swiped = false;
-    const swipe = ()=>{ cancelAnimationFrame(raf); raf = 0; const dx = x - x0; if(x0 == null || Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(y - y0)) return; swiped = true; x0 = null; open(row, dx < 0); };
-    face.addEventListener('pointerdown', e=>{ swiped = false; if(e.pointerType !== 'mouse'){ x = x0 = e.clientX; y = y0 = e.clientY; } });
-    face.addEventListener('pointermove', e=>{ if(x0 == null) return; x = e.clientX; y = e.clientY; if(!raf) raf = requestAnimationFrame(swipe); }, {passive: true});
-    ['pointerup', 'pointercancel'].forEach(t=> face.addEventListener(t, ()=>{ if(raf) swipe(); x0 = null; }));
-    face.addEventListener('click', e=>{ const more = e.target.closest('[data-dl-more]');
-      if(swiped){ swiped = false; return; }
-      if(more){ open(row, !row.classList.contains('is-open')); return; }
-      if(e.target.closest('[data-dl-main]')){ if(id !== mainDeckId){ setMainDeck(id); renderDeckSection(); } return; }
-      if(row.classList.contains('is-open')){ open(row, false); return; }
-      deckHeroView = false; deckEditingId = id; deckShowList = false; renderDeckSection(); });
-    row.addEventListener('keydown', e=>{ if(e.key === 'Escape' && row.classList.contains('is-open')){ open(row, false); row.querySelector('[data-dl-more]').focus(); } });
-    row.querySelector('[data-dl-share]').addEventListener('click', e=>{ const d = deck(); if(d) exportDeckCode(d, e.currentTarget); });
-    armDeckDelete(row.querySelector('[data-dl-del]'), id, ()=> renderDeckSection());
-  });
-}
 function bwConfirm({title, body, list, okLabel, focusCancel, centre}){
   return new Promise(resolve=>{
     const ov = document.createElement('div'); ov.className = 'modal-overlay bw-text-dialog' + (centre ? ' bw-centre-dialog' : '');
@@ -10017,11 +8185,6 @@ function applyCloudShopPacks(r){
   packIndexReset();
   try{ if(currentTab==='shop') renderShop(); }catch(e){}
 }
-function packMerchant(p){ return p ? FEATURE_SPOTS.find(sp=> sp.merchant && sp.pack === p.id) || null : null; }
-function packMerchantLocked(p){ const sp = packMerchant(p); return !!(sp && !featureUnlocked(sp.key)); }
-function world1Open(){ return adminModeEnabled || conquestMapCleared(mapIdAt(WORLD1_FROM_MAP)); }
-function packOnSale(p){ if(p && p.id === 'world1') return world1Open() && p.available !== false; if(p && p.id === 'hamper' && world1Open()) return false;   if(p && p.id === MYSTERY_PACK_ID && !p.anytime) return mysteryPacksLeft() > 0; return p && (packMerchant(p) || !(p.comingSoon === undefined ? SHOP_PACKS_COMING_SOON.has(p.id) : p.comingSoon))   && p.available!==false && !packMerchantLocked(p); }
-function shopPacksAll(){ const base = getShopPacks(); return base.concat(advancedPacksOpen().map(advancedPackOf)); }
 function canAffordPack(pack){ return (myCurrencies.gold||0)>=(pack.cost.gold||0) && (myCurrencies.gems||0)>=(pack.cost.gems||0); }
 function packCostHTML(pack){
   const bits = [];
@@ -10037,63 +8200,16 @@ function refreshShopAfford(){
   const row = document.getElementById('shopCurrencyRow');
   if(row) row.innerHTML = shopCurrencyRowInnerHTML();
 }
-function packPic(id, k){ return `assets/packs/${id}${k && !FACTION_PACKS[id] && !BW.packed   ? k : ''}.webp?v=${PACK_V}`; }
-function shopBundlesOpen(){ return adminModeEnabled || playerMapReach() >= PACK_QTY_TIERS[0][1]; }
-function shopKitToday(){
-  if(!featureUnlockedSafe('fieldkit') && !adminModeEnabled) return null;
-  const day = itemDay(), on = seededUnit('shopkit:' + day) < SHOP_KIT_CHANCE; if(!on && !adminModeEnabled) return null;
-  const ids = Object.keys(ITEM_DEFS), id = ids[Math.floor(seededUnit('shopkit-item:' + day) * ids.length) % ids.length];
-  return {id, day, def: ITEM_DEFS[id], price: SHOP_KIT_PRICE[id] || 100, adminOnly: !on};
-}
 function shopKitFull(id){ return itemCount(id) >= ITEM_CAP; }
 function packQtyOptions(p){
   const reach = playerMapReach(), out = [1];
   for(const [q, map] of PACK_QTY_TIERS){ if(!adminModeEnabled && reach < map) break; if(!adminModeEnabled && !canAffordPacks(p, out[out.length - 1])) break; out.push(q); }
   return out;
 }
-function shelfRows(){
-  const prem = shopMode === 'premium';
-  const packs = shopFeaturedFirst(shopPacksAll().filter(p=> adminModeEnabled || (packOnSale(p) && packPoolReady(p)))), onSale = packs.filter(p=> packOnSale(p) && shopBundlesOpen());
-  const chunk = (items, n, kinds)=>{ const out = []; for(let i = 0; i < items.length; i += n) out.push({kind:kinds[(i/n) % kinds.length], items:items.slice(i, i + n)}); return out; };
-  const narrow = window.matchMedia && matchMedia('(max-width:560px)').matches;
-  return [
-    ...chunk([...(prem ? [] : packs.map(p=> ({pack:p, qty:1}))), ...(!prem && shopKitToday() ? [{kit:shopKitToday(), qty:1}] : []), ...(prem && shopTicketOnShelf() ? [{ticket:true, qty:1}] : [])  , ...(prem && shopRaidTicketOnShelf() ? [{raidTicket:true, qty:1}] : [])  , ...(prem ? [] : [{bread:true, qty:1}])], narrow ? 3 : 5, ['straight', 'crooked-r']),
-    ...(!prem && onSale.length === 1 ? [
-      ...chunk(onSale.flatMap(p=> [10, 25].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, ['crooked', 'straight']),
-      ...chunk(onSale.flatMap(p=> [50, 100].filter(q=> packQtyOptions(p).includes(q) || adminModeEnabled).map(q=> ({pack:p, qty:q}))), narrow ? 2 : 4, narrow ? ['straight', 'crooked-r'] : ['stepped'])] : []),
-  ].filter(r=> r.items.length);
-}
-function boosterHTML(p, cls){ const id = packPicId(p);
-  return `<span class="booster ${cls||''} ${p.advanced ? 'is-advanced' : ''}" aria-hidden="true"><img src="${packPic(id, '-s')}" alt="" loading="lazy" decoding="async" draggable="false">${id === 'plain' ? `<span class="booster-ico">${p.icon}</span>` : ''}</span>`;
-}
-function shelfGoodsHTML(p, qty){
-  if(qty >= 50) return `<span class="shelf-crate" aria-hidden="true">${boosterHTML(p, 'is-peek is-l')}${boosterHTML(p, 'is-peek')}${boosterHTML(p, 'is-peek is-r')}<span class="crate-front"><b>×${qty}</b></span></span>`;
-  if(qty > 1) return `<span class="shelf-bundle" aria-hidden="true">${boosterHTML(p, 'is-fan is-l')}${boosterHTML(p, 'is-fan is-r')}${boosterHTML(p, 'is-fan')}<span class="bundle-twine pl1-ribbon"><i class="pl1-rib-band"><b>×${qty}</b></i></span></span>`;
-  return boosterHTML(p);
-}
-function shelfPrice(p, qty){ return qty > 1 ? packSetCost(p, qty) : {gold:p.cost.gold||0, gems:p.cost.gems||0, discount:0}; }
 function shopCounterIntoView(c){
   try{ requestAnimationFrame(()=>{ const r = c.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
     if(r.bottom > vh - 8 || r.top < 0) c.scrollIntoView({block: r.height > vh - 16 ? 'start' : 'end', behavior: reducedMotion() ? 'auto' : 'smooth'}); }); }catch(e){}
 }
-function pixelSpriteSVG(kind){
-  const P = SHOP_FOLK_PIX[kind]; if(!P) return ''; let r = '';
-  P.rows.forEach((row, y)=>{ for(let x = 0; x < row.length;){ const ch = row[x]; let n = 1; while(x + n < row.length && row[x + n] === ch) n++;
-    if(ch !== '.' && P.pal[ch]) r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${P.pal[ch]}"/>`; x += n; } });
-  return `<svg viewBox="0 0 16 ${P.rows.length}" width="100%" height="100%" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
-}
-function ensureMarketStreet(){
-  if(document.getElementById('marketStreet')) return;
-  const el = document.createElement('div'); el.id = 'marketStreet'; el.className = 'market-street'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = marketStreetHTML(); document.body.appendChild(el);
-}
-function cartDoodadsHTML(){
-  return `<div class="cart-doodads" aria-hidden="true"><i class="cd-lantern is-l"></i><i class="cd-lantern is-r"></i>
-    <div class="cd-floor"><i class="cd-crate"></i><i class="cd-sack"></i><span class="cd-folk">${pixelSpriteSVG('mouse')}</span><i class="cd-barrel"></i><i class="cd-crate is-r"></i></div></div>`;
-}
-function nav1ShopTabsHTML(){ const prem = shopMode === 'premium';
-  return `<div class="nav1-shop-tabs" role="tablist" aria-label="${escapeAttr(TX('ui.nav1-shop-tabs'))}">${[['normal', '🛒', TX('ui.shop1-normal')], ['premium', '🍂', TX('ui.shop1-premium')]].map(([k, ico, name])=> { const on = prem === (k === 'premium');
-    return `<button type="button" class="btn small ${on ? 'primary' : ''}" role="tab" data-nav1shop="${k}" aria-selected="${on}"><span aria-hidden="true">${ico}</span> ${escapeHtml(name)}</button>`; }).join('')}</div>`; }
 function nurseMasteryOf(id){ const p = nurseMasteryParts(id); return p ? p.total : 0; }
 function nurseTimeFactor(){ const n = nestState().nurse; if(!n) return 1; return 1 - Math.min(NURSE_SPEED_CAP, nurseMasteryOf(n) * NURSE_SPEED_PER_POINT); }
 function nurseMasteryTip(id){ const p = nurseMasteryParts(id); if(!p) return '';
@@ -10152,15 +8268,11 @@ function nurtureCostFor(id){ const n = id ? (nestSpeciesCounts()[nestSpeciesOf(i
 function canAffordNurture(id){ const c = nurtureCostFor(id); return Object.keys(c).every(k=> (myCurrencies[k]||0) >= c[k]); }
 function nurtureCandidates(){ const defs = getCardDefs(), busy = new Set(nestState().eggs.filter(e=> e.kind === 'nurture').map(e=> e.cardId));
   return Object.keys(defs).filter(id=> defs[id] && !defs[id].token && !defs[id].test && defs[id].cardType !== 'materia' && (myCardCopies[id]||[]).length && nestHasLevel0Copy(id) && !busy.has(id)); }
-function nestHasLevel0Copy(id){ if(getCardLevel(id) === 0) return true; if(!copyModelOn()) return false; copyModelSync(id); return (myCardCopies[id]||[]).some(c=> copyLevel(id, c) === 0); }
 function startNurture(cardId, slot){ const n = nestState(); const at = nestSlotFor(n, slot); if(!at.ok) return at.why;
   if(!canAffordNurture(cardId)) return 'cost';
   const cost = nurtureCostFor(cardId); Object.keys(cost).forEach(k=> myCurrencies[k] = (myCurrencies[k]||0) - cost[k]); saveCurrencies(); noteNestSpecies(cardId);
   nestPinSlots(n);
   const now = Date.now(); n.eggs.push({id:'nur'+now.toString(36)+Math.floor(Math.random()*1e4), kind:'nurture', cardId, laidAt:now, hatchAt: now + Math.round(NURTURE_HOURS*3600e3*nurseTimeFactor()), placed:true, slot: at.slot}); saveNestState(n); return 'ok'; }
-function neWalletHTML(kinds){
-  return `<div class="ne-wallet" role="group" aria-label="${escapeAttr(TX('ui.ne-wallet-label'))}"><small class="ne-wallet-k">${escapeHtml(TX('ui.ne-wallet-label'))}</small>${(kinds || []).filter(k=> CURRENCY_META[k]).map(k=> currencyPillHTML(k, 'forge-cur-' + k)).join('')}</div>`;
-}
 function nestNeedToast(text){
   document.querySelectorAll('.np-need-toast').forEach(t=> t.remove());
   const t = document.createElement('div'); t.className = 'np-need-toast'; t.setAttribute('role', 'status'); t.textContent = text;
@@ -10271,29 +8383,20 @@ function metaFx(kind, sel, opts){
     setTimeout(()=>{ const el = typeof sel === 'string' ? document.querySelector(sel) : sel; if(el && el.getBoundingClientRect().width) F[kind](el, opts || {}); }, 60);
   }catch(e){}
 }
-function packRevealReady(){
-  const ov = document.getElementById('packOpenOverlay'); if(ov && !ov.hidden) return false;
-  { const ag = document.getElementById('authGateOverlay'); if((ag && !ag.hidden) || document.querySelector('.bw-sheet-ov, .cos2-reveal'  )) return false; }
-  if(typeof matchState !== 'undefined' && matchState) return false;
-  if(document.querySelector('.winloss-overlay')) return false;
-  if(packHoldForReplay && Date.now() - packHoldForReplay < 6000) return false;
-  try{ if(document.querySelector('.map-veil, .pl1-xp-float') || mapTitleHold() || (pl1XpPending && currentTab === 'play'   && Date.now() - pl1XpPending.at < 15000 && !(typeof matchState !== 'undefined' && matchState))) return false; }catch(e){}
-  return true;
+function clanOfMap(mapId){ return Object.keys(CLAN_TOKENS).find(k=> CLAN_TOKENS[k].maps.includes(mapId)) || ''; }
+function clanTokenChance(mapId, node, first){
+  const id = clanOfMap(mapId); if(!id || !node || node.kind === 'tutorial' || !clanPool(id).length) return 0;
+  const bk = baseKind(node.kind || 'skirmish'), k = /boss/.test(node.kind + bk)   ? 2 : bk === 'skirmish' ? 0 : 1; if(first && k) return 1;
+  return CLAN_DROP.find(x=> (mapNumberOf(mapId) || 0) <= x[0])[1][k];
+}
+function clanRoll(id, rng){
+  rng = rng || Math.random; const out = [], room = {}; clanPool(id).forEach(k=> room[k] = clanRoomOf(k));
+  for(let i = 0; i < CLAN_CARDS; i++){ let left = Object.keys(room).filter(k=> room[k] > 0); if(!left.length) break; const fresh = left.filter(k=> !out.includes(k)); if(fresh.length) left = fresh;
+    const sh = clanShares(left); let x = rng(), s = sh[sh.length - 1]; for(const q of sh){ x -= q.p; if(x < 0){ s = q; break; } }
+    const k = s.ids[Math.min(s.ids.length - 1, Math.floor(rng() * s.ids.length))]; out.push(k); room[k]--; }
+  return out;
 }
 function holdPacksForReplay(){ if(packRevealQueue.length) packHoldForReplay = Date.now(); }
-function floatRewardPackUp(then){
-  const f = rewardPackFloat; rewardPackFloat = null;
-  if(!f || Date.now() - f.at > 10000 || reducedMotion() || !hasGsap()){ then(); return; }
-  const fly = document.createElement('div'); fly.className = 'rw-pack-fly'; fly.setAttribute('aria-hidden', 'true'); fly.innerHTML = f.html;
-  Object.assign(fly.style, {left: f.rect.left + 'px', top: f.rect.top + 'px', width: f.rect.width + 'px', height: f.rect.height + 'px'});
-  document.body.appendChild(fly);
-  const tx = innerWidth/2 - (f.rect.left + f.rect.width/2), ty = innerHeight*0.46 - (f.rect.top + f.rect.height/2), sc = Math.min(3.2, (Math.min(innerHeight*0.56*0.64, innerWidth*0.7, 300)) / Math.max(1, f.rect.width));
-  try{ SoundKit.pickup && SoundKit.pickup(); }catch(e){}
-  gsap.timeline({onComplete:()=>{ then(); setTimeout(()=> fly.remove(), 200); }})
-    .to(fly, {y:-18, scale:1.06, duration:.45, ease:'sine.out'})
-    .to(fly, {x:tx, y:ty, scale:sc * 0.8, rotation:-2, duration:1.05, ease:'sine.inOut'})
-    .to(fly, {opacity:0, duration:.16, ease:'none'}, '-=.02');
-}
 function openFactionPack(id){
   const fp = FACTION_PACKS[id]; if(!fp) return false;
   const busy = document.getElementById('packOpenOverlay'); if(busy && !busy.hidden) return false;
@@ -10304,21 +8407,7 @@ function openFactionPack(id){
   queuePackReveal(c.pack, c.o);
   return true;
 }
-function factionReceived(st){ st = st || loadFactionPool(); return Math.max(0, +st.received || 0); }
-function factionRarityOpen(rarity, ctx){
-  if(roadNever(rarity)) return false;
-  const g = FACTION_RARITY_GATES[factionRarityKey(rarity)]; if(!g) return false;
-  const map = ctx && ctx.map != null ? ctx.map : trackMapReached();
-  if(!(map >= g.map)) return false;
-  if(!g.side) return true;
-  if(ctx && Array.isArray(ctx.sides)) return ctx.sides.includes(g.side);
-  try{ return typeof conquestMapCleared === 'function' && conquestMapCleared(g.side); }catch(e){ return false; }
-}
 function factionOpenRarities(ctx){ return Object.keys(FACTION_RARITY_GATES).filter(k=> factionRarityOpen(k, ctx)); }
-function noteFactionReceived(n, st){ const own = !st; st = st || loadFactionPool(); st.received = factionReceived(st) + Math.max(0, n|0); if(own) saveFactionPool(st); return st.received; }
-function faction2Choice(){ let ch = null; try{ ch = loadFactionChoice(); }catch(e){} return ch === 'hummingbirds' || ch === 'both' ? ch : 'otters'; }
-function faction2Copies(d){ return (d && d.rarity || 'common') === 'common' ? 2 : 1; }
-function faction2Owed(st, r, choice){ const out = {}, defs = getCardDefs(); faction2TrackAhead(r || faction2Reached(st), choice).forEach(e=>{ out[e.id] = (out[e.id] || 0) + faction2Copies(defs[e.id]); }); return out; }
 function faction2TrackStep(st, step, choice){
   const defs = getCardDefs(), ids = [];
   faction2TrackAt(step, choice).forEach(e=>{ const d = defs[e.id]; if(!d) return; const n = Math.min(faction2Copies(d), Math.max(0, st.left[e.id] | 0));
@@ -10332,9 +8421,7 @@ function faction2TrackGrant(mapNo){
   st.trackTo = Math.max(st.trackTo != null ? st.trackTo : -1, mapNo); saveFactionPool(st);
   return ids.filter(id=> grantOne(id, 'factionTrack'));
 }
-function faction2SideIds(side){ const want = side === 'hummingbirds' ? 'tribes' : side === 'generic' ? 'shared' : '', defs = getCardDefs(); return factionPoolCardIds().filter(id=> ((cardSourceOf(defs[id]).side) || '') === want); }
 function rarityClass(r){ r = r || 'common'; return (r === 'common' || r === 'uncommon' || r === 'rare') ? r : (r === 'starter' ? 'common' : 'high'); }
-function factionTakeOut(st, id){ st.left[id] -= 1; st.collected = (st.collected|0) + 1; st.given = st.given || {}; st.given[id] = (st.given[id] || 0) + 1; noteFactionReceived(1, st); }
 function saveNodeField(mapId, nodeKey, field, value){
   const e = nodePatchFor(mapId);
   if(isAddedNode(mapId, nodeKey)) e.added = e.added.map(n=> n.key === nodeKey ? Object.assign({}, n, {[field]: value}) : n);
@@ -10344,6 +8431,7 @@ function saveNodeField(mapId, nodeKey, field, value){
 function journeysOpen(){ if(JOURNEYS_HIDDEN && !journeysAdminOnly()) return false; const i = mainConquestMaps().findIndex(m=> m.id === 'ml'); try{ return i >= 0 && isMapUnlocked(mainConquestMaps()[i], loadConquestProgress()); }catch(e){ return false; } }
 function journeyStepFor(mapId, nodeKey){ const st = loadJourneys(); return Object.keys(SUBFACTION_JOURNEYS).find(k=>{ const j = SUBFACTION_JOURNEYS[k], n = st[k]|0, step = j.steps[n]; return step && step[0] === mapId && step[1] === nodeKey; }) || null; }
 function subfactionTrackPool(id){ const fp = FACTION_PACKS[id]; return fp ? factionPackPool(fp, 'own') : []; }
+function rewardPackBoosterHTML(info, cls){ return info ? boosterHTML(info, cls) : ''; }
 function openFreePack(id){
   const busy = document.getElementById('packOpenOverlay'); if(busy && !busy.hidden) return false;
   const inv = loadFreePacks(); if(!((inv[id]|0) > 0)) return false;
@@ -10379,7 +8467,6 @@ function packPressFeedback(pack){
   ov.innerHTML = `<div class="po2-top"><span class="po2-count">${escapeHtml(pack.name)}</span></div><div class="po2-stage"><div class="po2-pile-wrap"><div class="po2-pack is-pending" id="poPack" style="--tint:${packTint(pack)}"><span class="po2-shadow" aria-hidden="true"></span>${packFrontHTML(pack)}${packLabelHTML(pack)}</div></div></div>`;
   ov.hidden = false;
 }
-function packFrontHTML(pack){ const id = packPicId(pack); return `<img class="pk-pic" src="${packPic(id)}" style="background:url(${packPic(id, '-s')}) 0 0/100% 100%" alt="" draggable="false">`; }
 function buyPack(packId, btnEl, qty, opts){
   qty = Math.max(1, qty|0 || 1);
   const busy = document.getElementById('packOpenOverlay'); if(busy && !busy.hidden) return;
@@ -10425,6 +8512,30 @@ function holdToDo(btn, done){
   btn.addEventListener('blur', end);
   btn.addEventListener('click', ()=>{ if(!pressed) done(); pressed = 0; });
 }
+async function createGuild(name, tag, icon){
+  if(!sbClient || !cloudUserId) return {error:'Not signed in.'};
+  const { data, error } = await sbClient.from('guilds').insert({name, tag, icon: icon||'🛡️', created_by: cloudUserId}).select().maybeSingle();
+  if(error) return {error: /duplicate|unique/i.test(error.message) ? 'That guild name or tag is already taken.' : error.message};
+  if(!data) return {error: TX('net.something-went-wrong')};
+  let { error: memberErr } = await sbClient.from('guild_members').insert({guild_id: data.id, profile_id: cloudUserId, role:'owner'});
+  if(memberErr) ({ error: memberErr } = await sbClient.from('guild_members').insert({guild_id: data.id, profile_id: cloudUserId, role:'owner'}));
+  if(memberErr){
+    let removed = false;
+    try{ const { data: gone, error: delErr } = await sbClient.from('guilds').delete().eq('id', data.id).eq('created_by', cloudUserId).select('id'); removed = !delErr && !!(gone && gone.length); }catch(e){}
+    if(removed) return {error: TX('net.guild-create-rolled-back', {err: netErrText(memberErr)})};
+    guildBrowseList = null;
+    return {error: TX('net.guild-create-half-done', {name: data.name, err: netErrText(memberErr)}), halfDone: true};
+  }
+  return {data};
+}
+async function joinGuild(guildId){
+  if(!sbClient || !cloudUserId) return {error:'Not signed in.'};
+  const g = (guildBrowseList||[]).find(x=> x.id===guildId);
+  const role = g && g.created_by===cloudUserId ? 'owner' : 'member';
+  const { error } = await sbClient.from('guild_members').insert({guild_id: guildId, profile_id: cloudUserId, role});
+  if(error) return {error: /duplicate/i.test(error.message) ? 'You\'re already in a guild — leave it first.' : error.message};
+  return {ok:true};
+}
 function guildNameProblem(raw, current){
   const name = String(raw == null ? '' : raw).trim().replace(/\s+/g, ' '), n = Array.from(name).length;
   if(n < GUILD_NAME_MIN || n > GUILD_NAME_MAX) return {name, err: TX('ui.guild-name-length', {min: GUILD_NAME_MIN, max: GUILD_NAME_MAX, n})};
@@ -10449,6 +8560,47 @@ async function renameGuild(guildId, rawName, currentName){
   spendRenameTicket();
   return {ok: true, name: (typeof data === 'string' && data) ? data : chk.name};
 }
+function openGuildRenameDialog(){
+  if(!myGuild || document.getElementById('guildRenameOverlay')) return;
+  const g = myGuild, have = renameTickets();
+  const ov = document.createElement('div'); ov.id = 'guildRenameOverlay'; ov.className = 'name-prompt-overlay';
+  ov.innerHTML = `<form class="name-prompt" role="dialog" aria-modal="true" aria-labelledby="grTitle" autocomplete="off" novalidate>
+    <div class="np-ico" aria-hidden="true">${escapeHtml(g.icon || '🛡️')}</div>
+    <h2 id="grTitle">${escapeHtml(TX('ui.guild-rename-title'))}</h2>
+    <p>${escapeHtml(TX('ui.guild-rename-rules', {min: GUILD_NAME_MIN, max: GUILD_NAME_MAX}))}</p>
+    <input id="grInput" type="text" maxlength="${GUILD_NAME_MAX}" minlength="${GUILD_NAME_MIN}" value="${escapeAttr(g.name || '')}" aria-label="${escapeAttr(TX('ui.guild-rename-title'))}" aria-describedby="grMsg grCost">
+    <p id="grCost">${escapeHtml(have ? TX('ui.guild-rename-cost', {n: have}) : TX('ui.guild-rename-no-ticket', {price: RENAME_TICKET_PRICE}))}</p>
+    <p class="name-len-msg" id="grMsg" role="alert" aria-live="polite" hidden></p>
+    <button type="submit" class="btn primary big" id="grOk" ${have ? '' : 'aria-disabled="true"'}>${escapeHtml(TX('ui.guild-rename-ok'))}</button>
+    ${have ? '' : `<button type="button" class="btn" id="grShop">${escapeHtml(TX('ui.guild-rename-to-shop'))}</button>`}
+    <button type="button" class="btn" id="grCancel">${escapeHtml(TX('ui.guild-rename-cancel'))}</button></form>`;
+  document.body.appendChild(ov);
+  const inp = ov.querySelector('#grInput'), msg = ov.querySelector('#grMsg'), okBtn = ov.querySelector('#grOk');
+  const say = t=>{ msg.textContent = t; msg.hidden = !t; if(t) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid'); };
+  const close = ()=>{ ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e=>{ if(e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  setTimeout(()=>{ inp.focus(); inp.select(); }, 50);
+  inp.addEventListener('input', ()=> say(''));
+  ov.querySelector('#grCancel').addEventListener('click', close);
+  ov.addEventListener('pointerdown', e=>{ if(e.target === ov) close(); });
+  const shopBtn = ov.querySelector('#grShop'); if(shopBtn) shopBtn.addEventListener('click', ()=>{ close(); shopMode = 'premium'; shopSelected = 'ticket:1'; switchTab('shop'); });
+  ov.querySelector('form').addEventListener('submit', async e=>{
+    e.preventDefault(); if(okBtn.disabled) return;
+    if(renameTickets() < 1){ say(TX('ui.guild-rename-no-ticket', {price: RENAME_TICKET_PRICE})); denyShake(okBtn); return; }
+    const chk = guildNameProblem(inp.value, g.name); if(chk.err){ say(chk.err); denyShake(inp); inp.focus(); return; }
+    okBtn.disabled = true; say('');
+    const res = await renameGuild(g.id, chk.name, g.name);
+    okBtn.disabled = false;
+    if(res.error){ say(res.error); if(!res.notOn){ denyShake(inp); inp.focus(); } return; }
+    close();
+    if(myGuild && myGuild.id === g.id) myGuild.name = res.name;
+    guildBrowseList = null;
+    try{ SoundKit.unlockChime && SoundKit.unlockChime(); }catch(e2){}
+    showToast(TX('toast.guild-renamed', {name: res.name, n: renameTickets()}), 'ok');
+    if(currentTab === 'guild') renderGuild();
+  });
+}
 function guildBrambleHpPct(){ return GuildM ? GuildM.brambleHpPct(guildRaidLevels().levels) : 0; }
 function guildRaidBonusText(){ const pct = guildBrambleHpPct(); if(!pct) return ''; return TX('ui.gskill-raid-bonus', {pct}) + (guildRaidLevels().preview ? ' ' + TX('ui.gskill-admin-tag') : ''); }
 function guildSkillText(s){
@@ -10463,13 +8615,116 @@ function guildSkillText(s){
   }
   return {name: s.id, desc: ''};
 }
+function renderGuild(){
+  const root = document.getElementById('view-guild');
+  if(!isSignedIn()){
+    root.innerHTML = `
+      <div class="panel"><h2>🛡️ Guilds</h2>
+        <p class="panel-sub">${ONLINE_RAID_VISIBLE ? 'Sign in to create or join a guild — membership syncs across devices, same as Online Raid and the Shop.' : escapeHtml(TX('ui.guild-sign-in-syncs'))}</p>
+        <button class="btn primary" id="guildSignInBtn">🔑 Sign in</button>
+      </div>`;
+    document.getElementById('guildSignInBtn').addEventListener('click', ()=> requireSignIn('to create or join a guild', ()=>{ refreshAuthGateUI(); loadMyGuild(); }));
+    return;
+  }
+  if(!guildDataLoaded){
+    root.innerHTML = `<div class="panel"><div class="empty-hint">Loading your guild…</div></div>`;
+    loadMyGuild();
+    return;
+  }
+  if(guildLoadError){
+    root.innerHTML = `<div class="panel"><h2>🛡️ Guilds</h2>${netErrorHTML(TX('net.guild-failed'), 'guild', ()=>{ guildLoadError = false; guildDataLoaded = false; guildBrowseList = null; renderGuild(); })}</div>`;
+    return;
+  }
+  root.innerHTML = `
+    ${myGuild ? guildRosterPanelHTML(myGuild, myGuildMembers||[]) + guildSkillsPanelHTML(myGuild, myGuildMembers||[])   + guildShopPanelHTML()   : guildBrowseCreatePanelHTML()}`;
+  if(myGuild){
+    wireGuildShop(root);
+    const renameBtn = document.getElementById('guildRenameBtn');
+    wireGuildSkills(root);
+    if(renameBtn) renameBtn.addEventListener('click', openGuildRenameDialog);
+    const leaveBtn = document.getElementById('guildLeaveBtn');
+    if(leaveBtn) leaveBtn.addEventListener('click', async ()=>{
+      if(!(await bwAsk(TX('dialog.leave-you-can-rejoin-or-found', {name: myGuild.name})))) return;
+      leaveBtn.disabled = true;
+      const res = await leaveGuild();
+      if(res.error){ leaveBtn.disabled = false; showToast(TX('toast.couldn-t-leave-the-guild', {err: res.error}), 'error'); return; }
+      myGuild=null; myGuildMembers=null;
+      loadMyGuild();
+    });
+  } else {
+    const form = document.getElementById('guildCreateForm');
+    if(form) form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('guildNameInput').value.trim();
+      const tag = document.getElementById('guildTagInput').value.trim().toUpperCase();
+      const icon = document.getElementById('guildIconInput').value.trim() || '🛡️';
+      const msgEl = document.getElementById('guildCreateMsg');
+      msgEl.textContent = 'Creating…'; msgEl.classList.remove('is-err');
+      let res;
+      try{ res = await createGuild(name, tag, icon); }catch(err){ res = {error: netErrText(err)}; }
+      if(res.error){
+        msgEl.textContent = res.error; msgEl.classList.add('is-err');
+        showToast(res.error, 'error');
+        if(res.halfDone) loadGuildBrowseList();
+        return;
+      }
+      myGuild=null; myGuildMembers=null;
+      loadMyGuild();
+    });
+    if(guildBrowseList===null) loadGuildBrowseList();
+    root.querySelectorAll('[data-joinguild]').forEach(b=> b.addEventListener('click', async ()=>{
+      b.disabled = true; b.textContent = 'Joining…';
+      let res;
+      try{ res = await joinGuild(b.getAttribute('data-joinguild')); }catch(err){ res = {error: netErrText(err)}; }
+      if(res.error){ showToast(res.error, 'error'); b.disabled=false; b.textContent='Join'; return; }
+      myGuild=null; myGuildMembers=null;
+      loadMyGuild();
+    }));
+  }
+}
+function guildRosterPanelHTML(guild, members){
+  const mine = members.find(m=>m.profile_id===cloudUserId);
+  const isOwner = mine && mine.role==='owner';
+  return `<div class="panel">
+      <h2>${escapeHtml(guild.icon)} ${escapeHtml(guild.name)} <span class="panel-sub-inline">[${escapeHtml(guild.tag)}]</span></h2>
+      <p class="panel-sub">${members.length} member${members.length===1?'':'s'}${isOwner?' — you founded this guild.':'.'}</p>
+      <div class="guild-actions-row">
+        <!-- Guild Fight (2026-09-29): hidden rather than shown as a disabled/"coming soon" stub —
+             per explicit directive, the live game should never tell a player a feature isn't live
+             yet. The mechanic still isn't designed, so it simply doesn't appear here until it is;
+             no not-wired button or "coming soon" alert should ship in its place. -->
+        ${isOwner ? `<button class="btn" id="guildRenameBtn" title="${escapeAttr(TX('ui.guild-rename-btn-tip'))}">✏️ Rename guild <small>· 1 🎫 (${renameTickets()})</small></button>` : ''  }
+        <button class="btn" id="guildLeaveBtn">🚪 Leave Guild</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>👥 Roster</h2>
+      <div class="rank-table">
+        <div class="rank-row rank-row-3col rank-row-head"><span>Player</span><span>Role</span><span>Rating</span></div>
+        ${members.map(m=>`<div class="rank-row rank-row-3col ${m.profile_id===cloudUserId?'is-me':''}">
+          <span>${escapeHtml((m.profiles&&m.profiles.display_name)||'Woodland Warrior')}${m.profile_id===cloudUserId?' (you)':''}</span>
+          <span>${m.role==='owner'?'👑 Owner':'Member'}</span>
+          <span>${Math.round((m.profiles&&m.profiles.rating)||RANK_MEAN)}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+}
 function savePersonal(p){ try{ localStorage.setItem(PERSONAL_KEY, JSON.stringify(p)); }catch(e){} try{ livePushProgress(true); }catch(e){} }
-function chromaBtnHTML(id){
-  const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return '';
-  const has = s.on.includes(id), off = s.off.includes(id), free = !has && collPicks(s, collLevel(collScore(c.ids, s)));
-  const span = t=> '<span>' + escapeHtml(t) + '</span>';
-  const txt = has ? span(TX(off ? 'ui.col-look-off' : 'ui.col-look-on')) : span(TX('ui.col-look')) + ' · ' + span(free ? TX('ui.col-free', {n: free}) : '✨ ' + chromaPrice(getCardDefs()[id]));
-  return `<button type="button" class="c2-generic coll-look" id="collLookBtn"${has ? ` aria-pressed="${!off}"` : ''}>🌈 ${txt}</button>`;
+function aboutYouHTML(){
+  const p = loadPersonal(); const [bm, bd] = (p.birthday || '').split('-').map(Number);
+  return `<div class="ay-row"><span>🎂 Birthday</span><select id="ayBMonth" aria-label="Birthday month"><option value="">Month</option>${MONTHS.map((m, i)=> `<option value="${i+1}" ${bm===i+1?'selected':''}>${m}</option>`).join('')}</select>
+      <select id="ayBDay" aria-label="Birthday day"><option value="">Day</option>${Array.from({length:31}, (_, i)=> `<option value="${i+1}" ${bd===i+1?'selected':''}>${i+1}</option>`).join('')}</select></div>`;
+}
+function wireAboutYou(){
+  const m = document.getElementById('ayBMonth'), d = document.getElementById('ayBDay');
+  if(!m) return;
+  const save = ()=>{
+    const p = loadPersonal();
+    if(m.value && d.value) p.birthday = `${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`;
+    else if(!m.value && !d.value) delete p.birthday;
+    savePersonal(p); checkBirthdayGift();
+  };
+  m.addEventListener('change', save); d.addEventListener('change', save);
 }
 function chromaTap(id, btn){
   const s = collLoad(), c = collectionStats(); if(!c.ids.includes(id)) return false;
@@ -10480,12 +8735,19 @@ function chromaTap(id, btn){
   if(free) s.used++; else { myCurrencies.dust -= price; saveCurrencies(); }
   s.on.push(id); collSave(s); return true;
 }
+function res3LevelTrackHTML(pack){
+  const L = playerLevelInfo(), pct = L.need ? Math.round(L.into / L.need * 100) : 0, steps = [];
+  for(let n = L.level + 1; steps.length < 6 && n <= L.level + 12; n++){ const g = res3LevelRewardsAt(n); if(g.length || steps.length < 3) steps.push({n, g}); }
+  return `<section class="res3-lt" aria-label="${escapeAttr(TX('ui.res3-lt-aria', {n: L.level, into: L.into, need: L.need}))}">
+    <div class="res3-lt-now"><b class="res3-lt-lv">⭐ ${escapeHtml(TX('ui.res3-lt-level', {n: L.level}))}</b><span class="res3-lt-bar"><span style="width:${pct}%"></span></span><small>${escapeHtml(TX('ui.res3-lt-xp', {into: L.into, need: L.need}))}</small></div>
+    <ol class="res3-lt-next">${steps.map((s, i)=> `<li class="res3-lt-step${i === 0 ? ' is-next' : ''}" tabindex="0" data-tip="${escapeAttr(s.g.length ? s.g.map(res3LevelRewardName).join(' + ') : TX('ui.res3-lt-none'))}"><span class="res3-lt-n">${escapeHtml(TX('ui.res3-lt-level', {n: s.n}))}</span><span class="res3-lt-gift" aria-hidden="true">${s.g.length ? s.g.map(k=> !pack || k === 'card' || k === 'leaves' ? res3LevelRewardIcon(k) : pack({id: k === 'faction' ? myFactionPackIdSafe() : res4LevelPackId(k), icon: res3LevelRewardIcon(k)}, 'is-mini')).join('') : '·'}</span><span class="sr-only">${escapeHtml(s.g.map(res3LevelRewardName).join(', '))}</span></li>`).join('')}</ol>
+  </section>`;
+}
 function res4MonthName(key){ try{ const [y, m] = String(key).split('-').map(Number); return new Date(y, m - 1, 1).toLocaleString(undefined, {month:'long'}); }catch(e){ return key; } }
 function res4TrailOnNotice(rank, claimedToday){
   const st = res4TrailState(); res4TrailEarn(st, TRAIL_NOTICE_PTS[rank] || TRAIL_NOTICE_PTS.C, 'ui.res4-why-notice', {rank});
   TRAIL_DAY_TIERS.forEach((t, i)=>{ if(claimedToday >= t.notices && !st.dayTiers.includes(i)){ st.dayTiers.push(i); res4TrailEarn(st, t.pts, 'ui.res4-why-day', {n: i + 1}); } });
 }
-function res4TrailChallengeLabel(c){ return TX(c.label, {n: c.goal}); }
 function res4TrailNoteDeckWin(deckId){
   if(!deckId) return; const st = res4TrailState(); if(st.decks.includes(deckId)) return;
   st.decks.push(deckId); res4TrailSave(st); bumpQuestCounter('decksWon', 1);
@@ -10593,6 +8855,15 @@ function renderTrailPage(){
   const all = document.getElementById('trClaimAll'); if(all) all.onclick = ()=>{ const r = all.getBoundingClientRect(), cur = res4TrailClaimAll(); renderTrailPage(); try{ rewardRush(r, cur); }catch(e){} };
   const chest = document.getElementById('trChest'); if(chest) chest.onclick = ()=>{ if(res4TrailClaimChest()) renderTrailPage(); else denyShake(chest); };
 }
+function profileAccountHTML(extra){
+  const on = isSignedIn();
+  const body = !on ? `<span class="sr-only" id="cloudSyncStatusLine"></span>${authFormHTML('profile')}` : `<p class="pf-acct-line">${cloudUserEmail ? escapeHtml(cloudUserEmail) + ' · ' : ''}<span id="cloudSyncStatusLine">Checking…</span></p>
+    ${userHasPasswordIdentity() ? '' : `<details class="add-password"><summary>Add a password (to also log in with email)</summary>
+      <form id="addPasswordForm" class="auth-email-form"><input id="addPasswordInput" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8"><div class="auth-actions"><button type="submit" class="btn primary">Save password</button></div><div class="cloud-link-msg" id="addPasswordMsg" hidden></div></form></details>`}`;
+  return `<details class="panel pf-account" id="cloudAccountPanel"><summary><span class="pf-dot${on ? ' ok' : ''}" aria-hidden="true"></span>${on ? `<b>${escapeHtml(cloudUserLabel || 'Your account')}</b>` : `<b>${escapeHtml(TX(BW.signIn ? 'ui.pf-signin' : 'ui.plat-guest'))}</b>`}<span class="pf-go" aria-hidden="true">›</span></summary>
+    ${body}${extra}
+  </details>`;
+}
 function renderAchievementsPage(){
   const root = document.getElementById('view-achievements'); if(!root) return;
   root.innerHTML = `${achievementsPanelHTML()}`;
@@ -10613,6 +8884,56 @@ function adminResetToMap(n){
   location.reload();
 }
 function ui17ResetKeys(keys){ return keys.filter(k=> /^(bramblewood|bw_)/.test(k) && !DEVICE_SETTING_KEYS.test(k) && !UI17_RESET_KEEP.test(k)); }
+function renderProfile(){
+  const root = document.getElementById('view-profile');
+  const acctOpen = !!root.querySelector('#cloudAccountPanel[open]');
+  const bg = typeof conquestSelectedMap === 'string' && TENT_BG.has(conquestSelectedMap) ? conquestSelectedMap : 'm1';
+  root.innerHTML = `<div class="pf">
+    <div class="pf-scene" aria-hidden="true" style="background-image:url('${artUrl('tentative/bg-' + bg)}')"></div>
+    ${profileHeroHTML()}
+    ${res3LevelTrackHTML(rewardPackBoosterHTML)  }
+    <div class="pf-sheet">
+      ${profileCollectionCardHTML()  }
+      ${profileAchievementsCardHTML()}
+      <div class="pf-wallet"><div class="pf-wallet-row">${['gold','gems','dust','metal'].concat(featureUnlockedSafe('tavern') || (myCurrencies.beer||0) > 0 ? ['beer'] : []).concat(blossomsShown() ? ['blossoms'] : []  ).map(k=> currencyPillHTML(k)).join('')}</div></div> ${''  }
+      ${profileUpgradesHTML()  }
+      ${profileMedalsHTML()  }
+      ${loadRecentOpponents().length ? matchLogPanelHTML()   : ''}
+      ${profileAccountHTML(aboutYouHTML() + tutorialResetHTML()   + `<button type="button" class="btn small ghost pf-logout" id="logoutBtn">🚪 ${escapeHtml(TX(isSignedIn() ? 'ui.pf-signout' : 'ui.pf-logout'))}</button>`)}
+    </div>
+    ${adminProfileToolsHTML()}
+  </div>`;
+  if(acctOpen) document.getElementById('cloudAccountPanel').open = true;
+  wireMatchLogPanel(root);
+  document.getElementById('pfAvatarBtn').onclick = openCharacterEditor;
+  root.querySelectorAll('[data-cos2-open]').forEach(b=> b.onclick = ()=> cos2OpenWardrobe(b.dataset.cos2Open));
+  document.getElementById('pfAchvBtn').onclick = ()=> switchTab('achievements');
+  { const sb = document.getElementById('pfScoreBtn'); if(sb) sb.onclick = ()=>{ let open = true; try{ open = tabOpen('codex'); }catch(e){} if(!open) return; codexSubTab = 'browse'; switchTab('codex'); }; }
+  wireAboutYou(); wireAdminProfileTools(); wireTutorialReset(root);
+  document.getElementById('pfRivalsBtn').onclick = openRivalsView;
+  document.getElementById('logoutBtn').addEventListener('click', async()=>{
+    if(isSignedIn()){ if(!(await bwAsk(TX('dialog.sign-out-your-progress-is-saved')  ))) return; signOutAndSwitch(); return; }
+    if(!(await bwAsk(TX('dialog.log-out-your-decks-currencies-and')))) return;
+    clearMyProfile();
+    matchHistoryList = null;
+    showLoginScreen();
+  });
+  const statusLine = document.getElementById('cloudSyncStatusLine');
+  if(statusLine) statusLine.textContent = !sbClient ? 'Cloud sync unavailable right now.' : (isSignedIn() ? '✅ Active, your progress is backed up' : (cloudReady ? 'Playing as a guest.' : 'Connecting…'));
+  wireAuthForm('profile', mode=>{
+    showToast(mode==='create' ? TX('toast.account-created-everything-you-ve-done') : TX('toast.logged-in-this-device-now-has'), 'ok');
+    renderProfile(); refreshAuthGateUI(); fix3AfterSignIn();
+  });
+  const pwForm = document.getElementById('addPasswordForm');
+  if(pwForm) pwForm.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const pw = document.getElementById('addPasswordInput').value; const m = document.getElementById('addPasswordMsg');
+    const say = (t,err)=>{ m.hidden=false; m.textContent=t; m.classList.toggle('error',!!err); };
+    if(pw.length<8){ say('Use at least 8 characters.', true); return; }
+    try{ const { data, error } = await sbClient.auth.updateUser({password:pw}); if(error) throw error; if(data && data.user) cloudSessionUser = data.user; say('Saved — you can now also log in with your email and this password.'); }
+    catch(err){ say(authErrorText(err), true); }
+  });
+}
 function socialErrText(err){
   const raw = (err && (err.message || err.details)) || '';
   if(/relation .* does not exist|could not find the function|schema cache/i.test(raw)) return 'Friends & Market aren’t switched on yet — the database update still needs to be applied.';
@@ -10696,6 +9017,43 @@ function wireFriendsExtras(root){
   const sug = box.querySelector('#frSuggest.is-waiting');
   if(sug) setTimeout(()=>{ if(!sug.isConnected) return; npcSuggestRevealed = true; sug.hidden = false; sug.classList.remove('is-waiting'); sug.classList.add('is-in'); }, 1000);
 }
+function renderFriends(){
+  const root = document.getElementById('view-friends'); if(!root) return;
+  if(!isSignedIn()){
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2><p class="panel-sub">Add friends, see who’s online, and invite them to private matches.</p><button type="button" class="btn primary" data-duel="open">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button> <button type="button" class="btn" id="frSignInBtn">Sign in to use Friends</button>
+      <div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
+    document.getElementById('frSignInBtn').onclick = ()=> requireSignIn('to use Friends', ()=>{ switchTab('friends'); });
+    wireFriendsExtras(root);
+    return;
+  }
+  if(!Social.ready){
+    const notReady = !Social.checked ? '<p class="panel-sub">Connecting…</p>'
+      : Social.initError==='network' ? netErrorHTML(TX('net.friends-failed'), 'friends', ()=>{ Social.checked = false; Social.initError = null; renderFriends(); })
+      : '<p class="panel-sub">Friends aren’t switched on yet — the database update still needs to be applied.</p>';
+    root.innerHTML = `<div class="panel fr-panel"><h2>👥 Friends</h2>${notReady}<div id="frExtras">${friendsExtrasHTML(0)}</div></div>`;
+    wireFriendsExtras(root);
+    if(!Social.checked) socialInit().then(()=>{ if(currentTab==='friends') renderFriends(); });
+    return;
+  }
+  socialLive(); cloudLook(10000);
+  net1RefreshFriendsSeen();
+  root.innerHTML = `<div class="panel fr-panel">
+      <div class="fr-head"><h2>👥 Friends</h2>
+        <div class="fr-code" title="Share this so friends can add you">Your code <b id="frMyCode">${escapeHtml(Social.myCode||'——')}</b> <button type="button" class="btn small ghost" id="frCopyCode">Copy</button></div></div>
+      <p class="m1-fr-duel"><button type="button" class="btn primary" data-duel="open">🤝 ${escapeHtml(TX('ui.multi1-friend'))}</button> <small>${escapeHtml(TX('ui.multi1-fine'))}</small></p>
+      <form class="fr-search" id="frSearchForm" role="search">
+        <input data-text-filter autocomplete="off" type="search" id="frSearchInput" placeholder="Friend code or player name" value="${escapeAttr(Social.searchTerm)}" aria-label="Friend code or player name">
+        <button type="submit" class="btn primary">Search</button>
+      </form>
+      <div id="frSearchResults">${searchResultsHTML()}</div>
+      <div id="frLists">${friendsListHTML()}</div>
+      ${Social.outgoingInvite ? `<div class="fr-waiting" id="frWaiting">⏳ Waiting for <b>${escapeHtml(((Registry.users._cache.get(Social.outgoingInvite.to_id)||{}).display_name)||'your friend')}</b> to accept… <button type="button" class="btn small ghost" id="frCancelInvite">Cancel invite</button></div>` : ''}
+      <div id="frExtras">${friendsExtrasHTML(socialBuckets().friends.length)}</div>
+    </div>`;
+  wireFriends();
+  wireFriendsExtras(root);
+}
+function renderFriendsListOnly(){ const el = document.getElementById('frLists'); if(el){ el.innerHTML = friendsListHTML(); } }
 async function socialRemove(otherId){
   const r = Social.rows.find(r=> (r.requester_id===otherId && r.addressee_id===cloudUserId) || (r.addressee_id===otherId && r.requester_id===cloudUserId));
   if(!r) return;
@@ -10788,10 +9146,6 @@ function marketSellHTML(){
     <p class="tk-hint" id="mkNet">You’ll receive ${marketNet(Market.sellPrice)} after the ${Math.round(MARKET_FEE*100)}% market fee. The card leaves your collection while it’s listed; cancel any time to get it back.</p>
     <button type="submit" class="btn primary">List for sale</button>
   </form>`;
-}
-function placeOverlay(cls, html, ms){
-  const f = document.createElement('div'); f.className = cls; f.setAttribute('aria-hidden','true'); f.innerHTML = html || '';
-  document.body.appendChild(f); setTimeout(()=> f.remove(), ms || 900);
 }
 function goHome(){
   playSubTab = 'conquest';
@@ -10900,15 +9254,6 @@ function setShadersEnabled(on){
   try{ if(currentTab==='home') mountSceneShader(document.querySelector('#view-home .hs-back'), {scale: 0.5, intensity: 0.8});
        if(currentTab==='play' && playSubTab==='conquest' && !matchState && !conquestWorldView) mountMapShader(conquestShaderHost(), conquestSelectedMap); }catch(e){}
 }
-function closeAnyOpenSettingsPanel(){
-  SETTINGS_OPEN.clear(); settingsFlagSync();
-  document.querySelectorAll('.settings-panel').forEach(p=>{
-    if(p.hidden) return;
-    p.hidden = true;
-    const btn = document.getElementById(p.id.replace('settingsPanel','settingsBtn'));
-    if(btn){ btn.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); }
-  });
-}
 function maybeSpeakHQ(side, bank, opts){
   if(side!=='A' && side!=='B') return;
   const lines = SPEECH_BANKS[bank]; if(!lines || !lines.length) return;
@@ -10928,6 +9273,110 @@ function maybeSpeakHQ(side, bank, opts){
   { const h = {handled:false}; fxHook('castleSpeech', el, line, h); if(!h.handled) showSpeechBubble(el, line); }
   SoundKit.voiceTone(side==='A' ? 1000 : 2000);
 }
+function castleMyCast(){ let L = null; try{ L = matchLeaderId(); }catch(e){} return !loadTutorialDone() ? 'frog' : castleCastOfCard(L) || 'courier'; }
+function castleEmoteSkin(){ try{ const id = COS.worn('emote'), slug = id && id.split(':')[1]; return slug && COS.isOwned(id) && CASTLE_EMOTE_SKIN[slug] ? slug : ''; }catch(e){ return ''; } }
+function castleWheelOpen(){
+  const m = matchState, side = m && castleEmoteSide(m), tile = m && hqTileEl(side); if(document.querySelector('.m1-wheel')) return castleWheelClose(true); if(!tile || !castleEmoteMode(m)) return;
+  const r = tile.getBoundingClientRect(), R = 84, pad = R + 34, cx = Math.max(pad, Math.min(innerWidth - pad, r.left + r.width / 2)), cy = Math.max(pad, Math.min(innerHeight - pad, r.top + r.height / 2)), skin = castleEmoteSkin();
+  const w = document.createElement('div'); w.className = 'm1-wheel'; w.setAttribute('role', 'menu'); w.setAttribute('aria-label', TX('ui.multi1-open')); w.style.cssText = `left:${Math.round(cx)}px;top:${Math.round(cy)}px`;
+  w.innerHTML = CASTLE_EMOTES.map((e, i)=>{ const a = (i * 60 - 90) * Math.PI / 180, t = TX(e[2]);
+    return `<button type="button" role="menuitem" class="m1-slot" data-m1-say="${e[0]}" style="--x:${Math.round(Math.cos(a) * R)}px;--y:${Math.round(Math.sin(a) * R)}px;--i:${i}"><span class="m1-slot-ico" aria-hidden="true">${castleEmotePic(e, skin)}</span><span class="m1-slot-t">${escapeHtml(t)}</span></button>`; }).join('')
+    + `<button type="button" class="m1-hub" data-m1="close" aria-label="${escapeAttr(_t('Close'))}"><img src="${castleCastSrc(castleMyCast())}" alt=""></button>`;
+  document.body.appendChild(w); try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){}
+  const f = w.querySelector('.m1-slot'); if(f) f.focus({preventScroll:true});
+}
+function castleEmoteNet(msg){
+  const m = matchState; if(msg && msg.t === 'five') return fiveIn(msg, msg.from);   if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
+function duelRandom(){ return [...crypto.getRandomValues(new Uint8Array(16))].map(x=> (x % 36).toString(36)).join(''); }
+async function duelShared(own, pub){ return crypto.subtle.deriveKey({name: 'ECDH', public: await crypto.subtle.importKey('raw', duelUnB64(pub), {name: 'ECDH', namedCurve: 'P-256'}, false, [])}, own, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
+async function duelSeal(key, o){ const iv = crypto.getRandomValues(new Uint8Array(12)); return duelB64(iv) + '.' + duelB64(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(o)))); }
+function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
+function duelMyCode(){ let o = null; try{ o = JSON.parse(localStorage.getItem(DUEL_KEY) || 'null'); }catch(e){} if(!(o && gdCodeValid(o.code) && Date.now() - o.at < 864e5)){ o = {code: CoopM.newRoomCode(), at: Date.now()}; try{ localStorage.setItem(DUEL_KEY, JSON.stringify(o)); }catch(e){} } return o.code; }
+function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
+function duelUrl(code, key){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set(key || 'duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
+function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
+async function duelListen(){
+  const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs(); duelDropOld(); clearInterval(D.timer); if(D.net){ try{ D.net.close(); }catch(e){} D.net = null; }
+  const turn = D.turn = (D.turn | 0) + 1, mine = ()=> DUEL === D && D.turn === turn;
+  for(let i = 0; i < 75 && !sbClient && !BW.packed && BW.server; i++){ await new Promise(r=> setTimeout(r, 200)); if(!mine()) return; }
+  for(let i = 0; i < 100 && sbClient && sbClient.getChannels && sbClient.getChannels().some(c=> c.topic === 'realtime:coop-room-duel-' + D.code); i++){ await new Promise(r=> setTimeout(r, 100)); if(!mine()) return; }
+  try{ if(!D.keys) D.keys = await duelKeys(); }catch(e){} if(!mine()) return; D.net = D.keys ? duelTransport(D.code) : null; if(!D.net){ D.state = navigator.onLine === false ? 'offline' : 'noserver'; return duelRender(); }
+  D.net.onMessage(msg=>{ if(mine()) duelMsg(msg); }); if(D.net.onStatus) D.net.onStatus(()=>{ if(mine() && D.state !== 'go'){ D.state = 'offline'; duelRender(); } });
+  const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(D.again && Date.now() - D.t0 > DUEL_SLOW_MS){ D.again = false; duelRender(); } if(!D.host) duelHi(D); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
+  beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
+}
+function duelHi(D){ if(DUEL === D && D.net && D.state !== 'go') D.net.send({t:'hi', from: D.me, pub: D.keys.pub, box: D.box || '', hash: GD.defsHash + DUEL_RULES}); }
+async function duelMsg(msg){
+  const D = DUEL; if(!D || !msg || typeof msg.from !== 'string' || msg.from === D.me) return; if(D.state === 'watch') return standsIn(msg);
+  if(D.host && msg.t === 'watch' && D.state === 'wait' && !D.again && !D.peer) return void D.net.send({t:'open', from: D.me, name: duelName()});
+  if(D.host && msg.t === 'hi'){
+    if(D.peer){ D.net.send(msg.from === D.peer ? D.answer : standsNo(D, msg.from)); return; }
+    if(msg.hash !== GD.defsHash + DUEL_RULES){ D.net.send({t:'no', from: D.me, to: msg.from, why:'version'}); D.state = 'version'; return duelRender(); }
+    let key = null, p = null; try{ key = await duelShared(D.keys.own, msg.pub); p = msg.box ? await duelUnseal(key, msg.box) : null; }catch(e){} if(DUEL !== D || D.peer || !key) return;
+    if(!p || typeof p !== 'object') return void D.net.send({t:'key', from: D.me, to: msg.from, pub: D.keys.pub});
+    const me = duelMe(), lent = !!(p.lent || me.lent || !duelDeckOk(p.deck || {}, p.leader || null)), seed = (Math.random() * 1e9) >>> 0;
+    const you = {who: p.who, name: String(p.name || TX('ui.multi1-guest')).slice(0, 24), deck: lent ? duelLentDeck(seed) : p.deck, leader: lent ? null : p.leader || null, character: Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, p.character) ? p.character : 'castle'};
+    const mine = {who: me.who, name: me.name, deck: lent ? duelLentDeck(seed + 1e6) : me.deck, leader: lent ? null : me.leader, character: me.character};
+    const L = D.last, swap = D.twist === 'swap' && L && L.name === you.name, twist = D.twist === 'swap' && !swap ? '' : D.twist; if(swap){ Object.assign(mine, L.foe); Object.assign(you, L.me); }
+    const go = {id: 'link-' + D.code + '-' + duelRandom(), lent: lent && !swap, twist, host: mine, you}, box = await duelSeal(key, go); if(DUEL !== D || D.peer) return;
+    Object.assign(D, {peer: msg.from, twist, seat: duelRandom(), pair: [mine, you].map(x=> ({name: x.name, character: x.character})), answer: {t:'go', from: D.me, to: msg.from, box}});
+    D.net.send(D.answer); return duelStart(D, go.id, mine, you, go.lent); }
+  if(!D.host && msg.to === D.me){
+    if(msg.t === 'no'){ D.names = Array.isArray(msg.names) ? msg.names.slice(0, 2).map(x=> String(x || '').slice(0, 24) || TX('ui.multi1-guest')) : null; D.state = msg.why === 'version' ? 'version' : D.names && D.names.length === 2 ? 'stands' : 'taken'; return duelRender(); }
+    if(msg.t === 'key'){ let key = null, box = ''; try{ key = await duelShared(D.keys.own, msg.pub); box = await duelSeal(key, duelMe()); }catch(e){} if(DUEL !== D || !box || D.state === 'go') return; Object.assign(D, {key, box}); return duelHi(D); }
+    if(msg.t === 'go' && D.key && D.state !== 'go'){ let g = null; try{ g = await duelUnseal(D.key, msg.box); }catch(e){} if(DUEL === D && D.state !== 'go' && g && g.host && g.you && DUEL_ID.test(g.id)){ D.twist = duelTwistOf(g.twist); return duelStart(D, g.id, g.you, g.host, !!g.lent); } } }
+  if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
+}
+function duelWatch(m){
+  duelSeen = Date.now(); clearInterval(duelQuietTimer); let box = null;
+  duelQuietTimer = setInterval(()=>{ if(matchState !== m || m.over){ clearInterval(duelQuietTimer); if(box) box.remove(); return; }
+    try{ liveMatchSub.send({type:'broadcast', event:'beat', payload:{}}); }catch(e){}
+    const quiet = Date.now() - duelSeen > DUEL_QUIET_MS; if(!quiet){ if(box){ box.remove(); box = null; } return; } if(box || document.hidden) return;
+    bwChoice({title: TX('ui.multi1-quiet', {name: m.liveOpponentName}), body: TX('ui.multi1-quiet-2'), choices: [{key:'leave', label: TX('ui.ar3-leave'), primary: true}, {key:'stay', label: TX('ui.multi1-wait'), ghost: true}]}).then(k=>{ box = null; if(matchState !== m || m.over) return; if(k === 'leave') endMatch(); else duelSeen = Date.now(); });
+    box = [...document.querySelectorAll('.bw-text-dialog')].pop();
+  }, 5000); }
+function duelShare(){ const D = DUEL; if(D) shareLink(duelUrl(D.code), TX('ui.multi1-share')); }
+async function shareLink(url, text, quiet){
+  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return 'shared'; }catch(e){ if(e && e.name === 'AbortError') return false; } }
+  if(quiet) try{ await navigator.clipboard.writeText(url); return 'copied'; }catch(e){}
+  bwCopy(url, TX('ui.multi1-copied')); return quiet ? false : 'copied'; }
+function duelTwistBoard(k, engine, players, sideOf, stats){
+  if(k === 'tiny') [1, 2].forEach(i=>{ const h = players[i].hq; h.hp = h.maxHp = Math.max(1, Math.ceil(h.maxHp / 2)); });
+  if(k === 'bee') [1, 2].forEach(i=> engine.debugSpawnCard(players, sideOf, i, DUEL_BEE, 'center', stats, [])); }
+function duelNextSend(m, k){ const N = duelNextOf(m); N.at = Date.now(); try{ liveMatchSub.send({type:'broadcast', event:'next', payload: k ? {k} : {k: N.mine.k, n: N.mine.n, seen: !!N.foe}}); }catch(e){} }
+function duelCoin(mine, foe, k, same, landed){
+  const still = reducedMotion() || !fxAtLeast('low'), ov = document.createElement('div'); ov.className = 'ex8-coin m2-coin' + (still ? ' still' : ''); ov.setAttribute('role', 'status');
+  ov.innerHTML = `<div class="ex8-disc ${k === mine ? 'me' : 'foe'}"><i>${DUEL_TWISTS[mine]}</i><i>${DUEL_TWISTS[foe]}</i></div><p>${escapeHtml(TX('ui.multi2-' + k))}<small>${escapeHtml(TX(same ? 'ui.multi2-same' : 'ui.multi2-coin'))}</small></p>`;
+  document.body.appendChild(ov); try{ SoundKit.coinRegister && SoundKit.coinRegister(); }catch(e){} setTimeout(()=>{ try{ SoundKit.shieldDrop(); }catch(e){} }, still ? 0 : 1050); setTimeout(()=>{ ov.remove(); landed(); }, still ? 1400 : 2300); }
+function duelNextPlain(m){ const d = m.duel; if(duelNextOf(m).done) return; duelNextSend(m, 'again'); m._nextGo = true; const left = m._next.gone; endMatch(); duelAgain(left && d.host ? {host: true} : d); }
+function duelNextPaint(m){ const el = matchState === m && document.querySelector('.m2-next'); if(!el) return; const f = el.contains(document.activeElement); el.outerHTML = duelNextHTML(m); if(f){ const b = document.querySelector('.m2-twist:not([disabled])') || document.getElementById('wlPrimaryBtn'); if(b) b.focus({preventScroll: true}); } }
+function fiveHTML(o){
+  if(!o || !castleEmotesOn()) return ''; if(!FIVE || FIVE.key !== o.key) FIVE = {key: o.key, me: o.me || castleMyCast(), up: 0, foeUp: 0, clap: 0, n: 0}; if(!FIVE.met) Object.assign(FIVE, {who: o.who, name: o.name}); Object.assign(FIVE, {send: o.send, cpu: !!o.cpu});
+  const now = Date.now(), up = at=> at > FIVE.clap && now - at < FIVE_MS ? ' is-up' : '', fig = who=> `<span class="m2-paw">${fivePaw(who)}</span><img src="${castleCastSrc(Object.prototype.hasOwnProperty.call(CASTLE_CAST, who) ? who : 'courier')}" alt="">`, t = TX('ui.multi2-five');
+  return `<div class="m2-five${up(FIVE.up) || up(FIVE.foeUp) ? ' is-busy' : ''}"><button type="button" class="m2-f is-me${up(FIVE.up)}" data-m2="five" aria-label="${escapeAttr(t)}">${fig(FIVE.me)}</button><button type="button" class="m2-five-say" data-m2="five" tabindex="-1" aria-hidden="true">✋ ${escapeHtml(t)}</button><span class="m2-f is-foe${up(FIVE.foeUp)}">${fig(FIVE.who)}<b translate="no">${escapeHtml(FIVE.name || '')}</b></span></div>`; }
+function fiveCoop(){ const S = GD.s, r = S && S.room; if(!r || !S.me) return null; const all = r.seats.map((x, i)=> ({x, i})).filter(q=> q.x && q.x.peerId !== S.me.peerId && (q.x.cpu || q.x.connected !== false)), q = all.find(a=> !a.x.cpu) || all[0];
+  return q && {key: S, who: castleCastOfCard(q.x.leader) || (q.x.cpu ? 'smoke-raccoon' : 'courier'), name: String(gdSeatName(q.i)).slice(0, 24), cpu: !!q.x.cpu, send: o=> GD.net && GD.net.send(Object.assign({t:'five', from: S.me.peerId}, o))}; }
+function fiveUp(side){ const F = FIVE, k = side === 'is-me' ? 'up' : 'foeUp', at = F[k] = Date.now(); fiveSet(side, 'is-up'); try{ SoundKit.pawUp(side === 'is-foe'); }catch(e){} setTimeout(()=>{ if(FIVE !== F || F[k] !== at || F.clap >= at) return; fiveSet(side, 'is-hang'); if(k === 'up') try{ SoundKit.castleEmote('oops'); }catch(e){} }, FIVE_MS); }
+function fiveTap(){ const F = FIVE, now = Date.now(); if(!F || now - F.up < 350 || now - F.clap < 700) return; const met = now - F.foeUp <= FIVE_MS && F.foeUp > F.clap; fiveUp('is-me'); try{ F.send(Object.assign({who: F.me}, met ? {clap: true} : {})); }catch(e){} if(met) return fiveClap();
+  if(F.cpu) setTimeout(()=>{ if(FIVE === F && F.up === now){ fiveUp('is-foe'); setTimeout(()=>{ if(FIVE === F) fiveClap(); }, 220); } }, 350 + Math.random() * 500); }
+function fiveIn(p, from){
+  const F = FIVE, now = Date.now(); if(!F || !p || !fiveEls().length || castleEmoteMuted() || !castleEmotesOn() || now - (F.inAt || 0) < 300 || (p.clap && now - F.clap < 1500)) return; F.inAt = now;
+  if(from !== 'foe'){ const r = GD.s && GD.s.room, i = r ? r.seats.findIndex(x=> x && x.peerId === from) : -1; if(i < 0 || F.key !== GD.s) return; F.name = String(gdSeatName(i)).slice(0, 24); F.cpu = false; F.met = true; }
+  if(Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) && (p.who !== F.who || from !== 'foe')){ F.who = p.who; fiveEls().forEach(e=>{ const f = e.querySelector('.is-foe'); f.querySelector('.m2-paw').innerHTML = fivePaw(F.who); f.querySelector('img').src = castleCastSrc(F.who); f.querySelector('b').textContent = F.name || ''; }); }
+  const mine = F.up > F.clap && now - F.up <= (p.clap ? 6000 : FIVE_MS); fiveUp('is-foe'); if(mine){ if(!p.clap) try{ F.send({who: F.me, clap: true}); }catch(e){} fiveClap(); } }
+function standsN(){ const now = Date.now(); STANDS.forEach((at, id)=>{ if(now - at > STANDS_BEAT_MS * 3) STANDS.delete(id); }); return STANDS.size; }
+function standsSend(m, t, x){
+  if(!m.duel || !m.duel.host || !duelOld || !standsN()) return; const blind = b=> Object.assign({}, b, {log: [], stats: {}, players: {1: standsBlind(b.players[1]), 2: standsBlind(b.players[2])}}), D = duelOld.D;
+  const o = {t, from: D.me, id: D.seat, names: D.pair.map(x=> x.name), chars: D.pair.map(x=> x.character), twist: m.twist};   if(t === 'board') o.s = blind(x); else o.p = {n: x.n, over: x.over, before: blind(x.before), after: blind(x.after), events: x.events.filter(e=> e.type !== 'draw').map(e=>{ const o = Object.assign({}, e); delete o.drewDefId; return o; })};
+  try{ duelOld.net.send(JSON.parse(JSON.stringify(o))); }catch(e){} }
+function standsPaint(m){ const c = document.querySelector('.live-opponent-tag'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterend', standsTagHTML(m)); }
+function standsOpen(S, msg){
+  const names = [0, 1].map(i=> String((msg.names || [])[i] || '').slice(0, 24) || TX('ui.multi1-guest')), ch = i=> Object.prototype.hasOwnProperty.call(CHARACTER_DEFS, (msg.chars || [])[i]) ? msg.chars[i] : 'castle';
+  if(matchState){ STAND = null; endMatch(); } STAND = S; DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; } try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
+  standardMatchActive = true; _stdDefsCache = null; duelStart.on = true; if(!S.wired){ S.wired = true; S.net.onMessage(x=>{ if(!DUEL) standsIn(x); }); }
+  S.open = ''; startLiveRankedMatch({watch: {names, seat: S, ask: S.ask}, standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: msg.id, role: 'peer', mySeat: 1, oppId: null, oppRating: 1500, oppName: names[1], myDeck: {}, oppDeck: {}, myCharacter: ch(0), oppCharacter: ch(1), twist: duelTwistOf(msg.twist), duel: {watch: true}}); switchTab('play'); }
+function standsStayHTML(m){ const S = m.watch.seat; return S.open ? `<div class="m2-stay is-open"><p class="m2-next-say">${escapeHtml(TX('ui.multi1-asks', {name: S.open}))}</p><button type="button" class="btn primary big" data-m2="seat">⚔️ ${escapeHtml(_t('Fight'))}</button></div>` : `<div class="m2-stay"><p class="m2-next-say">👀 ${escapeHtml(TX('ui.multi2-stay'))}</p></div>`; }
+function hideUrl(s){ return duelUrl(s, 'hide'); }
 function barkIsVip(c, d){
   d = d || {}; const m = matchState;
   if(c && (c.isLeader || c.gladiatorLeader || (m && m.leaderUid != null && String(c.uid) === String(m.leaderUid)))) return true;
@@ -10943,6 +9392,7 @@ function barkVoiceFor(d){
   v.base = v.base * (0.93 + (h % 15) / 100);
   return v;
 }
+function barkSay(text, voice, d){ const c = barkCall(d); if(!c) SoundKit.barkBabble(text, voice); else if(!/^\s*\*/.test(text)) SoundKit.barkBabble(text, Object.assign({}, voice, {delay: 0.35})); }
 function barkShow(item){
   const now = Date.now();
   if(now < barkBusyUntil && !(item.forced && !(barkCurrent && barkCurrent.forced))){
