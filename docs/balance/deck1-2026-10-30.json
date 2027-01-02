@@ -8660,6 +8660,1650 @@
      "why": "under 66.1%"
     }
    ]
+  },
+  "mfs": {
+   "id": "mfs",
+   "num": 22,
+   "side": null,
+   "name": "Frostbitten Shore",
+   "opens": 22,
+   "cap": "epic",
+   "anchor": [
+    "arctic-tern",
+    "bearded-seal",
+    "beluga",
+    "cave-warlord",
+    "greenland-shark",
+    "grey-seal-bull",
+    "harbor-seal",
+    "ice-petrel",
+    "lemming-swarm",
+    "owl-sentinel",
+    "polar-bear",
+    "puffin-diver",
+    "ringed-seal",
+    "walrus-icebreaker"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "krill-swarm",
+    "snow-bunting-archer",
+    "whale-shark",
+    "yellow-bellied-sea-snake",
+    "great-crested-grebe",
+    "anhinga-spearbird"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "blue-ringed-octopus",
+    "siege-rhino",
+    "dust-hyena",
+    "hoopoe-herald"
+   ],
+   "pool": [
+    "anhinga-spearbird",
+    "arctic-tern",
+    "bearded-seal",
+    "beluga",
+    "blue-ringed-octopus",
+    "cave-warlord",
+    "dust-hyena",
+    "great-crested-grebe",
+    "greenland-shark",
+    "grey-seal-bull",
+    "harbor-seal",
+    "hoopoe-herald",
+    "ice-petrel",
+    "krill-swarm",
+    "lemming-swarm",
+    "owl-sentinel",
+    "polar-bear",
+    "puffin-diver",
+    "ringed-seal",
+    "siege-rhino",
+    "snow-bunting-archer",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:evasion"
+   ],
+   "facts": {
+    "listSize": 14,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.93,
+     "curve": {
+      "0": 2,
+      "1": 11,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 12",
+     "evasion 5"
+    ],
+    "high": [
+     "cave-warlord"
+    ]
+   }
+  },
+  "mtp": {
+   "id": "mtp",
+   "num": 23,
+   "side": null,
+   "name": "The Tide Pools",
+   "opens": 23,
+   "cap": "epic",
+   "anchor": [
+    "beluga",
+    "cleaner-wrasse",
+    "giant-clam",
+    "limpet-clinger",
+    "moon-jelly",
+    "pincushion-urchin",
+    "rock-pool-starfish",
+    "sea-cucumber",
+    "sea-hare",
+    "shingle-urchin",
+    "tide-pool-crab",
+    "tidepool-trapper-crab"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "grey-seal-bull",
+    "krill-swarm",
+    "crown-of-thorns-star",
+    "swordfish-spearman",
+    "whale-shark",
+    "yellow-bellied-sea-snake"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "blue-ringed-octopus",
+    "siege-rhino",
+    "dust-hyena"
+   ],
+   "pool": [
+    "beluga",
+    "blue-ringed-octopus",
+    "cleaner-wrasse",
+    "crown-of-thorns-star",
+    "dust-hyena",
+    "giant-clam",
+    "grey-seal-bull",
+    "krill-swarm",
+    "limpet-clinger",
+    "moon-jelly",
+    "pincushion-urchin",
+    "rock-pool-starfish",
+    "sea-cucumber",
+    "sea-hare",
+    "shingle-urchin",
+    "siege-rhino",
+    "stoat-cutthroat",
+    "swordfish-spearman",
+    "tide-pool-crab",
+    "tidepool-trapper-crab",
+    "walrus-icebreaker",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:armor"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 1,
+     "avg": 0.42,
+     "curve": {
+      "0": 7,
+      "1": 5
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 15",
+     "armor 6"
+    ],
+    "high": []
+   }
+  },
+  "msr": {
+   "id": "msr",
+   "num": 25,
+   "side": null,
+   "name": "Storm Reef",
+   "opens": 25,
+   "cap": "heroic",
+   "anchor": [
+    "bloodscent-shark",
+    "coral-current-eel",
+    "coral-reef-shark",
+    "electric-ray",
+    "goblin-shark",
+    "great-barracuda",
+    "hammerhead-shark",
+    "humpback-elder",
+    "leopard-seal",
+    "narwhal-lancer",
+    "reef-manta-glider",
+    "reef-shark",
+    "sea-turtle-elder",
+    "sperm-whale-elder",
+    "voltaic-eel",
+    "whale-shark"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "parrotfish",
+    "lionfish",
+    "swordfish-spearman",
+    "yellow-bellied-sea-snake",
+    "grey-seal-bull",
+    "crown-of-thorns-star"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "blue-ringed-octopus",
+    "siege-rhino",
+    "dust-hyena"
+   ],
+   "pool": [
+    "bloodscent-shark",
+    "blue-ringed-octopus",
+    "coral-current-eel",
+    "coral-reef-shark",
+    "crown-of-thorns-star",
+    "dust-hyena",
+    "electric-ray",
+    "goblin-shark",
+    "great-barracuda",
+    "grey-seal-bull",
+    "hammerhead-shark",
+    "humpback-elder",
+    "leopard-seal",
+    "lionfish",
+    "narwhal-lancer",
+    "parrotfish",
+    "reef-manta-glider",
+    "reef-shark",
+    "sea-turtle-elder",
+    "siege-rhino",
+    "sperm-whale-elder",
+    "stoat-cutthroat",
+    "swordfish-spearman",
+    "voltaic-eel",
+    "walrus-icebreaker",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:cleave"
+   ],
+   "facts": {
+    "listSize": 16,
+    "anchor": 16,
+    "cost": {
+     "min": 1,
+     "max": 3,
+     "avg": 1.69,
+     "curve": {
+      "1": 6,
+      "2": 9,
+      "3": 1
+     }
+    },
+    "generators": [
+     "great-barracuda"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "tide 19",
+     "cleave 4"
+    ],
+    "high": [
+     "bloodscent-shark",
+     "coral-reef-shark",
+     "goblin-shark",
+     "hammerhead-shark",
+     "humpback-elder",
+     "narwhal-lancer",
+     "reef-manta-glider",
+     "reef-shark",
+     "sea-turtle-elder",
+     "voltaic-eel"
+    ]
+   }
+  },
+  "mcq": {
+   "id": "mcq",
+   "num": 26,
+   "side": null,
+   "name": "Copper Quarry",
+   "opens": 26,
+   "cap": "heroic",
+   "anchor": [
+    "badger-sapper",
+    "badger-stonemason",
+    "gravel-mole",
+    "honey-badger-fury",
+    "horned-lizard",
+    "magpie-collector",
+    "marmot-stonecutter",
+    "ore-smelter-mole",
+    "pika-hoarder",
+    "prospector-mole",
+    "quarry-troll",
+    "tithe-collector"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "quarry-mole",
+    "subterraneaner",
+    "cave-olm",
+    "ghost-crayfish",
+    "grotto-lobster",
+    "star-nosed-mole"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "blue-ringed-octopus",
+    "siege-rhino",
+    "dust-hyena"
+   ],
+   "pool": [
+    "badger-sapper",
+    "badger-stonemason",
+    "blue-ringed-octopus",
+    "cave-olm",
+    "dust-hyena",
+    "ghost-crayfish",
+    "gravel-mole",
+    "grotto-lobster",
+    "honey-badger-fury",
+    "horned-lizard",
+    "magpie-collector",
+    "marmot-stonecutter",
+    "ore-smelter-mole",
+    "pika-hoarder",
+    "prospector-mole",
+    "quarry-mole",
+    "quarry-troll",
+    "siege-rhino",
+    "star-nosed-mole",
+    "stoat-cutthroat",
+    "subterraneaner",
+    "tithe-collector",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:armor",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:armor",
+    "family:strike-first"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.75,
+     "curve": {
+      "0": 4,
+      "1": 7,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "armor 4",
+     "strike-first 3"
+    ],
+    "high": [
+     "badger-sapper"
+    ]
+   }
+  },
+  "mbs": {
+   "id": "mbs",
+   "num": 27,
+   "side": null,
+   "name": "The Border Skirmish",
+   "opens": 27,
+   "cap": "heroic",
+   "anchor": [
+    "armored-mastiff",
+    "beetle-battering-ram",
+    "cape-buffalo-bulwark",
+    "dhole-runner",
+    "golden-pheasant",
+    "goose-sentry",
+    "rockslide-ram",
+    "squires-mount",
+    "trebuchet-crew",
+    "ur-elk",
+    "war-hound",
+    "warren-scout",
+    "woodpecker-sapper"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "border-collie",
+    "dhole-matriarch",
+    "farm-dog",
+    "rabid-jackal",
+    "dust-devil-kestrel",
+    "pigeon-peon"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "prospector-mole",
+    "walrus-icebreaker",
+    "blue-ringed-octopus",
+    "siege-rhino"
+   ],
+   "pool": [
+    "armored-mastiff",
+    "beetle-battering-ram",
+    "blue-ringed-octopus",
+    "border-collie",
+    "cape-buffalo-bulwark",
+    "dhole-matriarch",
+    "dhole-runner",
+    "dust-devil-kestrel",
+    "farm-dog",
+    "golden-pheasant",
+    "goose-sentry",
+    "pigeon-peon",
+    "prospector-mole",
+    "rabid-jackal",
+    "rockslide-ram",
+    "siege-rhino",
+    "squires-mount",
+    "stoat-cutthroat",
+    "trebuchet-crew",
+    "ur-elk",
+    "walrus-icebreaker",
+    "war-hound",
+    "warren-scout",
+    "wolf-spider-mother",
+    "woodpecker-sapper"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:bleed",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:bleed",
+    "family:guard"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1.23,
+     "curve": {
+      "0": 1,
+      "1": 8,
+      "2": 4
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "bleed 4",
+     "guard 4"
+    ],
+    "high": [
+     "armored-mastiff",
+     "cape-buffalo-bulwark",
+     "rockslide-ram",
+     "trebuchet-crew"
+    ]
+   }
+  },
+  "mpc": {
+   "id": "mpc",
+   "num": 28,
+   "side": null,
+   "name": "Painted Canyon",
+   "opens": 28,
+   "cap": "heroic",
+   "anchor": [
+    "apollo-butterfly",
+    "bramblewood-lynx",
+    "chamois-leaper",
+    "cliff-swallow",
+    "fumarole-ibex",
+    "golden-eagle-diver",
+    "himalayan-jumping-spider",
+    "horned-lizard",
+    "mud-dauber-wasp",
+    "nightshade-moth",
+    "scree-goat",
+    "skull-vulture"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "dust-devil-kestrel",
+    "frillneck-duelist",
+    "roadrunner-courier",
+    "antlion-pit",
+    "armadillo-guard",
+    "fennec-fox"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole",
+    "walrus-icebreaker"
+   ],
+   "pool": [
+    "antlion-pit",
+    "apollo-butterfly",
+    "armadillo-guard",
+    "beetle-battering-ram",
+    "bramblewood-lynx",
+    "chamois-leaper",
+    "cliff-swallow",
+    "dust-devil-kestrel",
+    "fennec-fox",
+    "frillneck-duelist",
+    "fumarole-ibex",
+    "golden-eagle-diver",
+    "himalayan-jumping-spider",
+    "horned-lizard",
+    "mud-dauber-wasp",
+    "nightshade-moth",
+    "prospector-mole",
+    "roadrunner-courier",
+    "scree-goat",
+    "skull-vulture",
+    "squires-mount",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "family:strike-first",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:strike-first",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.92,
+     "curve": {
+      "0": 2,
+      "1": 9,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "strike-first 10",
+     "flying 6"
+    ],
+    "high": [
+     "nightshade-moth"
+    ]
+   }
+  },
+  "mdv": {
+   "id": "mdv",
+   "num": 29,
+   "side": null,
+   "name": "Death Valley",
+   "opens": 29,
+   "cap": "heroic",
+   "anchor": [
+    "ashwing-ptarmigan",
+    "bramblewood-macaque",
+    "caustic-scorpion",
+    "dromedary",
+    "ember-jackal",
+    "fennec-fox",
+    "moonlit-assassin-bug",
+    "pale-oryx",
+    "porcupine-roller",
+    "quill-volley",
+    "ravenous-wolverine",
+    "swarm-matriarch",
+    "tarantula-hawk",
+    "thorny-devil"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "horned-lizard",
+    "antlion-pit",
+    "frillneck-duelist",
+    "sandfish",
+    "armadillo-guard",
+    "dust-devil-kestrel"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole",
+    "walrus-icebreaker"
+   ],
+   "pool": [
+    "antlion-pit",
+    "armadillo-guard",
+    "ashwing-ptarmigan",
+    "beetle-battering-ram",
+    "bramblewood-macaque",
+    "caustic-scorpion",
+    "dromedary",
+    "dust-devil-kestrel",
+    "ember-jackal",
+    "fennec-fox",
+    "frillneck-duelist",
+    "horned-lizard",
+    "moonlit-assassin-bug",
+    "pale-oryx",
+    "porcupine-roller",
+    "prospector-mole",
+    "quill-volley",
+    "ravenous-wolverine",
+    "sandfish",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swarm-matriarch",
+    "tarantula-hawk",
+    "thorny-devil",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "family:cleave",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:cleave",
+    "family:flying"
+   ],
+   "facts": {
+    "listSize": 14,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 1,
+     "avg": 0.86,
+     "curve": {
+      "0": 2,
+      "1": 12
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "cleave 3",
+     "flying 3"
+    ],
+    "high": []
+   }
+  },
+  "mtr": {
+   "id": "mtr",
+   "num": 30,
+   "side": null,
+   "name": "The Tar Pits",
+   "opens": 30,
+   "cap": "unique",
+   "anchor": [
+    "barrow-leech-bat",
+    "basalt-boar",
+    "bison-bulldozer",
+    "carrion-crow",
+    "corpse-flower-beetle",
+    "dire-wolf-fossil",
+    "dune-packrat",
+    "flagellant-vulture",
+    "grindstone-boar",
+    "raven-scout",
+    "sabretooth-fossil",
+    "sandstorm-roc",
+    "skull-vulture",
+    "timber-wolf-pack"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "anhinga-spearbird",
+    "baby-horned-capybara",
+    "mosquito-cloud",
+    "swamp-rabbit",
+    "banded-sea-krait",
+    "fishing-cat"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole",
+    "walrus-icebreaker"
+   ],
+   "pool": [
+    "anhinga-spearbird",
+    "baby-horned-capybara",
+    "banded-sea-krait",
+    "barrow-leech-bat",
+    "basalt-boar",
+    "beetle-battering-ram",
+    "bison-bulldozer",
+    "carrion-crow",
+    "corpse-flower-beetle",
+    "dire-wolf-fossil",
+    "dune-packrat",
+    "fishing-cat",
+    "flagellant-vulture",
+    "grindstone-boar",
+    "mosquito-cloud",
+    "prospector-mole",
+    "raven-scout",
+    "sabretooth-fossil",
+    "sandstorm-roc",
+    "skull-vulture",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swamp-rabbit",
+    "timber-wolf-pack",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:bleed"
+   ],
+   "facts": {
+    "listSize": 14,
+    "anchor": 14,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.93,
+     "curve": {
+      "0": 2,
+      "1": 11,
+      "2": 1
+     }
+    },
+    "generators": [
+     "carrion-crow",
+     "flagellant-vulture"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 6",
+     "bleed 3"
+    ],
+    "high": [
+     "sandstorm-roc"
+    ]
+   }
+  },
+  "mbc": {
+   "id": "mbc",
+   "num": 31,
+   "side": null,
+   "name": "Bone Canyon",
+   "opens": 31,
+   "cap": "unique",
+   "anchor": [
+    "ammonite-fossil",
+    "badger-trench-digger",
+    "dire-wolf-fossil",
+    "ember-jackal",
+    "ent",
+    "fire-hawk",
+    "flagellant-vulture",
+    "night-watchman",
+    "ossuary-lammergeier",
+    "pangolin-roller",
+    "raptor-fossil",
+    "ravenous-wolverine",
+    "sabretooth-fossil",
+    "skull-vulture",
+    "tasmanian-devil",
+    "trilobite-fossil"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "ashwing-ptarmigan",
+    "dust-devil-kestrel",
+    "horned-lizard",
+    "fennec-fox",
+    "frillneck-duelist",
+    "roadrunner-courier"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole",
+    "walrus-icebreaker"
+   ],
+   "pool": [
+    "ammonite-fossil",
+    "ashwing-ptarmigan",
+    "badger-trench-digger",
+    "beetle-battering-ram",
+    "dire-wolf-fossil",
+    "dust-devil-kestrel",
+    "ember-jackal",
+    "ent",
+    "fennec-fox",
+    "fire-hawk",
+    "flagellant-vulture",
+    "frillneck-duelist",
+    "horned-lizard",
+    "night-watchman",
+    "ossuary-lammergeier",
+    "pangolin-roller",
+    "prospector-mole",
+    "raptor-fossil",
+    "ravenous-wolverine",
+    "roadrunner-courier",
+    "sabretooth-fossil",
+    "skull-vulture",
+    "squires-mount",
+    "stoat-cutthroat",
+    "tasmanian-devil",
+    "trilobite-fossil",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "family:flying",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:strike-first"
+   ],
+   "facts": {
+    "listSize": 16,
+    "anchor": 16,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1,
+     "curve": {
+      "0": 1,
+      "1": 14,
+      "2": 1
+     }
+    },
+    "generators": [
+     "flagellant-vulture"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 6",
+     "strike-first 4"
+    ],
+    "high": [
+     "badger-trench-digger"
+    ]
+   }
+  },
+  "mrf": {
+   "id": "mrf",
+   "num": 32,
+   "side": null,
+   "name": "The Watchtowers",
+   "opens": 32,
+   "cap": "unique",
+   "anchor": [
+    "armored-mastiff",
+    "beaver-builder",
+    "ember-centipede",
+    "great-gate",
+    "kamchatka-bear",
+    "marching-elephant",
+    "moat-snapper",
+    "muskrat-lodgekeeper",
+    "otter-riverguard",
+    "shieldbearer-hound",
+    "snow-owl-sentinel",
+    "squires-mount",
+    "thornwood-palisade",
+    "trebuchet-crew",
+    "turtle-bastion",
+    "war-hound",
+    "woodpecker-sapper"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "goose-sentry",
+    "border-collie",
+    "dhole-runner",
+    "great-crested-grebe",
+    "farm-dog",
+    "fleetfootd"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "beetle-battering-ram",
+    "prospector-mole",
+    "walrus-icebreaker",
+    "blue-ringed-octopus"
+   ],
+   "pool": [
+    "armored-mastiff",
+    "beaver-builder",
+    "beetle-battering-ram",
+    "blue-ringed-octopus",
+    "border-collie",
+    "dhole-runner",
+    "ember-centipede",
+    "farm-dog",
+    "fleetfootd",
+    "goose-sentry",
+    "great-crested-grebe",
+    "great-gate",
+    "kamchatka-bear",
+    "marching-elephant",
+    "moat-snapper",
+    "muskrat-lodgekeeper",
+    "otter-riverguard",
+    "prospector-mole",
+    "shieldbearer-hound",
+    "snow-owl-sentinel",
+    "squires-mount",
+    "stoat-cutthroat",
+    "thornwood-palisade",
+    "trebuchet-crew",
+    "turtle-bastion",
+    "walrus-icebreaker",
+    "war-hound",
+    "wolf-spider-mother",
+    "woodpecker-sapper"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "swarm",
+    "family:guard",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:guard",
+    "family:bleed"
+   ],
+   "facts": {
+    "listSize": 17,
+    "anchor": 17,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1.35,
+     "curve": {
+      "0": 2,
+      "1": 7,
+      "2": 8
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "guard 7",
+     "bleed 4"
+    ],
+    "high": [
+     "armored-mastiff",
+     "great-gate",
+     "kamchatka-bear",
+     "moat-snapper",
+     "otter-riverguard",
+     "shieldbearer-hound",
+     "trebuchet-crew",
+     "turtle-bastion"
+    ]
+   }
+  },
+  "mkf": {
+   "id": "mkf",
+   "num": 33,
+   "side": null,
+   "name": "Kelp Forest",
+   "opens": 33,
+   "cap": "unique",
+   "anchor": [
+    "cuttlefish-illusionist",
+    "glass-octopus",
+    "harbor-seal",
+    "kelpborn-otter",
+    "leopard-seal",
+    "megalodon-fossil",
+    "moray-ambusher",
+    "nautiloid",
+    "octopus-tactician",
+    "purple-sea-urchin",
+    "river-mink",
+    "sea-bass",
+    "selkie-wavebinder"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "great-barracuda",
+    "lionfish",
+    "parrotfish",
+    "swordfish-spearman",
+    "whale-shark",
+    "yellow-bellied-sea-snake"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole",
+    "walrus-icebreaker"
+   ],
+   "pool": [
+    "beetle-battering-ram",
+    "cuttlefish-illusionist",
+    "glass-octopus",
+    "great-barracuda",
+    "harbor-seal",
+    "kelpborn-otter",
+    "leopard-seal",
+    "lionfish",
+    "megalodon-fossil",
+    "moray-ambusher",
+    "nautiloid",
+    "octopus-tactician",
+    "parrotfish",
+    "prospector-mole",
+    "purple-sea-urchin",
+    "river-mink",
+    "sea-bass",
+    "selkie-wavebinder",
+    "squires-mount",
+    "stoat-cutthroat",
+    "swordfish-spearman",
+    "walrus-icebreaker",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "family:tide",
+    "family:evasion",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:evasion"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.92,
+     "curve": {
+      "0": 2,
+      "1": 10,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "tide 15",
+     "evasion 4"
+    ],
+    "high": [
+     "octopus-tactician"
+    ]
+   }
+  },
+  "mdd": {
+   "id": "mdd",
+   "num": 34,
+   "side": null,
+   "name": "The Jungle",
+   "opens": 34,
+   "cap": "unique",
+   "anchor": [
+    "boar-rampager",
+    "goliath-birdeater",
+    "inkcoat-jaguar",
+    "kakapo",
+    "leaf-chameleon",
+    "mirrorhide-mutant",
+    "nightgrazer-tapir",
+    "poison-dart-frog",
+    "spectral-tarsier",
+    "tapir",
+    "trapdoor-spider",
+    "webspire-sentinel"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "glasswing-butterfly",
+    "kinkajou-lurker",
+    "leafcutter-gardener",
+    "dhole-matriarch",
+    "glimmer-spider",
+    "giant-cave-huntsman"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "glass-octopus",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole"
+   ],
+   "pool": [
+    "beetle-battering-ram",
+    "boar-rampager",
+    "dhole-matriarch",
+    "giant-cave-huntsman",
+    "glass-octopus",
+    "glasswing-butterfly",
+    "glimmer-spider",
+    "goliath-birdeater",
+    "inkcoat-jaguar",
+    "kakapo",
+    "kinkajou-lurker",
+    "leaf-chameleon",
+    "leafcutter-gardener",
+    "mirrorhide-mutant",
+    "nightgrazer-tapir",
+    "poison-dart-frog",
+    "prospector-mole",
+    "spectral-tarsier",
+    "squires-mount",
+    "stoat-cutthroat",
+    "tapir",
+    "trapdoor-spider",
+    "webspire-sentinel",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "big",
+    "family:night",
+    "family:evasion",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "swarm",
+    "family:night",
+    "family:evasion"
+   ],
+   "facts": {
+    "listSize": 12,
+    "anchor": 12,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.92,
+     "curve": {
+      "0": 2,
+      "1": 9,
+      "2": 1
+     }
+    },
+    "generators": [],
+    "stoneMetal": [],
+    "families": [
+     "night 6",
+     "evasion 5"
+    ],
+    "high": [
+     "webspire-sentinel"
+    ]
+   }
+  },
+  "msf": {
+   "id": "msf",
+   "num": 35,
+   "side": null,
+   "name": "The Cenote",
+   "opens": 35,
+   "cap": "unique",
+   "anchor": [
+    "aye-aye-prowler",
+    "bullet-ant-sentry",
+    "cave-swiftlet",
+    "chained-binturong",
+    "fruit-bat",
+    "fruit-bat-familiar",
+    "gloom-gibbon",
+    "hooded-pitohui",
+    "kinkajou-lurker",
+    "margay",
+    "mayfly-dancer",
+    "night-monkey-lookout",
+    "paper-wasp",
+    "slow-loris",
+    "strangler-fig-sapling"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "leafcutter-gardener",
+    "glasswing-butterfly",
+    "proboscis-monkey",
+    "vampire-bat",
+    "howdah-archers",
+    "marula-monkey"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "glass-octopus",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole"
+   ],
+   "pool": [
+    "aye-aye-prowler",
+    "beetle-battering-ram",
+    "bullet-ant-sentry",
+    "cave-swiftlet",
+    "chained-binturong",
+    "fruit-bat",
+    "fruit-bat-familiar",
+    "glass-octopus",
+    "glasswing-butterfly",
+    "gloom-gibbon",
+    "hooded-pitohui",
+    "howdah-archers",
+    "kinkajou-lurker",
+    "leafcutter-gardener",
+    "margay",
+    "marula-monkey",
+    "mayfly-dancer",
+    "night-monkey-lookout",
+    "paper-wasp",
+    "proboscis-monkey",
+    "prospector-mole",
+    "slow-loris",
+    "squires-mount",
+    "stoat-cutthroat",
+    "strangler-fig-sapling",
+    "vampire-bat",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "swarm",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:flying",
+    "family:night"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 0.73,
+     "curve": {
+      "0": 5,
+      "1": 9,
+      "2": 1
+     }
+    },
+    "generators": [
+     "cave-swiftlet"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "flying 4",
+     "night 4"
+    ],
+    "high": [
+     "margay"
+    ]
+   }
+  },
+  "mbk": {
+   "id": "mbk",
+   "num": 36,
+   "side": null,
+   "name": "The Broken Siege",
+   "opens": 36,
+   "cap": "unique",
+   "anchor": [
+    "anvilwhisker-otter",
+    "badger-sapper",
+    "beetle-battering-ram",
+    "chilli-parrot",
+    "cinder-hornet",
+    "dynamite-packrat",
+    "hollow-belly-rat",
+    "marsh-gas-toad",
+    "mouse-sapper",
+    "stag-beetle",
+    "termite-mound",
+    "whip-spider",
+    "woodpecker-finch"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "woodpecker-sapper",
+    "bombardier-beetle",
+    "paper-wasp",
+    "goose-sentry",
+    "howdah-archers",
+    "fire-hawk"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "glass-octopus",
+    "stoat-cutthroat",
+    "squires-mount",
+    "prospector-mole",
+    "walrus-icebreaker"
+   ],
+   "pool": [
+    "anvilwhisker-otter",
+    "badger-sapper",
+    "beetle-battering-ram",
+    "bombardier-beetle",
+    "chilli-parrot",
+    "cinder-hornet",
+    "dynamite-packrat",
+    "fire-hawk",
+    "glass-octopus",
+    "goose-sentry",
+    "hollow-belly-rat",
+    "howdah-archers",
+    "marsh-gas-toad",
+    "mouse-sapper",
+    "paper-wasp",
+    "prospector-mole",
+    "squires-mount",
+    "stag-beetle",
+    "stoat-cutthroat",
+    "termite-mound",
+    "walrus-icebreaker",
+    "whip-spider",
+    "wolf-spider-mother",
+    "woodpecker-finch",
+    "woodpecker-sapper"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "big",
+    "family:ranged",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "stone/metal",
+    "swarm",
+    "family:ranged",
+    "family:siege"
+   ],
+   "facts": {
+    "listSize": 13,
+    "anchor": 13,
+    "cost": {
+     "min": 0,
+     "max": 2,
+     "avg": 1.15,
+     "curve": {
+      "0": 1,
+      "1": 9,
+      "2": 3
+     }
+    },
+    "generators": [
+     "anvilwhisker-otter",
+     "woodpecker-finch"
+    ],
+    "stoneMetal": [
+     "dynamite-packrat (stone 1)"
+    ],
+    "families": [
+     "ranged 5",
+     "siege 5"
+    ],
+    "high": [
+     "anvilwhisker-otter",
+     "badger-sapper",
+     "cinder-hornet"
+    ]
+   }
+  },
+  "mfj": {
+   "id": "mfj",
+   "num": 37,
+   "side": null,
+   "name": "The Frozen Fjord",
+   "opens": 37,
+   "cap": "unique",
+   "anchor": [
+    "arctic-fox-raider",
+    "beluga",
+    "bowhead-whale",
+    "frostbitten-wolverine",
+    "gannet-nestweaver",
+    "glacier-wolf-pack",
+    "glasswing-moth",
+    "greenland-shark",
+    "ice-crawler",
+    "ice-worm",
+    "mammoth-fossil",
+    "old-sturgeon",
+    "ringed-seal",
+    "snow-ermine",
+    "walrus-icebreaker"
+   ],
+   "anchorMin": 10,
+   "anchorDropped": [],
+   "heldTheme": [
+    "ashwing-ptarmigan",
+    "krill-swarm",
+    "mountain-hare",
+    "snow-bunting-archer",
+    "great-barracuda",
+    "parrotfish"
+   ],
+   "heldStrong": [
+    "wolf-spider-mother",
+    "glass-octopus",
+    "stoat-cutthroat",
+    "squires-mount",
+    "beetle-battering-ram",
+    "prospector-mole"
+   ],
+   "pool": [
+    "arctic-fox-raider",
+    "ashwing-ptarmigan",
+    "beetle-battering-ram",
+    "beluga",
+    "bowhead-whale",
+    "frostbitten-wolverine",
+    "gannet-nestweaver",
+    "glacier-wolf-pack",
+    "glass-octopus",
+    "glasswing-moth",
+    "great-barracuda",
+    "greenland-shark",
+    "ice-crawler",
+    "ice-worm",
+    "krill-swarm",
+    "mammoth-fossil",
+    "mountain-hare",
+    "old-sturgeon",
+    "parrotfish",
+    "prospector-mole",
+    "ringed-seal",
+    "snow-bunting-archer",
+    "snow-ermine",
+    "squires-mount",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "fightOnly": [],
+   "focuses": [
+    "economy",
+    "swarm",
+    "family:tide",
+    "open"
+   ],
+   "focusesAvailable": [
+    "open",
+    "big",
+    "economy",
+    "swarm",
+    "family:tide",
+    "family:cleave"
+   ],
+   "facts": {
+    "listSize": 15,
+    "anchor": 15,
+    "cost": {
+     "min": 0,
+     "max": 3,
+     "avg": 0.87,
+     "curve": {
+      "0": 5,
+      "1": 8,
+      "2": 1,
+      "3": 1
+     }
+    },
+    "generators": [
+     "gannet-nestweaver"
+    ],
+    "stoneMetal": [],
+    "families": [
+     "tide 8",
+     "cleave 4"
+    ],
+    "high": [
+     "bowhead-whale",
+     "glacier-wolf-pack"
+    ]
+   }
   }
  },
  "rule": {

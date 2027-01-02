@@ -4482,6 +4482,7 @@
     "reef-manta-glider",
     "reef-shark",
     "sea-turtle-elder",
+    "sperm-whale-elder",
     "voltaic-eel",
     "whale-shark"
    ],
@@ -4554,17 +4555,19 @@
     "trebuchet-crew",
     "ur-elk",
     "war-hound",
+    "warren-scout",
     "woodpecker-sapper"
    ],
    "anchorDropped": [],
    "fightOnly": [],
    "focuses": [
-    "swarm",
+    "big",
     "family:bleed",
     "open"
    ],
    "focusesAvailable": [
     "open",
+    "big",
     "swarm",
     "family:bleed",
     "family:guard"
@@ -4578,6 +4581,7 @@
    "cap": "heroic",
    "pool": [
     "apollo-butterfly",
+    "bramblewood-lynx",
     "chamois-leaper",
     "cliff-swallow",
     "fumarole-ibex",
@@ -4593,16 +4597,16 @@
    "fightOnly": [],
    "focuses": [
     "big",
-    "family:flying",
     "family:strike-first",
+    "family:flying",
     "open"
    ],
    "focusesAvailable": [
     "open",
     "big",
     "swarm",
-    "family:flying",
-    "family:strike-first"
+    "family:strike-first",
+    "family:flying"
    ]
   },
   "mdv": {
@@ -4623,6 +4627,7 @@
     "porcupine-roller",
     "quill-volley",
     "ravenous-wolverine",
+    "swarm-matriarch",
     "tarantula-hawk",
     "thorny-devil"
    ],
@@ -4630,7 +4635,6 @@
    "fightOnly": [],
    "focuses": [
     "big",
-    "family:rally",
     "open"
    ],
    "focusesAvailable": [
@@ -4638,7 +4642,7 @@
     "big",
     "swarm",
     "family:cleave",
-    "family:rally"
+    "family:flying"
    ]
   },
   "mtr": {
