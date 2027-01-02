@@ -3445,15 +3445,6 @@ const NE_FILTER_KEYS = ['archetype', 'animal', 'phylum', 'rarity', 'series', 'me
 let neKeepFiltersOnce = false;;
 if(typeof window !== 'undefined') window.addEventListener('pageshow', ()=>{ try{ resetTextFilters(document); }catch(e){} });;
 let codexFilter = Object.assign({q:'', archetype:'', mechLine:'', sort:'advance', dir:'desc', showTest:false}, (()=>{ const o = uiSticky('codex'); delete o.showTest; return o; })());;
-const SUBFACTIONS = {
-  'gnawed': {icon: '🐀', name: ()=> TX('ui.subfac-gnawed'), blurb: ()=> TX('ui.subfac-gnawed-blurb')},
-  'tidefolk': {icon: '🌊', name: ()=> TX('ui.subfac-tidefolk'), blurb: ()=> TX('ui.subfac-tidefolk-blurb')},
-  'thieves-guild': {icon: '🦝', name: ()=> TX('ui.subfac-thieves-guild'), blurb: ()=> TX('ui.subfac-thieves-guild-blurb')},
-  'kindlers': {icon: '🔥', name: ()=> TX('ui.subfac-kindlers'), blurb: ()=> TX('ui.subfac-kindlers-blurb')},
-  'lantern-athenaeum': {icon: '🏮', name: ()=> TX('ui.subfac-lantern-athenaeum'), blurb: ()=> TX('ui.subfac-lantern-athenaeum-blurb')},
-  'hollow-tithe': {icon: '😈', name: ()=> TX('ui.subfac-hollow-tithe'), blurb: ()=> TX('ui.subfac-hollow-tithe-blurb')},
-  'dune-chorus': {icon: '🦎', name: ()=> TX('ui.subfac-dune-chorus'), blurb: ()=> TX('ui.subfac-dune-chorus-blurb')},
-};;
 const CARD_KIND_ICON = {base: '🃏', baby: '🍼', faction: '🚩'};;
 let codexViewMode = codexViewModeStored();;
 var FX_KEY = 'bramblewood_fx_level', FX_ORDER = ['none','low','med','high'];;
@@ -3518,7 +3509,6 @@ var FxAutoLower = (function(){
     state: ()=> ({running: !!raf, done, frames, avg: frames ? sum / frames : 0}),
   };
 })();;
-const MECH_LINE_LABEL = {none:'None', grace:'Ecclesia', exile:'Scrapper', devilry:'Devilry', evolution:TX('ui.arch-evomax')};;
 let codexStatsOpen = false, codexStatsChart = 'rarity', codexStatsDefs = null;;
 const CODEX_PAGE_SIZE = 80, CODEX_FIRST_CHUNK = 48;;
 let codexPage = 0, codexShowUnseen = false;;
@@ -4043,7 +4033,6 @@ const NAME_MIN_LEN = 3;;
 const NAME_CHOSEN_KEY = 'bramblewood_name_chosen_v1';;
 const CLOUD_ANON_REFUSED_KEY = 'bw_anon_refused_at';;
 const cloudLib = ()=> BW.server && typeof supabase === 'undefined' ? ensureGroup('lib-cloud').catch(()=>{}) : null;;
-const DEVICE_SETTING_KEYS = /^(bw_(music|sfx|voice|master)Volume|bw_soundReduced|bramblewood_fx_level|bramblewood_deck_stackfx)$/;;
 const WALLET_KEY = 'bw_wallet_v1', WALLET_TEXT_KEY = 'bramblewood_arena_currencies';;
 let walletMem = null, walletTab = null, walletSeenAt = 0;;
 const walletAt = t=> String(t || '').replace(/(Z|\+00(:?00)?)$/, '');;
@@ -4128,7 +4117,6 @@ const CAMP_STAMINA_KEY = 'bramblewood_energy_camp_v1', FORGE_STAMINA_KEY = 'bram
   STAMINA_ORDER.forEach(w=>{ const P = STAMINA_PLACES[w], k = Math.max(0, Math.min(P.costs.length, Math.ceil(rem / P.each))); localStorage.setItem(P.key, String(k)); rem -= k * P.each; });
 }catch(e){} })();;
 let nestTab = 'eggs', tavernTab = 'recruit';;
-const FACILITY_UPGRADE_PLACES = [{place:'forge', icon:'🔨', get label(){ return TX('ui.place-forge'); }}, {place:'nest', icon:'🪺', get label(){ return TX('ui.place-nest'); }}, {place:'tavern', icon:'🍺', get label(){ return TX('ui.place-tavern'); }}];;
 document.addEventListener('click', e=>{ const t = e.target && e.target.closest; if(!t) return;
   const go = e.target.closest('[data-facility-upgrades]'); if(go){ e.preventDefault(); openFacilityUpgrades(go.dataset.facilityUpgrades); return; }
   const tb = e.target.closest('[data-facility-tab]'); if(!tb) return; e.preventDefault();
@@ -5006,18 +4994,15 @@ let DIALOGUE_GAP_MS = 1000, DIALOGUE_READ_MAX_MS = 8000;;
 const DIALOGUE_SPEED_KEY = 'bramblewood_dialogue_speed_v1', DIALOGUE_SPEEDS = {slow:1.5, medium:1, fast:0.6};;
 let dialogueEpoch = 0;;
 let dialogueAdvance = null;;
-const dlgMapNow = ()=> !matchState && currentTab === 'play' && playSubTab === 'conquest' ? conquestSelectedMap : null;;
 let dlgStale = null;;
 var stackQueued = 0;;
 if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));;
 let dialogueQueue = Promise.resolve();;
 let dialogueDockCollapsed = false;;
-const dialoguesPending = new Set();;
-const dialogueLastPlayed = {};; let DIALOGUE_REPEAT_MS = 180000;;
+const dialoguesPending = new Set();; let DIALOGUE_REPEAT_MS = 180000;;
 const DIALOGUE_EDITS_KEY = 'bramblewood_dialogue_edits_v1';;
 let dialogueEdits = (()=>{ try{ return JSON.parse(localStorage.getItem(DIALOGUE_EDITS_KEY)||'{}') || {}; }catch(e){ return {}; } })();;
 let showcasePickerMapId = null;;
-const dlgTipKey = ()=>{ const s = document.querySelector('#playSubBody [data-screen]'); return [currentTab, playSubTab, s ? s.dataset.screen : '', !!matchState && !matchState.over].join(); };;
 const STORY_SCENES_KEY = 'bramblewood_story_scenes_v1', STORY_SCENES_MODES = ['full', 'short', 'off'];;
 const S1L = [
   ['m0a1','shieldback','arr',0], ['m0a2','swiftpaw','arr',0], ['m1a1','hedgehog','arr',1], ['m1a2','hedgehog','arr',1], ['m2a1','mouse','arr',3],
@@ -6271,12 +6256,6 @@ const JUMPER_SKIRMISHES = [
 const JUMPER_KEY = 'bramblewood_jumpers_v1';;
 const BOSS_WORD_ICON = {'Mini-boss':'💢', 'Boss':'💀', 'Big boss':'👑', 'World Boss':'🌍'};;
 applyNodeEdits();;
-const RAID_PREVIEWS = [
-  { id:'preview-tideclaw', icon:'🏖️', name:'Tideclaw, the Low-Tide King', blurb:'Something enormous drags itself up the sand at low tide. Nobody has stayed long enough to sketch it properly.' },
-  { id:'preview-embermaw', icon:'🌋', name:'???', blurb:'Scouts report heat shimmer and a roar that carries for miles. They did not get closer.' },
-  { id:'preview-nightwing', icon:'🌙', name:'???', blurb:'Something with wings that only hunts after the last torch goes out.' },
-  { id:'preview-ironclad', icon:'⚙️', name:'???', blurb:'Fully armored, front to back. Rumor says there is no soft angle to try.' },
-];;
 const KIND_LABEL = {skirmish:'Skirmish', elite:'⭐ Elite', champion:'🏅 Champion', miniboss:'💢 Mini-boss', subboss:'☠️ Sub-boss', boss:'💀 Boss', dungeon:'🗝️ Dungeon', worldboss:'🌍 World Boss', raidboss:'👑 Raid', megaraid:'👑 Mega Raid', finalboss:'👑 Campaign Boss', tutorial:'🎓 Tutorial'};;
 const KIND_BASE = {champion:'elite', miniboss:'elite', subboss:'boss', dungeon:'elite', worldboss:'raidboss', megaraid:'raidboss'};;
 const KIND_GLYPH = {elite:'⭐', champion:'🏅', miniboss:'💢', subboss:'☠️', boss:'💀', dungeon:'🗝️', worldboss:'🌍', raidboss:'👑', megaraid:'👑', finalboss:'👑'};;
@@ -6421,6 +6400,7 @@ const CoopM = (typeof BramblewoodCoop!=='undefined') ? BramblewoodCoop : null;;
 const GD = {s:null, phase:'closed', kind:'local', code:'', paid:[], energyPaid:0, defs:null, defsHash:'', invites:[], inviteSub:null, server4p:null, roomId:null,
   floorEnd:null, endInfo:null, joinTimer:null, leaveArm:0, hub:null, startSeed:0, note:'', typeId:'hollow'  };;
 const GD_OPEN_AFTER_MAP = 16;;
+const GD_THEMED_NAME = {hollow: 'ui.res4-gd-hollow'};;
 document.addEventListener('click', e=>{
   const b = e.target && e.target.closest && e.target.closest('[data-gd-open]'); if(!b) return;
   e.preventDefault(); const k = b.dataset.gdOpen;
@@ -6657,14 +6637,11 @@ PROGRESS_KEYS.push(EXP_TUT_KEY);; PROGRESS_MERGE_KEYS[EXP_TUT_KEY] = (a, b)=>{ c
   return JSON.stringify({seen: Object.assign({}, x.seen, y.seen), off: x.off || y.off ? 1 : 0}); };;
 const CD1_BOSS_MS = 1400;;
 const BOSS_MET = new Set(), BOSS_FORM_MS = {mini:1100, short:600};;
-const BOSS_ART = new Map();;
-const BOSS_GROUND = {water:'water', reef:'water', swamp:'swamp', beach:'sand', desert:'sand', savanna:'sand', tundra:'snow', alpine:'snow', frostfire:'snow', ash:'lava', volcano:'lava', forge:'lava', forest:'leaves', meadow:'leaves', mist:'leaves', fungal:'leaves', night:'leaves', cave:'rock', crystal:'rock', castle:'rock', warfield:'rock', dungeon:'rock'};;
 const bossDropOpts = (node, form)=> ({ground: bossGroundOf(node), level: fxLevel(), speed: 1, size: form === 'mini' ? .8 : 1, ms: form === 'mini' ? 600 : 760});;
 const BOSS_SPLASH = {
   'mpd:18-A-9': {look: 'sand', at: '40% 16%', art: 'assets/bossart/quicksand-queen.webp?v=0066b27de2', map: 'assets/bossart/quicksand-queen-map.webp?v=2531355f29'},
   'm11:20-10': {look: 'snow', at: '40% 40%', art: 'assets/bossart/cave-warlord.webp?v=436039d245', map: 'assets/bossart/cave-warlord-map.webp?v=783e01221a'},
   'mx:20-B-4': {look: 'ember', at: '25% 30%', art: 'assets/bossart/caldera-wyrm.webp?v=3a3229b702', map: 'assets/bossart/caldera-wyrm-map.webp?v=c050670e5b'}};;
-const BOSS_SPLASH_KEY = 'bramblewood_boss_splash_v1';;
 const RV2_SIDE_CLASS = {mp:'delve', mg:'delve', mz:'challenge', mj:'delve', mq:'challenge', ms:'challenge', mv:'challenge', mn:'delve', my:'delve', mpd:'delve', me:'challenge', mx:'boss', mo:'challenge', mi:'challenge', m9:'delve'};;
 const RV2_SIDE_UNIQUE = {delve: 3, challenge: 1, ask: 2, boss: 5};;
 const RV_FLIPS_KEY = 'bw_rv_flips_v2';; try{ localStorage.removeItem('bw_rv_flips_v1'); }catch(e){};
@@ -7374,8 +7351,6 @@ let p3FarewellAt = 0;;
 const ANIM2_K = {gap: 0.6, swing: 0.6, cue: 0.4, windup: 0.5, strike: 0.7};;
 let ANIM2_NOW = false;;
 let VIS4_AVA = null;;
-const HINT1_CARDS = ['cave-pseudoscorpion', 'pike-lancer', 'newt-doctor', 'snail-mail', 'cone-cutter-squirrel', 'owl-fletcher', 'royal-flush-sea-slug', 'field-mouse', 'bee-drone', 'night-watchman', 'field-crow'];;
-const HINT1_KEY = 'bramblewood_hint1_v1';;
 document.addEventListener('keydown', e=>{
   const t = e.target; if(!t || !t.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
   if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target, #leaderWidget.summonable'  )){ e.preventDefault(); t.click(); } return; }
@@ -7825,7 +7800,6 @@ let simResults = null;;
 let myriadIncludeLocked = false;;
 const RECENT_OPP_KEY = 'bramblewood_recent_opponents_v1';;
 let simAnyDeckSize = false;;
-const RECENT_OPP_MODE_LABEL = {ai:'Quick Battle', pvp:'PvP', conquest:'Conquest', gauntlet:'Gauntlet', dungeon:'Dungeon', raidOffline:'Raid', raidOnline:'Online Raid', async:'Async', autobattle:'Autobattler', liveRanked:'Ranked', pc:'Pass & Play'};;
 let matchLogTab = null;;
 let powerResults = null;;
 let currentTab = 'home';;
@@ -7915,7 +7889,6 @@ const ITEM_DEFS = {
 };;
 const ITEM_REFILL = {draught:1, kindling:1, scoutmap:1, firepot:1, honeycake:1, whetstone:1, caltrops:1}, ITEM_CAP = 5, ITEMS_KEY = 'bramblewood_items_v1';;
 const ITEM_PVE_MODES = new Set(['conquest','ai','gauntlet','dungeon','raidOffline']);;
-const RENAME_TICKET = {icon:'🎫', name:'Rename Ticket', desc:'Spend one to rename your guild.'};;
 const RENAME_TICKET_KEY = 'bramblewood_rename_tickets_v1', RENAME_TICKET_GIFT_KEY = 'bramblewood_rename_ticket_gift_v1';;
 const RENAME_TICKET_PRICE = 250, RENAME_TICKET_CAP = 9;;
 const RENAME_TICKET_GIFT_BEFORE = Date.parse('2026-10-26T00:00:00Z');;
@@ -8227,8 +8200,6 @@ const FACTION_PACK_OWN = 2, FACTION_PACK_GENERAL = 1;;
 const FACTION_PACK_FOIL = 0.01;;
 const FACTION_PACKS_KEY = 'bramblewood_faction_packs_v1', SUBFACTIONS_KEY = 'bramblewood_subfactions_v1';;
 const CLAN_COST = 5, CLAN_CARDS = 3, CLAN_REPEATS_A_DAY = 3;;
-const CLAN_SHARE = {common: 52, uncommon: 30, rare: 13, veryrare: 5};;
-const CLAN_DROP = [[20, [.15, .30, .50]], [40, [.20, .35, .60]], [Infinity, [.20, .40, .75]]];;
 const packRevealQueue = [];; let packRevealTimer = null;; let pl1PackSession = null;;
 let packRevealInFlight = false;;
 let packHoldForReplay = 0;;
@@ -8269,10 +8240,8 @@ let guildLoadError = false;;
 let guildBrowseError = false;;
 const GUILD_NAME_MIN = 3, GUILD_NAME_MAX = 24;;
 const GuildM = (typeof BramblewoodGuild!=='undefined') ? BramblewoodGuild : null;;
-const GUILD_SKILLS_SHOW_SOON = true;;
 let guildSkills = {guildId: null, status: 'idle', levels: {}, seeds: 0, at: 0};;
 const PERSONAL_KEY = 'bramblewood_personal_v1';;
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];;
 const BIRTHDAY_GIFT = {gold: 300, gems: 25};;
 setTimeout(()=>{ try{ checkBirthdayGift(); }catch(e){} }, 4000);;
 var JOURNEY3 = [['otter-kit', 'greyplume-fledgling'], ['otter-ferryman', 'sunthroat-courier'], ['rivergate-consul', 'sunspire-choirmother']];;
@@ -8767,14 +8736,9 @@ const SPEECH_BANKS = {
 const bubbleFollowers = new Set();; let bubbleFollowOn = false;;
 const EMOTE_RARITY = 0.45, EMOTE_GAP_MS = 1400;; let lastEmoteAt = 0;;
 const CHATTER_GAP_MS = 7000, CHATTER_EMOTES = {kill:1, death:1, hurtBig:1, win:1, loss:1}, chatterLast = {A:0, B:0};;
-const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '🙈', 'ui.multi1-oops']];;
-const castleEmoteOf = id=> CASTLE_EMOTES.find(e=> e[0] === id) || null;;
 const CASTLE_EMOTE_SKIN = {wave:'hello', 'tip-of-the-hat':'hello', ribbit:'hello', nice:'gg', 'good-game':'gg', 'hat-toss':'gg', wow:'wow', cheer:'wow', zoom:'wow', 'seal-laugh':'laugh', howl:'laugh', 'tiny-roar':'laugh', 'campfire-song':'laugh', thinking:'think', 'upside-down-map':'think', sleepy:'think', oops:'oops', phew:'oops'};;
 const CASTLE_CAST = {traveller:1, 'thistle-baron':1, frog:1, beetle:1, hedgehog:1, otternarian:1, shieldback:1, vesper:1, 'raider-otter':0, 'smoke-raccoon':0, 'harp-seal-pup':0, 'snow-ermine':0, 'prospector-mole':0, 'salvager-hermit-crab':0, 'courier-pigeon':0, courier:0};;
-const CASTLE_CAST_OF = {'wandering-traveller':'traveller', rat:'traveller', badger:'thistle-baron', otter:'raider-otter', hummingbird:'vesper', frog:'frog', toad:'frog', beetle:'beetle', hedgehog:'hedgehog', raccoon:'smoke-raccoon', seal:'harp-seal-pup', stoat:'snow-ermine', weasel:'snow-ermine', mole:'prospector-mole', crab:'salvager-hermit-crab', pigeon:'courier-pigeon', bird:'courier-pigeon', mouse:'courier'};;
 const CASTLE_EMOTE_GAP_MS = 3000, CASTLE_EMOTE_SHOW_MS = 2100, CASTLE_EMOTE_KEY = 'bw_castle_emotes_v1', CASTLE_MUTE_KEY = 'bw_castle_emotes_mute_v1';;
-const CASTLE_TEMPERS = {warm:{hello:'hello', gg:'gg', wow:'laugh', laugh:'laugh', think:'think', oops:'gg'}, proud:{hello:'think', gg:'laugh', wow:'gg', laugh:'think', think:'laugh', oops:'laugh'},
-  sly:{hello:'laugh', gg:'oops', wow:'laugh', laugh:'think', think:'hello', oops:'wow'}, shy:{hello:'hello', gg:'oops', wow:'oops', laugh:'oops', think:'think', oops:'oops'}};;
 document.addEventListener('click', e=>{
   const t = e.target && e.target.closest ? e.target : null; if(!t) return; const say = t.closest('[data-m1-say]'), b = t.closest('[data-m1]');
   if(say){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(say.dataset.m1Say); return; }
@@ -8792,8 +8756,7 @@ const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search); if
 let duelOld = null;;
 const DUEL_RULES = '+sealed', DUEL_ID = /^link-[A-Z0-9]{4,6}-[a-z0-9]{16}$/;;
 const duelB64 = u=> btoa(String.fromCharCode(...new Uint8Array(u))), duelUnB64 = t=> Uint8Array.from(atob(String(t || '').slice(0, 20000)), c=> c.charCodeAt(0));;
-let DUEL = null;;
-const DUEL_QUIET_MS = 30000;; let duelSeen = 0, duelQuietTimer = null;;
+let DUEL = null;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'watch') return standsAsk(); if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
@@ -8803,7 +8766,6 @@ if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink
 const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝'}, DUEL_BEE = 'bee-drone';;
 const FIVE_MS = 2000, FIVE_FUR = {frog:['#79b341','#dfeaa6'], beetle:['#46557a','#a9bbe0'], hedgehog:['#b98a5a','#f3d5b5'], traveller:['#8d6c4a','#e6c39c'], 'thistle-baron':['#6a6674','#d9c3c8'], otternarian:['#8b5e3c','#e8c19a'], shieldback:['#7f8f4c','#dbe0a4'], vesper:['#7c5cae','#dcc6f2'], 'raider-otter':['#8b5e3c','#e8c19a'], 'smoke-raccoon':['#71757f','#d3c6c4'],
   'harp-seal-pup':['#e9e7e1','#a79a92'], 'snow-ermine':['#f4f1e8','#e0aba4'], 'prospector-mole':['#55495a','#e6aaa6'], 'salvager-hermit-crab':['#cf5632','#f5bb95'], 'courier-pigeon':['#8f9aac','#e19a84'], courier:['#b88d60','#f2d3ae']};;
-const FIVE_PAW = ['....##.##....', '....oo.oo....', '##..oo.oo..##', 'oo..##.##..oo', 'oo.#######.oo', '.###########.', '.###ooooo###.', '.##ooooooo##.', '.###ooooo###.', '..#########..', '...#######...', '...#######...', '...#######...'];;
 let FIVE = null;;
 const fiveEls = ()=> [...document.querySelectorAll('.m2-five')], fiveSet = (side, c)=> fiveEls().forEach(e=>{ const f = e.querySelector('.m2-f.' + side); if(f){ f.classList.remove('is-up', 'is-hang'); if(c){ void f.offsetWidth; f.classList.add(c); } } e.classList.toggle('is-busy', !!e.querySelector('.is-up')); });;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : b.dataset.m2 === 'seat' ? standsTake() : duelNextPick(b.dataset.m2); }, true);;
@@ -8821,7 +8783,6 @@ const BARK_KINDS = [
 ];;
 const BARK_MAX_LEN = 48, BARK_HOLD_S = 1.08, BARK_SHOW_MS = 1650;;
 let barkCurrent = null;;
-const arriveCalls = {match: null, seen: new Set(), at: 0};;
 const HandDrag = (function(){
   const MAX_TILT = 30;
   function tiltAt(x){

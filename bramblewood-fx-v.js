@@ -2930,7 +2930,7 @@ function vrRun(host, f, px, x, y, ms, hold){
   b.style.cssText = `width:${W}px; height:${H}px; left:${x}; top:${y}; margin:${-f.ay*px}px 0 0 ${-f.ax*px}px;${host === document.body ? ' position:fixed; z-index:1190;' : ''}`; b.append(c); host.append(b);
   const kf = ms.map((v, i)=>{ const k = {transform: `translateX(${-i*W}px)`, offset: at/T, easing: 'step-end'}; at += v; return k; }).concat({transform: `translateX(${-(ms.length - 1)*W}px)`, offset: 1});
   const a = c.animate(kf, {duration: T, fill: 'forwards'}), end = ()=> b.remove(); a.oncancel = end; a.onfinish = ()=> hold ? setTimeout(end, hold) : end();
-  let more = 6; const sweep = ()=>{ if(b.isConnected && a.playState === 'running' && !document.hidden && more--) setTimeout(sweep, 600); else end(); }; setTimeout(sweep, T + (hold || 0) + 600); /* 2027-01-02 (VFXRUN4): a film that began late on a slow phone is played out, not cut */ return b; }
+  let more = 2; const sweep = ()=>{ if(b.isConnected && a.playState === 'running' && !document.hidden && more--) setTimeout(sweep, 600); else end(); }; setTimeout(sweep, T + (hold || 0) + 600); /* 2027-01-02 (VFXRUN4): a film that began late on a slow phone is played out, not cut; gone 1.8 s after its time at the latest */ return b; }
 // a blow meets a unit. dmg, type; up: it travels up the screen; crit, kill, blocked; stop: how long the star stands (the hit-stop's own length). Returns 1 when drawn.
 const VR_SIZE = d=> d >= 13 ? 2 : d >= 8 ? 1.7 : d >= 4 ? 1.2 : .85, VR_BITS = d=> d >= 8 ? 13 : d >= 4 ? 8 : 5;
 let vrN = 0;
