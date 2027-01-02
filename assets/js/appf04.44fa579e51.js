@@ -3061,7 +3061,7 @@ async function duelListen(){
   for(let i = 0; i < 100 && sbClient && sbClient.getChannels && sbClient.getChannels().some(c=> c.topic === 'realtime:coop-room-duel-' + D.code); i++){ await new Promise(r=> setTimeout(r, 100)); if(!mine()) return; }
   D.net = duelTransport(D.code); if(!D.net){ D.state = navigator.onLine === false ? 'offline' : 'noserver'; return duelRender(); }
   D.net.onMessage(msg=>{ if(mine()) duelMsg(msg); }); if(D.net.onStatus) D.net.onStatus(()=>{ if(mine() && D.state !== 'go'){ D.state = 'offline'; duelRender(); } });
-  const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(!D.host) D.net.send({t:'hi', from: D.me, peer: duelMe(), hash: GD.defsHash}); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
+  const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(D.again && Date.now() - D.t0 > DUEL_SLOW_MS){ D.again = false; duelRender(); } if(!D.host) D.net.send({t:'hi', from: D.me, peer: duelMe(), hash: GD.defsHash}); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
   beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
 }
 function duelWatch(m){
