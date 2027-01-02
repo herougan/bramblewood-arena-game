@@ -2793,4 +2793,7 @@ function duelRender(){
   setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
 }
+function hideLinkDone(){ try{ const u = new URL(location.href); if(!u.searchParams.has('hide')) return; u.searchParams.delete('hide'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){} }
+function hideFirst(f){ const busy = ()=> /[?&]hide=/.test(location.search) || !!document.querySelector('.hd'); if(!busy()) return f();
+  const t = setInterval(()=>{ if(matchState) return clearInterval(t)  ; if(!busy()){ clearInterval(t); f(); } }, 300); }
 function rankLoad(){ let raw = null; try{ raw = localStorage.getItem(RANK_KEY); }catch(e){} return rankParse(raw); }

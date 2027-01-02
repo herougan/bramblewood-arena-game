@@ -8,3 +8,7 @@
 - Left: cost at 4x (cost.js), the neighbours' tests.
 - 08:11 to 09:00: batch merged; the suite's findings. A drag is read once a frame; the scene asks for 30 frames a second from a timer, so the page commits 30 times, not 60. lagscan: its drawing loop is reviewed (one, only while a talk is up, stops with it).
 - Cost (cost.js, phone, CPU 4x, a shared and noisy machine; main thread ms a second): a scene 260 to 800, the same talk with its old still picture 10 to 260; a picture takes 0.5 to 11 ms to draw (sand 11, algae 9.5, the rest under 6.5); 20 to 27 pictures a second.
+
+## STORYPERF (2027-01-02): cost of each scene, main-thread ms a second at 4x, 390 px (before, 2 runs; after, middle of 3)
+dry river 270, 258 -> 91 · fireflies 284, 312 -> 108 · algae 434, 498 -> 191 · rain 298, 391 -> 126 · lantern 330, 343 -> 206 · bridge 224, 270 -> 168 · sand 434, 498 -> 134 · echo 369, 390 -> 147 · building site 221, 224 -> 165 · earthquake 301, 325 -> 268 · fire 438, 412 -> 222 · comet 273, 390 -> 289.
+How: the page wakes only for a frame it draws (20 a second; rain, sand, fire, earthquake up to 30 where a frame is nearly free), nothing is drawn beside the view, still parts are painted once, the covered village rests, half the sparks on weak devices. Left: earthquake and comet.

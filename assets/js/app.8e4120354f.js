@@ -6473,7 +6473,7 @@ document.addEventListener('keydown', e=>{
   const k = conquestKeyNav; if(!k || typeof currentTab === 'undefined' || currentTab !== 'play' || playSubTab !== 'conquest') return;
   if((typeof matchState !== 'undefined' && matchState && !matchState.over) || conquestLayoutEdit || conquestLinkEdit) return;
   const t = e.target; if(t && (t.closest && t.closest('input, textarea, select, [contenteditable="true"]'))) return;
-  if(!document.getElementById('conquestCanvas') || document.querySelector('.modal-overlay:not([hidden]) .modal, .ds2-overlay, .po2-stage, .winloss-overlay')) return;
+  if(!document.getElementById('conquestCanvas') || document.querySelector('.modal-overlay:not([hidden]) .modal, .ds2-overlay, .po2-stage, .winloss-overlay, .hd'  )) return;
   const go = e.key === 'ArrowUp' ? k.prev : k.next; if(!go || !isMapUnlocked(go, loadConquestProgress())) return;
   e.preventDefault();
   if(k.map.sub) leaveSubMap(k.map, k.body); else conquestPanTo(go.id, k.body, k.progress);
@@ -8791,9 +8791,8 @@ window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel &
 document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);;
 const HIDE_MAPS = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm4', 'mh', 'mr', 'm7', 'my', 'mt'];;
-const hideAsked = (()=>{ try{ const u = new URL(location.href), q = u.searchParams; if(!q.has('hide')) return null; const o = {s: String(q.get('hide')).slice(0, 40), from: String(q.get('from') || '').replace(/[<>"`&]/g, '').trim().slice(0, 24)};
-  q.delete('hide'); q.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return o; }catch(e){ return null; } })();;
-if(hideAsked && !duelAsked) setTimeout(()=> hideCall('hdLink', hideAsked.s, hideAsked.from), 0);;
+const hideAsked = (()=>{ try{ const u = new URL(location.href), q = u.searchParams; if(!q.has('hide')) return null; const o = {s: String(q.get('hide')).slice(0, 40), from: String(q.get('from') || '').replace(/[<>"`&]/g, '').trim().slice(0, 24)}; return o; }catch(e){ return null; } })();;
+if(hideAsked){ if(duelAsked) hideLinkDone(); else setTimeout(()=> hideCall('hdLink', hideAsked.s, hideAsked.from), 0); };
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [
   {key:'play', label:'On Emerge', hint:'About 1 in 3 plays (a leader or boss always speaks on arrival).'},

@@ -113,7 +113,7 @@ const tabJs = rd('tools/hub/library_tab.js'); ok(!/localStorage|sessionStorage|i
   }catch(e){ ok(false, '4. the filter runs against a stub page: ' + (e && e.stack || e)); }
 }
 const ai = rd('docs/action-items.md');
-ok(/\n## Where docs live\n/.test(ai) && /Library/.test(ai.split('## Where docs live')[1].split('\n## ')[0]) && ai.indexOf('## Where docs live') < ai.indexOf('## 10-23 20:50'), '4. docs/action-items.md has the "Where docs live" note at the top');
+ok(/\n## Where docs live\n/.test(ai) && /Library/.test(ai.split('## Where docs live')[1].split('\n## ')[0]) && ai.indexOf('## Where docs live') < ai.indexOf('## History: the owner') /* 2027-01-02: October is in docs/archive */, '4. docs/action-items.md has the "Where docs live" note at the top');
 ok(/hub4-2026-10-24\.js/.test(rd('tests/run-all.sh')), '4. the test is listed in tests/run-all.sh');
 console.log(`hub4: ${checks - fail}/${checks} passed`);
 process.exit(fail ? 1 : 0);
