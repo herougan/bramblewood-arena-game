@@ -1,0 +1,761 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T11:03:44.639Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mkf",
+  "num": 33,
+  "name": "Kelp Forest"
+ },
+ "level": 1,
+ "pool": [
+  "cuttlefish-illusionist",
+  "glass-octopus",
+  "harbor-seal",
+  "kelpborn-otter",
+  "leopard-seal",
+  "megalodon-fossil",
+  "moray-ambusher",
+  "nautiloid",
+  "octopus-tactician",
+  "purple-sea-urchin",
+  "river-mink",
+  "sea-bass",
+  "selkie-wavebinder"
+ ],
+ "poolNames": [
+  "Cuttlefish",
+  "Glass Octopus",
+  "Harbor Seal",
+  "Kelpborn Otter",
+  "Leopard Seal",
+  "Megalodon Tooth",
+  "Moray Eel",
+  "Nautiloid",
+  "Octopus",
+  "Purple Sea Urchin",
+  "Mink",
+  "Sea Bass",
+  "Selkie Wavebinder"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:70-1",
+   "label": "vs 70-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:70-2",
+   "label": "vs 70-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:70-3",
+   "label": "vs 70-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:70-4",
+   "label": "vs 70-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:70-5",
+   "label": "vs 70-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:70-6",
+   "label": "vs 70-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:70-7",
+   "label": "vs 70-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 70-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road33",
+   "label": "vs reference deck (Map 33) under 70-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 70-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "cuttlefish-illusionist",
+    "glass-octopus",
+    "harbor-seal",
+    "leopard-seal",
+    "megalodon-fossil",
+    "moray-ambusher",
+    "nautiloid",
+    "octopus-tactician",
+    "river-mink",
+    "sea-bass",
+    "selkie-wavebinder"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "cuttlefish-illusionist",
+    "harbor-seal",
+    "kelpborn-otter",
+    "moray-ambusher",
+    "octopus-tactician",
+    "purple-sea-urchin",
+    "river-mink",
+    "sea-bass",
+    "selkie-wavebinder"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:evasion",
+   "label": "evasion (skill family)",
+   "cards": [
+    "harbor-seal",
+    "leopard-seal",
+    "moray-ambusher"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 5,
+   "moves": 2,
+   "games": 1800,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:tide",
+   "steps": 5,
+   "moves": 1,
+   "games": 1580,
+   "apartFromEarlier": 6
+  },
+  {
+   "focus": "family:evasion",
+   "steps": 5,
+   "moves": 1,
+   "games": 1600,
+   "apartFromEarlier": 7
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 2,
+   "games": 1580,
+   "apartFromEarlier": 9
+  }
+ ],
+ "apart": 6,
+ "seconds": 301,
+ "games": 7200,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (13 copies at 1+ Lumber, average 0.8)",
+    "tide x14"
+   ],
+   "deck": {
+    "cuttlefish-illusionist": 4,
+    "kelpborn-otter": 3,
+    "leopard-seal": 3,
+    "nautiloid": 3,
+    "octopus-tactician": 3,
+    "purple-sea-urchin": 4
+   },
+   "cards": [
+    {
+     "id": "cuttlefish-illusionist",
+     "name": "Cuttlefish",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "purple-sea-urchin",
+     "name": "Purple Sea Urchin",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "kelpborn-otter",
+     "name": "Kelpborn Otter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "nautiloid",
+     "name": "Nautiloid",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "octopus-tactician",
+     "name": "Octopus",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.65,
+   "ci": [
+    0.5935,
+    0.7065
+   ],
+   "avgLumber": 0.8,
+   "avgWait": 1.3,
+   "curve": {
+    "0": 7,
+    "1": 10,
+    "2": 3
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 14
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:70-1",
+     "label": "vs 70-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-2",
+     "label": "vs 70-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-3",
+     "label": "vs 70-3 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-4",
+     "label": "vs 70-4 skirmish's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-5",
+     "label": "vs 70-5 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-6",
+     "label": "vs 70-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-7",
+     "label": "vs 70-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 70-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road33",
+     "label": "vs reference deck (Map 33) under 70-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 70-3's field",
+     "p": 0.75,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (15 copies at 1+ Lumber, average 0.8)",
+    "tide x20"
+   ],
+   "deck": {
+    "cuttlefish-illusionist": 4,
+    "kelpborn-otter": 3,
+    "moray-ambusher": 4,
+    "purple-sea-urchin": 2,
+    "sea-bass": 4,
+    "selkie-wavebinder": 3
+   },
+   "cards": [
+    {
+     "id": "cuttlefish-illusionist",
+     "name": "Cuttlefish",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "moray-ambusher",
+     "name": "Moray Eel",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "sea-bass",
+     "name": "Sea Bass",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "kelpborn-otter",
+     "name": "Kelpborn Otter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "selkie-wavebinder",
+     "name": "Selkie Wavebinder",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "purple-sea-urchin",
+     "name": "Purple Sea Urchin",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6083,
+   "ci": [
+    0.5532,
+    0.6635
+   ],
+   "avgLumber": 0.75,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 5,
+    "1": 15
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 20
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:70-1",
+     "label": "vs 70-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-2",
+     "label": "vs 70-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-3",
+     "label": "vs 70-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-4",
+     "label": "vs 70-4 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-5",
+     "label": "vs 70-5 elite's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-6",
+     "label": "vs 70-6 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-7",
+     "label": "vs 70-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 70-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road33",
+     "label": "vs reference deck (Map 33) under 70-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 70-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "big (13 copies at 1+ Lumber, average 0.7)",
+    "tide x16"
+   ],
+   "deck": {
+    "cuttlefish-illusionist": 4,
+    "kelpborn-otter": 3,
+    "megalodon-fossil": 4,
+    "moray-ambusher": 2,
+    "purple-sea-urchin": 4,
+    "selkie-wavebinder": 3
+   },
+   "cards": [
+    {
+     "id": "cuttlefish-illusionist",
+     "name": "Cuttlefish",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "megalodon-fossil",
+     "name": "Megalodon Tooth",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "purple-sea-urchin",
+     "name": "Purple Sea Urchin",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "kelpborn-otter",
+     "name": "Kelpborn Otter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "selkie-wavebinder",
+     "name": "Selkie Wavebinder",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "moray-ambusher",
+     "name": "Moray Eel",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.5667,
+   "ci": [
+    0.51,
+    0.6233
+   ],
+   "avgLumber": 0.65,
+   "avgWait": 0.9,
+   "curve": {
+    "0": 7,
+    "1": 13
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 16
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:70-1",
+     "label": "vs 70-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-2",
+     "label": "vs 70-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-3",
+     "label": "vs 70-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-4",
+     "label": "vs 70-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-5",
+     "label": "vs 70-5 elite's deck",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-6",
+     "label": "vs 70-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-7",
+     "label": "vs 70-7 miniboss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 70-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road33",
+     "label": "vs reference deck (Map 33) under 70-2's field",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 70-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "family:evasion",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "tide x18",
+    "evasion x10"
+   ],
+   "deck": {
+    "harbor-seal": 4,
+    "kelpborn-otter": 3,
+    "leopard-seal": 2,
+    "moray-ambusher": 4,
+    "purple-sea-urchin": 3,
+    "sea-bass": 4
+   },
+   "cards": [
+    {
+     "id": "harbor-seal",
+     "name": "Harbor Seal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "moray-ambusher",
+     "name": "Moray Eel",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "sea-bass",
+     "name": "Sea Bass",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "kelpborn-otter",
+     "name": "Kelpborn Otter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "purple-sea-urchin",
+     "name": "Purple Sea Urchin",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "leopard-seal",
+     "name": "Leopard Seal",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.5625,
+   "ci": [
+    0.5078,
+    0.6172
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1.15,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 18
+    },
+    {
+     "f": "evasion",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:70-1",
+     "label": "vs 70-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-2",
+     "label": "vs 70-2 skirmish's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-3",
+     "label": "vs 70-3 skirmish's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-4",
+     "label": "vs 70-4 skirmish's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-5",
+     "label": "vs 70-5 elite's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-6",
+     "label": "vs 70-6 elite's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:70-7",
+     "label": "vs 70-7 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 70-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road33",
+     "label": "vs reference deck (Map 33) under 70-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 70-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 12
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mkf --pool cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,family:evasion,open --level 1 --mode map-true"
+}
