@@ -1,3 +1,8 @@
+## 2027-01-02 GULL1: the village's gull flies, lands and leaves
+- **Players (owner 17:20):** the gull looks where it flies. It comes from beyond one edge of the window and leaves beyond the other; a redraw of the village no longer sends it back. Sometimes two or three come. Often one glides down, lands on a lamp post, a roof or a treetop, looks about for some seconds and flies off. 1.5 times as fast, 25% smaller. Tap beside a standing gull and it goes.
+- **Why it flipped:** the two wing pictures looked different ways. Seven new ones, drawn by hand on the village's own pixels (`tools/art/village_gull.py`), all look one way and are mirrored.
+- Refers to: (a) Stardew Valley's crows and gulls (they stand, and go when you come near) · (b) secondary action, squash and arcs (the twelve principles of animation).
+- Code: GULL1 in `bramblewood-village.js`. Two browser animations a bird, no frame loop. No gull at night, at Effects None or with reduced motion, as before. Test: `tests/gull1-2027-01-02.js` (`--film` writes the film).
 ## 2027-01-02 Package APPSIZE2: the first download and a one-line fix are small again
 - **Players:** nothing changes to see. The start sends 1.348 MB where it sent 1.404 MB, and a one-line fix 324 KB where it sent 360 KB.
 - **Later now:** what no measured start runs is read after the loading screen (friend duel and its stands, clan tokens, bluff and emotes on the castle, boss splash, Codex screens, deck and shop drawing, dialogue). Tapped in the first seconds, such a thing reads its file there and then: a short pause, no other change.

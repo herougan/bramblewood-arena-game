@@ -9540,4 +9540,5 @@ const expBoastDeal = run=>{ const keep = matchDefsOverlay, grants = matchLeaderG
 const expBoastName = id=> (getCardDefs()[id] || {}).name || id;;
 ;;
 ;;
+const VL_GULL = {v: 19.5  , beat: [0, 1, 2, 3, 2, 1], w: 24, foot: 21};;
 ;

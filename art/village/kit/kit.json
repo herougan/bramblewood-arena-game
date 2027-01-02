@@ -849,6 +849,19 @@
   "cell": 56,
   "map": null
  },
+ "gull": {
+  "w": 168,
+  "h": 24,
+  "foot": [
+   0,
+   0
+  ],
+  "layer": 3,
+  "group": "bird",
+  "sheet": "tools/art/village_gull.py",
+  "cell": 0,
+  "map": null
+ },
  "lighthouse-tall": {
   "w": 33,
   "h": 93,

@@ -11,7 +11,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sp = importlib.util.spec_from_file_location('vc', os.path.join(ROOT, 'tools/art/village_compose.py')); vc = importlib.util.module_from_spec(sp); sp.loader.exec_module(vc)
 SHAPES, GAP, WIDE = ('wide', 'tall'), 2, 340
 
-used = {'plot', 'plot-b', 'campfire-2', 'bird-1', 'bird-2', 'signpost', 'gate'} | {f'{p}-{n}' for p in vc.NAMES if p not in vc.ONE for n in (1, 2)}
+used = {'plot', 'plot-b', 'campfire-2', 'gull', 'signpost', 'gate'} | {f'{p}-{n}' for p in vc.NAMES if p not in vc.ONE for n in (1, 2)}
 used |= {e[0] for s in SHAPES for k, v in vc.LAY[s].items() if k.startswith('map ') for e in v}
 art = lambda n: vc.art('plinth-small' if n == 'statue' else n)  # the page draws the favourite card on the plinth itself
 night = lambda im: Image.fromarray(np.dstack([np.clip(np.asarray(im)[..., :3] * [.34, .42, .56] + [10, 14, 30], 0, 255), np.asarray(im)[..., 3:]]).astype('uint8'), im.mode)
