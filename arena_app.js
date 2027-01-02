@@ -21190,7 +21190,7 @@ function liveTakeState(m, snapshot){
 // fought: the board before it, the engine's events, the board after it. Their page plays it with the same replay, turned round (resolveRound's run / settle), and pays,
 // counts and writes nothing. The host's next board waits for the replay; no message, a late one or a broken one: that board alone, as before. Knowledge: docs/knowledge/multiplayer.md.
 const LIVE_ROUND_MAX = 180000, LIVE_ROUND_EVENTS = 300; // characters of a message (a round is about 70 000 at most), events of a round (50 at most in 400 fights)
-function liveRoundHost(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && !!liveMatchSub && m.forcedWinner == null; }
+function liveRoundBefore(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && liveMatchSub && m.forcedWinner == null ? JSON.stringify(liveStateOf(m, true)) : ''; } // once a round, a live fight's host only (about 25 000 characters)
 function liveRoundSend(m, before, events, over){
   let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
   const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} standsSend(m, 'blows', p); }
@@ -52699,7 +52699,7 @@ async function resolveRoundCore(opts){
   // so it lands in your hand as it is drawn; before, the hand only redrew after the round, beside the next turn's draw.
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null; // COIN1: the coin shown while this round replays
-  const peer = !!(opts && opts.settle), before = liveRoundHost(m) ? JSON.stringify(liveStateOf(m, true)) : ''; // MULTI2 (2027-01-02): the second player's page plays this round too; it counts nothing
+  const peer = !!(opts && opts.settle), before = liveRoundBefore(m); // MULTI2 (2027-01-02): the second player's page plays this round too; it counts nothing
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m)); // 2026-11-23 (package MP1, decision MP1-3 a): PvP vs a stranger alternates too (was: the stranger, side 2, every round; you scored 36% in mirrors, now 50%)
   if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; } // 2027-01-01 (COLLECT1B): won, lost by the round limit, or play on
   if(over && m.mode === 'rogue') expeditionDecideNow(m); // ROGUE4 review (2026-12-16): the run's result before the replay

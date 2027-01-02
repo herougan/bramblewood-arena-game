@@ -662,7 +662,6 @@ function startDungeonFight(){
   showVsScreen({name: (myProfile && myProfile.name) || 'You', deck: `Dungeon run · fight ${run.stage}/${DUNGEON_STAGE_COUNT}`, avatar: loadAvatar(), level: lv},
     {name: enemyCharacter.name, deck: `🗝️ bramble ${hqHp}`, avatar: randomOpponentAvatar(seededRng(run.stage * 977))}).then(()=> renderPlay());
 }
-function liveRoundHost(m){ return m.mode === 'liveRanked' && m.liveRole === 'host' && !!liveMatchSub && m.forcedWinner == null; }
 function liveRoundSend(m, before, events, over){
   let s = ''; try{ s = JSON.stringify({n: m.round, events, over: !!over, after: {players: m.players, coinPid: null}}); }catch(e){ return; } if(s.length + before.length > LIVE_ROUND_MAX) return;
   const p = JSON.parse(s); p.before = JSON.parse(before); try{ liveMatchSub.send({type:'broadcast', event:'round', payload: p}); }catch(e){} standsSend(m, 'blows', p); }

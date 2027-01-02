@@ -943,7 +943,7 @@ async function resolveRoundCore(opts){
   setupEnemyBehaviour(m);
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null;
-  const peer = !!(opts && opts.settle), before = liveRoundHost(m) ? JSON.stringify(liveStateOf(m, true)) : '';
+  const peer = !!(opts && opts.settle), before = liveRoundBefore(m);
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m));
   if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; }
   if(over && m.mode === 'rogue') expeditionDecideNow(m);
