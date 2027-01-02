@@ -47,7 +47,7 @@ const seen = pg=> pg.evaluate(()=>{ const c = document.querySelector('.winloss-c
           clear(); __set(cheap); out.cheap = two(21, 1); __set(deck);
           clear(); out.first = !!two(21, 1);
           const st = JSON.parse(localStorage.getItem('bramblewood_hint1_v1')); st.no = Date.now(); localStorage.setItem('bramblewood_hint1_v1', JSON.stringify(st)); out.quiet = two(21, 2);
-          st.no = Date.now() - 25 * 36e5; localStorage.setItem('bramblewood_hint1_v1', JSON.stringify(st)); out.nextDay = !!hint1Note(m(21, 2)); clear(); return out; }, {'cave-pseudoscorpion': 3, 'fishing-cat': 3});
+          const later = JSON.parse(localStorage.getItem('bramblewood_hint1_v1')); later.no = Date.now() - 25 * 36e5; localStorage.setItem('bramblewood_hint1_v1', JSON.stringify(later)); out.nextDay = !!hint1Note(m(21, 2)); clear(); return out; }, {'cave-pseudoscorpion': 3, 'fishing-cat': 3});
         ok(c.won === null, 'a win in between starts the count again'); ok(c.map20 === null, 'none on Map 20'); ok(c.cheap === null, 'none for a cheap deck'); ok(c.first && c.quiet === null && c.nextDay, 'Not now keeps every hint away for a day: ' + JSON.stringify(c));
         await pg.evaluate(()=> localStorage.removeItem('bramblewood_hint1_v1')); await pg.evaluate(`__set(${JSON.stringify(DECK)})`); await lose(pg); await lose(pg);
         await pg.click('[data-h1="later"]'); ok(await pg.evaluate(()=> !document.querySelector('.hint1') && JSON.parse(localStorage.getItem('bramblewood_hint1_v1')).no > 0 && !!document.getElementById('wlPrimaryBtn')), 'Not now takes the box away');

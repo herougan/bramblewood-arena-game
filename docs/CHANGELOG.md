@@ -1,3 +1,8 @@
+## 2027-01-02 Package HINT1: the cheap card you already own
+- **Players, Maps 21 and up:** after a second loss in a row to a fight, with a deck that costs Lumber, the Defeat screen names one free card you own three spare copies of, shows it beside the three that would leave, and offers **Put 3 in** with **Undo**. Once a fight; "Not now" keeps it quiet for a day. "Try again" plays the new deck.
+- **Measured, the new card never forged:** three test decks gain 11, 8 and 6 points of their map's fights; four others 16, 9, 8 and 4. The card order changed for this (HINT1-1).
+- **Refers to:** (a) Slay the Spire (the card itself is offered, with a way to pass) · (b) user control and freedom (Nielsen), Fitts's law.
+- **Code:** HINT1 block in `arena_app.js` (`hint1Rule`, also read by `tools/road6/hint.js --own`); `deckSwapApply` takes several cards. Four new texts, 12 languages. Test: `tests/hint1-2027-01-02.js`.
 ## 2027-01-02 Package ROAD6: three easy fights get harder, one hard fight easier
 - **Players, The Ancient Sloth Titan (40-9):** four Gaur stand with him in place of four Glacial Ape-Kings. Won 28 / 22% by the Map reference deck (was 38 / 34, target 27).
 - **Players, The Octopus Matron (33-7):** one and a half times the Shield. 33 / 30 -> 29 / 27% (target 25).

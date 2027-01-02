@@ -19,3 +19,14 @@ Read 2027-01-02 (PLAYFIX1), **titles only**, and after the build, not before it.
 **Not found.** Nothing read on how other card games queue talk against results. Questions for the coordinator: do the pages above say a contextual tip should expire with its context?
 
 **What we learned.** PLAYFIX1's test: 18 checks at each of 390, 360 and 1366.
+
+## After a loss: offering a deck change (HINT1, 2027-01-02, titles only)
+- NN/g, ten usability heuristics (user control and freedom, help in context): https://www.nngroup.com/articles/ten-usability-heuristics/
+- Game Developer, When to hold a player's hand: https://gamedeveloper.com/design/the-art-of-the-tutorial-when-to-hold-a-player-s-hand-when-to-let-it-go
+- Game Developer, Avoiding helplessness: https://gamedeveloper.com/design/avoiding-helplessness-the-worst-feeling-in-games
+- Game Accessibility Guidelines, contextual help: https://gameaccessibilityguidelines.com/include-contextual-in-game-helpguidancetips/
+- UXmatters, five degrees of user assistance: https://uxmatters.com/mt/archives/2017/07/five-degrees-of-user-assistance.php
+
+**What it means for us:** offer after the second failure, not the first; show what changes before the tap; Undo in the same place; a "Not now" that is respected.
+**Not found:** nothing read on how card games offer a swap on the defeat screen (the search gave no page on it).
+**What we learned.** On a 360 x 740 phone four compact tiles fit one row only under 15vw each. The card he swaps in is at its own level: measured gains fell from 11-26 to 2-11 points with the first card order.

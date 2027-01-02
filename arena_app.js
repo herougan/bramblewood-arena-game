@@ -33440,12 +33440,13 @@ function deckSwapSuggestion(outId, skip){
     eligible: swapEligibleDef, copyLimit: id=> deckCopyLimit(id, defs), costBracket: swapCostBracket, levelOf: getCardLevel, leaderId: myLeaderId, only: outId}, skip);
 }
 function deckSwapApply(s){ // 2027-01-02 (HINT1): also {outs: {id: copies}, in, n}, several at once
+  const paint = ()=>{ if(document.getElementById('myDeckList')) renderMyDeckPanels(); }; // off the Camp there is no list to draw
   const outs = s.outs || {[s.out]: 1}, was = Object.keys(outs).concat(s.in).map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
   Object.entries(outs).forEach(([id, k])=>{ myDeckCounts[id] -= k; if(myDeckCounts[id] <= 0) delete myDeckCounts[id]; });
   myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + (s.n || 1);
   was.forEach(w=>{ if(outs[w.id]) setDeckCopyPicks(w.id, w.picks.slice(0, myDeckCounts[w.id] | 0)); });
-  saveMyDeck(); renderMyDeckPanels();
-  return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); renderMyDeckPanels(); };
+  saveMyDeck(); paint();
+  return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); paint(); };
 }
 function openDeckSwapSheet(outId){
   const el = document.createElement('div'); el.className = 'deck-swap'; const skip = [];
@@ -56363,9 +56364,9 @@ function hint1BodyHTML(h){
   const defs = getCardDefs(), tile = id=> cardTileHTML(defs[id], {inPlay: true, size: 'compact'}), name = _t(defs[h.card].name);
   const btn = (act, key, cls)=> `<button type="button" class="btn small ${cls}" data-h1="${act}">${escapeHtml(TX(key))}</button>`;
   if(h.undo) return `<p role="status">✓ ${escapeHtml(TX('ui.hint1-done', {n: h.deck[h.card], name}))}</p><div class="hint1-acts">${btn('undo', 'ui.deck2-undo', '')}</div>`;
-  const fig = (id, k, cls)=> `<figure class="${cls}">${tile(id)}<figcaption>${escapeHtml(k)}</figcaption></figure>`;
+  const fig = (id, key, k, cls)=> `<figure class="${cls}">${tile(id)}<figcaption><span>${escapeHtml(TX(key))}</span> ×${k}</figcaption></figure>`; // the word alone, so the page translator finds it
   return `<p>${escapeHtml(TX('ui.hint1-why', {n: h.have, name}))}</p>
-    <div class="hint1-row">${fig(h.card, TX('ui.deck2-in') + ' ×3', 'is-in')}${Object.entries(h.out).map(([id, k])=> fig(id, TX('ui.deck2-out') + ' ×' + k, 'is-out')).join('')}</div>
+    <div class="hint1-row">${fig(h.card, 'ui.deck2-in', 3, 'is-in')}${Object.entries(h.out).map(([id, k])=> fig(id, 'ui.deck2-out', k, 'is-out')).join('')}</div>
     <div class="hint1-acts">${btn('put', 'ui.hint1-put', 'primary')}${btn('later', 'ui.hint1-later', '')}</div>`;
 }
 function hint1Wire(m){
