@@ -2163,7 +2163,7 @@ function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
   if(S.won.includes(k)){ if(!el && featureUnlocked(VL[k].spot)) VL[k].go(); else villageSheet('open:' + k); }
-  else if(el){ el.classList.add('is-shown'); setTimeout(()=> el.classList.remove('is-shown'), 2500); denyShake(el); }
+  else if(el){ villageGo.said = [k, Date.now() + 2500]; const quiet = ()=> document.querySelectorAll('.vl-sg.is-shown').forEach(x=> x.classList.remove('is-shown')); quiet(); el.classList.add('is-shown'); clearTimeout(villageGo.t); villageGo.t = setTimeout(quiet, 2500); denyShake(el); }
   else showToast(TX('toast.that-opens-up-later-keep-pushing'));
 }
 function villageLevel(){
@@ -2787,7 +2787,8 @@ function duelRender(){
     ${says ? `<p class="m1-duel-say${bad ? ' is-bad' : ''}" role="status">${escapeHtml(says)}</p>` : ''}
     ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
       : D.host && !bad && D.state !== 'go' ? `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
-        <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
+        <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>
+        <button type="button" class="btn m1-duel-hide" data-duel="hide">🙈 ${escapeHtml(TX('ui.hide1-go'))}</button>`
       : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
     ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}</div>`;
   setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);

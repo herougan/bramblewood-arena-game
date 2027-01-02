@@ -33017,6 +33017,7 @@ function cqMapMenu(pill){
   });
   const nt = row.querySelector('.cq-note'); // 2026-12-25 (MAPUI1): where the bar has no room for the description (phones), it is in the list, under this map's row
   if(cur && nt && !nt.getClientRects().length){ const d = document.createElement('p'); d.className = 'cq-row-note'; d.textContent = nt.textContent; cur.after(d); }
+  if(cur && HIDE_MAPS.includes(cur.dataset.mapid)){ const h = document.createElement('button'); h.type = 'button'; h.className = 'cq-row cq-hide'; h.setAttribute('role', 'menuitem'); h.textContent = '🙈 ' + TX('ui.hide1-go'); h.onclick = ()=>{ close(false); hideCall('hdOpen', {map: cur.dataset.mapid}); }; (cur.nextElementSibling && cur.nextElementSibling.classList.contains('cq-row-note') ? cur.nextElementSibling : cur).after(h); } // 2027-01-02 (HIDE1)
   Object.assign(menu.style, {left: pill.offsetLeft - 1 + 'px', top: pill.offsetTop - 1 + 'px', width: pill.offsetWidth + 2 + 'px'}); // over the pill
   row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
   menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); return; } const step = {ArrowDown: 1, ArrowUp: -1}[e.key]; if(!step) return; e.preventDefault(); e.stopPropagation(); /* 2026-12-24 (NAV6): not the map's arrow travel */ const rows = [...menu.querySelectorAll('.cq-row')], i = rows.indexOf(document.activeElement); rows[(i + step + rows.length) % rows.length].focus(); });
@@ -66702,7 +66703,7 @@ function villageGo(k, el){
   if(matchState && !matchState.over) return; const S = villageState(); try{ SoundKit.woodKnock(); }catch(e){}
   if(S.at[k] !== 1){ (S.lit[k] || VL[k].go)(); return; }
   if(S.won.includes(k)){ if(!el && featureUnlocked(VL[k].spot)) VL[k].go(); else villageSheet('open:' + k); } // the bar goes in; the plot goes up first
-  else if(el){ el.classList.add('is-shown'); setTimeout(()=> el.classList.remove('is-shown'), 2500); denyShake(el); } // 2027-01-01 (VILLAGE2D): a locked plot says its name when touched
+  else if(el){ villageGo.said = [k, Date.now() + 2500]; const quiet = ()=> document.querySelectorAll('.vl-sg.is-shown').forEach(x=> x.classList.remove('is-shown')); quiet(); el.classList.add('is-shown'); clearTimeout(villageGo.t); villageGo.t = setTimeout(quiet, 2500); denyShake(el); } // 2027-01-01 (VILLAGE2D): a locked plot says its name when touched; 2027-01-02 (HIDE1): also when the scene is drawn again in that time (said), or its name blinked out
   else showToast(TX('toast.that-opens-up-later-keep-pushing'));
 }
 // the other door: a place met on the road (waySpot's last button) goes up in the village, then you go in. False: not a place of the village, or it stands
@@ -75100,7 +75101,7 @@ function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== f
 // your code, the same one for a day: a link sent this morning still finds you
 function duelMyCode(){ let o = null; try{ o = JSON.parse(localStorage.getItem(DUEL_KEY) || 'null'); }catch(e){} if(!(o && gdCodeValid(o.code) && Date.now() - o.at < 864e5)){ o = {code: CoopM.newRoomCode(), at: Date.now()}; try{ localStorage.setItem(DUEL_KEY, JSON.stringify(o)); }catch(e){} } return o.code; }
 function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
-function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set('duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
+function duelUrl(code, key){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set(key || 'duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
 function duelDeckOk(deck, leader){ return deckTotal(publicDeck(deck)) === DECK_SIZE && !liveDeckErrors(deck, leader).length; }
 function duelMe(){ const leader = matchLeaderId() || null, deck = publicDeck(myDeckCounts), own = loadTutorialDone() && duelDeckOk(deck, leader); return {name: duelName(), deck: own ? deck : {}, leader: own ? leader : null, character: myCharacterId, lent: !own, who: castleMyCast()}; }
 function duelLentDeck(seed){ const defs = gdDefs(); for(let i = 0; i < 40; i++){ let d = null; try{ d = Ghosts.generateGhostDeck(defs, 1, (seed + i * 7919) >>> 0); }catch(e){} if(d && duelDeckOk(d, null)) return d; } return publicDeck(myDeckCounts); }
@@ -75172,22 +75173,35 @@ function duelRender(){
     ${says ? `<p class="m1-duel-say${bad ? ' is-bad' : ''}" role="status">${escapeHtml(says)}</p>` : ''}
     ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
       : D.host && !bad && D.state !== 'go' ? `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
-        <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
+        <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>
+        <button type="button" class="btn m1-duel-hide" data-duel="hide">🙈 ${escapeHtml(TX('ui.hide1-go'))}</button>`
       : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
     ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}</div>`;
   setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
 }
-async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D.code), text = TX('ui.multi1-share');
-  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
-  bwCopy(url, TX('ui.multi1-copied')); }
+function duelShare(){ const D = DUEL; if(D) shareLink(duelUrl(D.code), TX('ui.multi1-share')); }
+// a link goes out through the phone's own share sheet, else it is copied; false: the sheet was closed
+async function shareLink(url, text){
+  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return true; }catch(e){ if(e && e.name === 'AbortError') return false; } }
+  bwCopy(url, TX('ui.multi1-copied')); return true; }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
-  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} }); // a closed page tells the friend
 document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);
 // MULTI1:END
+
+// HIDE1:BEGIN 2027-01-02 (package HIDE1): hide one for a friend: a creature in a map's painting, sent as a link, ?hide=<map>-<place>-<creature>&from=<name>. The scene, its places and
+// its check of the link are a late file (bramblewood-hide.js, canonical/hide.json); here are its doors: the link, the map's menu (cqMapMenu), the Play a friend window.
+const HIDE_MAPS = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm4', 'mh', 'mr', 'm7', 'my', 'mt']; // the maps with places, as in canonical/hide.json (tests/hide1-2027-01-02.js compares them)
+function hideUrl(s){ return duelUrl(s, 'hide'); }
+function hideCall(f, ...a){ return ensureGroup('hide').then(()=> window[f](...a)).catch(e=>{ console.error('[hide]', e); showToast(TX('net.something-went-wrong'), 'warn'); }); }
+const hideAsked = (()=>{ try{ const u = new URL(location.href), q = u.searchParams; if(!q.has('hide')) return null; const o = {s: String(q.get('hide')).slice(0, 40), from: String(q.get('from') || '').replace(/[<>"`&]/g, '').trim().slice(0, 24)};
+  q.delete('hide'); q.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return o; }catch(e){ return null; } })();
+if(hideAsked && !duelAsked) setTimeout(()=> hideCall('hdLink', hideAsked.s, hideAsked.from), 0);
+// HIDE1:END
 
 /* ---- Voice barks (2026-10-16, user: "Okay to samples. Add more samples to our heroic and above cards." and "I like the animal
    crossing style babble."; the proposal in docs/field-effects-and-map-gaps-2026-10-15.md §5) ----

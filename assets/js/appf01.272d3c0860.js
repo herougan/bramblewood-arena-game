@@ -3133,6 +3133,7 @@ function duelStart(D, id, me, foe, lent){
   }, 1100);
 }
 function duelAgain(d){ duelOpen(d.host ? {} : {code: d.code, from: d.from, go: true}); }
+function hideCall(f, ...a){ return ensureGroup('hide').then(()=> window[f](...a)).catch(e=>{ console.error('[hide]', e); showToast(TX('net.something-went-wrong'), 'warn'); }); }
 function voiceLinesMode(){ let v = null; try{ v = localStorage.getItem(VOICE_LINES_KEY); }catch(e){} return (v === 'on' || v === 'leaders' || v === 'off') ? v : 'leaders'; }
 function rankMerge(a, b){
   const A = rankParse(a), B = rankParse(b), n = st=> !st ? -1 : (st.games | 0) + (st.pts != null ? 9 : st.placement.games.length);

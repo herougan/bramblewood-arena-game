@@ -6342,7 +6342,27 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sfx-rain": "Tip the leaf",
   "ui.multi1-quiet": "{name} has gone quiet",
   "ui.multi1-quiet-2": "Their phone may be asleep. The fight goes on when they are back.",
-  "ui.multi1-wait": "Keep waiting"
+  "ui.multi1-wait": "Keep waiting",
+  "ui.hide1-go": "Hide somebody",
+  "ui.hide1-pick": "Pick a place in the picture.",
+  "ui.hide1-tucked": "Nobody would look there.",
+  "ui.hide1-place": "Hiding place {n}",
+  "ui.hide1-share": "I hid somebody in this picture. Can you find them?",
+  "ui.hide1-sent": "Now keep a straight face.",
+  "ui.hide1-asks": "{name} hid somebody here.",
+  "ui.hide1-asks-anon": "A friend hid somebody here.",
+  "ui.hide1-look": "Tap where you see something.",
+  "ui.hide1-leaf": "Only leaves.",
+  "ui.hide1-water": "Only a fish.",
+  "ui.hide1-sky": "Only a bird.",
+  "ui.hide1-sea": "Only bubbles.",
+  "ui.hide1-hee": "Hee hee!",
+  "ui.hide1-show": "Show me",
+  "ui.hide1-found": "Found!",
+  "ui.hide1-told": "{name} put me up to it!",
+  "ui.hide1-told-anon": "Your friend put me up to it!",
+  "ui.hide1-back": "Hide one back",
+  "ui.hide1-play": "To the game"
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
