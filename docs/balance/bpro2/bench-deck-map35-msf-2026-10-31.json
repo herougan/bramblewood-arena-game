@@ -1,0 +1,758 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T11:18:57.522Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "msf",
+  "num": 35,
+  "name": "The Cenote"
+ },
+ "level": 1,
+ "pool": [
+  "aye-aye-prowler",
+  "bullet-ant-sentry",
+  "cave-swiftlet",
+  "chained-binturong",
+  "fruit-bat",
+  "fruit-bat-familiar",
+  "gloom-gibbon",
+  "hooded-pitohui",
+  "kinkajou-lurker",
+  "margay",
+  "mayfly-dancer",
+  "night-monkey-lookout",
+  "paper-wasp",
+  "slow-loris",
+  "strangler-fig-sapling"
+ ],
+ "poolNames": [
+  "Aye-aye Prowler",
+  "Bullet Ant Sentry",
+  "Cave Swiftlet",
+  "Chained Binturong",
+  "Fruit Bat",
+  "Fruit-bat Familiar",
+  "Gloom Gibbon",
+  "Poison Songbird",
+  "Kinkajou",
+  "Margay",
+  "Mayfly Dancer",
+  "Night Monkey Lookout",
+  "Paper Wasp",
+  "Slow Loris",
+  "Strangler Fig Sapling"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:29-1",
+   "label": "vs 29-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:29-2",
+   "label": "vs 29-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:29-3",
+   "label": "vs 29-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:29-4",
+   "label": "vs 29-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:29-5",
+   "label": "vs 29-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:29-6",
+   "label": "vs 29-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:29-7",
+   "label": "vs 29-7 boss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 29-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road35",
+   "label": "vs reference deck (Map 35) under 29-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 29-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "aye-aye-prowler",
+    "bullet-ant-sentry",
+    "chained-binturong",
+    "fruit-bat-familiar",
+    "gloom-gibbon",
+    "kinkajou-lurker",
+    "margay",
+    "mayfly-dancer",
+    "paper-wasp",
+    "strangler-fig-sapling"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "cave-swiftlet",
+    "fruit-bat",
+    "hooded-pitohui",
+    "night-monkey-lookout",
+    "slow-loris"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "cave-swiftlet",
+    "hooded-pitohui",
+    "mayfly-dancer"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 3,
+   "games": 1540,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 5,
+   "moves": 2,
+   "games": 1620,
+   "apartFromEarlier": 6
+  },
+  {
+   "focus": "family:flying",
+   "steps": 5,
+   "moves": 1,
+   "games": 1620,
+   "apartFromEarlier": 8
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 2,
+   "games": 1720,
+   "apartFromEarlier": 6
+  }
+ ],
+ "apart": 6,
+ "seconds": 237,
+ "games": 7140,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)",
+    "economy (4 resource makers)",
+    "flying x8"
+   ],
+   "deck": {
+    "cave-swiftlet": 4,
+    "hooded-pitohui": 3,
+    "mayfly-dancer": 1,
+    "night-monkey-lookout": 4,
+    "paper-wasp": 4,
+    "strangler-fig-sapling": 4
+   },
+   "cards": [
+    {
+     "id": "cave-swiftlet",
+     "name": "Cave Swiftlet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "night-monkey-lookout",
+     "name": "Night Monkey Lookout",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "paper-wasp",
+     "name": "Paper Wasp",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "strangler-fig-sapling",
+     "name": "Strangler Fig Sapling",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Poison Songbird",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "mayfly-dancer",
+     "name": "Mayfly Dancer",
+     "copies": 1,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.85,
+   "ci": [
+    0.8077,
+    0.8923
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.75,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:29-1",
+     "label": "vs 29-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-2",
+     "label": "vs 29-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-3",
+     "label": "vs 29-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-4",
+     "label": "vs 29-4 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-5",
+     "label": "vs 29-5 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-6",
+     "label": "vs 29-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-7",
+     "label": "vs 29-7 boss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 29-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road35",
+     "label": "vs reference deck (Map 35) under 29-2's field",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 29-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (16 copies at 0 Lumber)",
+    "economy (4 resource makers)",
+    "flying x7"
+   ],
+   "deck": {
+    "aye-aye-prowler": 4,
+    "cave-swiftlet": 4,
+    "fruit-bat": 2,
+    "hooded-pitohui": 3,
+    "night-monkey-lookout": 4,
+    "slow-loris": 3
+   },
+   "cards": [
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "cave-swiftlet",
+     "name": "Cave Swiftlet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "night-monkey-lookout",
+     "name": "Night Monkey Lookout",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Poison Songbird",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "slow-loris",
+     "name": "Slow Loris",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.8292,
+   "ci": [
+    0.7877,
+    0.8706
+   ],
+   "avgLumber": 0.2,
+   "avgWait": 0.45,
+   "curve": {
+    "0": 16,
+    "1": 4
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:29-1",
+     "label": "vs 29-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-2",
+     "label": "vs 29-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-3",
+     "label": "vs 29-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-4",
+     "label": "vs 29-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-5",
+     "label": "vs 29-5 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-6",
+     "label": "vs 29-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-7",
+     "label": "vs 29-7 boss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 29-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road35",
+     "label": "vs reference deck (Map 35) under 29-2's field",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 29-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (10 copies at 1+ Lumber, average 0.5)",
+    "economy (4 resource makers)",
+    "flying x7"
+   ],
+   "deck": {
+    "aye-aye-prowler": 4,
+    "cave-swiftlet": 4,
+    "chained-binturong": 2,
+    "hooded-pitohui": 3,
+    "night-monkey-lookout": 3,
+    "strangler-fig-sapling": 4
+   },
+   "cards": [
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "cave-swiftlet",
+     "name": "Cave Swiftlet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "strangler-fig-sapling",
+     "name": "Strangler Fig Sapling",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Poison Songbird",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "night-monkey-lookout",
+     "name": "Night Monkey Lookout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "chained-binturong",
+     "name": "Chained Binturong",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.7917,
+   "ci": [
+    0.7434,
+    0.8399
+   ],
+   "avgLumber": 0.5,
+   "avgWait": 0.75,
+   "curve": {
+    "0": 10,
+    "1": 10
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:29-1",
+     "label": "vs 29-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-2",
+     "label": "vs 29-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-3",
+     "label": "vs 29-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-4",
+     "label": "vs 29-4 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-5",
+     "label": "vs 29-5 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-6",
+     "label": "vs 29-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-7",
+     "label": "vs 29-7 boss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 29-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road35",
+     "label": "vs reference deck (Map 35) under 29-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 29-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "family:flying",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)",
+    "economy (4 resource makers)",
+    "flying x11"
+   ],
+   "deck": {
+    "aye-aye-prowler": 1,
+    "cave-swiftlet": 4,
+    "fruit-bat": 4,
+    "hooded-pitohui": 3,
+    "mayfly-dancer": 4,
+    "strangler-fig-sapling": 4
+   },
+   "cards": [
+    {
+     "id": "cave-swiftlet",
+     "name": "Cave Swiftlet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "fruit-bat",
+     "name": "Fruit Bat",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "mayfly-dancer",
+     "name": "Mayfly Dancer",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "strangler-fig-sapling",
+     "name": "Strangler Fig Sapling",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "hooded-pitohui",
+     "name": "Poison Songbird",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "aye-aye-prowler",
+     "name": "Aye-aye Prowler",
+     "copies": 1,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7708,
+   "ci": [
+    0.7215,
+    0.8202
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.95,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 11
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:29-1",
+     "label": "vs 29-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-2",
+     "label": "vs 29-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-3",
+     "label": "vs 29-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-4",
+     "label": "vs 29-4 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-5",
+     "label": "vs 29-5 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-6",
+     "label": "vs 29-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:29-7",
+     "label": "vs 29-7 boss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 29-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road35",
+     "label": "vs reference deck (Map 35) under 29-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 29-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 8
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true"
+}

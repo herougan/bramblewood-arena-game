@@ -1,0 +1,804 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T11:21:53.547Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mbk",
+  "num": 36,
+  "name": "The Broken Siege"
+ },
+ "level": 1,
+ "pool": [
+  "anvilwhisker-otter",
+  "badger-sapper",
+  "beetle-battering-ram",
+  "bombardier-beetle",
+  "chilli-parrot",
+  "cinder-hornet",
+  "dynamite-packrat",
+  "fire-hawk",
+  "glass-octopus",
+  "goose-sentry",
+  "hollow-belly-rat",
+  "howdah-archers",
+  "marsh-gas-toad",
+  "mouse-sapper",
+  "paper-wasp",
+  "prospector-mole",
+  "squires-mount",
+  "stag-beetle",
+  "stoat-cutthroat",
+  "termite-mound",
+  "walrus-icebreaker",
+  "whip-spider",
+  "wolf-spider-mother",
+  "woodpecker-finch",
+  "woodpecker-sapper"
+ ],
+ "poolNames": [
+  "Anvilwhisker Otter",
+  "Badger Sapper",
+  "Beetle Battering-Ram",
+  "Bombardier Beetle",
+  "Chilli Parrot",
+  "Hornet",
+  "Packrat",
+  "Fire Hawk",
+  "Glass Octopus",
+  "Goose Sentry",
+  "Brown Rat",
+  "Howdah Langurs",
+  "Marsh Gas Toad",
+  "Mouse Sapper",
+  "Paper Wasp",
+  "Prospector Mole",
+  "Squire's Mount",
+  "Stag Beetle",
+  "Stoat",
+  "Termite Mound",
+  "Walrus",
+  "Whip Spider",
+  "Wolf Spider",
+  "Woodpecker Finch",
+  "Woodpecker Sapper"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "anvilwhisker-otter",
+   "badger-sapper",
+   "beetle-battering-ram",
+   "chilli-parrot",
+   "cinder-hornet",
+   "dynamite-packrat",
+   "hollow-belly-rat",
+   "marsh-gas-toad",
+   "mouse-sapper",
+   "stag-beetle",
+   "termite-mound",
+   "whip-spider",
+   "woodpecker-finch"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:71-1",
+   "label": "vs 71-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:71-2",
+   "label": "vs 71-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:71-3",
+   "label": "vs 71-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:71-4",
+   "label": "vs 71-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:71-5",
+   "label": "vs 71-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:71-6",
+   "label": "vs 71-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:71-7",
+   "label": "vs 71-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 71-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road36",
+   "label": "vs reference deck (Map 36) under 71-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 71-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "anvilwhisker-otter",
+    "howdah-archers",
+    "woodpecker-finch"
+   ],
+   "need": 6
+  },
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "anvilwhisker-otter",
+    "badger-sapper",
+    "beetle-battering-ram",
+    "bombardier-beetle",
+    "chilli-parrot",
+    "cinder-hornet",
+    "fire-hawk",
+    "glass-octopus",
+    "goose-sentry",
+    "hollow-belly-rat",
+    "howdah-archers",
+    "marsh-gas-toad",
+    "mouse-sapper",
+    "paper-wasp",
+    "prospector-mole",
+    "squires-mount",
+    "stag-beetle",
+    "stoat-cutthroat",
+    "termite-mound",
+    "walrus-icebreaker",
+    "whip-spider",
+    "wolf-spider-mother",
+    "woodpecker-finch",
+    "woodpecker-sapper"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:ranged",
+   "label": "ranged (skill family)",
+   "cards": [
+    "bombardier-beetle",
+    "fire-hawk",
+    "howdah-archers",
+    "termite-mound",
+    "whip-spider"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 5,
+   "moves": 2,
+   "games": 1660,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "big",
+   "steps": 5,
+   "moves": 2,
+   "games": 1760,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "family:ranged",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": 12
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 4,
+   "games": 1700,
+   "apartFromEarlier": 9
+  }
+ ],
+ "apart": 6,
+ "seconds": 173,
+ "games": 7280,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.9)",
+    "siege x7"
+   ],
+   "deck": {
+    "cinder-hornet": 2,
+    "dynamite-packrat": 3,
+    "goose-sentry": 4,
+    "marsh-gas-toad": 4,
+    "whip-spider": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "goose-sentry",
+     "name": "Goose Sentry",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "marsh-gas-toad",
+     "name": "Marsh Gas Toad",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "whip-spider",
+     "name": "Whip Spider",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "dynamite-packrat",
+     "name": "Packrat",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "cinder-hornet",
+     "name": "Hornet",
+     "copies": 2,
+     "cost": 2,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6542,
+   "ci": [
+    0.597,
+    0.7113
+   ],
+   "avgLumber": 0.95,
+   "avgWait": 0.75,
+   "curve": {
+    "0": 3,
+    "1": 15,
+    "2": 2
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "siege",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:71-1",
+     "label": "vs 71-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-2",
+     "label": "vs 71-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-3",
+     "label": "vs 71-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-4",
+     "label": "vs 71-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-5",
+     "label": "vs 71-5 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-6",
+     "label": "vs 71-6 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-7",
+     "label": "vs 71-7 miniboss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 71-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road36",
+     "label": "vs reference deck (Map 36) under 71-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 71-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.0)",
+    "economy (4 resource makers)"
+   ],
+   "deck": {
+    "marsh-gas-toad": 4,
+    "prospector-mole": 3,
+    "squires-mount": 3,
+    "walrus-icebreaker": 2,
+    "whip-spider": 4,
+    "woodpecker-finch": 4
+   },
+   "cards": [
+    {
+     "id": "marsh-gas-toad",
+     "name": "Marsh Gas Toad",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "whip-spider",
+     "name": "Whip Spider",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "woodpecker-finch",
+     "name": "Woodpecker Finch",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.6333,
+   "ci": [
+    0.5764,
+    0.6903
+   ],
+   "avgLumber": 1,
+   "avgWait": 1.1,
+   "curve": {
+    "1": 20
+   },
+   "resourceMakers": 4,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:71-1",
+     "label": "vs 71-1 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-2",
+     "label": "vs 71-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-3",
+     "label": "vs 71-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-4",
+     "label": "vs 71-4 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-5",
+     "label": "vs 71-5 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-6",
+     "label": "vs 71-6 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-7",
+     "label": "vs 71-7 miniboss's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 71-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road36",
+     "label": "vs reference deck (Map 36) under 71-2's field",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 71-3's field",
+     "p": 0.4583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 12
+  },
+  {
+   "focus": "family:ranged",
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.1)",
+    "ranged x8",
+    "siege x6"
+   ],
+   "deck": {
+    "anvilwhisker-otter": 3,
+    "marsh-gas-toad": 4,
+    "mouse-sapper": 2,
+    "termite-mound": 4,
+    "whip-spider": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "marsh-gas-toad",
+     "name": "Marsh Gas Toad",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "termite-mound",
+     "name": "Termite Mound",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "whip-spider",
+     "name": "Whip Spider",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "anvilwhisker-otter",
+     "name": "Anvilwhisker Otter",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mouse-sapper",
+     "name": "Mouse Sapper",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6208,
+   "ci": [
+    0.5639,
+    0.6777
+   ],
+   "avgLumber": 1.15,
+   "avgWait": 1,
+   "curve": {
+    "1": 17,
+    "2": 3
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "ranged",
+     "n": 8
+    },
+    {
+     "f": "siege",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:71-1",
+     "label": "vs 71-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-2",
+     "label": "vs 71-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-3",
+     "label": "vs 71-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-4",
+     "label": "vs 71-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-5",
+     "label": "vs 71-5 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-6",
+     "label": "vs 71-6 elite's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-7",
+     "label": "vs 71-7 miniboss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 71-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road36",
+     "label": "vs reference deck (Map 36) under 71-2's field",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 71-3's field",
+     "p": 0.5417,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "economy",
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.8)",
+    "economy (7 resource makers)",
+    "stone / metal (4 copies)",
+    "siege x7"
+   ],
+   "deck": {
+    "dynamite-packrat": 4,
+    "howdah-archers": 3,
+    "mouse-sapper": 3,
+    "squires-mount": 3,
+    "wolf-spider-mother": 3,
+    "woodpecker-finch": 4
+   },
+   "cards": [
+    {
+     "id": "dynamite-packrat",
+     "name": "Packrat",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "woodpecker-finch",
+     "name": "Woodpecker Finch",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "howdah-archers",
+     "name": "Howdah Langurs",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mouse-sapper",
+     "name": "Mouse Sapper",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.4833,
+   "ci": [
+    0.4255,
+    0.5412
+   ],
+   "avgLumber": 0.8,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 4,
+    "1": 16
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "siege",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:71-1",
+     "label": "vs 71-1 skirmish's deck",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-2",
+     "label": "vs 71-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-3",
+     "label": "vs 71-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-4",
+     "label": "vs 71-4 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-5",
+     "label": "vs 71-5 skirmish's deck",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-6",
+     "label": "vs 71-6 elite's deck",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:71-7",
+     "label": "vs 71-7 miniboss's deck",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 71-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road36",
+     "label": "vs reference deck (Map 36) under 71-2's field",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 71-3's field",
+     "p": 0.4583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,bombardier-beetle,chilli-parrot,cinder-hornet,dynamite-packrat,fire-hawk,glass-octopus,goose-sentry,hollow-belly-rat,howdah-archers,marsh-gas-toad,mouse-sapper,paper-wasp,prospector-mole,squires-mount,stag-beetle,stoat-cutthroat,termite-mound,walrus-icebreaker,whip-spider,wolf-spider-mother,woodpecker-finch,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:ranged,open --anchor anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --anchor-min 10 --level 1 --mode map-true"
+}
