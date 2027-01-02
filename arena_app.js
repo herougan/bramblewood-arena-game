@@ -4081,7 +4081,7 @@ const SKILL_NEW_SKIP = new Set(['crepuscular', 'nocturnal']); // 2026-10-23 (RW4
 // The one skill that wears NEW! right now (or ''), and the note that its tag was shown.
 function skillNewKey(){ try{ const st = skillRevealState(); const f = (st.fresh || [])[0]; return f && !SKILL_NEW_SKIP.has(f.k) && !hiddenSkillSet().has(f.k) ? f.k : ''; }catch(e){ return ''; } }
 function skillNewTagHTML(key){ const k = skillNewKey(); if(!k || k !== key) return '';
-  try{ const st = skillRevealState(), f = (st.fresh || []).find(x=> x.k === k); if(f && !f.seen){ f.seen = true; skillRevealSave(st); } }catch(e){}
+  try{ const st = skillRevealState(), f = (st.fresh || []).find(x=> x.k === k); if(f && !f.seen && !(typeof matchState !== 'undefined' && matchState && matchState.duel) /* MULTI1: a borrowed deck does not use up the road's NEW! */){ f.seen = true; skillRevealSave(st); } }catch(e){}
   return ` <span class="sk-new">${escapeHtml(TX('results.new'))}</span>`; }
 function hiddenSkillSet(){
   if(typeof adminModeEnabled !== 'undefined' && adminModeEnabled) return new Set();
@@ -15633,7 +15633,7 @@ const ACHV_ANNOUNCED_KEY = 'bramblewood_achv_announced_v1';
 function newAchievementsChipHTML(m){
   try{
     if(!m || !m.over) return '';
-    if(m.mode==='tutorial') return ''; // 2026-10-12: a tutorial result never carries the account's achievement news
+    if(m.mode==='tutorial' || m.duel /* MULTI1 (2027-01-02) */) return ''; // 2026-10-12: a tutorial result never carries the account's achievement news
     if(!m.newAchv){
       let seen; try{ seen = new Set(JSON.parse(localStorage.getItem(ACHV_ANNOUNCED_KEY) || '[]')); }catch(e){ seen = new Set(); }
       const ctx = achievementContext();
@@ -25416,6 +25416,7 @@ function matchAlreadyResolved(uid){ return !!uid && resolvedMatchIds().includes(
 // Returns false when this match's result had been decided already (a stale copy of it): its rewards must not be paid again.
 function noteMatchResultDecided(m){
   if(!m) return true; if(m.resultDecided) return !m.rewardDuplicate;
+  if(m.duel){ m.resultDecided = true; m.resultDecidedAt = Date.now(); m.rewardDuplicate = false; return true; } // 2027-01-02 (MULTI1): a fight by link has nothing to pay, so nothing to remember
   const uid = matchUidOf(m), was = matchAlreadyResolved(uid);
   m.resultDecided = true; m.resultDecidedAt = Date.now(); m.rewardDuplicate = was;
   if(!was){ try{ const a = resolvedMatchIds().filter(x=> x !== uid); a.push(uid); localStorage.setItem(RESOLVED_MATCH_KEY, JSON.stringify(a.slice(-60))); }catch(e){} }

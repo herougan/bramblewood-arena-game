@@ -174,7 +174,7 @@ function recordCardStatsForMatch(m){
 function newAchievementsChipHTML(m){
   try{
     if(!m || !m.over) return '';
-    if(m.mode==='tutorial') return '';
+    if(m.mode==='tutorial' || m.duel  ) return '';
     if(!m.newAchv){
       let seen; try{ seen = new Set(JSON.parse(localStorage.getItem(ACHV_ANNOUNCED_KEY) || '[]')); }catch(e){ seen = new Set(); }
       const ctx = achievementContext();
@@ -274,6 +274,7 @@ function noteFieldEvent(ev){
 }
 function noteMatchResultDecided(m){
   if(!m) return true; if(m.resultDecided) return !m.rewardDuplicate;
+  if(m.duel){ m.resultDecided = true; m.resultDecidedAt = Date.now(); m.rewardDuplicate = false; return true; }
   const uid = matchUidOf(m), was = matchAlreadyResolved(uid);
   m.resultDecided = true; m.resultDecidedAt = Date.now(); m.rewardDuplicate = was;
   if(!was){ try{ const a = resolvedMatchIds().filter(x=> x !== uid); a.push(uid); localStorage.setItem(RESOLVED_MATCH_KEY, JSON.stringify(a.slice(-60))); }catch(e){} }
