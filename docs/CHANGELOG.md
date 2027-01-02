@@ -1,3 +1,9 @@
+## 2027-01-02 Package ACT10: ten new things to do, as pictures (owner 02:53: "suggesting new activities")
+- **Nothing in the game changes.** Ten small activities for the village, the road, both Expedition modes and playing together, each drawn as a phone screen: `docs/design/act10/ten.webp`. None pays, counts or repeats daily.
+- **Build first:** Hide one for a friend (a creature tucked into a painting, sent as a link), The boast (a rival lies about his first hand, or doesn't; then you leave a boast for strangers), Draw it, then fight with it. Step by step: `hide.webp`, `boast.webp`, `draw.webp` beside it. (ACT10-1.)
+- **Refers to:** (a) Hidden Folks, Red Dead Redemption's Liar's Dice, Gartic Phone (the others: `docs/design/act10-log-2027-01-02.md`) · (b) juice, Hick's law, peak-end rule. Read first: `docs/knowledge/small-activities.md` (titles only).
+- **Out of the tree:** 11 pictures of 2026-11-07 (`docs/screens/ui27`), still in the history.
+
 ## 2027-01-02 RELEASE0102: the noon release (owner 02:52: "release at 12pm. see you then")
 - **In it:** MAPLOOK1 (boss names, winding road), PUZZLE3 (things to find, win screen, three stone puzzles), BIGBOSS1 (big bosses arrive in their painting, second card pictures), STORYFX1 (18 story scenes you can touch), MULTI1 (play a friend by link, castle emotes), OPEN1 (chests on three taps, cosmetics arrive), EXANIM1 and EXLUPUS1 (both Expedition modes move; Curse of Lupus), VFXRUN3 (shield, ice, risen, arrow, buff, stun, dodge), IDLE1 (creatures breathe), VILLAGE2D, FORGE3, PAGES4, NOTES1 (his skill notes), ROAD3, ROAD4, ROAD5, DEITY1 (lore and pictures only), APPSIZE1, TESTDEBT22.
 - **Fixed, live until now:** a Wilds run could not pass Act 1 (its boss did not open from the map); on small phones the buttons of a lost fight lay below the screen; in live fights the second player sat at the top of their own screen and read Defeat on a win; a unit revived by Restless Dead showed 1 Health.
