@@ -1,0 +1,745 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T11:10:31.569Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mdd",
+  "num": 34,
+  "name": "The Jungle"
+ },
+ "level": 1,
+ "pool": [
+  "boar-rampager",
+  "goliath-birdeater",
+  "inkcoat-jaguar",
+  "kakapo",
+  "leaf-chameleon",
+  "mirrorhide-mutant",
+  "nightgrazer-tapir",
+  "poison-dart-frog",
+  "spectral-tarsier",
+  "tapir",
+  "trapdoor-spider",
+  "webspire-sentinel"
+ ],
+ "poolNames": [
+  "Boar Rampager",
+  "Birdeater Spider",
+  "Inkcoat Jaguar",
+  "Mossback Kakapo",
+  "Leaf Chameleon",
+  "Mirrorhide Mutant",
+  "Nightgrazer Tapir",
+  "Poison Dart Frog",
+  "Spectral Tarsier",
+  "Tapir",
+  "Trapdoor Spider",
+  "Webspire Sentinel"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:28-1",
+   "label": "vs 28-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:28-2",
+   "label": "vs 28-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:28-3",
+   "label": "vs 28-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:28-4",
+   "label": "vs 28-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:28-5",
+   "label": "vs 28-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:28-6",
+   "label": "vs 28-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:28-7",
+   "label": "vs 28-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 28-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road34",
+   "label": "vs reference deck (Map 34) under 28-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 28-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "boar-rampager",
+    "goliath-birdeater",
+    "inkcoat-jaguar",
+    "kakapo",
+    "leaf-chameleon",
+    "nightgrazer-tapir",
+    "poison-dart-frog",
+    "spectral-tarsier",
+    "tapir",
+    "webspire-sentinel"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:night",
+   "label": "night (skill family)",
+   "cards": [
+    "goliath-birdeater",
+    "inkcoat-jaguar",
+    "kakapo",
+    "spectral-tarsier"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:evasion",
+   "label": "evasion (skill family)",
+   "cards": [
+    "inkcoat-jaguar",
+    "leaf-chameleon",
+    "spectral-tarsier"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 6,
+   "moves": 3,
+   "games": 1660,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:night",
+   "steps": 16,
+   "moves": 4,
+   "games": 1600,
+   "apartFromEarlier": 7
+  },
+  {
+   "focus": "family:evasion",
+   "steps": 5,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 4,
+   "games": 1680,
+   "apartFromEarlier": 7
+  }
+ ],
+ "apart": 6,
+ "seconds": 192,
+ "games": 7100,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)"
+   ],
+   "deck": {
+    "boar-rampager": 3,
+    "goliath-birdeater": 3,
+    "leaf-chameleon": 4,
+    "mirrorhide-mutant": 3,
+    "nightgrazer-tapir": 4,
+    "poison-dart-frog": 3
+   },
+   "cards": [
+    {
+     "id": "leaf-chameleon",
+     "name": "Leaf Chameleon",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "nightgrazer-tapir",
+     "name": "Nightgrazer Tapir",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "boar-rampager",
+     "name": "Boar Rampager",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "goliath-birdeater",
+     "name": "Birdeater Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mirrorhide-mutant",
+     "name": "Mirrorhide Mutant",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "poison-dart-frog",
+     "name": "Poison Dart Frog",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7833,
+   "ci": [
+    0.7356,
+    0.8311
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 1.35,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:28-1",
+     "label": "vs 28-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-2",
+     "label": "vs 28-2 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-3",
+     "label": "vs 28-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-4",
+     "label": "vs 28-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-5",
+     "label": "vs 28-5 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-6",
+     "label": "vs 28-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-7",
+     "label": "vs 28-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 28-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road34",
+     "label": "vs reference deck (Map 34) under 28-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 28-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.0)",
+    "night x6"
+   ],
+   "deck": {
+    "boar-rampager": 3,
+    "goliath-birdeater": 3,
+    "kakapo": 3,
+    "leaf-chameleon": 3,
+    "nightgrazer-tapir": 4,
+    "tapir": 4
+   },
+   "cards": [
+    {
+     "id": "nightgrazer-tapir",
+     "name": "Nightgrazer Tapir",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "tapir",
+     "name": "Tapir",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "boar-rampager",
+     "name": "Boar Rampager",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "goliath-birdeater",
+     "name": "Birdeater Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "kakapo",
+     "name": "Mossback Kakapo",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "leaf-chameleon",
+     "name": "Leaf Chameleon",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.7583,
+   "ci": [
+    0.7139,
+    0.8028
+   ],
+   "avgLumber": 1,
+   "avgWait": 1.7,
+   "curve": {
+    "1": 20
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "night",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:28-1",
+     "label": "vs 28-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-2",
+     "label": "vs 28-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-3",
+     "label": "vs 28-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-4",
+     "label": "vs 28-4 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-5",
+     "label": "vs 28-5 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-6",
+     "label": "vs 28-6 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-7",
+     "label": "vs 28-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 28-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road34",
+     "label": "vs reference deck (Map 34) under 28-2's field",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 28-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:night",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "night x10"
+   ],
+   "deck": {
+    "boar-rampager": 3,
+    "goliath-birdeater": 3,
+    "kakapo": 3,
+    "mirrorhide-mutant": 3,
+    "nightgrazer-tapir": 4,
+    "spectral-tarsier": 4
+   },
+   "cards": [
+    {
+     "id": "nightgrazer-tapir",
+     "name": "Nightgrazer Tapir",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "spectral-tarsier",
+     "name": "Spectral Tarsier",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "boar-rampager",
+     "name": "Boar Rampager",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "goliath-birdeater",
+     "name": "Birdeater Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "kakapo",
+     "name": "Mossback Kakapo",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mirrorhide-mutant",
+     "name": "Mirrorhide Mutant",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7417,
+   "ci": [
+    0.691,
+    0.7924
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 1.45,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "night",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:28-1",
+     "label": "vs 28-1 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-2",
+     "label": "vs 28-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-3",
+     "label": "vs 28-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-4",
+     "label": "vs 28-4 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-5",
+     "label": "vs 28-5 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-6",
+     "label": "vs 28-6 elite's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-7",
+     "label": "vs 28-7 miniboss's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 28-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road34",
+     "label": "vs reference deck (Map 34) under 28-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 28-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "family:evasion",
+   "labels": [
+    "big (18 copies at 1+ Lumber, average 0.9)",
+    "evasion x8",
+    "night x7"
+   ],
+   "deck": {
+    "boar-rampager": 3,
+    "goliath-birdeater": 3,
+    "leaf-chameleon": 4,
+    "spectral-tarsier": 4,
+    "tapir": 4,
+    "trapdoor-spider": 2
+   },
+   "cards": [
+    {
+     "id": "leaf-chameleon",
+     "name": "Leaf Chameleon",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "spectral-tarsier",
+     "name": "Spectral Tarsier",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "tapir",
+     "name": "Tapir",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "boar-rampager",
+     "name": "Boar Rampager",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "goliath-birdeater",
+     "name": "Birdeater Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "trapdoor-spider",
+     "name": "Trapdoor Spider",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.7042,
+   "ci": [
+    0.6564,
+    0.7519
+   ],
+   "avgLumber": 0.9,
+   "avgWait": 1.15,
+   "curve": {
+    "0": 2,
+    "1": 18
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "evasion",
+     "n": 8
+    },
+    {
+     "f": "night",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:28-1",
+     "label": "vs 28-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-2",
+     "label": "vs 28-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-3",
+     "label": "vs 28-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-4",
+     "label": "vs 28-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-5",
+     "label": "vs 28-5 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-6",
+     "label": "vs 28-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:28-7",
+     "label": "vs 28-7 miniboss's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 28-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road34",
+     "label": "vs reference deck (Map 34) under 28-2's field",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 28-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mdd --pool boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:night,family:evasion,open --level 1 --mode map-true"
+}
