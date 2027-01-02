@@ -62297,7 +62297,7 @@ function fx10Vfx(ev){
   const t = ev.type, k = ev.kind;
   if(t === 'statusFx' && k === 'avalancheWait') go('snowBury', ev.targetUid, skillFxOnce('fx10snow' + ev.attUid) ? 'snowThump' : null); // one thump an avalanche
   else if(t === 'statusFx' && k === 'en20Ignite') go('igniteFlare', ev.targetUid, 'igniteWhoosh');
-  else if(t === 'burnTick') setTimeout(()=> go('burnLick', ev.uid, 'burnCrackle'), 60); // an upkeep tick: the board redraws first (as afterSettle)
+  else if(t === 'burnTick') setTimeout(()=>{ const rc = matchState && matchState.replayCards && matchState.replayCards[ev.uid]; if(rc && !(rc.hp > 0) && window.FX && FX.V && FX.V.deathBy) return; /* VFXRUN4: the tick that kills: the fire that eats it comes next */ go('burnLick', ev.uid, 'burnCrackle'); }, 60); // an upkeep tick: the board redraws first (as afterSettle)
   else if(t === 'skillSpent'){ const sel = (ev.keys || []).map(s=> /^triggers/.test(s) ? '.ab-trig' : /^\w+$/.test(s) ? `[data-sk="${s}"], .ab-${s}` : '').filter(Boolean).join(', ');
     go('spentPuff', ev.uid, 'spentPuff', e=>{ let c = null; try{ c = (sel && e.querySelector(sel)) || e.querySelector('.badges'); }catch(err){} return {chipRect: c ? c.getBoundingClientRect() : null}; }); }
   else if(t === 'spawn' && k === 'brood') (ev.uids || []).slice(0, 3).forEach((u, i)=>{ if(skillFxOnce('fx10brood' + u)) setTimeout(()=> go('broodDrop', u, null, ()=> ({fromRect: box(ev.nearUid)})), 140 + i*60); }); // the token has landed
@@ -62633,7 +62633,7 @@ function v3Stun(ev, el){ SoundKit.stunTone(); if(!el || vrLook('stunPix', el, {n
 function v4Logs(from, side, n, wait){
   const m = matchState, V = window.FX && FX.V; if(!m || !V || !V.pileOf || !(n > 0)) return 0; const pid = side === 'A' ? 1 : 2, mine = pid === viewerHandPid(m), id = 'hudLumberPill' + (mine ? '' : 'Enemy');
   return vrLook('lumberGained', V.pileOf(mine), {from, n, wait, land: (i, k)=>{ if(matchState !== m) return; if(!document.getElementById(id)) renderFieldResources(m); const pill = document.getElementById(id); if(!pill) return;
-    const t = pill.lastChild, cur = t && t.nodeType === 3 ? parseInt(t.data, 10) : NaN, max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
+    const t = [...pill.childNodes].find(x=> x.nodeType === 3 && /\d/.test(x.data)), cur = t ? parseInt(t.data, 10) : NaN, /* a number may still float over it */ max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
 function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 // 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){

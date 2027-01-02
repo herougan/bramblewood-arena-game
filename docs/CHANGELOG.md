@@ -1,3 +1,12 @@
+## 2027-01-02 Package VFXRUN4: your castle burns, and five more things a fight now tells you
+- **Your bramble burns when it is low.** From a third of its Health a flame stands on the tower; at 15% it is well alight. Blocks break off when it is struck. The enemy's burns too, so you see that one more push does it.
+- **Lumber you pay is split on your pile,** one to three logs, and the price floats up. Until now the number just changed.
+- **Lumber you gain flies over as logs.** Each lands with a knock, and the number on the pile goes up with each. The enemy's go to the enemy's pile.
+- **A unit dies of what killed it:** Poison melts it into a puddle, Burn eats it to a heap of ash, water closes over it. A unit killed by Burn used to fall over like any other.
+- **A card you draw lights up by its rarity** as it turns over: a Rare in blue, an Epic with sparks, a Legendary with a star and five notes.
+- **Fixed:** the red warning at low Health began before the blow had landed. It lay over the whole page; now it beats down the two sides.
+- **Refers to:** (a) Hearthstone (a board that shows its wounds, mana that is used up), Slay the Spire (what killed it is what you see), Balatro (a card of worth has its own flash) · (b) every action answers (juice, Jonasson and Purho); visibility of system status (Nielsen). Read: `docs/knowledge/combat-juice.md` (titles only for this part, our own films).
+- **Code:** `bramblewood-fx-v.js` section 24; `v4Logs`, `deathVfx`, `hqHitBigVfx`, `drawFlipVfx` in `arena_app.js`. Looks only: no rule, number or beat of a round changed, no new text. Test: `tests/vfxrun4-2027-01-02.js`. Scores, costs, pictures: `docs/design/vfxrun4-log-2027-01-02.md`. Decision VFXRUN4-1.
 ## 2027-01-02 Package ROAD6: three easy fights get harder, one hard fight easier
 - **Players, The Ancient Sloth Titan (40-9):** four Gaur stand with him in place of four Glacial Ape-Kings. Won 28 / 22% by the Map reference deck (was 38 / 34, target 27).
 - **Players, The Octopus Matron (33-7):** one and a half times the Shield. 33 / 30 -> 29 / 27% (target 25).

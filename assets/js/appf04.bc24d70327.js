@@ -2594,7 +2594,7 @@ function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V
 function v4Logs(from, side, n, wait){
   const m = matchState, V = window.FX && FX.V; if(!m || !V || !V.pileOf || !(n > 0)) return 0; const pid = side === 'A' ? 1 : 2, mine = pid === viewerHandPid(m), id = 'hudLumberPill' + (mine ? '' : 'Enemy');
   return vrLook('lumberGained', V.pileOf(mine), {from, n, wait, land: (i, k)=>{ if(matchState !== m) return; if(!document.getElementById(id)) renderFieldResources(m); const pill = document.getElementById(id); if(!pill) return;
-    const t = pill.lastChild, cur = t && t.nodeType === 3 ? parseInt(t.data, 10) : NaN, max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
+    const t = [...pill.childNodes].find(x=> x.nodeType === 3 && /\d/.test(x.data)), cur = t ? parseInt(t.data, 10) : NaN,   max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
 function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 function loadRecentOpponents(){ try{ return JSON.parse(localStorage.getItem(RECENT_OPP_KEY)||'[]') || []; }catch(e){ return []; } }
 function matTileHTML(d, o){ const admin = typeof adminModeEnabled !== 'undefined' && adminModeEnabled;
