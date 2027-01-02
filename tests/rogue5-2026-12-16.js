@@ -48,7 +48,7 @@ const OVERLAPS = `(()=>{ const els = [...document.querySelectorAll('#playSubBody
     ok(await screen() === 'fight', w + ' px: Set out opens round 1\'s match'); let s = await save();
     ok(s && s.run && s.run.v === 4 && s.run.round === 1 && Object.values(s.run.army).reduce((a, c)=> a + c, 0) === 12, w + ' px: the run is saved the moment it starts (12 cards, round 1)'); await look('handoff');
     const before = await pg.evaluate(()=> JSON.stringify(myCurrencies));
-    await pg.locator('[data-ex="fight"]').click(); await pg.waitForTimeout(2200); // the coin flip first
+    await require('./lib/boast.js')(pg); await pg.locator('[data-ex="fight"]').click(); await pg.waitForTimeout(2200); // the coin flip first
     ok(await pg.evaluate(()=> !!matchState && matchState.mode === 'rogue'), w + ' px: the hand-off starts the Expedition fight');
     await pg.evaluate(async()=>{ const m = matchState; m.players[2].hq.shield = 0; m.players[2].hq.hp = 0; m.forcedWinner = 1; await resolveRound({manual: true, run: ()=> true}); });
     await pg.waitForSelector('#wlPrimaryBtn', {timeout: 40000}); await pg.waitForTimeout(400);

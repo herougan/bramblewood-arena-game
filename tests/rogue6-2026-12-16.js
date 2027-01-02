@@ -111,7 +111,7 @@ const TK = 'bramblewood_ex_tut_v1';
       await p3.locator('[data-ex="lead"]').click(); await p3.waitForTimeout(500); await ask(p3); await p3.locator('#dialogueDock .dlg-reply').nth(0).click(); await p3.waitForTimeout(4200);
       for(let i = 0; i < 3; i++) await p3.locator('[data-ex="spick"]').nth(i).click(); await p3.locator('[data-ex="setout"]').click(); await p3.waitForTimeout(300); await p3.locator('.ex8-n.go').first().click(); await p3.waitForTimeout(400);
       await p3.locator('#dialogueDock .dlg-reply').nth(0).click().catch(()=>{}); await p3.waitForTimeout(4200);
-      await p3.locator('[data-ex="fight"]').click(); await p3.waitForTimeout(2400);
+      await require('./lib/boast.js')(p3); await p3.locator('[data-ex="fight"]').click(); await p3.waitForTimeout(2400);
       ok(await p3.evaluate(()=> !!matchState), w + ' px: (fight) the Expedition fight started');
       await p3.evaluate(()=>{ expTutPlay('4'); expTutPlay('camp'); }); await p3.waitForTimeout(1500); ok(!(await ask(p3)) && await p3.evaluate(()=> !expTutOpen), w + ' px: no line starts during a fight');
       await c3.close();
