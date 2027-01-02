@@ -52,6 +52,13 @@
 - Twice the Shield rule is worth 5 to 6 points on a boss of Maps 31-38 and about 2 on a skirmish (30-3).
 - Seed 7300 read the four changed fights 2 to 5 points harder than fresh seeds did: it is the seed the decks were tuned on. Compare a trial with its own start, never with the target.
 
+## What we learned (01-02, ROAD6)
+- Old trial rows save a round: ROAD5's rows on seed 7300 (77 of 40-9, 59 of 6-6) named the few trials worth playing, 47 instead of 1,125.
+- A gap of 9 on two seeds can be noise: 6-6 read +9 / +9 in one package and 0 / +5 in the next, with the same deck.
+- A Shield of 2 matters on an early fight: taking it off gave 14-3 five to eight points on five seeds, where the best of 63 deck swaps gave one (seed 7300).
+
 ## Cheap cards a player owns and leaves out (ROAD5-3)
 - Searched 01-02, titles only (an agent sees no page text); the questions are for a later read. Hearthstone's Smart Deck Builder: *does it look at what a card costs, or only at what other players add?* https://hearthstone.blizzard.com/en-us/news/22938500 · Balatro's signposting: *how does the game point at a strong card without naming it?* https://gamedeveloper.com/design/balatro-creator-unveils-a-few-slick-signposting-strategies · Clash Royale's average Elixir number: *do beginners act on one cost number?* https://royaleapi.com/blog/deck-search-average-elixir
 - Our own measure: fun decks cost 0.6 to 1.05 Lumber a card on Map 31 (one costs 0) and their players hold about 500 free copies each.
+- ROAD6: a card picked by our own score (Attack, Health, skills over cost and Wait) helps little: the five best-scored free cards gave fun decks +6 points on average, the five best measured +15. A hint needs a measured list.
+- Searched 01-02 for hints after repeated losses, titles only: *when does a game offer help, and can the player refuse it for good?* https://www.gamedeveloper.com/game-platforms/opinion-ten-tips-for-managing-difficulty-in-games · https://debigare.com/stuck

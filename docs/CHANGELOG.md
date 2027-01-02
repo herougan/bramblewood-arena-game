@@ -1,3 +1,12 @@
+## 2027-01-02 Package ROAD6: three easy fights get harder, one hard fight easier
+- **Players, The Ancient Sloth Titan (40-9):** four Gaur stand with him in place of four Glacial Ape-Kings. Won 28 / 22% by the Map reference deck (was 38 / 34, target 27).
+- **Players, The Octopus Matron (33-7):** one and a half times the Shield. 33 / 30 -> 29 / 27% (target 25).
+- **Players, Current Tangle (33-5):** a Moon Jelly leads; the three Selkie Wavebinders stay in the deck. 54 / 54 -> 50 / 44% (target 47).
+- **Players, Cetacean Pod (14-3):** was too hard; its last 2 Shield are gone. 67 / 70 -> 72 / 77% (target 75). (ROAD6-1.)
+- **Measured:** Maps 0-40, 400 games a fight, two fresh seeds (1310021 / 1570043), main fights in band: Maps 0-20 135 / 138 -> 136 / 138 of 142, Maps 21-40 137 / 130 -> 138 / 130 of 139; none beyond 20. Each change was accepted on two other seeds (1810013 / 2030027). No other fight moved. 6-6 read 0 and +5: in band, left alone (ROAD6-2).
+- **Spec, nothing built:** the cheap-card hint after a second loss (ROAD5-4 a, ROAD6-3): `docs/design/road6-cheap-card-hint-2027-01-02.md`; the rule and its measure: `tools/road6/hint.js`.
+- **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when two fresh seeds agree, and accepted on two others. Measures in `docs/balance/road6/`.
+
 ## 2027-01-02 Package PLAYRC: the noon build played by taps; one fault fixed
 - **Players, the Wilds and Rivals:** after a boss you take a card, then a boon. If the card you gave up was one of the three on offer, a tap there said "That did not work." (with all three on it the run stood still). Its boon now goes to the card you took.
 - **Refers to:** (a) Slay the Spire (every reward shown can be taken) · (b) error prevention (Nielsen).
