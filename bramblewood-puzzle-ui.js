@@ -8,11 +8,11 @@ var PZ_TRY = {}; // Who goes there?: clues shown and wrong names this visit, so 
 
 // 2027-01-02 (package PUZZLE3, owner 02:48: "they are unnamed ... shiny objects on the map, like a cave with some light in it"): a puzzle on the map is a thing with a
 // light where none should be (art/wayside/pz-things.png, tools/art/pz_things_2027_01_02.py): the riddles are eyes in a hollow tree, the fights go by their ground.
-var PZ_THINGS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave', 'rocks'];
+var PZ_THINGS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave', 'rocks', 'fire', 'jelly'];
 var PZ_GROUND = {mf: 'stone', mb: 'pool', mq: 'glint', mp: 'pool', mc: 'cave', mw: 'lantern', m8: 'stone', mu: 'glint', m4: 'cave', mh: 'lantern'};
 // what a full map leaves on the Codex shelf: one 48 px picture a map in art/wayside/pz-keep.png, in this order
 var PZ_KEEP = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm8', 'mu', 'm4', 'mh', 'mr', 'mk', 'm5', 'my', 'mpd', 'mn', 'mfs', 'mv', 'mpc', 'mtr', 'mbc', 'mkf', 'mbk', 'm3', 'm11'];
-function pzThing(p){ return p.kind === 'who' ? 'hollow' : p.kind === 'rocks' ? 'rocks' : p.content.thing || PZ_GROUND[p.mapId] || 'glint'; }
+function pzThing(p){ return p.kind === 'who' ? 'hollow' : p.kind === 'rocks' ? p.content.thing || 'rocks' : p.content.thing || PZ_GROUND[p.mapId] || 'glint'; }
 function pzThingHTML(kind, cls){ return `<span class="pz-th is-${kind} ${cls || ''}" style="--k:${PZ_THINGS.indexOf(kind)}; --art:url('${escapeAttr(wayArtUrl('pz-things'))}')" aria-hidden="true"><i></i><i></i></span>`; }
 function pzKeepHTML(mapId, have){ const i = PZ_KEEP.indexOf(mapId); return i < 0 ? '' : `<i class="pz-keep${have ? ' on' : ''}" role="img" aria-label="${escapeAttr(have ? TX('ui.pz-keep', {map: pzMapName(mapId)}) : TX('ui.pz-locked'))}" style="background-image:url('${escapeAttr(wayArtUrl('pz-keep'))}'); background-position:${-i * 48}px 0"></i>`; }
 
@@ -35,11 +35,11 @@ function pzStyle(){
 .pz-glint.is-found img{box-shadow:0 0 0 2px rgba(255,236,180,.85);}
 /* PUZZLE3: a thing on the map. Two layers of one sheet (30 x 34 a cell, --s times as large): the thing, and its light, which alone moves (opacity: no repaint) */
 .pz-th{--s:1.5; position:relative; display:block; flex:none; width:calc(30px * var(--s)); height:calc(34px * var(--s));}
-.pz-th i{position:absolute; inset:0; image-rendering:pixelated; background:var(--art) calc(-30px * var(--s) * var(--k)) 0 / calc(210px * var(--s)) calc(68px * var(--s)) no-repeat;}
+.pz-th i{position:absolute; inset:0; image-rendering:pixelated; background:var(--art) calc(-30px * var(--s) * var(--k)) 0 / calc(270px * var(--s)) calc(68px * var(--s)) no-repeat;}
 .pz-th i + i{background-position-y:calc(-34px * var(--s)); animation:pzLight 3.6s ease-in-out infinite;}
 .pz-th::before{content:""; position:absolute; inset:-14%; border-radius:50%; background:radial-gradient(closest-side, rgba(255,226,140,.75), rgba(255,214,110,0)); animation:pzLight 3.6s ease-in-out infinite;}
 .pz-th.is-stone::before, .pz-th.is-pool::before{background:radial-gradient(closest-side, rgba(140,214,240,.7), rgba(120,200,230,0));}
-.pz-th:is(.is-hollow, .is-rocks) i + i{animation:pzBlink 4.8s linear infinite;} .pz-th.is-cave i + i, .pz-th.is-lantern i + i{animation:pzFlame 2.9s linear infinite;}
+.pz-th:is(.is-hollow, .is-rocks) i + i{animation:pzBlink 4.8s linear infinite;} .pz-th:is(.is-cave, .is-fire) i + i, .pz-th.is-lantern i + i{animation:pzFlame 2.9s linear infinite;}
 .pz-thing{position:absolute; transform:translate(-50%,-50%); z-index:6; padding:0; border:0; background:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; min-width:45px;}
 .pz-thing .pz-th{filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));}
 .pz-thing:hover .pz-th, .pz-thing:focus-visible .pz-th{translate:0 -3px;} .pz-thing:focus-visible{outline:3px solid #fff4dc; outline-offset:3px; border-radius:12px;}

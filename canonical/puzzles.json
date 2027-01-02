@@ -3778,6 +3778,72 @@
     "rows": ["A....#@", "...oo#o", ".##....", "~~~~~~~", "#...###", "###..##", "###....", "#####B#"],
     "par": 7
    }
+  },
+  {
+   "id": "w1-mh-rocks",
+   "map": 10,
+   "mapId": "mh",
+   "kind": "rocks",
+   "after": "12-5",
+   "title": "ui.pz-mh-rocks",
+   "line": "ui.pz-mh-rocks-q",
+   "in": "ui.pz-mh-rocks-in",
+   "need": "ui.pz-mh-rocks-need",
+   "out": "ui.pz-mh-rocks-out",
+   "content": {
+    "look": 0,
+    "thing": "fire",
+    "hero": [6, 7],
+    "item": 10,
+    "exit": "sign",
+    "who": "mouse",
+    "art": "mouse",
+    "rows": ["##B...", "##.o..", "###.##", "##^^.#", "##.^o.", "##^.@.", "##^..A"],
+    "par": 4
+   }
+  },
+  {
+   "id": "w1-mk-rocks",
+   "map": 13,
+   "mapId": "mk",
+   "kind": "rocks",
+   "after": "9-5",
+   "title": "ui.pz-mk-rocks",
+   "line": "ui.pz-mk-rocks-q",
+   "in": "ui.pz-mk-rocks-in",
+   "out": "ui.pz-mk-rocks-out",
+   "content": {
+    "look": 3,
+    "thing": "jelly",
+    "hero": [8, 8],
+    "exit": "boat",
+    "who": "hedgehog",
+    "art": "hedgehog",
+    "rows": ["####B..", "##.##.#", "##.##..", ".j....j", ".@##...", ".###..."],
+    "par": 3
+   }
+  },
+  {
+   "id": "w1-mpd-rocks",
+   "map": 20,
+   "mapId": "mpd",
+   "kind": "rocks",
+   "after": "18-A-7",
+   "title": "ui.pz-mpd-rocks",
+   "line": "ui.pz-mpd-rocks-q",
+   "in": "ui.pz-mpd-rocks-in",
+   "need": "ui.pz-mpd-rocks-need",
+   "out": "ui.pz-mpd-rocks-out",
+   "content": {
+    "look": 4,
+    "hero": [9, 10],
+    "item": 11,
+    "exit": "friend",
+    "who": "vesper",
+    "art": "vesper",
+    "rows": ["#..B##", "#.j.##", "#..^##", "#o#.##", "#.#..A", "#..^##", "#..^##", "##@^##"],
+    "par": 5
+   }
   }
  ]
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """PUZZLE3 (2027-01-02): the things on the map that hide a puzzle, composed from the village kit (art/village/kit, one 48-colour palette).
-Writes art/wayside/pz-things.png: 7 columns of 30 x 34 (KINDS), row 1 the thing, row 2 only its light (the page fades row 2 in and out).
+Writes art/wayside/pz-things.png: 9 columns of 30 x 34 (KINDS), row 1 the thing, row 2 only its light (the page fades row 2 in and out).
 Writes art/wayside/pz-keep.png: one 48 x 48 keepsake a map (KEEP, the same order as PZ_KEEP in bramblewood-puzzle-ui.js), shrunk from the game's own sprites.
     python3 tools/art/pz_things_2027_01_02.py [--zoom /tmp/out.png]"""
 import sys, os
@@ -8,7 +8,7 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 KIT = os.path.join(ROOT, 'art/village/kit/')
 W, H = 30, 34
-KINDS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave', 'rocks']
+KINDS = ['glint', 'hollow', 'stone', 'lantern', 'pool', 'cave', 'rocks', 'fire', 'jelly']
 kit = lambda n: Image.open(KIT + n + '.png').convert('RGBA')
 INK, DARK = (21, 16, 10, 255), (30, 22, 18, 255)
 GOLD, PALE, EMBER = (242, 201, 76, 255), (255, 246, 228, 255), (232, 160, 74, 255)
@@ -89,6 +89,12 @@ def rocks():                                        # step B: somebody behind th
         for x in range(8, 22): a.putpixel((x, y), DARK)
     put(a, ball(15), 0, 14); put(a, ball(16), 14, 13); put(a, ball(13), 8, 20)
     rows(b, 12, 13, ['ge.ge', 'gg.gg'], {'g': GOLD, 'e': PALE}); return a, b
+
+def fire():                                         # PUZZLE4: thorns alight; the light row is the flames
+    a, b = cell(), cell(); import pz_rocks_2027_01_02 as R; put(a, kit('bush-a'), 4, 2); put(a, R.spikes(1), 3, 10); put(b, R.flame(2), 3, 0); put(b, R.spikes(1).crop((0, 8, 24, 24)), 3, 18); return a, b
+
+def jelly():                                        # something pink in the roots; the light row is its eyes open
+    a, b = cell(), cell(); import pz_rocks_2027_01_02 as R; put(a, R.swamp(kit('bush-a')), 4, 0); put(a, R.jelly(1), 3, 10); put(b, R.jelly(0), 3, 10); return a, b
 
 def sheet():
     o = Image.new('RGBA', (W * len(KINDS), H * 2), (0, 0, 0, 0))

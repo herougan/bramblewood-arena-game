@@ -23205,7 +23205,7 @@ function areaSpriteHTML(name, fallback){
 // 2026-12-25 (package MAPACT1): every small stop on the road has its own picture: art/wayside/<key>.png (cut from the game's art, tools/art/wayside_cut.py), or the picture named
 // here. The emoji stays as the fallback. The scene each stop opens is bramblewood-wayside-ui.js (lazy group `puzzle`, called with pzCall).
 const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
-  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};
+  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier', vesper:'portraits/vesper'};
 function wayArtUrl(key){ const p = /^coop/.test(key) ? 'wayside/gauntlet' : WAY_ART[key] || 'wayside/' + key; return p.startsWith('wayside/') && !ART_V[p] ? '' : artUrl(p); }
 function waySpriteHTML(key, fallback){ const u = wayArtUrl(key);
   return u ? `<img class="way-sprite" src="${u}" alt="" loading="lazy" decoding="async" data-fb="${escapeAttr(fallback || '')}" onerror="this.replaceWith(document.createTextNode(this.dataset.fb))">` : fallback; }

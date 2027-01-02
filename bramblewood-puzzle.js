@@ -169,19 +169,23 @@ function fightSearch(p, makeEngine, o){ const wins = []; let lines = 0, par = In
 // ---- Move the rocks (2027-01-02, package PUZZLE3, owner 02:48: "moving rocks around so that ... something more interesting than a ball, can find the exit ... go to
 // point A to take something, then go to a different point B to 'exit'"). content.rows: one string a row: # cliff, . ground, o a stone (pushed one place, never two, never
 // pulled), ~ a ditch (only a stone goes in; then it is ground), @ the creature, A a thing to take, B the way out (shut until the thing is taken; a stone never lies on A or B).
-// A state is {at, st: stones, dry: ditches filled, got, n: pushes}; all places are row * width + column. Directions 0 up, 1 right, 2 down, 3 left.
+// 2027-01-02 (PUZZLE4): j a jelly (pushed once, it slides until something stops it), ^ flaming spikes (never walked on; a stone or jelly that rolls over them puts them out).
+// A state is {at, st: stones, je: jellies, dry: ditches filled, out: spikes put out, got, n: pushes}; all places are row * width + column. Directions 0 up, 1 right, 2 down, 3 left.
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 function rkBoard(p){ const rows = (pz(p) || p).content.rows, w = rows[0].length, h = rows.length, t = rows.join(''), all = k=> [...t].map((c, i)=> c === k ? i : -1).filter(i=> i >= 0);
-  return {w, h, t, wall: new Set(all('#')), ditch: new Set(all('~')), a: t.indexOf('A'), b: t.indexOf('B'), start: {at: t.indexOf('@'), st: all('o'), dry: [], got: !t.includes('A'), n: 0}}; }
+  return {w, h, t, wall: new Set(all('#')), ditch: new Set(all('~')), fire: new Set(all('^')), a: t.indexOf('A'), b: t.indexOf('B'), start: {at: t.indexOf('@'), st: all('o'), je: all('j'), dry: [], out: [], got: !t.includes('A'), n: 0}}; }
 function rkNext(L, i, d){ if(!DIRS[d]) return -1; const x = i % L.w + DIRS[d][0], y = Math.floor(i / L.w) + DIRS[d][1]; return x < 0 || y < 0 || x >= L.w || y >= L.h ? -1 : y * L.w + x; }
+const rkHot = (L, s, i)=> L.fire.has(i) && !s.out.includes(i);
 function rkMove(L, s, d){ // the state after one step, or null when it cannot be taken
-  const to = rkNext(L, s.at, d), open = i=> i >= 0 && !L.wall.has(i), wet = i=> L.ditch.has(i) && !s.dry.includes(i); if(!open(to) || wet(to)) return null;
-  if(!s.st.includes(to)) return {at: to, st: s.st, dry: s.dry, got: s.got || to === L.a, n: s.n};
-  const on = rkNext(L, to, d); if(!open(on) || s.st.includes(on) || on === L.a || on === L.b) return null;
-  const st = s.st.filter(i=> i !== to), sink = wet(on); if(!sink) st.push(on);
-  return {at: to, st: st.sort((a, b)=> a - b), dry: sink ? s.dry.concat([on]).sort((a, b)=> a - b) : s.dry, got: s.got || to === L.a, n: s.n + 1}; }
+  const to = rkNext(L, s.at, d), open = i=> i >= 0 && !L.wall.has(i), wet = i=> L.ditch.has(i) && !s.dry.includes(i), full = i=> s.st.includes(i) || s.je.includes(i); if(!open(to) || wet(to) || rkHot(L, s, to)) return null;
+  if(!full(to)) return {at: to, st: s.st, je: s.je, dry: s.dry, out: s.out, got: s.got || to === L.a, n: s.n};
+  const jelly = s.je.includes(to), put = []; let end = to, sink = false;
+  do { const on = rkNext(L, end, d); if(!open(on) || full(on) || on === L.a || on === L.b) break; end = on; sink = wet(on); if(rkHot(L, s, on)) put.push(on); } while(jelly && !sink);
+  if(end === to) return null;
+  const sort = a=> a.sort((x, y)=> x - y), go = a=> sort(a.filter(i=> i !== to).concat(sink ? [] : [end]));
+  return {at: to, st: jelly ? s.st : go(s.st), je: jelly ? go(s.je) : s.je, dry: sink ? sort(s.dry.concat([end])) : s.dry, out: put.length ? sort(s.out.concat(put)) : s.out, got: s.got || to === L.a, n: s.n + 1, from: to, end, put}; } // from, end, put: what the page draws
 const rkDone = (L, s)=> s.at === L.b && s.got;
-const rkKey = s=> s.at + '|' + s.st + '|' + s.dry + '|' + (s.got ? 1 : 0);
+const rkKey = s=> s.at + '|' + s.st + '|' + s.je + '|' + s.dry + '|' + s.out + '|' + (s.got ? 1 : 0);
 // the best way out from a state: the fewest pushes, then the fewest steps: {path: [direction], pushes, seen} or null when there is none (a dead end)
 function rkSolve(L, s, max){ let now = [[Object.assign({}, s, {n: 0}), null]], seen = new Map(), next = [];
   while(now.length){ for(let i = 0; i < now.length; i++){ const e = now[i], k = rkKey(e[0]); if(seen.has(k)) continue; seen.set(k, e); if(seen.size > (max || 400000)) return null;
@@ -280,7 +284,7 @@ function codex(save, completed, visited, of){
     return row; });
 }
 
-const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights, codexRocks,
+const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey, hot: rkHot}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights, codexRocks,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;
