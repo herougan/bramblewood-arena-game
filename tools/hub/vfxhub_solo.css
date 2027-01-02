@@ -1,0 +1,3 @@
+/* 2027-01-02 (VFXHUB1): the Lab as one stage inside the VFX hub's big view */
+html.vx-solo .lab, html.vx-solo .fxl-dockbar, html.vx-solo .fxl-speed{display:none !important;}
+html.vx-solo #fxlDock{display:flex !important; position:static !important; max-height:none !important; border:0 !important; border-radius:0 !important; padding:4px !important; margin:0; box-shadow:none !important;}

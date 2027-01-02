@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bramblewood VFX Hub</title>
+/*FONTS*/
+<script>try{ const t = localStorage.getItem('hub.theme'); if(t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; }catch(e){}</script>
+<style>/*CSS*/</style></head><body>
+<header><h1>VFX Hub<small>Bramblewood</small></h1>
+<button type="button" class="pill" id="motion" aria-pressed="true">Motion on</button>
+<button type="button" class="pill" id="theme" aria-label="Colour theme">Theme</button></header>
+<nav class="views" aria-label="Views"><button type="button" data-view="fx" aria-pressed="true">Effects</button><button type="button" data-view="films" aria-pressed="false">Before and after</button><button type="button" data-view="lab" aria-pressed="false">Effects Lab</button><button type="button" data-view="play" aria-pressed="false">Playground</button></nav>
+<div class="bar" id="bar"><input type="search" id="q" placeholder="Name, skill or number" aria-label="Search by name, skill, words or number" autocomplete="off">
+<select id="kind" aria-label="Kind"></select><select id="status" aria-label="Status"></select><select id="when" aria-label="When"></select></div>
+<main>
+<section id="v-fx"><p class="count" id="count" role="status" aria-live="polite"></p><div id="list"></div><p class="more"><button type="button" class="pill" id="more" hidden>Show more</button></p></section>
+<section id="v-films" hidden><div id="films"></div></section>
+<section id="v-lab" class="frame" hidden><iframe title="Effects Lab" data-src="effects.html"></iframe></section>
+<section id="v-play" class="frame" hidden><iframe title="VFX Playground" data-src="playground.html"></iframe></section>
+</main>
+<button type="button" class="notes-btn" id="notesBtn" hidden></button>
+<dialog id="big" aria-labelledby="bigName">
+<div class="big-h"><button type="button" class="pill" id="prev" aria-label="Previous">‹</button><h2 id="bigName"></h2><button type="button" class="pill" id="next" aria-label="Next">›</button><button type="button" class="pill" id="close" aria-label="Close">✕</button></div>
+<div class="stage" id="stage"><iframe title="The effect, playing" name="vx-solo" id="solo" hidden></iframe><img id="bigFilm" alt="" hidden><p id="noPlay" hidden></p></div>
+<div class="acts" id="acts"><button type="button" class="pill pri" id="replay">Replay</button><button type="button" class="pill" id="half" aria-pressed="false">Half speed</button><span id="variants"></span></div>
+<p class="words" id="words"></p><p class="tags" id="tags"></p><div id="bigFilms"></div>
+<form class="say" id="say"><label for="sayText">Your note</label><div><input id="sayText" placeholder="What do you think?" autocomplete="off"><button class="pill pri">Copy</button></div><output id="sayOut"></output></form>
+</dialog>
+<dialog id="notes" aria-labelledby="notesH"><div class="big-h"><h2 id="notesH">Your notes</h2><button type="button" class="pill" id="notesClose" aria-label="Close">✕</button></div>
+<textarea id="notesText" rows="10" aria-label="Your notes as text"></textarea><p><button type="button" class="pill pri" id="notesCopy">Copy all</button> <button type="button" class="pill" id="notesClear">Tap twice to clear</button></p></dialog>
+<script>const DATA = /*DATA*/;</script>
+<script>/*JS*/</script>
+</body></html>

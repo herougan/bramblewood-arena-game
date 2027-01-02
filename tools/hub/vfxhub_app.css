@@ -1,0 +1,53 @@
+/* 2027-01-02 (VFXHUB1): the VFX hub. Colours are the Master Hub's tokens (hub_app.css), both themes. */
+*{box-sizing:border-box;}
+html, body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Nunito,system-ui,sans-serif;}
+[hidden]{display:none !important;}
+button, input, select, textarea{font:inherit; color:var(--ink);}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+header{display:flex; gap:8px; align-items:center; padding:10px 16px; background:var(--surface);}
+h1{flex:1; margin:0; font:800 22px/1.1 'Baloo 2',system-ui,sans-serif;} h1 small{display:block; font:600 12px Nunito,system-ui,sans-serif; color:var(--ink-muted);}
+.pill{min-height:44px; min-width:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); font:700 14px 'Baloo 2',system-ui,sans-serif; cursor:pointer; white-space:nowrap;}
+.pill.pri, .pill[aria-pressed=true].tog{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+.views, .bar{display:flex; gap:8px; padding:8px 16px; overflow-x:auto;}
+.views{background:var(--surface); border-bottom:1px solid var(--line); padding-top:0;}
+.views button{min-height:44px; padding:0 14px; border:0; background:none; font:700 15px 'Baloo 2',system-ui,sans-serif; color:var(--ink-muted); cursor:pointer; white-space:nowrap; box-shadow:inset 0 -3px 0 transparent;}
+.views button[aria-pressed=true]{color:var(--ink); box-shadow:inset 0 -3px 0 var(--accent);}
+.bar{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);}
+.bar input, .bar select{min-height:44px; border-radius:999px; border:1px solid var(--line); background:var(--surface); padding:0 12px;}
+.bar input{flex:1 1 200px; min-width:180px; max-width:420px;} .bar select{flex:0 0 auto;}
+main{padding:0 16px 96px; max-width:1366px; margin:0 auto;}
+.count{color:var(--ink-muted); font-size:14px; margin:8px 0;}
+h2.sec{font:800 20px 'Baloo 2',system-ui,sans-serif; margin:16px 0 8px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(190px,1fr)); gap:12px;}
+@media (max-width:640px){ .grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;} main{padding:0 8px 96px;} .views, .bar{padding-left:8px; padding-right:8px;} }
+.tile{display:flex; flex-direction:column; text-align:left; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--surface); cursor:pointer; content-visibility:auto; contain-intrinsic-size:auto 200px;}
+.th{display:grid; place-items:center; width:100%; aspect-ratio:144/112; background-color:var(--surface-2); background-repeat:no-repeat; background-size:500% 2400%; color:var(--ink-muted); font:700 13px 'Baloo 2',system-ui,sans-serif; text-align:center; overflow:hidden;}
+.th img{width:100%; height:100%; object-fit:cover; object-position:top left;}
+.tile.on .th.move{animation:vxFrames 1.5s steps(5) infinite;}
+@keyframes vxFrames{from{background-position-x:0%;} to{background-position-x:125%;}}
+.tile b{display:block; padding:6px 8px 0; font:700 14px/1.25 'Baloo 2',system-ui,sans-serif;}
+.tile small{display:block; padding:0 8px 8px; color:var(--ink-muted); font-size:12px;}
+.num{color:var(--ink-muted); font-variant-numeric:tabular-nums; margin-right:4px;}
+.more{text-align:center;}
+#films{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%,420px),1fr)); gap:16px; padding-top:12px;}
+#films .film{margin:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; content-visibility:auto; contain-intrinsic-size:auto 320px;}
+.film button.pic{display:block; width:100%; padding:0; border:0; background:var(--surface-2); cursor:zoom-in;}
+.film img{display:block; width:100%; height:auto; max-height:60vh; object-fit:contain;}
+.film figcaption{padding:8px 12px;} .film figcaption p{margin:2px 0 0; color:var(--ink-muted); font-size:14px;}
+.frame iframe{display:block; width:100%; height:calc(100vh - 130px); border:0;}
+body.framed main{padding:0; max-width:none;}
+dialog{width:min(900px, 100vw - 16px); max-height:calc(100dvh - 16px); padding:12px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink);}
+dialog::backdrop{background:rgba(0,0,0,.65);}
+.big-h{display:flex; gap:8px; align-items:center;} .big-h h2{flex:1; margin:0; font:800 18px/1.2 'Baloo 2',system-ui,sans-serif; min-width:0;}
+.stage{margin:8px 0; background:var(--surface-2); border-radius:12px; overflow:auto; max-height:56dvh;}
+.stage iframe{display:block; width:100%; height:min(52dvh,440px); border:0;}
+.stage img{display:block; max-width:100%; height:auto; margin:0 auto;} .stage img.wide{max-width:none; height:52dvh;}
+.stage p{padding:24px 16px; margin:0; text-align:center; color:var(--ink-muted);}
+.acts{display:flex; flex-wrap:wrap; gap:8px;} #variants{display:contents;}
+.words{margin:10px 0 4px;} .tags{margin:0 0 8px; color:var(--ink-muted); font-size:13px; overflow-wrap:anywhere;}
+#bigFilms{display:flex; flex-wrap:wrap; gap:6px;}
+.say label{display:block; font-weight:800; margin-top:10px;} .say div{display:flex; gap:8px;} .say input{flex:1; min-width:0; min-height:44px; border-radius:999px; border:1px solid var(--line); background:var(--bg); padding:0 14px;}
+.say output{display:block; color:var(--ink-muted); font-size:13px; margin-top:6px; user-select:all; overflow-wrap:anywhere;}
+.notes-btn{position:fixed; right:12px; bottom:12px; z-index:6; min-height:48px; padding:0 18px; border:0; border-radius:999px; background:var(--accent); color:var(--accent-ink); font:800 15px 'Baloo 2',system-ui,sans-serif; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.25);}
+#notes textarea{width:100%; margin-top:8px; border-radius:12px; border:1px solid var(--line); background:var(--bg); padding:10px;}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important;} }

@@ -48,22 +48,24 @@ def strip(frames):
 
 async def worker(b, ids, deadline, meta, done):
     async def fresh():
-        pg = await b.new_page(viewport={'width': 1000, 'height': 760})
+        pg = await b.new_page(viewport={'width': 780, 'height': 720})
         await pg.goto('file://' + os.path.join(cache_dir('.fxcat'), 'effects.html')); await pg.wait_for_timeout(2000)
-        await pg.evaluate("document.getElementById('fxlDock').classList.add('is-open'); window.__end = ''; FXLAB.on((t, d)=>{ if(t === 'end' && d.id) window.__end = d.id; }); FXLAB.setSpeed(.5)")
+        await pg.evaluate("window.name = 'vx-solo'")  # the Lab as one stage, as the hub shows it: a light page to draw
+        await pg.add_style_tag(content=open(os.path.join(ROOT, 'tools', 'hub', 'vfxhub_solo.css')).read()); await pg.add_script_tag(content=open(os.path.join(ROOT, 'tools', 'hub', 'vfxhub_solo.js')).read())
+        await pg.evaluate("document.getElementById('fxlDock').classList.add('is-open'); window.__end = ''; FXLAB.on((t, d)=>{ if(t === 'end' && d.id) window.__end = d.id; }); FXLAB.setSpeed(.6)")
         return pg
     pg = await fresh(); k = 0
     while ids and time.time() < deadline:
         i = ids.pop(0); k += 1
         if k % 80 == 0: await pg.close(); pg = await fresh()
         try:
-            await pg.evaluate("id=>{ FXLAB.stop(); window.__end = ''; document.getElementById('fxlFrame').scrollIntoView({block:'center'}); FXLAB.play(id); }", i)
+            await pg.evaluate("id=>{ FXLAB.stop(); window.__end = ''; scrollTo(0, 0); FXLAB.play(id); }", i)
             frames = []; t = time.time()
-            while len(frames) < 24:
+            while len(frames) < 12:
                 box = await pg.evaluate("(()=>{ const r = document.getElementById('fxlFrame').getBoundingClientRect(); return {x:r.x, y:Math.max(0, r.y), width:r.width, height:Math.min(r.height, innerHeight - Math.max(0, r.y))}; })()")
                 frames.append(Image.open(io.BytesIO(await pg.screenshot(clip=box, type='jpeg', quality=80))).convert('RGB'))
                 el = time.time() - t
-                if el > 3.2 or (el > .9 and await pg.evaluate('window.__end') == i): break
+                if el > 2.6 or (el > .8 and await pg.evaluate('window.__end') == i): break
             frames = [f for f in frames if f.size == frames[-1].size]
             img, n = strip(frames); img.save(thumb(i), 'WEBP', quality=30, method=5); meta[i] = n; done.append(i)
         except Exception as e:
@@ -77,7 +79,7 @@ async def main(a):
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--allow-file-access-from-files'])
         pg = await b.new_page(); await pg.goto('file://' + os.path.join(cache_dir('.fxcat'), 'effects.html')); await pg.wait_for_timeout(2500)
-        reg = await pg.evaluate("FXLAB.list().map(r=>({id:r.id, name:r.entry.name, area:r.entry.area, trigger:r.entry.trigger || '', v:r.variants.map(x=>[x.key, x.label || ''])}))")
+        reg = await pg.evaluate("FXLAB.list().map(r=>({id:r.id, name:r.entry.name, area:r.entry.area, trigger:r.entry.trigger || '', hook:r.inGameHook || r.entry.inGameHook || '', v:r.variants.map(x=>[x.key, x.label || ''])}))")
         await pg.close()
         json.dump(reg, open(os.path.join(CACHE, 'registry.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
         ids = [r['id'] for r in reg if r['id'] not in meta or (meta[r['id']] and not os.path.exists(thumb(r['id'])))]

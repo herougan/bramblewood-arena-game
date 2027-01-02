@@ -1,0 +1,421 @@
+{
+"_": "2027-01-02 (VFXHUB1): the films the VFX hub shows (docs/design/<f>.webp), newest packages. Add a row for a new film; it gets the next number.",
+"films": [
+{
+"f": "vfxrun1/five-half-speed",
+"t": "Five moments of a fight, in a row",
+"w": "Light blow, heavy blow, landing, death, last blow. About half speed.",
+"d": "2027-01-01",
+"ids": []
+},
+{
+"f": "vfxrun1/1-light-390",
+"t": "Light blow (before / after)",
+"w": "Was: a random emoji, the attacker never reached its target. Now: it touches, a short stop, a small star and the number.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun1-size",
+"fun-vfxrun1-kind"
+]
+},
+{
+"f": "vfxrun1/2-heavy-390",
+"t": "Heavy blow (before / after)",
+"w": "Was: the whole card white and a soft ring. Now: a longer stop, a star twice as big, the field kicks.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun1-size"
+]
+},
+{
+"f": "vfxrun1/3-land-golem-390",
+"t": "Landing (before / after)",
+"w": "Four weights by Health: squash, dust, shove; from 15 the ground cracks.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun1-land"
+]
+},
+{
+"f": "vfxrun1/4-death-390",
+"t": "Death (before / after)",
+"w": "Dust and leaves are gone in about half a second instead of hanging into the next blow.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun1-fell"
+]
+},
+{
+"f": "vfxrun1/5-last-blow-390",
+"t": "Last blow (before / after)",
+"w": "A star on the bramble and cracks until it sinks.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun1-shatter"
+]
+},
+{
+"f": "vfxrun2/five-half-speed",
+"t": "Poison, healing, field, leader, turn",
+"w": "All five in a row, about half speed.",
+"d": "2027-01-01",
+"ids": []
+},
+{
+"f": "vfxrun2/1-poison-390",
+"t": "Poison ticks (before / after)",
+"w": "Bubbles climb inside the picture instead of a green fog over the neighbours.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun2-poison"
+]
+},
+{
+"f": "vfxrun2/2-heal-390",
+"t": "Healing (before / after)",
+"w": "One plus wells up, sized by the heal.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun2-heal"
+]
+},
+{
+"f": "vfxrun2/3-field-390",
+"t": "A field is played (before / after)",
+"w": "A front of blocks runs under the cards and patches stay.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun2-field"
+]
+},
+{
+"f": "vfxrun2/4-leader-390",
+"t": "A leader arrives (before / after)",
+"w": "A ring of blocks round the leader, a pixel crown, the row bows.",
+"d": "2027-01-01",
+"ids": [
+"fun-vfxrun2-leader"
+]
+},
+{
+"f": "vfxrun2/5-turn-390",
+"t": "Your turn begins (before / after)",
+"w": "A cream sign between the rows and the hand hops.",
+"d": "2027-01-01",
+"ids": []
+},
+{
+"f": "vfxrun3/five-half-speed",
+"t": "Shield, ice, risen, arrow, buff",
+"w": "All five in a row, about half speed.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "vfxrun3/stun-dodge-half-speed",
+"t": "Stunned and a dodge",
+"w": "About half speed.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-stun",
+"fun-vfxrun3-dodge"
+]
+},
+{
+"f": "vfxrun3/1-shield-taken-390",
+"t": "A Shield is taken (before / after)",
+"w": "A crest drops into the picture with the number on it.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-shield"
+]
+},
+{
+"f": "vfxrun3/1-shield-broken-390",
+"t": "A Shield breaks (before / after)",
+"w": "The crest splits in four and the plates fall.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-shield"
+]
+},
+{
+"f": "vfxrun3/2-ice-390",
+"t": "Frozen and thawed (before / after)",
+"w": "Icicles from above and below; thawing, it drips.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-ice"
+]
+},
+{
+"f": "vfxrun3/3-risen-390",
+"t": "Back from the dead (before / after)",
+"w": "Dark earth, two eyes, light from the foot, a jump.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-arise"
+]
+},
+{
+"f": "vfxrun3/4-arrow-390",
+"t": "An arrow (before / after)",
+"w": "A pixel arrow with a dashed trail.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-arrow"
+]
+},
+{
+"f": "vfxrun3/5-buff-390",
+"t": "A buff (before / after)",
+"w": "Chevrons by colour and amount, one number.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-buff"
+]
+},
+{
+"f": "vfxrun3/6-stunned-390",
+"t": "Stunned (before / after)",
+"w": "A star on its head.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-stun"
+]
+},
+{
+"f": "vfxrun3/7-dodge-390",
+"t": "A dodge (before / after)",
+"w": "The outline stays where it was.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun3-dodge"
+]
+},
+{
+"f": "vfxrun4/five-half-speed",
+"t": "Lumber, deaths, bramble, a drawn card",
+"w": "All five in a row, about half speed.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "vfxrun4/1-paid-390",
+"t": "Lumber paid (before / after)",
+"w": "Logs rise out of the pile and are split; the price stands over it.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun4-paid"
+]
+},
+{
+"f": "vfxrun4/2-gained-390",
+"t": "Lumber gained (before / after)",
+"w": "A log for each, the pile hops and its number steps.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun4-gained"
+]
+},
+{
+"f": "vfxrun4/3-deaths-390",
+"t": "Death by poison, Burn, water (before / after)",
+"w": "What killed it is what you see.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun4-death"
+]
+},
+{
+"f": "vfxrun4/4-bramble-390",
+"t": "A low bramble is struck (before / after)",
+"w": "Pieces break off the bramble.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun4-bramble"
+]
+},
+{
+"f": "vfxrun4/5-drawn-390",
+"t": "A card is drawn (before / after)",
+"w": "Cards of worth get their own flash.",
+"d": "2027-01-02",
+"ids": [
+"fun-vfxrun4-draw"
+]
+},
+{
+"f": "zonefx/zones-390",
+"t": "Slot zones: the ground",
+"w": "One still picture a kind: good round with a cream rim, bad torn with a black rim.",
+"d": "2027-01-01",
+"ids": [
+"fun-zonefx-moments"
+]
+},
+{
+"f": "zonefx/acts-390",
+"t": "Slot zones: laid, at work, over",
+"w": "The picture grows out of a ring; up or down on the unit with its number.",
+"d": "2027-01-01",
+"ids": [
+"fun-zonefx-moments"
+]
+},
+{
+"f": "zonefx/teleport-390",
+"t": "Teleport",
+"w": "Both units sink and come up at the other end.",
+"d": "2027-01-01",
+"ids": [
+"fun-zonefx-moments"
+]
+},
+{
+"f": "zonefx/curse-390",
+"t": "Curse",
+"w": "Rings where the unit fell, a purple star on every unit struck.",
+"d": "2027-01-01",
+"ids": [
+"fun-zonefx-curse"
+]
+},
+{
+"f": "zonefx/bounty-390",
+"t": "Bounty",
+"w": "Coins fly from the fallen unit to the killer.",
+"d": "2027-01-01",
+"ids": [
+"fun-zonefx-bounty"
+]
+},
+{
+"f": "exanim1/strips-390",
+"t": "Expedition: before and after",
+"w": "Merge, reward pick, leader, hearts, map step, rival, act start, ten wins.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "exanim1/end",
+"t": "Expedition: ten wins",
+"w": "Counted one by one, then the stamp and confetti.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "storyfx1/sea-and-fireflies-half-speed",
+"t": "Story scenes: sea and fireflies",
+"w": "Living pictures in the talk, half speed.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "storyfx1/scenes-390",
+"t": "Story scenes: all of them",
+"w": "Comet, algae, sand, echo, fire, lantern, flies and the rest.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "open1/taps-390",
+"t": "Chest opening: three taps",
+"w": "Strain, crack, burst; grows with the chest tier.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "open1/arrivals-1-390",
+"t": "A cosmetic arrives (1)",
+"w": "One short scene a kind of cosmetic.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "open1/arrivals-2-390",
+"t": "A cosmetic arrives (2)",
+"w": "The rest of the scenes.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "open1/shelf-390",
+"t": "Everything that arrived",
+"w": "The shelf shown on a hold.",
+"d": "2027-01-02",
+"ids": []
+},
+{
+"f": "idle1/idle-half-speed",
+"t": "Creatures idle",
+"w": "Breaths and hops while you think, half speed.",
+"d": "2027-01-01",
+"ids": [
+"fun-idle1-beat",
+"fun-idle1-breath"
+]
+},
+{
+"f": "idle1/before-after-390",
+"t": "Idle (before / after)",
+"w": "The whole card bobbed before; now the painting moves inside it.",
+"d": "2027-01-01",
+"ids": [
+"fun-idle1-breath"
+]
+},
+{
+"f": "bossin2/splash-pixel",
+"t": "Boss lands: splash, pixel",
+"w": "One of three takes on the splash.",
+"d": "2027-01-01",
+"ids": [
+"fun-bossin2-splash"
+]
+},
+{
+"f": "bossin2/splash-smooth",
+"t": "Boss lands: splash, smooth",
+"w": "One of three takes on the splash.",
+"d": "2027-01-01",
+"ids": [
+"fun-bossin2-splash"
+]
+},
+{
+"f": "bossin2/splash-mix",
+"t": "Boss lands: splash, mixed",
+"w": "One of three takes on the splash.",
+"d": "2027-01-01",
+"ids": [
+"fun-bossin2-splash"
+]
+},
+{
+"f": "bossin2/biomes-390",
+"t": "Boss arrivals by biome",
+"w": "The ground under the boss for each land.",
+"d": "2027-01-01",
+"ids": [
+"fun-bossin2-ground"
+]
+},
+{
+"f": "bossin2/octopus-390",
+"t": "Boss arrival: the octopus",
+"w": "Frames of the arrival.",
+"d": "2027-01-01",
+"ids": [
+"fun-bossin2-ground"
+]
+},
+{
+"f": "gull1/lands-390",
+"t": "The village gull lands",
+"w": "It flies in, lands and leaves.",
+"d": "2027-01-02",
+"ids": []
+}
+]
+}
