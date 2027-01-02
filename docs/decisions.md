@@ -4,6 +4,13 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Waiting on you
 
+**ROAD5-4. How a player finds the cheap cards he already owns** · Decide · Balance · asked 2027-01-02
+- Two ways, neither built. (a) A hint: after a second loss to the same fight with a deck over 0.5 Lumber a card, the result screen says "Your deck waits for Lumber. You own 18 Bee Drones; they cost 0" and offers to swap three in, with undo. (b) A lesson fight on Map 31 with a given deck of Drones and Newts; the first win pays one Eastern Newt, the third copy most lack. A shop shelf would sell them cards they have.
+  - a) the hint
+  - b) the lesson fight
+  - c) both
+- **Default:** a) the hint
+
 **MAPS50-1. Maps 41-45: a real dead valley?** · Design · Maps · asked 2027-01-01
 - You said Death Valley and pensive (12-23). Today 41-45 are a siege, a castle, tundra, ice and hot springs. Proposal: five quiet desert maps (Salt Flats, Sailing Stones, Bone Dunes, Glass Field, the Last Well). The cold maps move to 61-65, where thawing ice brings the fossils back. The siege moves to 46, so scrap starts there.
   - a) Five new desert maps
@@ -150,11 +157,203 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
 
 ## Decided
 
+**ACT10-1. Ten new activities: which three first** · Decide · Modes · asked 2027-01-02 · decided a
+- Ten ideas as pictures, nothing built. First: Hide one for a friend (tuck a creature into a painting, send the link), The boast (a rival says what is in his first hand; believe him or call the lie, then leave your own), Draw it, then fight with it (your friend guesses your drawing, and it fights as drawn). They scored best on fun, clarity and cost, by my own judgement. None pays, counts or repeats daily. Names are suggestions.
+  - a) these three, in this order
+  - b) others: give the numbers
+  - c) none
+- **Default:** a
+
+**ROAD5-1. Four fights that were too easy on two fresh seeds are harder** · Decide · Balance · asked 2027-01-02 · decided a
+- Won by the Map reference deck, two fresh seeds, before to after. 11-7 The Doe Mother 51 / 52 to 42 / 42% (target 40): two Grey Squirrels for two Dormice. 30-3 Mammoth Rib 75 / 74 to 64 / 64% (64): a Jaguar leads, not the Timber Wolf; its deck stays. 31-7 The Bone Keeper 39 / 37 to 33 / 31% (27) and 38-6 The Cathedral Eagle 31 / 32 to 26 / 29% (20.5): twice their Shield rule, the most allowed. One thing changed per fight; no card number.
+  - a) as done
+  - b) back to the old fights
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**ROAD5-2. 39-7, 8-4, 15-3 and 6-6 stay as they are** · Decide · Balance · asked 2027-01-02 · decided a
+- On two fresh seeds 39-7 reads 4.5 and 5.5 too easy, 8-4 7 and 6, and 15-3 is 4 and 6 too hard, not easy: all in band. 6-6 Cottonmouth Bog read 9 too easy on both, but the two swaps tried overshot by 9 on a third seed, where it is only 5 off. Also in 31-7 a Carrion Crow as leader came as close as the Shield; the vulture leads on, because Map 31's story line names it.
+  - a) as done
+  - b) one more round on 6-6
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**ROAD5-3. Why Bee Drone and Eastern Newt lift fun decks** · Decide · Balance · asked 2027-01-02 · decided a
+- Fun decks on Maps 31-40 win 10%; with three of each 31% (4,544 games a version). Cost does most: at 1 Lumber each the gain falls from 21 points to 6. Of the skills, the Drone's bee at every attack is worth 9, its Flying 4, the Newt's Nursing 4. They add up, they don't combine. The eight players behind these decks hold 8 to 22 Drones on Map 31 and play none; six of them hold two Newts, two hold three or four. The problem is finding them, not getting them.
+  - a) no card changes
+- **Default:** a) no card changes
+- **Outcome:** Applied.
+
+**STORYFX1-1. Twelve story scenes you can touch, on 18 of 21 beats** · Decide · Story · asked 2027-01-02 · decided a
+- Each picture has one thing to touch: wish on a comet, wipe dust off the old painting, feed the lie to the fire. Small talks show theirs in a strip over the line. Maps 12, 27 and 30 stay plain: their joke is the line. No line of the story changed.
+  - a) as done
+  - b) big talks only, no strips
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**STORYFX1-2. The night of Map 49 is painted in code** · Decide · Story · asked 2027-01-02 · decided a
+- Its picture was missing since 12-25 (the river at dusk stood in): now the river climbs the hill under stars toward a light over the desert. So are the night sea (14), the painted wall (28) and the bridge (3). A PixelLab picture can replace any of them.
+  - a) as done
+  - b) make PixelLab pictures for them
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**PUZZLE3-3. Three stone puzzles, on Maps 4, 9 and 17** · Decide · Story · asked 2027-01-02 · decided a
+- Your twist (take something at A, leave at B) is in the second and third. A kit to its mother; Pip and his lantern; Croaker, whose lily pad became a mat on Map 6, takes it to a dry spring. Each ends with a clue: the river went up the hill, something big runs behind the wall, the water turned as if called. They fit Maps 35 and 49. Names and lines are suggestions.
+  - a) as done
+  - b) other maps or lines
+- **Default:** a
+
+**PUZZLE3-4. Skipping a stone puzzle costs nothing** · Decide · Story · asked 2027-01-02 · decided a
+- Skip shows the same next line of the story and pays nothing. The stones stay on the map, so the XP and the map's keepsake can be earned later. Undo and the hint (after two minutes) never cost a star; only the number of pushes counts.
+  - a) as done
+  - b) a hint costs a star
+- **Default:** a
+
+**PUZZLE3-1. Puzzles on the map are things without a name** · Decide · UI · asked 2027-01-02 · decided a
+- Six things, by ground: cave, stone, lantern, pool, glint, and a hollow tree with eyes for every riddle. The name shows once it is solved. Hidden critters are only lights until touched, except on maps with false lights, where you must see what you tap. The Home note says "Something glints on (map)".
+  - a) as done
+  - b) a small ? on them
+  - c) the old icons
+- **Default:** a
+
+**PUZZLE3-2. A full map leaves a keepsake** · Decide · Collection · asked 2027-01-02 · decided a
+- Every puzzle of a map found: a small souvenir on a shelf in the Codex, and 5 points of the Collection score (like a gem). That score pays looks only, so nothing changes in fights or Leaves. A keepsake is never taken back when a map gets another puzzle later.
+  - a) as done
+  - b) no points, the shelf only
+- **Default:** a
+
+**MULTI1-1. A fight by link needs no account and pays nothing** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- Anybody with the link can fight you, also without an account. Cards fight at Level 1, no rating moves, nothing is paid and nothing is stored, so there is nothing to farm. The link works while your window is open; the code stays the same for a day.
+  - a) as done
+  - b) accounts only
+  - c) it pays a little
+- **Default:** a
+
+**MULTI1-2. A newcomer borrows a deck, and then both do** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- Somebody who has not done the tutorial has no deck of their own. The game lends both players a simple deck of 20 for that fight, so a new friend is not beaten by your collection. Two players who know the game use their own decks.
+  - a) as done
+  - b) only the newcomer borrows
+  - c) always your own decks
+- **Default:** a
+
+**MULTI1-3. Six castle emotes, with limits from the first day** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- Hello, Well played, Wow, Ha ha, Hmm, Oops. One in 3 seconds, checked on both phones. Nobody can laugh at you after the last blow. Mute is one tap on the rival's castle and is remembered; Settings can switch them off. Clash Royale had to add a mute later; we start with one.
+  - a) as done
+  - b) off until switched on
+  - c) no Ha ha
+- **Default:** a
+
+**MULTI1-4. The computer's castle talks back, at most four times a fight** · Decide · Multiplayer · asked 2027-01-02 · decided a
+- It always answers your first emote, later ones about half the time, and says a word of its own now and then. A rival keeps one temper: bosses are proud, others warm, sly or shy. It changes nothing in the fight.
+  - a) as done
+  - b) it only answers, never starts
+  - c) silent
+- **Default:** a
+
+**BIGBOSS1-1. How a big boss arrives** · Decide · UI · asked 2027-01-02 · decided a
+- His painting fills the screen for 3.5 s the first time on a device, 1.5 s after, then tears in two over the board. A tap tears it at once. It replaces the band and the Dragon Lair card for these three fights only. The crown on his castle stays.
+  - a) as done
+  - b) the band for every try after the first
+- **Default:** a
+
+**BIGBOSS1-2. The big bosses' second card picture** · Decide · Cosmetics · asked 2027-01-02 · decided a
+- Beating a big boss once gives his card a second picture, cut from the painting: The Pit Wakes (Quicksand Queen), Gold Underfoot (Cave Warlord), Red Moon (Caldera Komodo). Worn as a skin, seen by rivals, nothing to buy, no number changes. Who has beaten him already gets it. The names are suggestions.
+  - a) as done
+  - b) other names
+- **Default:** a
+
+**BIGBOSS1-3. The painting shows before the first win** · Decide · UI · asked 2027-01-02 · decided a
+- His fight sheet has the painting as soon as the fight is in reach, so a player sees what waits. The Codex page shows it only once he is beaten, as it does his name.
+  - a) as done
+  - b) hidden on the sheet until the first meeting
+- **Default:** a
+
+**OPEN1-1. Chests open on three taps** · Decide · UI · asked 2027-01-02 · decided a
+- You asked how chest openings look. They opened by themselves and one tap skipped them. Now the chest lands and waits: one tap strains it, the second cracks it, the third bursts it, harder for a better chest. Left alone it opens by itself. Holding anywhere opens it at once. Odds and loot are unchanged.
+  - a) as done
+  - b) it opens by itself again
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**OPEN1-2. Every cosmetic arrives on screen, no more line of text** · Decide · UI · asked 2027-01-02 · decided a
+- Most cosmetics came as a line of text. Now each arrives by what it is, with Wear it. Up to three from one fight come one by one. With more (a map can give eight) one arrives and a shelf shows them all, so nobody taps eight times.
+  - a) as done
+  - b) every item one by one
+  - c) only the shelf
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**OPEN1-3. No hat yet: a decoration lands on the head** · Decide · UI · asked 2027-01-02 · decided a
+- The game has no hats to wear. A decoration drops on your portrait's head, he looks up at it, and it hops to its corner of your card. Ten kinds of cosmetic (board frames, battlefields, trails and others) still do not show in fights; their window says so, and they come after the ones that do.
+  - a) as done
+  - b) make real hats (new art)
+  - c) stop giving the kinds that do not show yet
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**PAGES4-1. The Arena's one gold button is Collection PvP** · Decide · UI · asked 2027-01-02 · decided a
+- It uses your own cards, so it is the fight most players want. Standard PvP stands beside it in a quiet colour. A win's pay shows under both: 3 Laurels and 2 Maple Leaves (the rare Dust is not shown).
+  - a) as done
+  - b) Standard PvP gold instead
+- **Default:** a) as done
+- **Outcome:** Applied.
+
+**MAPLOOK1-1. The words for a map's last fight** · Decide · UI · asked 2027-01-02 · decided a
+- Mini-boss on ordinary maps, Boss every 5th, Big boss every 20th, World boss every 100th, the Caldera Wyrm too. Maps 1-4 end on a Mini-boss (their pay and rules stay Elite). Map 0 stays a Skirmish. A boss fight before a map's last one (the Sloth Titan) keeps the word Boss. Raids stay Raid.
+  - a) as done
+  - b) Maps 1-4 keep the word Elite
+- **Default:** a
+
+**MAPLOOK1-2. The top of the road shows the map's last fight** · Decide · UI · asked 2027-01-02 · decided a
+- Maps 20 and 40 now show their Big boss in the big round portrait at the top: the Quicksand Queen had none, and Map 40 showed the Sloth Titan, who is now a stop on the road.
+  - a) as done
+  - b) back to before
+- **Default:** a
+
+**ROAD4-1. Hyena Chorus (17-2) is a pack of hyenas again; Zebra Stampede shows one new skill** · Decide · Balance · asked 2027-01-02 · decided a
+- 17-2 was won 74% (target 85). The Spotted Hyena as leader did it: without a leader the same deck is won 94% (100 games). Now a War Panther leads, and four Spotted Hyenas are in the deck: 85, 87 and 85% on three seeds. The Old-Growth Tortoise stays out: it is Slow, and Slow is first shown on Map 23. In 17-1 two Springboks replace the two Plains Zebras, so it shows one new skill, Revenge: 93, 91 and 92% (target 90). A zebra still leads it. Same rewards, same deck sizes.
+  - a) as done
+  - b) the hyena leads, 17-2 stays at 75%
+- **Default:** a
+
+**ROAD4-2. Two too-easy fights of Maps 21-40 get a stronger card** · Decide · Balance · asked 2027-01-02 · decided a
+- Three seeds, before to after: 29-1 Salt Flat 85 to 80% (target 78; two Swarm Matriarchs for two Ashwing Ptarmigans), 32-4 The Signal Fire 61 to 55% (54.5; a Squire's Mount for an Armored Mastiff). From their maps' lists; same leaders, sizes, rewards. Swaps for 35-3 and 39-1 were tried and taken back: on a fresh seed both fights were already within 2 points of target.
+  - a) as done
+  - b) the old decks
+- **Default:** a
+
+**ROAD4-3. Maps 21-40 do not lean easy for one reason** · Decide · Balance · asked 2027-01-02 · decided a
+- The ten fights that read 8 to 12 points too easy came from one seed (9100). On it Maps 26-40 read about 2 points easy, on three others 1, and the reading was the same before 01-01's card changes, so those are not the cause. Real on every seed: 31-7 (+10), 39-7 (+9), 30-3 (+8). No legal swap brings them near. They stay. A bigger Shield helps 31-7 a little (36 to 31% at 1.5 times, no more at twice), but road retunes are swaps only.
+  - a) leave the three
+  - b) more Shield on 31-7 and 30-3
+- **Default:** a
+
+**ROAD4-4. Two Pack 1 cards lift the fun decks most** · Decide · Balance · asked 2027-01-02 · decided a
+- Decks built for fun win about 1 fight in 10 on Maps 31-40. Three copies each of two cards, in place of the deck's weakest, change that most: Bee Drone and Eastern Newt, both in Pack 1, from 6 to 36% (two copies each: 28%); Pseudoscorpion and Eastern Newt 37%. 466 cards were tried. Fun decks cost 0.8 Lumber a card, the reference 0.3. Nothing is built: no card changes. Next step: the deck screen names a cheap card you own when a deck is too expensive.
+  - a) Keep the cards, tip the player
+  - b) Make the road easier for everyone
+- **Default:** a
+
 **NOTES1-7. Zebra Stampede (17-1) gets a softer list** · Decide · Balance · asked 2027-01-02 · decided a
-- Revenge on its four War Panthers made the first fight of Map 17 harder: won 74% where 90 is planned (82 before). The four Skull Vultures and one Howdah Archers leave; two Acacia Giraffes, a Crocodile, a Cunning Vixen and a Grizzly come in, all from Map 17's list. So it shows one new skill, Revenge, not two. Same reward.
+- Revenge on its four War Panthers made the first fight of Map 17 harder: won 74% where 90 is planned (82 before). The four Skull Vultures and both Howdah Archers leave; two Acacia Giraffes, two Plains Zebras, a Crocodile and a Grizzly come in, all from Map 17's list (TESTDEBT22: zebras for a Cunning Vixen, which is another fight's reward; won 87 to 91%). So it shows one new skill, Revenge, not two. Same reward.
   - a) as done
   - b) fewer War Panthers (tested: it gets harder, not easier)
 - **Default:** a
+
+**EXANIM1-1. The walk on the map holds the next page for a moment** · Decide · Modes · asked 2027-01-02 · decided a
+- Ten moments of the Expedition now move. Only one makes you wait: your token walks to the stop you chose, half a second the first time, a third of a second from the third. A tap skips it. Everything else plays over the next page, which already works.
+  - a) Only the walk waits, and a tap skips it
+  - b) Nothing ever waits
+  - c) Every moment waits for its end
+- **Default:** a) Only the walk waits, and a tap skips it
+
+**EXANIM1-2. The run's end shows your army and the nearest leader** · Decide · Modes · asked 2027-01-02 · decided a
+- The end of a run showed wins and XP, not what you had built. It now shows your leader, army and artefacts, and the locked leader you are nearest to, with the task and how far you are. Rewards are unchanged.
+  - a) Army and the nearest leader
+  - b) Army only
+  - c) As it was
+- **Default:** a) Army and the nearest leader
 
 **EXLUPUS1-1. The Curse of Lupus has a price** · Decide · Modes · asked 2027-01-01 · decided a
 - You pick a creature. When it dies, a 5/10 wolf takes its place, once a match. The gift never changes; you choose how to pay: your bramble loses 8 Health when the wolf dies, or the creature loses 1 Attack and 1 Health, or another card leaves your army. Two of the three are offered a visit, three in the Wilds.
@@ -433,6 +632,13 @@ _Generated from `decisions.json` (2027-01-01). The hub has a searchable, filtera
   - b) bosses only
 - **Default:** a) as done
 - **Outcome:** Applied (bossEntrance, bossForm).
+
+**VFXRUN3-1. Five word plates leave the board** · Decide · VFX · asked 2027-01-02 · decided a
+- "Frozen", "Thawed", "Shield breaks", "Stunned!" and "Revived!" were wider than a card on a phone and lay on the next one. Each now has a picture of its own: icicles, falling ice, a crest that splits, a star on the head, eyes that open in the dark. So the words are gone while the picture plays. With Effects None or reduced motion they are still there, and the log has them always.
+  - a) as done
+  - b) the words back, smaller
+- **Default:** a) as done
+- **Outcome:** Applied (FX.V section 23).
 
 **VFXRUN2-1. Poison and healing stay inside the card** · Decide · VFX · asked 2027-01-01 · decided a
 - A poison tick spread green fog over the next cards and their numbers for over a second. Now poison and healing play inside the unit's own picture, under its numbers. A played field runs across the ground under the cards and leaves patches while it lasts. The Next Turn sign keeps your dark blue letters, now on a cream sign.
