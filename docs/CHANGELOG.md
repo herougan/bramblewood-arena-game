@@ -1,3 +1,7 @@
+## 2027-01-02 SNOW1: snow that belongs to the game
+- **Players (owner 18:24):** snow on a frozen field falls in the game's own pixels and in depth: far specks drift slowly, near flakes sway, big crystals pass quickly, and a low bank lies along the board's foot. Before: thin white six-armed strokes of one size.
+- Refers to: (a) Celeste and Stardew Valley's winter (layers of different speed) · (b) parallax as depth, secondary motion.
+- Code: three sheets made by `tools/ui/snow_sheets.py` (1.4 KB of pictures), one animated element each as before (FIELDPERF2).
 ## 2027-01-02 SETZ1: Settings above the hand, smaller swords and hearts
 - **Players (owner 18:24):** in a fight the cards of your hand no longer lie over Settings. The swords and the heart on a card are a quarter smaller; the numbers keep their size.
 - Code: `body.settings-open` lifts the HUD row; `--cf-w` .4 -> .3, on small cards .5 -> .38 (`arena_template.html`). Test: `tests/setz1-2027-01-02.js`.
