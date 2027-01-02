@@ -3040,13 +3040,13 @@ function triggerEntranceAnimation(instant){
         const fp = !loadFactionChoice() && !loadResumeSnapshot(), tr = !!loadFactionChoice() && !loadResumeSnapshot();
         try{ if(fp) showFactionScreen(); else if(tr) beginTutorialStage(loadTutorialStage()); }catch(e){ inner(); } });
     }
-    if(!splash){ if(needsFactionPick || needsTutorialResume) enterTutorialFlow(); else if(!tryResumeAbandonedMatch()){ switchTab('home'); maybeRemindSignIn(); } clearWatchdog(); return; }
+    if(!splash){ if(needsFactionPick || needsTutorialResume) hideFirst(()=> enterTutorialFlow()); else if(!tryResumeAbandonedMatch()){ switchTab('home'); maybeRemindSignIn(); } clearWatchdog(); return; }
     switchTab('home');
     splash.classList.add('leaving');
     setTimeout(()=>{
       try{
         splash.hidden = true; splash.classList.remove('leaving');
-        enterTutorialFlow();
+        hideFirst(()=> enterTutorialFlow());
         if(!needsFactionPick && !needsTutorialResume && !tryResumeAbandonedMatch()) maybeRemindSignIn();
       }catch(eInner){
         console.error('[Bramblewood] entrance animation callback failed:', eInner);
@@ -3166,6 +3166,7 @@ function fiveClap(){
 function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, code: D.code, timer: 0}; const sayHere = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> sayHere(true); sayHere(true); STAND.timer = setInterval(()=> sayHere(!(matchState && matchState.watch && !matchState.over))  , STANDS_BEAT_MS); }
 function standsTake(){ const S = STAND, name = S && S.open, code = S && S.code; if(!name) return; endMatch(); duelOpen({code, from: name, go: true}); }
 function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }
+function hideCall(f, ...a){ return ensureGroup('hide').then(()=> window[f](...a)).catch(e=>{ console.error('[hide]', e); hideLinkDone(); showToast(TX('net.something-went-wrong'), 'warn'); }); }
 function voiceLinesMode(){ let v = null; try{ v = localStorage.getItem(VOICE_LINES_KEY); }catch(e){} return (v === 'on' || v === 'leaders' || v === 'off') ? v : 'leaders'; }
 function rankMerge(a, b){
   const A = rankParse(a), B = rankParse(b), n = st=> !st ? -1 : (st.games | 0) + (st.pts != null ? 9 : st.placement.games.length);

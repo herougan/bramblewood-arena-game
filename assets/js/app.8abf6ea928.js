@@ -6476,7 +6476,7 @@ document.addEventListener('keydown', e=>{
   const k = conquestKeyNav; if(!k || typeof currentTab === 'undefined' || currentTab !== 'play' || playSubTab !== 'conquest') return;
   if((typeof matchState !== 'undefined' && matchState && !matchState.over) || conquestLayoutEdit || conquestLinkEdit) return;
   const t = e.target; if(t && (t.closest && t.closest('input, textarea, select, [contenteditable="true"]'))) return;
-  if(!document.getElementById('conquestCanvas') || document.querySelector('.modal-overlay:not([hidden]) .modal, .ds2-overlay, .po2-stage, .winloss-overlay')) return;
+  if(!document.getElementById('conquestCanvas') || document.querySelector('.modal-overlay:not([hidden]) .modal, .ds2-overlay, .po2-stage, .winloss-overlay, .hd'  )) return;
   const go = e.key === 'ArrowUp' ? k.prev : k.next; if(!go || !isMapUnlocked(go, loadConquestProgress())) return;
   e.preventDefault();
   if(k.map.sub) leaveSubMap(k.map, k.body); else conquestPanTo(go.id, k.body, k.progress);
@@ -8790,7 +8790,7 @@ const duelB64 = u=> btoa(String.fromCharCode(...new Uint8Array(u))), duelUnB64 =
 let DUEL = null;;
 const DUEL_QUIET_MS = 30000;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
-  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'watch') return standsAsk(); if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} duelNextBye(m); });;
 document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m);   if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.watch) m.watch.ask(); else if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
@@ -8803,6 +8803,9 @@ let FIVE = null;;
 const fiveEls = ()=> [...document.querySelectorAll('.m2-five')], fiveSet = (side, c)=> fiveEls().forEach(e=>{ const f = e.querySelector('.m2-f.' + side); if(f){ f.classList.remove('is-up', 'is-hang'); if(c){ void f.offsetWidth; f.classList.add(c); } } e.classList.toggle('is-busy', !!e.querySelector('.is-up')); });;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : b.dataset.m2 === 'seat' ? standsTake() : duelNextPick(b.dataset.m2); }, true);;
 const STANDS_MAX = 8, STANDS_BEAT_MS = 6000, STANDS = new Map();; let STAND = null;;
+const HIDE_MAPS = ['mf', 'mb', 'mq', 'mp', 'mc', 'mw', 'm4', 'mh', 'mr', 'm7', 'my', 'mt'];;
+const hideAsked = (()=>{ try{ const u = new URL(location.href), q = u.searchParams; if(!q.has('hide')) return null; const o = {s: String(q.get('hide')).slice(0, 40), from: String(q.get('from') || '').replace(/[<>"`&]/g, '').trim().slice(0, 24)}; return o; }catch(e){ return null; } })();;
+if(hideAsked){ if(duelAsked) hideLinkDone(); else setTimeout(()=> hideCall('hdLink', hideAsked.s, hideAsked.from), 0); };
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [
   {key:'play', label:'On Emerge', hint:'About 1 in 3 plays (a leader or boss always speaks on arrival).'},

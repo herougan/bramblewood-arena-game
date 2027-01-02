@@ -4447,6 +4447,7 @@ function cqMapMenu(pill){
   });
   const nt = row.querySelector('.cq-note');
   if(cur && nt && !nt.getClientRects().length){ const d = document.createElement('p'); d.className = 'cq-row-note'; d.textContent = nt.textContent; cur.after(d); }
+  if(cur && HIDE_MAPS.includes(cur.dataset.mapid)){ const h = document.createElement('button'); h.type = 'button'; h.className = 'cq-row cq-hide'; h.setAttribute('role', 'menuitem'); h.textContent = '🙈 ' + TX('ui.hide1-go'); h.onclick = ()=>{ close(false); hideCall('hdOpen', {map: cur.dataset.mapid}); }; (cur.nextElementSibling && cur.nextElementSibling.classList.contains('cq-row-note') ? cur.nextElementSibling : cur).after(h); }
   Object.assign(menu.style, {left: pill.offsetLeft - 1 + 'px', top: pill.offsetTop - 1 + 'px', width: pill.offsetWidth + 2 + 'px'});
   row.appendChild(menu); pill.setAttribute('aria-expanded', 'true');
   menu.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.stopPropagation(); close(true); return; } const step = {ArrowDown: 1, ArrowUp: -1}[e.key]; if(!step) return; e.preventDefault(); e.stopPropagation();   const rows = [...menu.querySelectorAll('.cq-row')], i = rows.indexOf(document.activeElement); rows[(i + step + rows.length) % rows.length].focus(); });

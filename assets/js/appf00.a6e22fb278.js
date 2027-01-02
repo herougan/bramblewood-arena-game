@@ -2745,9 +2745,7 @@ async function duelMsg(msg){
     if(msg.t === 'go' && D.key && D.state !== 'go'){ let g = null; try{ g = await duelUnseal(D.key, msg.box); }catch(e){} if(DUEL === D && D.state !== 'go' && g && g.host && g.you && DUEL_ID.test(g.id)){ D.twist = duelTwistOf(g.twist); return duelStart(D, g.id, g.you, g.host, !!g.lent); } } }
   if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
 }
-async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D.code), text = TX('ui.multi1-share');
-  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
-  bwCopy(url, TX('ui.multi1-copied')); }
+function duelShare(){ const D = DUEL; if(D) shareLink(duelUrl(D.code), TX('ui.multi1-share')); }
 function duelCoin(mine, foe, k, same, landed){
   const still = reducedMotion() || !fxAtLeast('low'), ov = document.createElement('div'); ov.className = 'ex8-coin m2-coin' + (still ? ' still' : ''); ov.setAttribute('role', 'status');
   ov.innerHTML = `<div class="ex8-disc ${k === mine ? 'me' : 'foe'}"><i>${DUEL_TWISTS[mine]}</i><i>${DUEL_TWISTS[foe]}</i></div><p>${escapeHtml(TX('ui.multi2-' + k))}<small>${escapeHtml(TX(same ? 'ui.multi2-same' : 'ui.multi2-coin'))}</small></p>`;
@@ -2767,6 +2765,7 @@ function standsOpen(S, msg){
   standardMatchActive = true; _stdDefsCache = null; duelStart.on = true; if(!S.wired){ S.wired = true; S.net.onMessage(x=>{ if(!DUEL) standsIn(x); }); }
   S.open = ''; startLiveRankedMatch({watch: {names, seat: S, ask: S.ask}, standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: msg.id, role: 'peer', mySeat: 1, oppId: null, oppRating: 1500, oppName: names[1], myDeck: {}, oppDeck: {}, myCharacter: ch(0), oppCharacter: ch(1), twist: duelTwistOf(msg.twist), duel: {watch: true}}); switchTab('play'); }
 function standsStayHTML(m){ const S = m.watch.seat; return S.open ? `<div class="m2-stay is-open"><p class="m2-next-say">${escapeHtml(TX('ui.multi1-asks', {name: S.open}))}</p><button type="button" class="btn primary big" data-m2="seat">⚔️ ${escapeHtml(_t('Fight'))}</button></div>` : `<div class="m2-stay"><p class="m2-next-say">👀 ${escapeHtml(TX('ui.multi2-stay'))}</p></div>`; }
+function hideUrl(s){ return duelUrl(s, 'hide'); }
 function rankParse(raw){
   let o = null; try{ o = JSON.parse(raw || 'null'); }catch(e){} const isO = x=> !!x && typeof x === 'object' && !Array.isArray(x), out = {last: {}, open: {}, wait: {}, srv: isO(o) && o.srv ? 1 : 0};
   if(!isO(o)) return out;
