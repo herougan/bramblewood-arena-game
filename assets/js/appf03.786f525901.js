@@ -1560,9 +1560,9 @@ function hqHitBigVfx(el, dmg, ev, fells){
     setTimeout(()=> el.classList.remove('shake'), 340);
   }
   const flash = tier >= 3 ? 'hq-hit-flash-big' : 'hq-hit-flash-small';
-  el.classList.remove('hq-hit-flash-big', 'hq-hit-flash-small'); void el.offsetWidth;
-  el.classList.add(flash);
-  setTimeout(()=> el.classList.remove(flash), 560);
+  if(!blocks){ el.classList.remove('hq-hit-flash-big', 'hq-hit-flash-small'); void el.offsetWidth;
+    el.classList.add(flash);
+    setTimeout(()=> el.classList.remove(flash), 560); }
   if(!drawn){ const burst = document.createElement('div');
     burst.className = 'fx-burst hit-burst hq-hit-burst hq-burst-t' + tier;
     burst.textContent = '💥';
