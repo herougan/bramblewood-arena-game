@@ -5,13 +5,14 @@
 'use strict';
 const L = require('../tools/audit/lib'), path = require('path'), PZ = require('../bramblewood-puzzle.js'), T = require('../tools/puzzle/rocks_2027_01_02.js'), R = PZ.rock, SHOTS = process.env.PZ_SHOTS, KEYS = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'];
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  ✗ ' + m); } };
+const THREE = PZ.rocks().filter(p => ['mp', 'm4', 'm5'].includes(p.mapId)); // the owner's three; PUZZLE4's boards: tests/puzzle4-2027-01-02.js
 const lost = {}; // the shortest way into a dead end, for the page
-PZ.rocks().forEach(p => { const B = R.board(p), m = T.measure(p.content.rows), rows = p.content.rows; ok(rows.length >= 6 && rows.length <= 8 && rows.every(r => r.length === rows[0].length && r.length >= 6 && r.length <= 8), p.id + ': 6 to 8 a side');
+THREE.forEach(p => { const B = R.board(p), m = T.measure(p.content.rows), rows = p.content.rows; ok(rows.length >= 6 && rows.length <= 8 && rows.every(r => r.length === rows[0].length && r.length >= 6 && r.length <= 8), p.id + ': 6 to 8 a side');
   ok(m && m.pushes === p.content.par && m.used === m.stones, `${p.id}: solved in ${m && m.pushes} pushes (par ${p.content.par}), every stone is used`); ok(R.done(B, R.play(B, m.path)), p.id + ': the solution played step by step ends at the way out');
   ok(m.lose > 0 && m.lose < .4, `${p.id}: ${Math.round(m.lose * 100)}% of pushes lose it`); ok(m.reach < 2000, `${p.id}: ${m.reach} positions, so a phone can know a dead end at each push`);
   const seen = new Set([R.key(B.start)]), q = [[B.start, []]]; while (q.length) { const [s, ds] = q.shift(); if (!R.solve(B, s)) { lost[p.id] = ds; break; } for (let d = 0; d < 4; d++) { const t = R.move(B, s, d); if (t && !seen.has(R.key(t))) { seen.add(R.key(t)); q.push([t, ds.concat(d)]); } } }
   const before = lost[p.id].slice(0, -1); ok(R.solve(B, R.play(B, before)) && R.play(B, lost[p.id]).n === R.play(B, before).n + 1, p.id + ': the losing step is a push, and the place before it can be solved'); p.path = m.path; });
-ok(PZ.rocks().map(p => p.content.par).join() === '2,4,7' && PZ.rocks().slice(1).every(p => p.content.rows.join('').includes('A')), 'easy, easy, medium; the second and third take something first');
+ok(THREE.map(p => p.content.par).join() === '2,4,7' && THREE.slice(1).every(p => p.content.rows.join('').includes('A')), 'easy, easy, medium; the second and third take something first');
 ok(R.play(R.board(PZ.byId('w1-mp-rocks')), [2, 2, 2]) === null, 'an odd save is refused'); ok(PZ.score('w1-m5-rocks', { won: true, pushes: 7 }).stars === 3 && PZ.score('w1-m5-rocks', { won: true, pushes: 9 }).stars === 2 && PZ.score('w1-m5-rocks', { won: true, pushes: 12 }).stars === 1 && !PZ.score('w1-m5-rocks', { pushes: 7 }).solved, 'stars: 7, 9, more');
 (async () => { const S = await L.serve(), b = await L.launch(), ctx = await b.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 300))); pg.setDefaultTimeout(30000);
   await pg.addInitScript(L.INIT);

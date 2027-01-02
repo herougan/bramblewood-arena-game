@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+// PUZZLE4 (2027-01-02): pictures and the half-speed film of the two blocks.  node docs/design/puzzle4/shoot.js <dir> [shots|film|water]
+'use strict';
+const path = require('path'), fs = require('fs'), ROOT = path.join(__dirname, '../../..'), L = require(ROOT + '/tools/audit/lib'), PZ = require(ROOT + '/bramblewood-puzzle.js'), R = PZ.rock, KEYS = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'];
+const dir = process.argv[2], what = process.argv[3] || 'shots'; fs.mkdirSync(dir, { recursive: true });
+(async () => { const S = await L.serve(), b = await L.launch();
+  for (const [w, h] of [[390, 844], [1366, 768]]) { if (what === 'film' && w > 400) continue;
+    const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, ...(what === 'film' ? { recordVideo: { dir, size: { width: w, height: h } } } : {}) }), pg = await ctx.newPage(), VT = Date.now(); pg.on('pageerror', e => console.log('PAGE ERROR', String(e).slice(0, 300))); await pg.addInitScript(L.INIT);
+    await pg.goto('http://127.0.0.1:' + S.port + '/index.html', { waitUntil: 'load', timeout: 90000 }); await pg.waitForFunction('typeof switchTab === "function" && typeof BramblewoodPuzzle === "object"'); await pg.waitForTimeout(2500);
+    await pg.addStyleTag({ content: '#packOpenOverlay, .cine-overlay, .bw-sheet-wrap, #toastHost, #dialogueDock{display:none !important} body{pointer-events:auto !important}' });
+    await pg.evaluate(() => { queuePackReveal = () => {}; maybeOfferDeckSwap = () => {}; ['pz-walk', 'pz-push', 'pz-back', 'pz-ditch'].forEach(x => markCoachSeen(x)); return ensureGroup('puzzle'); });
+    const shot = n => pg.screenshot({ path: path.join(dir, `${n}-${w}.png`) }), open = id => pg.evaluate(id => { document.getElementById('pzScreen')?.remove(); localStorage.removeItem('bramblewood_pz_rocks_v1'); pzRocks(BramblewoodPuzzle.byId(id), () => {}); }, id);
+    const solve = id => R.solve(R.board(PZ.byId(id)), R.board(PZ.byId(id)).start).path, walk = async (ds, ms) => { for (const d of ds) { await pg.keyboard.press(KEYS[d]); await pg.waitForTimeout(ms || 190); } };
+    const at = (x, y) => pg.evaluate(([x, y]) => { const e = document.querySelector('.pk-board'), r = e.getBoundingClientRect(), t = r.width / +e.style.getPropertyValue('--w'); return [r.left + (x + .5) * t, r.top + (y + .5) * t]; }, [x, y]);
+    if (what === 'shots') {
+      await open('w1-mh-rocks'); await pg.waitForTimeout(700); await shot('fire-1'); await pg.mouse.move(...await at(3, 4)); await pg.waitForTimeout(300); await shot('fire-2-finger');
+      await pg.mouse.down(); await pg.mouse.up(); await pg.waitForTimeout(230); await shot('fire-3-burn'); await pg.waitForTimeout(2000); await walk(solve('w1-mh-rocks').slice(0, 8)); await pg.waitForTimeout(500); await shot('fire-4-after');
+      await open('w1-mk-rocks'); await pg.waitForTimeout(700); await shot('jelly-1'); await walk(solve('w1-mk-rocks').slice(0, 2)); await pg.waitForTimeout(400); await shot('jelly-2-where'); await walk(solve('w1-mk-rocks').slice(2, 7)); await pg.waitForTimeout(900); await shot('jelly-3');
+      await open('w1-mpd-rocks'); await pg.waitForTimeout(700); await shot('both-1'); await walk(solve('w1-mpd-rocks').slice(0, 11)); await pg.waitForTimeout(900); await shot('both-2'); await walk(solve('w1-mpd-rocks').slice(11)); await pg.waitForSelector('.pz-rw'); await pg.waitForTimeout(1800); await shot('both-3-won'); }
+    if (what === 'water') { const now = async n => { await open('w1-m5-rocks'); await pg.waitForTimeout(300); await pg.evaluate(() => { const bd = document.querySelector('.pk-board'), L = BramblewoodPuzzle.rock.board(BramblewoodPuzzle.byId('w1-m5-rocks')); pkFlood(bd, L, bd.querySelector('.is-exit'), bd.querySelector('.is-hero')); }); await pg.waitForTimeout(1300); await shot(n); };
+      await now('water-after'); const old = require('child_process').execSync('git show 0880b0a56:bramblewood-puzzle-rocks.js', { cwd: ROOT }).toString(), css = old.match(/\.pk-flood\{[^\n]*/)[0], fn = old.slice(old.indexOf('async function pkFlood'), old.indexOf('// one line on the map, once'));
+      await pg.evaluate(fn => { window.pkFlood = (0, eval)('(' + fn + ')'); }, fn.trim()); await pg.addStyleTag({ content: css.replace(/\{/, '{') + ' .pk-flood i{display:none}' }); await now('water-before'); }
+    if (what === 'film') { // a video of both blocks at 1x; tools below it cut the board out and play it at half speed: ffmpeg -i x.webm -vf "crop=...,setpts=2*PTS"
+      const cut = []; await open('w1-mh-rocks'); await pg.waitForTimeout(900); cut.push(['fire', Date.now()]); for (const [x, y] of [[4, 2], [3, 3], [3, 4]]) { await pg.mouse.move(...await at(x, y), { steps: 8 }); await pg.waitForTimeout(350); } await pg.mouse.down(); await pg.waitForTimeout(160); await pg.mouse.up(); await pg.waitForTimeout(1700); await pg.mouse.move(5, 5); await walk(solve('w1-mh-rocks').slice(0, 6), 330); await pg.waitForTimeout(1100); cut.push(['', Date.now()]);
+      await open('w1-mk-rocks'); await pg.waitForTimeout(900); cut.push(['jelly', Date.now()]); await walk(solve('w1-mk-rocks').slice(0, 2), 400); await pg.waitForTimeout(500); await walk([1], 1500); await walk(solve('w1-mk-rocks').slice(3, 9), 260); await pg.waitForTimeout(900); cut.push(['', Date.now()]);
+      await open('w1-mpd-rocks'); await pg.waitForTimeout(600); await walk(solve('w1-mpd-rocks').slice(0, 10), 230); cut.push(['both', Date.now()]); await pg.waitForTimeout(300); await walk([2], 1900); cut.push(['', Date.now()]);
+      await open('w1-m5-rocks'); await pg.waitForTimeout(500); cut.push(['water', Date.now()]); await pg.evaluate(() => { const bd = document.querySelector('.pk-board'), L = BramblewoodPuzzle.rock.board(BramblewoodPuzzle.byId('w1-m5-rocks')); return pkFlood(bd, L, bd.querySelector('.is-exit'), bd.querySelector('.is-hero')); }); cut.push(['', Date.now()]);
+      fs.writeFileSync(path.join(dir, 'cuts.json'), JSON.stringify({ t0: VT, cut })); }
+    await ctx.close(); }
+  await b.close(); S.srv.close(); })().catch(e => { console.error(e); process.exit(1); });

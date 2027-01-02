@@ -6419,11 +6419,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.pz-mh-rocks-out": "Two letters, one hand, the same words. One for the otters, one for the birds. Funny.",
   "ui.pz-mk-rocks": "Left by the tide",
   "ui.pz-mk-rocks-q": "My boat's right over there. So are the jellies.",
-  "ui.pz-mk-rocks-in": "The water left and the jellies stayed. Push one, and off it goes. It's the stopping they can't do.",
+  "ui.pz-mk-rocks-in": "The water left, the jellies stayed. They can slide. They can't stop.",
   "ui.pz-mk-rocks-out": "See them settle? They all lean the same way. Inland.",
   "ui.pz-mpd-rocks": "Soup for two",
   "ui.pz-mpd-rocks-q": "Captain! Over here! I'm the red one!",
-  "ui.pz-mpd-rocks-in": "I flew over. It took a moment. You'll want the long way, Captain. And bring the soup.",
+  "ui.pz-mpd-rocks-in": "I flew over. It took a moment. Take the long way, Captain. Bring the soup.",
   "ui.pz-mpd-rocks-need": "The soup, Captain. You forgot the soup.",
   "ui.pz-mpd-rocks-out": "Feel the sand? It's cool, deep down. Something went by under here."
 }/*TEXT-TABLE-END*/;

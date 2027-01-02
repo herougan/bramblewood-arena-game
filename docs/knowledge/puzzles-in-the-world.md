@@ -28,3 +28,23 @@
 - **The end:** the same page as a won fight. A player learns one language for "you did it".
 - **A board:** 6 x 6 to 8 x 8, one new idea, 2 to 6 pushes. Undo has no limit and costs nothing. No move can lose the board without the page saying so.
 - **The story never waits:** "Skip" gives the same next scene. A skipped board stays on the map to come back to.
+
+## Blocks that do one thing, and blocks you must not touch (PUZZLE4, 2027-01-02)
+
+**Question:** what does one new block need to be worth a board, and how can a touch cost something without feeling unfair? Six searches on 2027-01-02; **titles and links only, no page was read.** "Memory" is not a source.
+
+| Source (title only) | What its title tells us | What we do |
+|---|---|---|
+| Zelda's [ice blocks](https://zeldawiki.wiki/wiki/Ice_Block) and [Ice Block Cavern](https://www.zeldadungeon.net/wiki/Ice_Block_Cave) | A block puzzle with ice blocks fills a whole cavern (memory: a pushed block slides to the next obstacle) | The jelly slides until something stops it. So the question is no longer "where do I push it" but "what will stop it" |
+| [Jelly no Puzzle](https://thinkygames.com/games/jelly-no-puzzle), [Jelly Is Sticky](https://weloveeverygame.com/games/1492620-jelly-is-sticky.html), [Jelly Sokoban](https://poki.com/en/g/jelly-sokoban) | Jelly as a block is a small family of its own (memory: it joins its own colour) | Not joining: a second shape on a 7-wide phone board is hard to read. Sliding needs one sentence |
+| Stephen's Sausage Roll, [a breakfast that will break you](https://pcgamer.com/stephens-sausage-roll-is-a-breakfast-that-will-break-you) | Fire in a pushing game is remembered, as very hard | Our fire never ends a board; it costs one push |
+| [The four steps of a Nintendo stage](https://www.mcvuk.com/development/video-nintendos-level-design-secrets-in-four-steps), [Koichi Hayashida](https://en.wikipedia.org/wiki/Koichi_Hayashida) | Four steps (memory: show it, grow it, turn it, end on it) | Map 10 flames alone, Map 13 jellies alone, Map 20 the turn: a jelly puts out a whole row in one push |
+| [When is it okay for a player to get stuck?](https://gamedev.net/forums/topic/664054-when-is-it-okay-for-a-player-to-get-34stuck34/5200463/) | Players argue over it | The flames rise under the finger before it lifts; sliding off is free |
+| [Water in Motion](https://www.slynyrd.com/blog/2018/10/12/pixelblog-10-water-in-motion) | Pixel water has its own craft | Strokes of light on the board's own pixels, moved one pixel at a time |
+
+**Not found:** numbers for how much a wrong touch may cost; anything on warning a finger (touch has no hover).
+
+**What we learned (our own solver)**
+- A jelly can do nothing a stone can't: a stone can always be walked along. It earns its place by what it will not do (stop where you want) and by what one push does (a whole row).
+- So a board is kept only when swapping the new block for a plain thing changes the answer (`swaps` in `tools/puzzle/rocks_2027_01_02.js`): flames as ground make a walk, flames as walls shut the board, stones for jellies need 6 and 8 pushes where 3 and 5 do.
+- 69,700 random jelly boards gave none that passed; climbing from a random board one tile at a time gave each board we kept in two to five minutes, then a trim by hand.

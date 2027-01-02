@@ -142,7 +142,7 @@ def sheet():
     mouse, thimble, swift, vesp = (cell(fit(way(n), s, s), 32) for n, s in (('wayside/courier', 31), ('portraits/hedgehog', 29), ('portraits/swiftpaw', 32), ('portraits/vesper', 31)))
     for i, c in enumerate([mouse, holding(mouse, fit(letters(), 15, 13), 16, 18), thimble, swift, holding(swift, fit(pot(), 15, 15), 0, 15), vesp]): o.paste(c, (i * 32, 128))
     for i, c in enumerate([letters(), pot(), cell(kit('signpost'), 24), cell(kit('boat-row'), 24, 2), spikes(1), spikes(0), jelly(0), jelly(1)]): o.paste(c, (i * 24, 168))
-    for i, g in enumerate([tint(ground('swamp', 30, 38), lambda r, g, b: (r * 1.3 + 6, g * 1.3 + 8, b * 1.25 + 8)), ground('desert', 26, 62)]): o.paste(g, (i * 48, 192))
+    for i, g in enumerate([tint(ground('swamp', 58, 42), lambda r, g, b: (98, 108, 72) if g > r * 1.1 else (76, 64, 54) if r < 46 else (r * 1.3 + 6, g * 1.3 + 8, b * 1.25 + 8)), ground('desert', 26, 62)]): o.paste(g, (i * 48, 192))
     rocks = [kit('rock-a'), kit('rock-b'), kit('rock-a').transpose(Image.FLIP_LEFT_RIGHT)]
     for i, w in enumerate([swamp(kit('bush-a')), swamp(kit('bush-b')), swamp(kit('bush-a').transpose(Image.FLIP_LEFT_RIGHT))] + [bone(r) for r in rocks]): o.paste(cell(w, 24), (96 + i * 24, 192))
     for f in range(4): o.paste(flame(f), (96 + f * 24, 216))
