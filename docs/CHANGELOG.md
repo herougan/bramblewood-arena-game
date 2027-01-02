@@ -13,6 +13,16 @@
 - **Refers to:** (a) Night in the Woods, things in a small scene answer a poke · (b) juice (Jonasson and Purho), staging (Disney).
 - **Code:** `bramblewood-storyfx.js` (in the story's own lazy file), `fx:` on each beat of `bramblewood-story2.js`, `opts.fx` of `StoryUI.stage`, `tools/audio/story.json` + `build_story.py`. Test: `tests/storyfx1-2027-01-02.js`. The table of every beat: `docs/design/storyfx1/plan.md`. Decisions STORYFX1-1, -2. No line, rule, number or reward changed.
 
+## 2027-01-02 Package ROAD5: four easy fights get harder
+- **Players, The Doe Mother (11-7):** two Grey Squirrels stand with her in place of two Dormice. Won 42% by the Map reference deck (was 51 to 52, target 40). Same reward.
+- **Players, Mammoth Rib (30-3):** a Jaguar leads the wolves and the Sabretooth Fossils. Won 64% (was 74 to 75, target 64).
+- **Players, The Bone Keeper (31-7) and The Cathedral Eagle (38-6):** twice the Shield. 37 to 39 -> 31 to 33% (target 27), 31 to 32 -> 26 to 29% (target 20.5). (ROAD5-1.)
+- **Measured:** Maps 0-40, 400 games a fight, two fresh seeds (220033 / 440077), main fights in band: Maps 0-20 134 / 133 -> 135 / 134 of 142, Maps 21-40 132 / 131 -> 135 / 134 of 139; none beyond 20. Each change was accepted on two other seeds (660011 / 880099). No other fight moved.
+- **Left:** 39-7, 8-4, 15-3 are in band; 6-6 has no swap that holds on every seed. (ROAD5-2.)
+- **Fun decks, Maps 31-40:** Bee Drone and Eastern Newt lift them because they are free and the Drone brings a bee at each attack; the players already own them and leave them out. Two ways to show them are proposed, none built. (ROAD5-3, ROAD5-4.)
+- **PRO marks** measured again (4,176 pairings, `docs/balance/pro-ease-road5.json.gz`): Maps 0-40, your reference deck beats the strongest deck of a map 25% of the time, as before. Maps 22, 23 and 25-37 have no PRO fights to measure.
+- **Tools:** `tools/road5/leads.js` (every card as a fight's leader, and its Shield steps), `tools/road5/owns.js` (do the fun-deck players own a card), `tools/road4/funlift.js` takes `mod` (a card with one skill off). Measures in `docs/balance/road5/`. No card or engine number changed.
+- **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when two fresh seeds agree, and accepted on two others.
 ## 2027-01-02 Package EXANIM1: both Expedition modes move, and the Wilds can be finished (owner 02:53: "We need anims for those modes as well!")
 - **Fixed, the Wilds:** the boss at the end of an act could not be entered from the map, so no run could pass Act 1. Live since 01-01 (EXMODES). It opens now, by mouse and by touch, in all three acts.
 - **Two cards merge:** they run into each other and one comes out, with its new numbers.
