@@ -127,6 +127,7 @@ def new():
         C('Ten ideas for playing together', 'Sketches. None of them is a number to chase.', row(d('multi1/ideas.webp', 'The three in gold are my picks')), say='which to build'),
         C('Chests and cosmetics open', 'You crack the chest with three taps. What you won shows what it does: the feather lands on your picture, the banner unrolls, the card back flips out a fan. Hold to skip; many at once go on one shelf.', row(d('open1/taps-390.webp', 'The three taps, by chest')), row(d('open1/arrivals-1-390.webp', 'Each kind arrives its own way')), row(d('open1/shelf-390.webp', 'Everything on one shelf'))),
         C('The end of a fight on a small phone, and your Profile', 'The buttons always stay in sight.', row(P(f'{S}/pages4/fight-ends-360.webp', 'Small phone')), row(P(f'{S}/pages4/pages-390.webp', 'Arena and Profile'))),
+        C('Ten new things to do, drawn', 'Pictures only. None of them pays, counts or repeats daily. Gold frames are my three picks.', row(P(os.path.join(D, 'act10/ten.webp'), 'All ten', w=1800)), row(d('act10/hide.webp', 'Hide one for a friend'), d('act10/boast.webp', 'The boast'), d('act10/draw.webp', 'Draw it, then fight with it')), say='the numbers you want'),
     ]: yield dict(c, late=True)
 
 PAGES = [('new', 'New tonight', new), ('screens', 'Screens', screens), ('battle', 'Battle effects', battle), ('activities', 'Activities', activities), ('art', 'Art', art), ('faces', 'Card faces', faces), ('ideas', 'Ideas not built', ideas)]

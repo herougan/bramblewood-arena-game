@@ -139,10 +139,11 @@ SC.sand = {quick: true, own: v=> v !== 'plain', drag: true, cx: 12, floor: '#1d0
   // the painting that does not move, once: the rock, the river, the sun's spiral
   if(!plain){ ag.imageSmoothingEnabled = false; ag.scale(Q, Q); ag.drawImage(back, 0, 0); for(let x = 96; x < 226; x++){ const y = ry(x), a = .9*clamp((x - 92)/16, 0, 1); for(let j = -4; j <= 4; j++){ const n = hash(x, j + 40); if(n < .14) continue; bar(ag, x, y + j, 1, 1, Math.abs(j) > 3 ? '#e9dcb4' : (x*2 + j*5 + 400) % 17 < 4 ? '#8fd0cf' : '#2f6f86', a); } }
     const cx = 238, cy = ry(226) - 2; for(let i = 0; i < 96; i++){ const a = i/96*TAU*3, r = 1.5 + i/96*11; if(hash(i, 2) > .1) bar(ag, cx + Math.cos(a)*r, cy + Math.sin(a)*r, 1.5, 1.5, '#8e1f14', .95); } for(let i = 0; i < 12; i++){ const a = i/12*TAU; for(let j = 0; j < 6; j++) bar(ag, cx + Math.cos(a)*(15 + j), cy + Math.sin(a)*(15 + j), 1.5, 1.5, i % 2 ? '#d8a12c' : '#8e1f14', .9); } }
-  k.back = plain ? null : art; let clear = 0, aim = .1, sun = 0, sunAim = 0, last = 0, done = 0; const wind = k.loop('sandwind', 1), P = pool(k), band = Array.from({length: 10}, (_, i)=> ({x: 102 + i*12, bird: i % 2, s: i % 4}));
+  k.back = plain ? null : art; let clear = 0, aim = .1, sun = 0, sunAim = 0, last = 0, done = 0, lx = null, ly = null; const wind = k.loop('sandwind', 1), P = pool(k), band = Array.from({length: 10}, (_, i)=> ({x: 102 + i*12, bird: i % 2, s: i % 4}));
   return {cue(i){ aim = (plain ? [.45, .95] : [.2, .72, .9, 1, 1, 1])[Math.min(plain ? 1 : 5, i)]; sunAim = i >= 3 ? 1 : 0; if(i >= 4) done = Math.max(done, .01); }, still(){ clear = aim = 1; sun = sunAim = 1; },
     toy(){ return {x: 172, y: 104}; },
-    touch(x, y, ph){ wiped = true; const b = (X, Y, r)=>{ wg.globalAlpha = .55; const o = glowPic('255,255,255'); wg.drawImage(o, X/2 - r, Y/2 - r, r*2, r*2); wg.globalAlpha = 1; }; if(ph === 'button'){ for(let i = 0; i < 14; i++) b(96 + i*11, 84 + Math.sin(i)*12, 22); aim = Math.max(aim, .8); } else b(x, y, 15); for(let i = 0; i < 3; i++) P.add({x: x + rnd(-6, 6), y: y + rnd(-5, 5), vx: rnd(10, 50), vy: rnd(-14, 6), life: rnd(.4, .9), s: 1, c: '#f0c88e'});
+    touch(x, y, ph){ wiped = true; const b = (X, Y, r)=>{ wg.globalAlpha = .55; const o = glowPic('255,255,255'); wg.drawImage(o, X/2 - r, Y/2 - r, r*2, r*2); wg.globalAlpha = 1; }; if(ph === 'button'){ for(let i = 0; i < 14; i++) b(96 + i*11, 84 + Math.sin(i)*12, 22); aim = Math.max(aim, .8); } else { const n = ph === 'move' && lx != null ? Math.min(12, Math.ceil(Math.hypot(x - lx, y - ly)/7)) : 1; for(let i = 1; i <= n; i++) b(n > 1 ? lerp(lx, x, i/n) : x, n > 1 ? lerp(ly, y, i/n) : y, 15); lx = x; ly = y; } // read once a frame: the way between two readings is wiped too
+      for(let i = 0; i < 3; i++) P.add({x: x + rnd(-6, 6), y: y + rnd(-5, 5), vx: rnd(10, 50), vy: rnd(-14, 6), life: rnd(.4, .9), s: 1, c: '#f0c88e'});
       const now = performance.now(); if(now - last > 200){ last = now; k.play('brush', {gain: .5, rate: rnd(.9, 1.2), or: ['swipeTone']}); } },
     draw(g, t, dt){ const V = k.vis, X0 = Math.floor(V.x), VW = Math.ceil(V.x + V.w) - X0; clear += (aim - clear)*Math.min(1, dt*.85); sun += (sunAim - sun)*Math.min(1, dt*1.2); if(done && dt) done = Math.min(12, done + dt*2.2); wind.level(1.15 - clear*.9);
       if(!plain){ // the painting
@@ -312,7 +313,7 @@ SC.rain = {quick: true, floor: '#0a120d', focus: {x: 84, y: 26, w: 176}, make(k)
 // ==== scenes end
 
 // ---- the mount ----
-const CSS = `:is(.sfx-cv, .sfx-back){position:absolute; left:0; top:0; image-rendering:pixelated; pointer-events:none;}
+const CSS = `:is(.sfx-cv, .sfx-back){position:absolute; left:0; top:0; image-rendering:pixelated; pointer-events:none;} .sfx-cv{will-change:transform;} /* its own layer: a new frame repaints nothing beside it */
 body.sty-staging.sfx-over > :is(#appWrap, #nav3Tabs, #autumnWeatherLayerBack, #autumnWeatherLayerMid, #autumnWeatherLayer){visibility:hidden;} /* the village lives on behind the picture and every frame lays it out again; sty-staging goes before the picture fades */
 .sfx-floor{position:absolute; left:0; right:0; bottom:0; pointer-events:none;}
 .sfx-pad{position:absolute; left:0; right:0; top:0; z-index:59; touch-action:none; cursor:pointer;}
@@ -342,7 +343,7 @@ function mount(host, kind, o){
   toy.type = 'button'; toy.className = 'sfx-toy is-new'; toy.setAttribute('aria-label', o.label || kind); toy.innerHTML = '<b></b>'; toy.firstChild.textContent = o.label || ''; if(!o.label) toy.firstChild.remove();
   if(pad) pad.className = 'sfx-pad';
   const under = o.under || host; if(calm) under.classList.add('sfx-still');
-  function layout(){ const W = host.clientWidth || 1, H = host.clientHeight || 1, v = k.vis;
+  function layout(){ const W = host.clientWidth || 1, H = host.clientHeight || 1, v = k.vis; k.W = W;
     if(small){ const f = o.focus || of(D.focus) || {x: 60, y: 40, w: 224}; k.s = W/f.w; v.x = f.x; v.y = f.y; v.w = f.w; v.h = Math.min(PH - f.y, H/k.s); }
     else { k.s = Math.max(W/PW, H*(W < 700 && H > W ? .66 : .88)/PH); v.w = Math.min(PW, W/k.s); v.x = (PW - v.w)/2 + clamp(D.cx || 0, -(PW - v.w)/2, (PW - v.w)/2); v.y = 0; v.h = Math.min(PH, H/k.s); }
     cv.width = Math.ceil(v.w*Q); cv.height = Math.ceil(v.h*Q); cv.style.width = cv.width/Q*k.s + 'px'; cv.style.height = cv.height/Q*k.s + 'px'; g.imageSmoothingEnabled = false;
@@ -355,18 +356,19 @@ function mount(host, kind, o){
   // the part of the picture that never moves: a canvas of its own under the living one, painted when the size changes and not every frame
   function backdrop(){ if(!k.back) return; const c = under0 || document.createElement('canvas'), b = c.getContext('2d'), v = k.vis; c.width = cv.width; c.height = cv.height; c.style.width = cv.style.width; c.style.height = cv.style.height; b.imageSmoothingEnabled = false; b.setTransform(Q, 0, 0, Q, -v.x*Q, -v.y*Q); b.drawImage(k.back, 0, 0, 344, 192); if(!under0){ under0 = c; c.className = 'sfx-back'; c.setAttribute('aria-hidden', 'true'); cv.before(c); } }
   const me = {el: cv, toy, kind, ended: false, touched: 0, cue(i, n){ if(me.ended) return; k.line = i; call(sc.cue, i, n); if(calm) frame0(); }, touch(x, y){ hit(x, y, 'tap'); }, stop, layout: relay, k, sc};
-  function relay(){ if(me.ended) return; W = host.clientWidth; layout(); backdrop(); if(calm) frame0(); }
+  function relay(){ if(me.ended) return; layout(); backdrop(); if(calm) frame0(); }
   function first(){ toy.classList.remove('is-new'); if(!me.touched++) call(o.onToy, kind); }
   function hit(x, y, phase){ if(me.ended) return; const t = call(sc.toy); if(x == null){ x = t ? t.x : PW/2; y = t ? t.y : PH/2; phase = 'button'; } call(sc.touch, x, y, phase); first(); if(calm) frame0(); }
   const at = e=>{ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)/k.s + k.vis.x, (e.clientY - r.top)/k.s + k.vis.y]; };
   toy.addEventListener('click', e=>{ e.stopPropagation(); hit(); });
-  if(pad){ let down = null, moved = 0; pad.addEventListener('pointerdown', e=>{ down = [e.clientX, e.clientY]; moved = 0; try{ pad.setPointerCapture(e.pointerId); }catch(x){} hit(...at(e), 'down'); });
-    pad.addEventListener('pointermove', e=>{ if(!down) return; moved = Math.max(moved, Math.hypot(e.clientX - down[0], e.clientY - down[1])); if(moved > 4) hit(...at(e), 'move'); });
+  if(pad){ let down = null, moved = 0, go = 0, pt = null; pad.addEventListener('pointerdown', e=>{ down = [e.clientX, e.clientY]; moved = 0; try{ pad.setPointerCapture(e.pointerId); }catch(x){} hit(...at(e), 'down'); });
+    pad.addEventListener('pointermove', e=>{ if(!down) return; moved = Math.max(moved, Math.hypot(e.clientX - down[0], e.clientY - down[1])); if(moved <= 4) return; pt = {clientX: e.clientX, clientY: e.clientY}; if(!go) go = requestAnimationFrame(()=>{ go = 0; hit(...at(pt), 'move'); }); }, {passive: true}); // one touch of the picture a frame
     ['pointerup', 'pointercancel'].forEach(n=> pad.addEventListener(n, ()=>{ down = null; })); toy.style.pointerEvents = 'none'; /* a drag may start on the ring */
     pad.addEventListener('click', e=>{ const r = toy.getBoundingClientRect(), on = !toy.classList.contains('is-off') && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; if(moved > 8 || small || on) e.stopPropagation(); if(on && moved <= 8) hit(); moved = 0; }); } // a drag plays; so does a tap on the ring; a plain tap beside it also turns the page
   // 2027-01-02 (STORYPERF): the page is woken only for a frame that is drawn. A frame callback that ran 60 times a second and drew every second time made the browser commit the whole page 60 times: half of all the work.
-  let raf = 0, nap = 0, last = 0, t = 0, W = host.clientWidth, was = ''; const quick = D.quick && level() !== 'low';
-  function put(){ const q = call(sc.toy), v = k.vis; if(!q){ toy.classList.add('is-off'); return; } const x = clamp((q.x - v.x)*k.s, 30, W - 30), y = clamp((q.y - v.y)*k.s, 30, v.h*k.s - 20), at = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; toy.classList.toggle('is-off', x !== (q.x - v.x)*k.s && !!q.free); if(at !== was) toy.style.transform = was = at; }
+  // The loop ends with the talk (stop: the frame and the timer are both cleared) or when its canvas has left the page; a hidden page gives no frame, so nothing runs.
+  let raf = 0, nap = 0, last = 0, t = 0, was = ''; const quick = D.quick && level() !== 'low';
+  function put(){ const q = call(sc.toy), v = k.vis; if(!q){ toy.classList.add('is-off'); return; } const x = clamp((q.x - v.x)*k.s, 30, k.W - 30), y = clamp((q.y - v.y)*k.s, 30, v.h*k.s - 20), at = `translate(${Math.round(x)}px, ${Math.round(y)}px)`; toy.classList.toggle('is-off', x !== (q.x - v.x)*k.s && !!q.free); if(at !== was) toy.style.transform = was = at; }
   function draw(dt){ const v = k.vis; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); g.setTransform(Q, 0, 0, Q, -v.x*Q, -v.y*Q); view(v); call(sc.draw, g, t, dt); view(); put(); }
   function frame0(){ call(sc.still); t = 20; draw(0); put(); }
   function wait(){ const ms = quick && !(me.cost > .5) ? 33 : 50; nap = setTimeout(()=>{ if(!me.ended) raf = requestAnimationFrame(tick); }, ms - 14); } // the timer wakes before the screen's next turn; while the page is hidden no frame comes, so no timer either

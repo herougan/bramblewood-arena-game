@@ -481,7 +481,7 @@ S.bubble = function(b, holdS){
 // Never in a live fight. Transform and opacity only, nothing loops; Effects None or reduced motion: no movement, each line whole at once.
 // The cut-outs of art/portraits/index.json (STORY1-CUT), each with the empty rows under its feet in the 128 px picture (so the speaker stands on the box);
 // any other speaker shows its own art in an arched window. tests/story1stage-2026-12-17.js keeps this list equal to index.json.
-const CUT = {aurelia:27, beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
+const CUT = {beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
 S.portrait = (who, src)=> CUT[who] != null ? {cut:true, src:'art/portraits/' + who + '.png', dim:'art/portraits/' + who + '-dim.png', drop:CUT[who]} : {cut:false, src:src || '', drop:0};
 const decoded = new Map();
 S.prefetch = lines=>{ ensureCss(); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);
