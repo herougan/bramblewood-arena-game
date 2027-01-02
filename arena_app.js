@@ -46050,7 +46050,7 @@ function maybeAutoSkip(){
   // routinely does) point at the opponent's seat here — that's not this browser's turn to act
   // on at all, let alone auto-skip on their behalf just because their hand happens to look
   // unplayable from this client's stale mirror of it.
-  if(m.mode==='liveRanked' && m.active!==m.liveMySeat){ clearAutoSkipTimer(); return; }
+  if(m.mode==='liveRanked' && (m.active!==m.liveMySeat || m.watch /* MULTI2 */)){ clearAutoSkipTimer(); return; }
   const me = m.players[viewerHandPid(m)];
   if(me.playedThisTurn || hasAnyMeaningfulAction(m, me)){ clearAutoSkipTimer(); return; }
   if(m.autoSkipTimer) return; // already scheduled off an earlier render of this same empty-handed turn
