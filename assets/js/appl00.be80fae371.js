@@ -3215,7 +3215,7 @@ function eighthPassVfx(ev){
     const m5 = matchState, popped = m5 ? (m5._fix3Popped || (m5._fix3Popped = new Set())) : new Set(), fresh = uids.filter(u=> !popped.has(u));
     fresh.forEach(u=> popped.add(u));
     at(140, ()=> fresh.forEach((u, i)=> at(i*60, ()=>{ const t = el(u); if(t) fix3PortalOver(F, t); }))); }
-  if(ev.type === 'lumber' && ev.uid != null && (ev.amount||0) > 0 && !(ev.cause === 'forestry' && window.FX && FX.H && FX.H.forestryLog)   && skillFxOnce('loot' + ev.uid)){
+  if(ev.type === 'lumber' && ev.uid != null && (ev.amount||0) > 0 && !(window.FX && FX.V && FX.V.lumberGained)   && !(ev.cause === 'forestry' && window.FX && FX.H && FX.H.forestryLog)   && skillFxOnce('loot' + ev.uid)){
     const src = el(ev.uid), dest = ev.side === 'A' ? myPill('hudLumberPill') : hqTileEl(ev.side);
     const arc = ()=> F.lootArc(src, dest, {glyph:'🪵', n: Math.min(4, ev.amount)}); if(src && dest){ if(ev.cause === 'delivery') at(Math.round(380 / Math.min(3, matchState.speedMult || 1)), arc); else arc(); } }
   if(ev.type === 'play' && !ev.reserve && (Number(fxOf(ev.defId).prayer) > 0)) at(500, ()=>{ const t = el(ev.uid); if(t) F.prayerLight(t); });
@@ -4696,6 +4696,8 @@ function renderVfxForEvent(ev){
     if(ev.cause === 'onDeathSpawn' && ev.kind !== 'crystal' && ev.kind !== 'relic' && ev.kind !== 'lupus'){ const u0 = (ev.placements && ev.placements[0] && ev.placements[0].uid) != null ? ev.placements[0].uid : (ev.uids || [])[0];   if(u0 != null) setTimeout(()=>{ try{ bugCrawlVfx(boardCardEl(u0)); }catch(e){} }, 200); } }
   const RESOURCE_FLOAT_CLASS = {hudPearlPill:'pearl'  , hudGracePill:'grace', hudDevilryPill:'devilry', hudStonePill:'stone', hudLumberPill:'lumber', hudElementalEnergyPill:'elementalenergy'};
   function floatResourceGain(ev, glyph, pillId, sound){
+    const from = ev.uid != null ? boardCardEl(ev.uid) : ev.rule ? hqTileEl(ev.side) : null;
+    if(pillId === 'hudLumberPill' && !['forestry', 'midas'].includes(ev.cause) && !ev.castle && !ev.perk && v4Logs(from, ev.side, ev.amount, ev.cause === 'delivery' ? 380   : 0)) return;
     sound();
     const flavorCls = RESOURCE_FLOAT_CLASS[pillId] || 'lumber';
     const cardEl = (ev.uid!=null && ev.cause !== 'worthyDeath') ? boardCardEl(ev.uid) : null;

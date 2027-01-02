@@ -2920,9 +2920,9 @@ function vrPaint(kind, k, up, n, s){
     out.push(o); }
   return {N, f: out};
 }
-const VR_FILMS = new Map();
+const VR_FILMS = new Map(), VR_COLS = new Map(), vrRGBA = c=>{ let q = VR_COLS.get(c); if(!q){ const n = c[0] === '#' ? [1, 3, 5].map(i=> parseInt(c.slice(i, i + 2), 16)).concat(1) : c.match(/[\d.]+/g).map(Number); q = [n[0], n[1], n[2], Math.round((n[3] == null ? 1 : n[3])*255)]; VR_COLS.set(c, q); } return q; };
 function vrFilm(key, paint){ let f = VR_FILMS.get(key); if(f) return f; const d = paint(), c = document.createElement('canvas'), g = c.getContext('2d'), W = d.W || d.N, H = d.H || d.N; c.width = W*d.f.length; c.height = H;
-  d.f.forEach((a, i)=> a.forEach((col, j)=>{ if(col){ g.fillStyle = col; g.fillRect(i*W + j%W, (j/W) | 0, 1, 1); } })); f = {c, W, H, ax: d.ax == null ? W/2 : d.ax, ay: d.ay == null ? H/2 : d.ay, n: d.f.length}; VR_FILMS.set(key, f); return f; } // ax, ay: the cell that lies on (x, y)
+  const im = g.createImageData(c.width, H), px = im.data; d.f.forEach((a, i)=> a.forEach((col, j)=>{ if(!col) return; const q = vrRGBA(col), k = (((j/W) | 0)*c.width + i*W + j%W)*4; px[k] = q[0]; px[k + 1] = q[1]; px[k + 2] = q[2]; px[k + 3] = q[3]; })); g.putImageData(im, 0, 0); /* 2027-01-02 (VFXRUN4): whole frames at once, a fillRect a cell was a third of a look's script */ f = {c, W, H, ax: d.ax == null ? W/2 : d.ax, ay: d.ay == null ? H/2 : d.ay, n: d.f.length}; VR_FILMS.set(key, f); return f; } // ax, ay: the cell that lies on (x, y)
 // ms: how long each frame stands; a shorter list shows only the first frames. px: page pixels a grid cell. On the page itself (host: body) it is fixed; hold: the last frame stays that long
 function vrRun(host, f, px, x, y, ms, hold){
   const b = document.createElement('i'), c = document.createElement('canvas'), W = f.W*px, H = f.H*px, T = ms.reduce((a, v)=> a + v, 0); let at = 0; b.className = 'fxv-film'; b.setAttribute('aria-hidden', 'true');
@@ -3315,4 +3315,43 @@ function v3Empty(W, H, dir, s){ const rn = vrRnd(s), L = Array.from({length: 7},
 M.sidestep = function(el, o){ o = o || {}; const t = tileOf(el), w = t && t.offsetWidth, h = t && t.offsetHeight, sp = speedOf(o), dir = o.fromLeft ? 1 : -1; if(!w || !h || !t.animate) return 0; const px = Math.max(2, Math.round(w/24)), W = Math.ceil(w/px), H = Math.ceil(h/px), v = vrN++ % 3, ms = [50, 60, 60, 60, 60, 60, 60];
   const b = vrRun(el, vrFilm(['dodge', W, H, dir, v].join(), ()=> v3Empty(W, H, dir, v + 1)), px, t.offsetLeft + 'px', t.offsetTop + 'px', (o.level === 'low' ? ms.slice(0, 3) : ms).map(x=> x/sp)); b.style.zIndex = '0'; el.prepend(b); // under the card that has left
   const x = Math.round(w*.58)*dir; t.animate([{translate: '0 0', rotate: '0deg', scale: '1 1'}, {translate: '0 3px', rotate: '0deg', scale: '1.06 .9', offset: .1, easing: 'cubic-bezier(.1,.9,.3,1)'}, {translate: `${x}px -4px`, rotate: `${dir*9}deg`, scale: '.94 1.04', offset: .3}, {translate: `${x}px -4px`, rotate: `${dir*7}deg`, scale: '1 1', offset: .56, easing: 'cubic-bezier(.3,0,.3,1)'}, {translate: `${-dir*3}px 0`, rotate: '0deg', scale: '1.03 .97', offset: .88}, {translate: '0 0', rotate: '0deg', scale: '1 1'}], {duration: 470/sp}); return 1; };
+// ===== 24. VFXRUN4 (2027-01-02): five more moments of a fight. docs/design/vfxrun4-log-2027-01-02.md. Films as in section 18. Lumber paid and gained play on the deck pile (the pile hops, the number stays clear);
+// a death shows what killed it; a low bramble carries its cracks; a drawn card glints by its rarity.
+css('vr4', `.dmg-float.v4sp{--g1:#ffffff; --g2:#ffd694; --edge:#3a1f0e; margin-top:-22px;} .dmg-float.v4sp .df-burst{display:none;}`);
+const V4_LOG = ['.kkkkkkkkk.', 'kbhbbbbkyyk', 'kbbbBbbkyok', 'kBbbbBbkyyk', '.kkkkkkkkk.'], V4_PAL = {k: '#3a1f0e', h: '#d99a52', b: '#b4712f', B: '#7f4a1b', y: '#f7dca0', o: '#a8692c'};
+// a log with its middle on (x, y), turned by a; part: -1 its left half, 1 its right half; flat: one colour
+const v4Log = (p, x, y, a, part, flat)=>{ const c = Math.cos(a || 0), s = Math.sin(a || 0); for(let v = -7; v <= 7; v++) for(let u = -7; u <= 7; u++){ const i = Math.round(u*c + v*s) + 5, j = Math.round(v*c - u*s) + 2, k = V4_LOG[j] && V4_LOG[j][i]; if(!k || k === '.' || part && (i < 6 ? -1 : 1) !== part) continue; p(x + u, y + v, flat || V4_PAL[k]); } };
+// a light line round everything in a film: wood reads on the brown pile and on the field
+const v4Rim = (d, col)=>{ d.f = d.f.map(a=> a.map((c, i)=>{ if(c) return c; const x = i % d.W; return x && a[i - 1] || x < d.W - 1 && a[i + 1] || a[i - d.W] || a[i + d.W] ? col || '#ffe9bd' : 0; })); return d; };
+// paid: k logs rise out of the pile, a stroke goes through them, the halves fall to both sides with their chips
+function v4Chop(k, s){ const W = 40, H = 34, rn = vrRnd(s), Y = i=> 15 - (k - 1)*2.5 + i*5, C = Array.from({length: 5 + k*3}, (_, i)=> ({y: Y(i % k), vx: (rn() - .5)*7, vy: -1.5 - rn()*2.5, c: ['#f7dca0', '#d99a52', '#b4712f'][i % 3]}));
+  return v4Rim({W, H, ax: W/2, ay: 15, f: v3Film(W, H, 8, (t, p)=>{ const cx = W/2;
+    if(t < 2) for(let i = k - 1; i >= 0; i--) v4Log(p, cx, Y(i) + (t ? 0 : 5), 0, 0, t ? 0 : '#fff6e2');
+    else if(t === 2){ for(let i = k - 1; i >= 0; i--) v4Log(p, cx, Y(i) + 1, 0); for(let y = Y(0) - 5; y < Y(k - 1) + 6; y++){ p(cx, y, '#ffffff'); p(cx + 1, y, '#ffffff'); p(cx - 1, y, '#bfe0ff'); } }
+    else { const u = t - 2; for(let i = k - 1; i >= 0; i--) [-1, 1].forEach(d=>{ if(t === 7 && (i + d) % 2) return; v4Log(p, cx + d*(u*2.6 - .5), Y(i) + u*u*.8 - u*1.4, 0, d); }); C.forEach((b, i)=>{ if(t > 5 && i % 2) return; const x = cx + b.vx*u*.8, y = b.y + b.vy*u + u*u*.8; p(x, y, b.c); if(i % 3 === 0) p(x + 1, y, b.c); }); } }).f}); }
+const v4Pile = mine=> document.getElementById(mine ? 'deckWidgetBottom' : 'deckWidgetTop'), v4PilePx = r=> Math.max(2, Math.round(r.width/26*2)/2);
+const v4Hop = (el, k, sp)=> el.animate && el.animate([{translate: '0 0', scale: '1 1'}, {translate: '0 2px', scale: `${1 + .03*k} ${1 - .035*k}`, offset: .3}, {translate: '0 -1px', scale: '.99 1.015', offset: .65}, {translate: '0 0', scale: '1 1'}], {duration: 190/sp, easing: 'ease-out'});
+M.lumberPaid = function(pile, o){ o = o || {}; const r = pile && pile.getBoundingClientRect(), k = Math.min(3, Math.max(1, o.n || 1)), sp = speedOf(o), ms = [40, 50, 50, 55, 55, 60, 60, 60]; if(!r || !r.width) return 0;
+  vrRun(document.body, vrFilm('chop' + k, ()=> v4Chop(k, k)), v4PilePx(r), (r.left + r.width/2).toFixed(1) + 'px', (r.top + r.height*.5).toFixed(1) + 'px', (o.level === 'low' ? [ms[0], ms[1], ms[2], ms[3]] : ms).map(t=> t/sp)); later(()=>{ if(pile.isConnected) v4Hop(pile, k, sp); }, 90/sp); snd('logChop', k); return 1; };
+// gained: the logs fly over, turning, one after another; each lands on the pile, which hops, and they lie there stacked for a moment. o.land(i) as each one lands
+const v4Turn = ()=>{ const N = 15; return v4Rim({W: N, H: N, f: v3Film(N, N, 4, (t, p)=> v4Log(p, 7, 7, t*Math.PI/4)).f}); };
+const V4_STACK = [[0, 0], [11, 0], [5, -5], [-11, 0]];
+function v4Stack(k){ const W = 40, H = 24, cx = W/2, f = v3Film(W, H, k + 3, (t, p)=>{ const n = Math.min(k, t + 1), d = t > k - 1 ? t - k + 1 : 0, off = k === 1 ? 0 : k === 4 ? 0 : -5; for(let i = 0; i < n; i++){ if(d === 3 && i % 2) continue; const last = i === t, [x, y] = V4_STACK[i]; v4Log(p, cx + x + off, 17 + y, 0, 0, last ? '#fff6e2' : 0); }
+  if(t < k) [-1, 1].forEach(s=>{ const [x, y] = V4_STACK[t]; p(cx + off + x + s*8, 19 + y, '#e6d3ab'); p(cx + off + x + s*9, 18 + y, '#b39a70'); }); }).f; return v4Rim({W, H, ax: W/2, ay: 17, f}); }
+const V4_FLY = 340, V4_GAP = 75;
+M.lumberGained = function(pile, o){ o = o || {}; const from = o.from, r = pile && pile.getBoundingClientRect(), a = from && (from.getBoundingClientRect ? from.getBoundingClientRect() : from), sp = speedOf(o), k = Math.min(4, Math.max(1, o.n || 1)), low = o.level === 'low'; if(!r || !r.width) return 0;
+  const px = v4PilePx(r), x = r.left + r.width/2, y = r.top + r.height*.5, src = a && a.width && Math.hypot(a.left + a.width/2 - x, a.top + a.height/2 - y) > 30 ? a : {left: x - 20, top: y - 110, width: 40, height: 20}, dx = src.left + src.width/2 - x, dy = src.top + src.height/2 - y, lift = Math.min(70, 26 + Math.hypot(dx, dy)*.16);
+  for(let i = 0; i < k; i++){ const at = ((o.wait || 0) + i*V4_GAP)/sp; later(()=>{ const b = vrRun(document.body, vrFilm('logturn', v4Turn), px, x.toFixed(1) + 'px', y.toFixed(1) + 'px', Array.from({length: 4}, ()=> V4_FLY/4/sp)), sx = (i - (k - 1)/2)*7;
+      b.animate(Array.from({length: 9}, (_, j)=>{ const t = j/8, e = t*t*(3 - 2*t)*.55 + t*.45; return {transform: `translate(${((dx + sx)*(1 - e)).toFixed(1)}px, ${(dy*(1 - e) - 4*lift*e*(1 - e)).toFixed(1)}px)`, offset: t}; }), {duration: V4_FLY/sp, fill: 'both'}); }, at);
+    later(()=>{ if(pile.isConnected) v4Hop(pile, 1, sp); snd('logLand', i); call(()=> o.land && o.land(i, k)); }, at + V4_FLY/sp); }
+  if(!low) later(()=>{ const q = pile.isConnected ? pile.getBoundingClientRect() : r; if(q.width) vrRun(document.body, vrFilm('logstack' + k, ()=> v4Stack(k)), px, (q.left + q.width/2).toFixed(1) + 'px', (q.top + q.height*.52).toFixed(1) + 'px', Array.from({length: k + 3}, (_, i)=> (i < k - 1 ? V4_GAP : i === k - 1 ? 90 : i === k ? 130 : 55)/sp)); }, ((o.wait || 0) + V4_FLY)/sp); return 1; };
+// Lumber that went down while you plan is a card being paid for (the pills are redrawn then: fieldResSideHTML's hook); a loss inside a round has its own look
+{ const was = M.hooks.fieldRes, seen = new Map(); M.hooks.fieldRes = (m, pid, p, mine, env)=>{ if(was) was(m, pid, p, mine, env); if(!m || !p) return; const now = Math.max(0, p.lumber | 0), last = seen.get(pid); seen.set(pid, {m, now}); if(!mine || !last || last.m !== m || m.over || m.resolving || !(last.now > now)) return;
+  const n = last.now - now; later(()=>{ const pile = v4Pile(1); if(!pile || !M.lumberPaid(pile, {n, level: env.level, speed: m.speedMult || 1})) return; const pill = document.getElementById('hudLumberPill'); try{ if(typeof floatText === 'function') floatText(pill || pile, '-' + n, 'v4sp', {noIcon: true}); }catch(e){} }, 30); }; }
+M.pileOf = v4Pile;
+Object.assign(CUES, {
+  logChop(P, k){ P.fnoise(0.03, 0.12, {type:'highpass', freq:1800, attack:0.001, delay:0.09}); P.tone(310, 0.05, 'square', 0.03, 0.09); P.tone(150, 0.12, 'triangle', 0.09 + .015*(k || 1), 0.1); P.fnoise(0.05, 0.05, {type:'bandpass', freq:900, q:2, attack:0.002, delay:0.25}); }, // a split, then a half that drops
+  logLand(P, i){ const f = 190 + (i || 0)*26; P.tone(f, 0.07, 'triangle', 0.08); P.fnoise(0.03, 0.06, {type:'bandpass', freq:1100, q:1.5, attack:0.001}); P.tone(f*2.4, 0.03, 'sine', 0.02); }, // wood on wood, a step higher for each log
+});
+M.CUES = Object.keys(CUES);
 })(typeof window !== 'undefined' ? window : globalThis);

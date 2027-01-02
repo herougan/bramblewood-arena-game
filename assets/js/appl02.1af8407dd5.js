@@ -8228,6 +8228,7 @@ function resourceGainVfx(fromRect, gains){
     setTimeout(()=>{
       const pillEl = document.getElementById(g.pillId);
       if(pillEl){
+        if(g.glyph === '🪵' && matchState){ const pid = viewerHandPid(matchState); if(v4Logs(fromRect, matchState.sideOf(/Enemy$/.test(g.pillId) ? 3 - pid : pid), g.amount)) return; }
         pillEl.classList.remove('bing'); void pillEl.offsetWidth;
         pillEl.classList.add('bing');
         setTimeout(()=> pillEl.classList.remove('bing'), 400);

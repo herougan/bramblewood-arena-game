@@ -58986,6 +58986,7 @@ function resourceGainVfx(fromRect, gains){
     setTimeout(()=>{
       const pillEl = document.getElementById(g.pillId);
       if(pillEl){
+        if(g.glyph === '🪵' && matchState){ const pid = viewerHandPid(matchState); if(v4Logs(fromRect, matchState.sideOf(/Enemy$/.test(g.pillId) ? 3 - pid : pid), g.amount)) return; } // VFXRUN4
         pillEl.classList.remove('bing'); void pillEl.offsetWidth; // restart if already mid-bing
         pillEl.classList.add('bing');
         setTimeout(()=> pillEl.classList.remove('bing'), 400);
@@ -60421,7 +60422,7 @@ function eighthPassVfx(ev){
     const m5 = matchState, popped = m5 ? (m5._fix3Popped || (m5._fix3Popped = new Set())) : new Set(), fresh = uids.filter(u=> !popped.has(u));
     fresh.forEach(u=> popped.add(u));
     at(140, ()=> fresh.forEach((u, i)=> at(i*60, ()=>{ const t = el(u); if(t) fix3PortalOver(F, t); }))); }
-  if(ev.type === 'lumber' && ev.uid != null && (ev.amount||0) > 0 && !(ev.cause === 'forestry' && window.FX && FX.H && FX.H.forestryLog) /* FX14: Forestry's log */ && skillFxOnce('loot' + ev.uid)){
+  if(ev.type === 'lumber' && ev.uid != null && (ev.amount||0) > 0 && !(window.FX && FX.V && FX.V.lumberGained) /* VFXRUN4: v4Logs */ && !(ev.cause === 'forestry' && window.FX && FX.H && FX.H.forestryLog) /* FX14: Forestry's log */ && skillFxOnce('loot' + ev.uid)){
     const src = el(ev.uid), dest = ev.side === 'A' ? myPill('hudLumberPill') : hqTileEl(ev.side);
     const arc = ()=> F.lootArc(src, dest, {glyph:'🪵', n: Math.min(4, ev.amount)}); if(src && dest){ if(ev.cause === 'delivery') at(Math.round(380 / Math.min(3, matchState.speedMult || 1)), arc); else arc(); } } // 2026-11-13 (FX10): a Delivery's logs leave its crate
   if(ev.type === 'play' && !ev.reserve && (Number(fxOf(ev.defId).prayer) > 0)) at(500, ()=>{ const t = el(ev.uid); if(t) F.prayerLight(t); }); // a Prayer card arrives
@@ -62622,6 +62623,11 @@ function vrLook(k, el, o){ try{ const V = window.FX && FX.V; return el && V && V
 const v3Has = ()=> !!(window.FX && FX.V && FX.V.shieldPix); // VFXRUN3: its looks are in, the older soft ones step aside (they stay for the moment before the effect files have loaded)
 // stunned: the star and the card's own chip say it (the word plate lay over the wheeling stars and the next card)
 function v3Stun(ev, el){ SoundKit.stunTone(); if(!el || vrLook('stunPix', el, {n: ev.amount})) return; shakeEl(el); floatText(el, '💫 Stunned!', 'debuff'); }
+// 2027-01-02 (VFXRUN4): gained Lumber flies to that side's own pile as pixel logs; its number steps up as each one lands. 0: not drawn, the caller keeps the plain look
+function v4Logs(from, side, n, wait){
+  const m = matchState, V = window.FX && FX.V; if(!m || !V || !V.pileOf || !(n > 0)) return 0; const pid = side === 'A' ? 1 : 2, mine = pid === viewerHandPid(m), id = 'hudLumberPill' + (mine ? '' : 'Enemy');
+  return vrLook('lumberGained', V.pileOf(mine), {from, n, wait, land: (i, k)=>{ if(matchState !== m) return; if(!document.getElementById(id)) renderFieldResources(m); const pill = document.getElementById(id); if(!pill) return;
+    const t = pill.lastChild, cur = t && t.nodeType === 3 ? parseInt(t.data, 10) : NaN, max = m.players[pid].lumber | 0; if(cur < max) t.data = ' ' + Math.min(max, cur + (i < k - 1 ? 1 : n - k + 1)); if(i === k - 1) floatText(pill, '+' + n, 'v4sp', {noIcon: true}); }}); }
 function v3Arise(el, c, lands){ return vrLook('arise', el, {lands, w: vrWeight(c && (c.maxHp || c.hp) || 0), ground: vrGround()}); }
 // 1 when the blow is a slam: a bigger number and the field's kick (the stop and the flash are every blow's: vrBlow)
 function cd1Slam(ev, el, kill){
@@ -64043,6 +64049,8 @@ function renderVfxForEvent(ev){
   // — see ACTION_DEFS/runCustomTriggers).
   const RESOURCE_FLOAT_CLASS = {hudPearlPill:'pearl' /* EN8 */, hudGracePill:'grace', hudDevilryPill:'devilry', hudStonePill:'stone', hudLumberPill:'lumber', hudElementalEnergyPill:'elementalenergy'};
   function floatResourceGain(ev, glyph, pillId, sound){
+    const from = ev.uid != null ? boardCardEl(ev.uid) : ev.rule ? hqTileEl(ev.side) : null;
+    if(pillId === 'hudLumberPill' && !['forestry', 'midas'].includes(ev.cause) && !ev.castle && !ev.perk && v4Logs(from, ev.side, ev.amount, ev.cause === 'delivery' ? 380 /* they leave its crate (FX10) */ : 0)) return; // VFXRUN4: each log sounds as it lands (those causes have a look of their own)
     sound();
     const flavorCls = RESOURCE_FLOAT_CLASS[pillId] || 'lumber';
     // a death that pays the OTHER side (the old Worthy cause, 2026-10-12): float it on their Lumber pill, not over the falling card
