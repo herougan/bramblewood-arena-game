@@ -37,7 +37,7 @@ ok(by('mm').parent === 'm8' && ent('mm').afterMapCleared === 'mh' && by('mm').no
 ok(by('mlb').nodes[0].key === '22-LB-1' && by('mlb').nodes[0].code === '9-LB-1' /* 2026-12-31 (TESTDEBT9, TESTDEBT5-1 a): the host map's number */ && by('mlb').preview, 'the Long Burrow (side dungeon of Map 33): keys stay 22-LB-n, hidden');
 ok(by('mx').parent === 'm11' && ent('mx').after === '20-10', 'the Volcano Lair stays with the Sundered Peak');
 // the finale
-ok(by('mpd').finalBoss === true && by('mpd').nodes.some(x=> x.finalBoss === true && x.ender), 'Map 20 (The Pale Desert) carries the finale flair, map and boss');
+ok(by('mpd').finalBoss === true && by('mpd').nodes.some(x=> x.ender) && !by('mpd').nodes.some(x=> x.finalBoss), 'Map 20 (The Pale Desert) carries the finale flair on the map; its boss has her painting (2027-01-02)');
 ok(!MAPS.some(m=> m.id !== 'mpd' && m.finalBoss), 'only one finale');
 
 // 4. every playable map has a card list as the game reads it

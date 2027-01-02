@@ -7134,7 +7134,7 @@
   .an36{display:block; width:var(--an); height:var(--an); background:url(__ANIM36__) 0 0 / calc(var(--an)*10) calc(var(--an)*3) no-repeat; image-rendering:pixelated; pointer-events:none;}
   .an36-hammer{--an:192px; position:fixed; left:calc(50% - 96px); top:calc(45% - 96px); z-index:9000; background-color:rgba(14,9,5,.66); box-shadow:0 0 0 100vmax rgba(14,9,5,.66); animation:an36h .64s steps(8) 2;}
   .an36-perch{position:relative; display:inline-block;}
-  .an36-star{--an:56px; position:absolute; left:calc(50% - 28px); bottom:calc(100% - 6px); z-index:2; animation:an36s .8s steps(10, jump-none) .6s both;}
+  .an36-star{--an:56px; position:absolute; left:calc(100% - 12px); top:-2px; /* 2027-01-02: beside the badge; above it, it lay on the word Victory */ z-index:2; animation:an36s .8s steps(10, jump-none) .6s both;}
   @keyframes an36h{from{background-position:0 0;} to{background-position:calc(var(--an)*-8) 0;}}
   @keyframes an36s{from{background-position:0 calc(var(--an)*-1);} to{background-position:calc(var(--an)*-9) calc(var(--an)*-1);}}
   html[data-fx="none"] .an36{display:none;} @media (prefers-reduced-motion: reduce){ .an36{display:none;} }

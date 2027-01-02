@@ -74,7 +74,7 @@ if(process.argv.includes('--measure')){
 // 2026-12-05 (BIOME2-A): The Glass Dunes is The Singing Dunes now (owner BIOME2-1 a)
 ok(map && !map.sub && !map.entry && map.unlockAfter === 'md' && map.name === 'The Pale Desert' && md && md.name === 'The Singing Dunes', '1. the Pale Desert is a main map, opening after the Glass Dunes');
 ok(G.mapNumberOf('mpd') === 20 && G.mapNumberOf('md') === 19, `1. it is Map 20, the Glass Dunes Map 19 (${G.mapNumberOf('mpd')}, ${G.mapNumberOf('md')})`);
-ok(map.finalBoss === true && map.nodes[8].finalBoss === true, '1. the act-1 finale: the map and its boss carry the finale flair');
+ok(map.finalBoss === true && !map.nodes[8].finalBoss, '1. the act-1 finale: the map carries the finale flair, its boss her painting (2027-01-02)');
 ok(JSON.stringify(map.nodes.map(n=> n.key)) === JSON.stringify(KEYS), '1. nine fights 18-A-1 ... 18-A-9');
 ok(map.nodes.filter(n=> n.kind === 'skirmish').length === 7 && map.nodes[7].kind === 'elite' && /boss/.test(map.nodes[8].kind) && map.nodes[8].ender, '1. 7 skirmishes, then the elite, then the boss (the map\'s ender, Map 20\'s road kind)');
 ok(!B.MAPS.some(m=> m.sub && m.parent === 'md'), '1. the Glass Dunes have no side map now');

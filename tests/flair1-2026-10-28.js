@@ -14,9 +14,9 @@ const app = rd('arena_app.js'), tpl = rd('arena_template.html'), tx = rd('brambl
 // 1. the flag
 const flagged = [...app.matchAll(/(?:\{ id:"\w+"(?:, unlockAfter:"\w+")?|\{ key:"[\w-]+"), finalBoss:true/g)].length; // MAPORDER1-B: a main map has unlockAfter before the flag
 // 2026-11-30 (MAPORDER1-B, MAPORDER1-5): the act-1 finale is Map 20, The Pale Desert (mpd) and its boss 18-A-9 (was the Volcano Lair, now with the Peak at 32)
-ok(flagged === 2, `finalBoss:true is set on two entries (the map mpd and node 18-A-9), found ${flagged}`);
+ok(flagged === 1, `finalBoss:true is set on the map mpd only (2027-01-02: its boss is not the dragon the words speak of), found ${flagged}`);
 ok(/\{ id:"mpd", unlockAfter:"md", finalBoss:true/.test(app), 'map mpd carries finalBoss:true');
-ok(/\{ key:"18-A-9", finalBoss:true/.test(app), 'node 18-A-9 carries finalBoss:true');
+ok(!/\{ key:"18-A-9", finalBoss:true/.test(app), 'the Quicksand Queen does not speak the dragon\'s words');
 ok(/function flairLairMap\(map\)\{ return !!\(map && map\.finalBoss === true\); \}/.test(app), 'flairLairMap reads the flag');
 ok(/function flairLairNode\(map, node\)\{ return flairLairMap\(map\) && !!\(node && node\.finalBoss === true\); \}/.test(app), 'flairLairNode reads both flags');
 const fn = app.slice(app.indexOf('function flairLairMap'), app.indexOf('function flairLairBannerHTML'));
