@@ -1,3 +1,8 @@
+## 2027-01-02 Package PLAYRC: the noon build played by taps; one fault fixed
+- **Players, the Wilds and Rivals:** after a boss you take a card, then a boon. If the card you gave up was one of the three on offer, a tap there said "That did not work." (with all three on it the run stood still). Its boon now goes to the card you took.
+- **Refers to:** (a) Slay the Spire (every reward shown can be taken) · (b) error prevention (Nielsen).
+- **Code:** `chooseStep` in `bramblewood-rogue.js`. Test: `tests/exmodes-2027-01-01.js`.
+
 ## 2027-01-02 Package ACT10: ten new things to do, as pictures (owner 02:53: "suggesting new activities")
 - **Nothing in the game changes.** Ten small activities for the village, the road, both Expedition modes and playing together, each drawn as a phone screen: `docs/design/act10/ten.webp`. None pays, counts or repeats daily.
 - **Build first:** Hide one for a friend (a creature tucked into a painting, sent as a link), The boast (a rival lies about his first hand, or doesn't; then you leave a boast for strangers), Draw it, then fight with it. Step by step: `hide.webp`, `boast.webp`, `draw.webp` beside it. (ACT10-1.)

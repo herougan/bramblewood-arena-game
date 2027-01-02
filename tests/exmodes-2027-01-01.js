@@ -23,6 +23,12 @@ const to = (seed, stop, o, skill)=>{ for(let i = 0; i < 60; i++){ const r = walk
   const r = walk(wild('go'), 1, (x, p)=> p.k === 'map' && x.row === 1 && x.lane !== 1) , far = 2 - r.lane; ok(!R.choose(ctx, r, {go: far}, 1), 'no jump across'); r.relics = ['oldMap']; ok(R.choose(ctx, r, {go: far}, 1), 'but with an Old Map');
   ok(!R.choose(ctx, walk(wild('no'), 1, (x, p)=> p.k === 'map'), {go: 7}, 1), 'no such lane'); }
 
+// ---- 2027-01-02 (playrc): after a boss the card is taken first, and the one it replaces may have a boon waiting: every boon left on offer can still be taken
+{ let met = 0; for(let i = 0; i < 40 && met < 6; i++){ const b = to('boon' + i, (x, p)=> p.k === 'fight' && p.kind === 'boss'); if(!b) break; R.fightDone(ctx, b, true, b.hp, 1, null); const st = b.pending && b.pending.steps, bo = st && st.find(x=> x.t === 'boon'); if(!bo || st[0].t !== 'card') continue;
+    for(const q of bo.o){ const r = clone(b); r.army[q.card] = 1; if(!st[0].o.some((id, k)=> id !== q.card && R.choose(ctx, r, {pick: k, card: q.card}, 1))) continue; if(r.army[q.card]) continue; met++;
+      while(r.pending.steps[0].t !== 'boon') R.choose(ctx, r, {skip: true}, 1); const all = r.pending.steps[0].o; ok(all.every(x=> r.army[x.card] > 0), 'every boon is for a card in the army: ' + JSON.stringify(all)); ok(all.every((x, k)=> R.choose(ctx, clone(r), {pick: k}, 1)), 'and each can be taken'); } }
+  ok(met >= 3, 'met a swapped card with a boon waiting: ' + met); }
+
 // ---- Health is carried; one defeat ends it; Rest heals; what heals after a win does
 { const r = to('hp', (x, p)=> p.k === 'fight' && p.kind === 'fight'), hp = r.hp; r.br.mend = 0; r.relics = []; ok(R.fightDone(ctx, r, true, hp - 13, 1, null) && r.hp === hp - 13, 'the Health the fight left'); eq([r.hearts, r.pending.k, r.pending.steps[0].t], [1, 'steps', 'card'], 'a card for it');
   const m = to('moss', (x, p)=> p.k === 'fight' && p.kind === 'fight'); m.relics = ['mossyStone']; m.br.mend = 0; R.fightDone(ctx, m, true, 20, 1, null); eq(m.hp, 23, 'the Mossy Stone heals 3 here'); const riv = {v: 4, loop: V, mode: 'rivals'}; const wl = {v: 4, loop: V, mode: 'wilds'}; eq([R.fxOf(riv, R.ARTS.mossyStone.fx).winHeal, R.fxOf(wl, R.ARTS.mossyStone.fx).winHeal], [0, 3], 'in the Rivals it is Health at once'); eq([R.fxOf(riv, R.ARTS.twinFigurine.fx).hp, R.fxOf(wl, R.ARTS.twinFigurine.fx).hp], [9, 0], 'the Twin Figurine brings no Health here');

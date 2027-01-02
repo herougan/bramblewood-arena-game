@@ -932,7 +932,8 @@ function chooseStep(ctx, run, p, c){
   const s = p.steps[0], o = item(s.o, c.pick);
   if(c.skip){ if(s.t === 'card') run.shells += cashOut(run); }
   else if(o === undefined) return false;
-  else if(s.t === 'card'){ if(isLoop(run) ? !takeCard(ctx, run, o, c.card) : !canAdd(ctx, run, o)) return false; if(!isLoop(run)) addCard(run, o); }
+  else if(s.t === 'card'){ if(isLoop(run) ? !takeCard(ctx, run, o, c.card) : !canAdd(ctx, run, o)) return false; if(!isLoop(run)) addCard(run, o);
+    p.steps.forEach(x=> x.t === 'boon' && x.o.forEach(q=>{ if(!own(run.army, q.card)) q.card = q.b === 'flying' && fx(ctx, run, o).flying ? Object.keys(run.army).sort().find(id=> !fx(ctx, run, id).flying) || o : o; })); }
   else if(s.t === 'boon'){ if(!applyBoon(ctx, run, o)) return false; }
   else if(s.t === 'relic'){ if(!gainArt(ctx, run, o)) return false; }
   else if(s.t === 'shape'){ if(!applyShape(ctx, run, o, c.card)) return false; }
