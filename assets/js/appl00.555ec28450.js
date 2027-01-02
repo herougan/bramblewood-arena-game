@@ -850,7 +850,7 @@ function settleStrayBoardCards(waited){
   document.querySelectorAll('.board-card.burning, .board-card.bleeding, .board-card.falling').forEach(el=>{
     if(!alive.has(String(el.dataset.uid))) return;
     el.classList.remove('burning', 'bleeding', 'bleed-bleed', 'bleed-poison', 'bleed-cold'); el.querySelectorAll(':scope > .burn-glow, :scope > .bleed-wash').forEach(g=> g.remove());
-    el.classList.remove('falling'); const ft = el.querySelector('.card-tile');
+    el.classList.remove('falling', 'v4-dying'); const ft = el.querySelector('.card-tile'); if(ft && ft.getAnimations) ft.getAnimations().forEach(a=>{ if(a.id === 'v4die') a.cancel(); });
     if(hasGsap()){ gsap.set(el, {clearProps:'scale,y,opacity'}); if(ft) gsap.set(ft, {clearProps:'transform,filter,opacity'}); }
   });
   let deferred = false;
@@ -986,6 +986,7 @@ async function resolveRoundCore(opts){
     if(ev.type==='hit' && ev.targetUid!=null) m.lastHurtBy[ev.targetUid] = ev.dmgType || ((getCardDefs()[ev.attDefId]||{}).dmgType) || 'physical';
     else if(ev.type==='poisonTick') m.lastHurtBy[ev.uid] = 'poison';
     else if(ev.type==='bleedTick') m.lastHurtBy[ev.uid] = 'bleed';
+    else if(ev.type==='burnTick') m.lastHurtBy[ev.uid] = 'heat';
     if(ev.type==='death' && ev.uid!=null && m._pendingImpacts && m._pendingImpacts[String(ev.uid)]){
       const pr = m._pendingImpacts[String(ev.uid)]; delete m._pendingImpacts[String(ev.uid)];
       if(!pr.landed){ await Promise.race([pr, sleep(1600)]); await sleep(Math.max(60, Math.round(220 / ((matchState && matchState.speedMult) || 1)))); }

@@ -52245,6 +52245,8 @@ function deathVfx(uid){
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down') /* FX9 #5: no plates shown, none to break */){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
   try{ p3Farewell(el); }catch(e){} // 2026-12-02 (package PERSONAL3): the side's farewell look, beside whatever death plays
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; } // 2026-10-15: a death per cause (FX.C.hooks.deathLook)
+  { const how = {burn:'burn', poison:'poison'}[deathStyleFor(uid)]; // 2027-01-02 (VFXRUN4): eaten by fire, melted by poison (the drowned: FX.C.deathWater)
+    if(how && !(flippingEls.has(String(uid))) && vrLook('deathBy', el, {how})){ if(hasGsap()) gsap.killTweensOf(el, 'opacity,scale,y'); try{ how === 'burn' ? SoundKit.burnAway() : SoundKit.bleedOut('poison'); if(how === 'poison') SoundKit.bubble(); }catch(e){} return; } }
   const skull = document.createElement('div');
   skull.className = 'death-skull';
   skull.textContent = '💀';
@@ -52464,7 +52466,7 @@ function settleStrayBoardCards(waited){
   document.querySelectorAll('.board-card.burning, .board-card.bleeding, .board-card.falling').forEach(el=>{
     if(!alive.has(String(el.dataset.uid))) return;
     el.classList.remove('burning', 'bleeding', 'bleed-bleed', 'bleed-poison', 'bleed-cold'); el.querySelectorAll(':scope > .burn-glow, :scope > .bleed-wash').forEach(g=> g.remove());
-    el.classList.remove('falling'); const ft = el.querySelector('.card-tile');
+    el.classList.remove('falling', 'v4-dying'); const ft = el.querySelector('.card-tile'); if(ft && ft.getAnimations) ft.getAnimations().forEach(a=>{ if(a.id === 'v4die') a.cancel(); }); // VFXRUN4
     if(hasGsap()){ gsap.set(el, {clearProps:'scale,y,opacity'}); if(ft) gsap.set(ft, {clearProps:'transform,filter,opacity'}); }
   });
   // 2026-10-06 (snaps flake): a row where some card is still pinned AND moving (a Flip or entrance
@@ -52790,6 +52792,7 @@ async function resolveRoundCore(opts){
     if(ev.type==='hit' && ev.targetUid!=null) m.lastHurtBy[ev.targetUid] = ev.dmgType || ((getCardDefs()[ev.attDefId]||{}).dmgType) || 'physical';
     else if(ev.type==='poisonTick') m.lastHurtBy[ev.uid] = 'poison';
     else if(ev.type==='bleedTick') m.lastHurtBy[ev.uid] = 'bleed';
+    else if(ev.type==='burnTick') m.lastHurtBy[ev.uid] = 'heat'; // VFXRUN4: killed by Burn it fell like any other
     // 2026-10-15 (user: "I spotted an animation error where the card died before my unit attacked"): a death waits for the
     // blow that caused it to land on screen first (its damage number), then a short beat, so the order is attack, number, death.
     if(ev.type==='death' && ev.uid!=null && m._pendingImpacts && m._pendingImpacts[String(ev.uid)]){

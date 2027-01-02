@@ -2246,6 +2246,8 @@ function deathVfx(uid){
   try{ if(el.querySelector('.guard-plates')){ if(window.UnitFX && UnitFX.guardBreak && fxAtLeast('low') && !el.classList.contains('guard-down')  ){ UnitFX.guardBreak(el, {speed:(matchState && matchState.speedMult) || 1}); SoundKit.clang(); } else el.querySelector('.guard-plates').classList.add('is-broken'); } }catch(e){}
   try{ p3Farewell(el); }catch(e){}
   { const fxd = {uid, style:deathStyleFor(uid), handled:false}; fxHook('deathLook', el, fxd); if(fxd.handled) return; }
+  { const how = {burn:'burn', poison:'poison'}[deathStyleFor(uid)];
+    if(how && !(flippingEls.has(String(uid))) && vrLook('deathBy', el, {how})){ if(hasGsap()) gsap.killTweensOf(el, 'opacity,scale,y'); try{ how === 'burn' ? SoundKit.burnAway() : SoundKit.bleedOut('poison'); if(how === 'poison') SoundKit.bubble(); }catch(e){} return; } }
   const skull = document.createElement('div');
   skull.className = 'death-skull';
   skull.textContent = '💀';

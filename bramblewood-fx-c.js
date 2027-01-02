@@ -626,6 +626,7 @@ M.deathIrradiation_B = function(el, opts){
 // ---- Drowned / washed away (Tsunami, Tide-spout): bubbles ----
 // A: a wave rolls in from the side and carries the card off with it.
 M.deathWater = function(el, opts){
+  { const V = FX.V, o = opts || {}; if(V && V.deathBy && !o.plain && V.deathBy(el, {how:'water', speed:o.speed})){ snd('splash'); return Promise.resolve(); } } // 2027-01-02 (VFXRUN4): it goes down where it stood; the wave rolled over the next card. plain: the Lab
   const D = dying(el); if(!D) return Promise.resolve(); const {t, x, y, w, h, left, bot} = D, s = Math.random() < .5 ? 1 : -1;
   return run(opts, (tl, mk, bag)=>{
     // 2026-10-15 (review): one curling wave with a white foam lip, sized to the card, rolls across it from just off one side
