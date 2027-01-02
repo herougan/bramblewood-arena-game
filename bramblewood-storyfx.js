@@ -285,10 +285,10 @@ const DRY = {river: {y: 64, top: 84, dig: [170, 134], damp: '#8a6a48', glints: [
 SC.dry = {floor: '#11160c', focus: v=> ({x: 72, y: DRY[v === 'pad' ? 'pad' : 'river'].y, w: 200}), make(k){
   const pad = k.v === 'pad', D = DRY[pad ? 'pad' : 'river'], rel = 'tentative/story-' + (pad ? 'gatorback' : 'clovermead') + '-water', sheet = new Image(); sheet.onload = ()=>{ if(k.redraw) k.redraw(); }; sheet.src = typeof artUrl === 'function' ? artUrl(rel) : 'art/' + rel + '.png';
   const blooms = [['..p..', '.pwp.', 'pwywp', '.pwp.', '..p..'], ['.w.w.', 'wwyww', '.www.'], ['.y.y.', 'yyoyy', '.yyy.']].map(r=> sprite(r, {p: '#e79cb0', w: '#fbeaea', y: '#f9e921', o: '#d98a1e'}));
-  const P = pool(k), plants = []; let level = 0, aim = 0, hold = 0, auto = 2.2; const day = k.loop('meadow', .5);
+  const P = pool(k), plants = []; let level = 0,  aim = 0, hold = 0, auto = 2.2; const day = k.loop('meadow', .5);
   const dig = (to, s)=>{ aim = to; hold = s; const [x, y] = D.dig; for(let i = 0; i < 16; i++) P.add({x: x + rnd(-6, 6), y: y + rnd(-2, 2), vx: rnd(-26, 26), vy: rnd(-46, -12), ay: 110, life: rnd(.4, .8), s: 1, c: pick(['#e3c892', '#bfeaf7', '#f4faec'])}); k.play('drip', {gain: .7, or: ['wetPlip']}); k.play('squeeze', {gain: .35, or: ['berryPlip']}); };
   const grow = n=>{ while(plants.length < n) plants.push({p: D.blooms[plants.length], t: -plants.length*.18, k: plants.length}); };
-  return {cue(i){ if(i === 1 && auto > .2) auto = .2; }, still(){ level = aim = 2; hold = 1e9; grow(4); }, toy(){ return {x: D.dig[0], y: D.dig[1]}; }, touch(){ auto = 1e9; dig(3, 4.5); },
+  return {cue(i){ if(i === 1 && auto > .2) auto = .2; }, still(){ if(auto > 1e8){ level = aim = 3; hold = 1e9; grow(D.blooms.length); } }, toy(){ return {x: D.dig[0], y: D.dig[1]}; }, touch(){ auto = 1e9; dig(3, 4.5); },
     draw(g, t, dt){ if((auto -= dt) <= 0 && dt){ auto = 1e9; dig(1.4, 2.2); } if(dt && (hold -= dt) <= 0) aim = 0;
       level += clamp(aim - level, -dt*.45, dt*1.7); if(level > 2) grow(D.blooms.length); else if(level > .8) grow(3);
       const [dx, dy] = D.dig; if(level < .9) for(let j = -4; j <= 4; j++){ const w = Math.round(18*Math.sqrt(1 - j*j/25)); bar(g, dx - w, dy + j, w*2, 1, D.damp, .34); } // damp earth: dig here
