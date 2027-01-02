@@ -6406,7 +6406,26 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cx5-goal": "New cards for level {m} 🌈: {n}",
   "ui.cx5-next": "Next card: {where}",
   "ui.cx5-at": "Map {n} · {where}",
-  "ui.cx5-owned": "Owned"
+  "ui.cx5-owned": "Owned",
+  "ui.pz-th-fire": "Thorns on fire",
+  "ui.pz-th-jelly": "Something pink, wobbling",
+  "ui.pk-jelly": "Push a jelly: it slides until something stops it.",
+  "ui.pk-fire": "Don't touch the flames: each touch is a push. Roll a stone over them.",
+  "ui.pk-burn": "Ouch! That counts as a push: {n}.",
+  "ui.pz-mh-rocks": "Letters and embers",
+  "ui.pz-mh-rocks-q": "Fire! A small one. But it's standing between me and my letters.",
+  "ui.pz-mh-rocks-in": "Old Cinder sneezed, and now the thorns are alight. My letters are on the far side.",
+  "ui.pz-mh-rocks-need": "Not without my letters!",
+  "ui.pz-mh-rocks-out": "Two letters, one hand, the same words. One for the otters, one for the birds. Funny.",
+  "ui.pz-mk-rocks": "Left by the tide",
+  "ui.pz-mk-rocks-q": "My boat's right over there. So are the jellies.",
+  "ui.pz-mk-rocks-in": "The water left and the jellies stayed. Push one, and off it goes. It's the stopping they can't do.",
+  "ui.pz-mk-rocks-out": "See them settle? They all lean the same way. Inland.",
+  "ui.pz-mpd-rocks": "Soup for two",
+  "ui.pz-mpd-rocks-q": "Captain! Over here! I'm the red one!",
+  "ui.pz-mpd-rocks-in": "I flew over. It took a moment. You'll want the long way, Captain. And bring the soup.",
+  "ui.pz-mpd-rocks-need": "The soup, Captain. You forgot the soup.",
+  "ui.pz-mpd-rocks-out": "Feel the sand? It's cool, deep down. Something went by under here."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

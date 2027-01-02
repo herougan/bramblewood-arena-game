@@ -5069,7 +5069,7 @@ const FEATURE_SPOTS = [
 const MAP_ART_IDS = new Set(["marena","mfs","mtp","msr","mcq","mbs","mpc","mdv","mtr","mbc","mkf","mbk","mfj","mtg","mcm","mrf","mdd","msf","msn","mabyss","mf","mb","mg","mu","mp","mc","mw","mk","mh","mr","ml","mt","md","my","mq","mz","me","m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m21","m22","m23","m24","mtut","mj","mo","mi","mn","ms","mv","mx","mm","mlb","tw","mpd","muc","mdg","mwg","mjr"]);;
 const MAP_ART_ALIAS = {mjd: 'mabyss', mbb: 'my', mif: 'm6'  };;
 const WAY_ART = {eyrie:'areas/nest', banner:'areas/raid', arena:'areas/arena', nest:'areas/nest', market:'areas/market', raid:'areas/raid', quests:'areas/daily', questboard:'areas/daily',
-  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier'};;
+  shop2:'wayside/peddler', shop4:'wayside/cartwheel', cave:'wayside/echo', pip:'portraits/hedgehog', hedgehog:'portraits/hedgehog', frog:'portraits/frog', beetle:'portraits/beetle', mouse:'wayside/courier', vesper:'portraits/vesper'};;
 const CAVE_M2_LINES = [
   'Something small shuffles in the dark. It goes quiet when you lean in.',
   'A tiny voice: “Go away.” A pause. “…Unless you brought snacks.”',
@@ -9187,16 +9187,19 @@ function fightSearch(p, makeEngine, o){ const wins = []; let lines = 0, par = In
   go([]); return {lines, wins, par: wins.length ? par : 0, full: lines < max}; }
 const DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 function rkBoard(p){ const rows = (pz(p) || p).content.rows, w = rows[0].length, h = rows.length, t = rows.join(''), all = k=> [...t].map((c, i)=> c === k ? i : -1).filter(i=> i >= 0);
-  return {w, h, t, wall: new Set(all('#')), ditch: new Set(all('~')), a: t.indexOf('A'), b: t.indexOf('B'), start: {at: t.indexOf('@'), st: all('o'), dry: [], got: !t.includes('A'), n: 0}}; }
+  return {w, h, t, wall: new Set(all('#')), ditch: new Set(all('~')), fire: new Set(all('^')), a: t.indexOf('A'), b: t.indexOf('B'), start: {at: t.indexOf('@'), st: all('o'), je: all('j'), dry: [], out: [], got: !t.includes('A'), n: 0}}; }
 function rkNext(L, i, d){ if(!DIRS[d]) return -1; const x = i % L.w + DIRS[d][0], y = Math.floor(i / L.w) + DIRS[d][1]; return x < 0 || y < 0 || x >= L.w || y >= L.h ? -1 : y * L.w + x; }
+const rkHot = (L, s, i)=> L.fire.has(i) && !s.out.includes(i);
 function rkMove(L, s, d){
-  const to = rkNext(L, s.at, d), open = i=> i >= 0 && !L.wall.has(i), wet = i=> L.ditch.has(i) && !s.dry.includes(i); if(!open(to) || wet(to)) return null;
-  if(!s.st.includes(to)) return {at: to, st: s.st, dry: s.dry, got: s.got || to === L.a, n: s.n};
-  const on = rkNext(L, to, d); if(!open(on) || s.st.includes(on) || on === L.a || on === L.b) return null;
-  const st = s.st.filter(i=> i !== to), sink = wet(on); if(!sink) st.push(on);
-  return {at: to, st: st.sort((a, b)=> a - b), dry: sink ? s.dry.concat([on]).sort((a, b)=> a - b) : s.dry, got: s.got || to === L.a, n: s.n + 1}; }
+  const to = rkNext(L, s.at, d), open = i=> i >= 0 && !L.wall.has(i), wet = i=> L.ditch.has(i) && !s.dry.includes(i), full = i=> s.st.includes(i) || s.je.includes(i); if(!open(to) || wet(to) || rkHot(L, s, to)) return null;
+  if(!full(to)) return {at: to, st: s.st, je: s.je, dry: s.dry, out: s.out, got: s.got || to === L.a, n: s.n};
+  const jelly = s.je.includes(to), put = []; let end = to, sink = false;
+  do { const on = rkNext(L, end, d); if(!open(on) || full(on) || on === L.a || on === L.b) break; end = on; sink = wet(on); if(rkHot(L, s, on)) put.push(on); } while(jelly && !sink);
+  if(end === to) return null;
+  const sort = a=> a.sort((x, y)=> x - y), go = a=> sort(a.filter(i=> i !== to).concat(sink ? [] : [end]));
+  return {at: to, st: jelly ? s.st : go(s.st), je: jelly ? go(s.je) : s.je, dry: sink ? sort(s.dry.concat([end])) : s.dry, out: put.length ? sort(s.out.concat(put)) : s.out, got: s.got || to === L.a, n: s.n + 1, from: to, end, put}; }
 const rkDone = (L, s)=> s.at === L.b && s.got;
-const rkKey = s=> s.at + '|' + s.st + '|' + s.dry + '|' + (s.got ? 1 : 0);
+const rkKey = s=> s.at + '|' + s.st + '|' + s.je + '|' + s.dry + '|' + s.out + '|' + (s.got ? 1 : 0);
 function rkSolve(L, s, max){ let now = [[Object.assign({}, s, {n: 0}), null]], seen = new Map(), next = [];
   while(now.length){ for(let i = 0; i < now.length; i++){ const e = now[i], k = rkKey(e[0]); if(seen.has(k)) continue; seen.set(k, e); if(seen.size > (max || 400000)) return null;
       if(rkDone(L, e[0])){ const path = []; for(let x = e; x[1]; x = x[1]) path.unshift(x[2]); return {path, pushes: e[0].n, seen: seen.size}; }
@@ -9269,7 +9272,7 @@ function codex(save, completed, visited, of){
     if(p.reward && save.paid.includes(p.id)) row.reward = p.reward;
     return row; });
 }
-const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights, codexRocks,
+const api = {KEY, KINDS, rocks, rock: {board: rkBoard, move: rkMove, next: rkNext, done: rkDone, solve: rkSolve, play: rkPlay, key: rkKey, hot: rkHot}, fights, fight: {PZ, defs: fightDefs, start: fightNew, state: fightState, whole: fightWhole, play: fightPlay, search: fightSearch}, get DATA(){ return D; }, setData, list, byId, forMap, isOpen, openIds, lookFit, nextAnswer, score, newSave, parse, norm, merge, find, record, ofMap, keep, counts, codex, codexFights, codexRocks,
   paths: {grid, startRots, channels, flow, solved: pathsSolved, tap, tapsTo, applyTurns, turnable, PERIOD}, mergeKeys: {[KEY]: merge}};
 if(typeof module !== 'undefined' && module.exports) module.exports = api;
 if(root) root.BramblewoodPuzzle = api;
