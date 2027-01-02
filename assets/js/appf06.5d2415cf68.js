@@ -273,7 +273,7 @@ function cardTileHTML(d, opts){
       ${d.level > (d.baseLevel||0) && !opts.fog ?`<div class="levelbadge" title="Forged to Level ${d.level}">Lv${d.level}</div>`:''}
       ${d.prestigeTier?`<div class="prestigebadge" title="Prestige: ${d.prestigeLabel}">${d.prestigeIcon}</div>`:''}
       ${live.overlaysHTML||''}
-      <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)}</div>
+      <div class="ico">${cardIcoHTML(/p3a-|dr1-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)}</div>
       ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
       ${nmHTML(d.name||live.fallbackName||'', costParts, live.waitHTML ? 0 : d.wait)  }
       <div class="stats"><span class="atk${live.atkZero && !opts.fog ? ' is-atk-zero' : ''}${opts.fog && !opts.fog.atk ? '' : atkPlateCls(d)}">${atkElementOf(d) && !(opts.fog && !opts.fog.atk) ? String(live.atkLabel).replace('<i class="sg">⚔</i>', `<i class="sg">${atkGlyphOf(d)}</i>`) : live.atkLabel}</span><span class="hp${ui23Unhealth(d)}"><i class="sg">❤</i>${live.hp}</span>${opts.fog ? '' : armorRowOf(d, live.armor)}</div>
@@ -295,7 +295,7 @@ function cardTileHTML(d, opts){
       : `${costParts.length?`<div class="costbadge" title="Cost to play">${costParts.join('')  }</div>`:''}
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}${archMarkHTML(d, d.wait>0, false)}
     ${d.darkSummon && !cardFrameArch(d, cardBackingKind(d))  ?`<div class="darkbadge" title="Dark Summon — uses your Dark Summon for the turn (1 a turn), not your normal play">⛧</div>`:''}`}
-    <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)  }</div>
+    <div class="ico">${cardIcoHTML(/p3a-|dr1-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)  }</div>
     ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
     ${nmHTML(d.name||'', costParts, d.wait)  }
     ${hasLiveHp?'<div class="castle-cracks" aria-hidden="true"></div>':''}${hpBarHTML}

@@ -10582,7 +10582,7 @@ function bwArtRetryAll(){
 }
 try{ addEventListener('visibilitychange', ()=>{ if(!document.hidden) bwArtRetryAll(); }); addEventListener('online', bwArtRetryAll); addEventListener('pageshow', bwArtRetryAll); }catch(e){}
 // 2027-01-02 (BIGBOSS1): a tile that wears a skin with its own picture (p3TileCls: p3a-<item>) shows that picture, yours and a rival's alike
-function p3ArtOf(d, cls){ const a = /\bp3a-([\w-]+)/.exec(cls || ''), it = a && COS.item('card-skin:' + a[1]); return it && it.art ? Object.assign({}, d, {art: it.art, artPosY: null}) : d; }
+function p3ArtOf(d, cls){ const w = /\bdr1-(me|foe)/.exec(cls || ''), dw = w && matchState && matchState.drawn && matchState.drawn[w[1]]; if(dw) return Object.assign({}, d, {art: dw.url, artPosY: null}); /* DRAW1: drawn by hand for this fight */ const a = /\bp3a-([\w-]+)/.exec(cls || ''), it = a && COS.item('card-skin:' + a[1]); return it && it.art ? Object.assign({}, d, {art: it.art, artPosY: null}) : d; }
 function cardIcoHTML(d, lazy){
   if(d && d.art){
     // 2026-10-17 (Codex / Nest lag): a long grid (the Codex, the Nest) asks for lazy, async art, so a page of cards doesn't fetch and
@@ -11104,7 +11104,7 @@ function cardTileHTML(d, opts){
       ${d.level > (d.baseLevel||0) && !opts.fog ?`<div class="levelbadge" title="Forged to Level ${d.level}">Lv${d.level}</div>`:''}
       ${d.prestigeTier?`<div class="prestigebadge" title="Prestige: ${d.prestigeLabel}">${d.prestigeIcon}</div>`:''}
       ${live.overlaysHTML||''}
-      <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)}</div>
+      <div class="ico">${cardIcoHTML(/p3a-|dr1-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt)}</div>
       ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
       ${nmHTML(d.name||live.fallbackName||'', costParts, live.waitHTML ? 0 : d.wait) /* UI20: the scroll leaves room for the badges; a live wait ring is sized in the CSS */}
       <div class="stats"><span class="atk${live.atkZero && !opts.fog ? ' is-atk-zero' : ''}${opts.fog && !opts.fog.atk ? '' : atkPlateCls(d)}">${atkElementOf(d) && !(opts.fog && !opts.fog.atk) ? String(live.atkLabel).replace('<i class="sg">⚔</i>', `<i class="sg">${atkGlyphOf(d)}</i>`) : live.atkLabel}</span><span class="hp${ui23Unhealth(d)}"><i class="sg">❤</i>${live.hp}</span>${opts.fog ? '' : armorRowOf(d, live.armor)}</div>
@@ -11126,7 +11126,7 @@ function cardTileHTML(d, opts){
       : `${costParts.length?`<div class="costbadge" title="Cost to play">${costParts.join('') /* ENG9 (2026-10-26, owner G9: "do the 2stone/1lumber otherwise lay them side by side"): a joint cost sits side by side with no gap; "/" is kept for an alternative cost (none yet) */}</div>`:''}
     ${d.wait>0?`<div class="waitbadge" title="Wait — turns before it can act after being played">${pipsHTML('⏳', d.wait, 'wait')}</div>`:''}${archMarkHTML(d, d.wait>0, false)}
     ${d.darkSummon && !cardFrameArch(d, cardBackingKind(d)) /* 2026-10-16 (user: "...remove the top right hand corner context symbol for those. like the 5 point star for devilry..."): the Devilry frame says it; the card text still says Dark Summon */?`<div class="darkbadge" title="Dark Summon — uses your Dark Summon for the turn (1 a turn), not your normal play">⛧</div>`:''}`}
-    <div class="ico">${cardIcoHTML(/p3a-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt) /* 2026-12-08 (package PERFCODEX): the Codex / Nest asked for lazy async art but this face dropped it: every sleeve decoded its painting inline */}</div>
+    <div class="ico">${cardIcoHTML(/p3a-|dr1-/.test(opts.extraClass || '') ? p3ArtOf(d, opts.extraClass) : d, !!opts.lazyArt) /* 2026-12-08 (package PERFCODEX): the Codex / Nest asked for lazy async art but this face dropped it: every sleeve decoded its painting inline */}</div>
     ${ui3TintHTML(d)}<div class="rarity-band"></div>${CARD_FRAME_HTML}
     ${nmHTML(d.name||'', costParts, d.wait) /* UI20 */}
     ${hasLiveHp?'<div class="castle-cracks" aria-hidden="true"></div>':''}${hpBarHTML}
@@ -21154,6 +21154,7 @@ function liveMatchChannel(matchId){
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
   ch.on('broadcast', {event:'beat'}, ()=>{ duelSeen = Date.now(); }); // MULTI1 (2027-01-02)
   ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); }); // MULTI1 (2027-01-02)
+  ch.on('broadcast', {event:'draw'}, ({payload})=>{ if(window.dr1In) dr1In(payload); }); // DRAW1 (2027-01-02): built new from the numbers allowed in it (dr1Read)
   ch.on('broadcast', {event:'look'}, ({payload})=>{ p3RivalLookIn(payload); }); // 2026-12-02 (package PERSONAL3): the rival's card back, skins, arrival, farewell
   ch.subscribe(st=>{ if(st === 'SUBSCRIBED') p3SendLook(ch, false); });
   return ch;
@@ -46111,7 +46112,7 @@ function clearAutoSkipTimer(){
 }
 function maybeAutoSkip(){
   const m = matchState;
-  if(!m || m.over || m.resolving || m.awaitingPass){ clearAutoSkipTimer(); return; }
+  if(!m || m.over || m.resolving || m.awaitingPass || m.drawing /* DRAW1 */){ clearAutoSkipTimer(); return; }
   // Live Ranked (#277): only ever auto-skip THIS client's own idle turn. m.active can (and
   // routinely does) point at the opponent's seat here — that's not this browser's turn to act
   // on at all, let alone auto-skip on their behalf just because their hand happens to look
@@ -55718,7 +55719,10 @@ function p3WornFinish(d, copy){
 function p3TileFinish(id){ const d = getCardDefs()[id], own = myCardCopies[id] || []; if(!d) return '';
   const m = copyFinishClass(d, own.find(c=> c && c.foil && c.finish) || own.find(c=> c && c.foil)).match(/\bholo-([a-z]+)/); return m ? m[1] : ''; }
 // a tile's classes. where: 'detail' (the skin moves), 'tile' (hand, deck, Codex: still), 'board' (a rim only); pid / m: whose unit in a fight
+// 2027-01-02 (package DRAW1): the card a player drew before this fight by link wears the drawing (m.drawn, bramblewood-draw.js), yours in the hand too; a muted friend's does not show
+function drawnCls(id, where, pid, m){ m = m || matchState; const w = m && m.drawn ? where === 'board' ? pid === localPid(m) ? 'me' : 'foe' : where === 'tile' ? 'me' : '' : '', a = w && m.drawn[w]; return a && a.id === id && !(w === 'foe' && (castleEmoteMuted() || !castleEmotesOn())) ? ` dr1 dr1-${w}${a.bad ? ' dr1-bad' : ''}` : ''; }
 function p3TileCls(id, where, pid, m){
+  const dw = drawnCls(id, where, pid, m); if(dw) return dw;
   const mineL = COS.myLook(), L = where === 'board' ? p3LookOf(pid, m) : mineL, sk = L.skins[id], f = L === mineL && where !== 'detail' ? p3TileFinish(id) : '';
   if(where === 'board') return (sk || f ? ' p3-rim' : '') + (sk ? ' p3-skin p3s-' + sk.fx + (sk.art ? ' p3a-' + p3Slug(sk) : '') : '') + (f ? ' p3f-' + f : '');
   const move = !!sk && where === 'detail' && sk.tier !== 'S1' && fxAtLeast('med') && !reducedMotion();
@@ -55728,6 +55732,7 @@ function p3SideLook(el){ const pid = el.closest('#rowMine') ? 1 : el.closest('#r
 function p3FxOpts(){ return {level: fxAtLeast('med') ? '' : 'low', speed: (matchState && matchState.speedMult) || 1}; }
 // a unit landed (playLandingImpact): a skin's rim pulses, then its side's arrival look
 function p3Landed(el){
+  if(matchState && matchState.drawn && window.dr1Landed) dr1Landed(el); // DRAW1: a drawing nobody guessed, seen on the board for the first time
   if(!el || !fxAtLeast('low') || reducedMotion()) return;
   const t = el.querySelector('.card-tile.p3-skin'); if(t){ t.classList.remove('p3-pulse'); void t.offsetWidth; t.classList.add('p3-pulse'); setTimeout(()=> t.classList.remove('p3-pulse'), 400); }
   const a = (p3SideLook(el) || {}).arrival; if(a && window.FX && FX.V && FX.V.cardArrival) FX.V.cardArrival(el, p3Slug(a), p3FxOpts()); }
@@ -75260,7 +75265,7 @@ function castleEmoteShow(side, o){
   const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status');
   el.style.cssText = `left:${x}px;top:${y}px;--s:${s}px;--gx:${Math.round(r.left + r.width / 2 - x - s / 2)}px;--gy:${Math.round(r.top + r.height * .6 - y - s / 2)}px`;
   let drop = 0; try{ drop = CASTLE_CAST[o.who] && window.StoryUI ? StoryUI.portrait(o.who).drop / 128 : 0; }catch(e2){}
-  el.innerHTML = `<i class="m1-em-sh" aria-hidden="true"></i><span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt="" style="margin-top:${Math.round(drop * s)}px"></span><span class="m1-em-say">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-ico" aria-hidden="true">${castleEmotePic(e, o.skin)}</span><b>${escapeHtml(TX(e[2]))}</b></span>`;
+  el.innerHTML = `<i class="m1-em-sh" aria-hidden="true"></i><span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt="" style="margin-top:${Math.round(drop * s)}px"></span><span class="m1-em-say">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-ico" aria-hidden="true">${castleEmotePic(e, o.skin)}</span><b>${escapeHtml(o.say || TX(e[2]))}</b></span>`; // o.say: DRAW1
   document.body.appendChild(el); if(!still){ tile.classList.remove('m1-nod'); void tile.offsetWidth; tile.classList.add('m1-nod'); }
   try{ SoundKit.at(tile, ()=> SoundKit.castleEmote(o.e, side !== (matchState && castleEmoteSide(matchState)))); }catch(e2){}
   setTimeout(()=>{ el.remove(); tile.classList.remove('m1-nod'); }, CASTLE_EMOTE_SHOW_MS); return true;
@@ -75282,7 +75287,7 @@ document.addEventListener('click', e=>{
   const t = e.target && e.target.closest ? e.target : null; if(!t) return; const say = t.closest('[data-m1-say]'), b = t.closest('[data-m1]');
   if(say){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(say.dataset.m1Say); return; }
   if(b){ e.preventDefault(); e.stopPropagation(); if(b.dataset.m1 === 'open') return castleWheelOpen(); if(b.dataset.m1 === 'close') return castleWheelClose(true);
-    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll('.m1-em').forEach(x=> x.remove()); castleEmotePaint(s); }
+    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll('.m1-em').forEach(x=> x.remove()); castleEmotePaint(s); if(m.drawn && !m.resolving){ lastBoardSig = {1: null, 2: null}; renderMatchUI(); } /* DRAW1 */ }
     showToast(TX(mu ? 'ui.multi1-muted' : 'ui.multi1-unmuted'), 'ok'); return; }
   if(!t.closest('.m1-wheel')) castleWheelClose();
 }, true);
@@ -75356,7 +75361,7 @@ async function duelMsg(msg){ // friend: hi · host: key · friend: hi with a box
 }
 // both are here: a beat to see it, then the live match. The host's channel stays open a little longer and repeats its answer if the friend missed it.
 function duelStart(D, id, me, foe, lent){
-  D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
+  if(D.twist === 'draw') drawFile().catch(()=>{}); D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
   setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(!D.host) try{ net.close(); }catch(e){}
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
     if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
@@ -75364,7 +75369,7 @@ function duelStart(D, id, me, foe, lent){
     if(D.host){ STANDS.clear(); duelOld = {net, D}; net.onMessage(msg=>{ if(DUEL !== D && duelOld && duelOld.net === net) standsHost(D, net, msg); }); }
     standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
-      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; duelWatch(matchState); switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; if(D.twist === 'draw') drawFirst(matchState, me.deck, foe.deck); duelWatch(matchState); switchTab('play'); // after the fight is there: the tutorial's gate lets a fight by link through
     if(lent) showToast(TX('ui.multi1-lent'), 'ok');
   }, 1100);
 }
@@ -75393,7 +75398,7 @@ function duelRender(){
       : D.host && !bad && D.state !== 'go' ? D.again ? '' : `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
         <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
       : D.state === 'stands' ? `<button type="button" class="btn primary big" data-duel="watch">👀 ${escapeHtml(TX('ui.multi2-watch'))}</button>` : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
-    ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}${D.host && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="hide">🙈 ${escapeHtml(TX('ui.hide1-go'))}</button>` : '' /* HIDE1: it needs no server, so it is there offline too */}</div>`;
+    ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}${D.host && !bad && !D.again && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="draw" aria-pressed="${D.twist === 'draw'}">✏️ ${escapeHtml(TX('ui.multi2-draw'))}</button>` : '' /* DRAW1 */}${D.host && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="hide">🙈 ${escapeHtml(TX('ui.hide1-go'))}</button>` : '' /* HIDE1: it needs no server, so it is there offline too */}</div>`;
   setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
 }
@@ -75404,7 +75409,7 @@ async function shareLink(url, text, quiet){
   if(quiet) try{ await navigator.clipboard.writeText(url); return 'copied'; }catch(e){}
   bwCopy(url, TX('ui.multi1-copied')); return quiet ? false : 'copied'; }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
-  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'draw'){ DUEL.twist = DUEL.twist === 'draw' ? '' : 'draw'; b.setAttribute('aria-pressed', DUEL.twist === 'draw'); return; } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'watch') return standsAsk(); if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} duelNextBye(m); }); // a closed page tells the friend
 document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m); /* MULTI2: nobody is looking: the board alone */ if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.watch) m.watch.ask(); else if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); }); // back from another app: the host sends the board again
@@ -75414,7 +75419,7 @@ if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink
 // 2027-01-02 (package MULTI2, owner 02:53: "how to make multiplayer more engaging"). Nothing here is stored, paid or counted. Knowledge: docs/knowledge/multiplayer.md, part 2.
 // Part 1, the next fight: after a fight by link each picks one of three twists (unseen until both have); the same one is the next fight, two different ones are settled
 // by a coin both see fall: each page adds the two numbers the players drew, so neither decides it. Play again stays one tap and beats a pick. The host's page deals the twist.
-const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝'}, DUEL_BEE = 'bee-drone';
+const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝', draw: '✏️' /* DRAW1: a line of its own under the three */}, DUEL_BEE = 'bee-drone';
 function duelTwistOf(k){ return Object.prototype.hasOwnProperty.call(DUEL_TWISTS, k) ? k : ''; }
 function duelTwistBoard(k, engine, players, sideOf, stats){
   if(k === 'tiny') [1, 2].forEach(i=>{ const h = players[i].hq; h.hp = h.maxHp = Math.max(1, Math.ceil(h.maxHp / 2)); });
@@ -75444,7 +75449,7 @@ function duelNextBye(m){ if(m && m.duel && m.over && !m._nextGo && liveMatchSub)
 function duelNextHTML(m){
   const N = duelNextOf(m), name = m.liveOpponentName, again = !!N.foe && N.foe.k === 'again', say = N.gone ? 'gone' : again ? 'ready' : N.mine ? 'wait' : N.foe ? 'picked' : '', bee = gdNameOf(getCardDefs()[DUEL_BEE]), mine = castleMyCast(), same = mine === m.duel.who, other = mine === 'hedgehog' ? 'frog' : 'hedgehog'; // two friends are two creatures: the guest of two alike is another, on both pages
   return `<div class="m2-next${again ? ' is-ready' : ''}">${N.gone ? '' : fiveHTML({key: m, me: same && !m.duel.host ? other : mine, who: same && m.duel.host ? other : m.duel.who, name, send: o=> liveMatchSub && liveMatchSub.send({type:'broadcast', event:'five', payload: o})})}
-    ${N.gone || again ? '' : `<p class="m2-next-h">${escapeHtml(TX('ui.multi2-next'))}</p><div class="m2-twists">${Object.keys(DUEL_TWISTS).map(k=> `<button type="button" class="m2-twist${N.mine ? N.mine.k === k ? ' is-mine' : ' is-off' : ''}" data-m2="${k}" aria-pressed="${!!N.mine && N.mine.k === k}"${N.mine ? ' disabled' : ''}><i aria-hidden="true">${DUEL_TWISTS[k]}</i><b>${escapeHtml(TX('ui.multi2-' + k))}</b><small>${escapeHtml(TX('ui.multi2-' + k + '-d', {card: bee}))}</small></button>`).join('')}</div>`}
+    ${N.gone || again ? '' : `<p class="m2-next-h">${escapeHtml(TX('ui.multi2-next'))}</p><div class="m2-twists">${Object.keys(DUEL_TWISTS).filter(k=> k !== 'draw').map(k=> `<button type="button" class="m2-twist${N.mine ? N.mine.k === k ? ' is-mine' : ' is-off' : ''}" data-m2="${k}" aria-pressed="${!!N.mine && N.mine.k === k}"${N.mine ? ' disabled' : ''}><i aria-hidden="true">${DUEL_TWISTS[k]}</i><b>${escapeHtml(TX('ui.multi2-' + k))}</b><small>${escapeHtml(TX('ui.multi2-' + k + '-d', {card: bee}))}</small></button>`).join('')}</div><button type="button" class="m2-draw" data-m2="draw" aria-pressed="${!!N.mine && N.mine.k === 'draw'}"${N.mine ? ' disabled' : ''}>✏️ ${escapeHtml(TX('ui.multi2-draw'))}</button>`}
     <p class="m2-next-say" role="status">${say ? escapeHtml(TX('ui.multi2-' + say, {name})) : ''}</p></div>`; }
 function duelNextPaint(m){ const el = matchState === m && document.querySelector('.m2-next'); if(!el) return; const f = el.contains(document.activeElement); el.outerHTML = duelNextHTML(m); if(f){ const b = document.querySelector('.m2-twist:not([disabled])') || document.getElementById('wlPrimaryBtn'); if(b) b.focus({preventScroll: true}); } }
 
@@ -75514,6 +75519,13 @@ function standsStayHTML(m){ const S = m.watch.seat; return S.open ? `<div class=
 function standsTake(){ const S = STAND, name = S && S.open, code = S && S.code; if(!name) return; endMatch(); duelOpen({code, from: name, go: true}); }
 function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }
 // MULTI2:END
+// DRAW1:BEGIN 2027-01-02 (package DRAW1): draw it, then fight with it: a twist of a fight by link. The page is a late file (bramblewood-draw.js); the fight has begun under it and goes on without it when the file does not come
+function drawFile(){ return ensureGroup('draw'); }
+function drawFirst(m, mine, theirs){
+  m.drawing = true; m.duelDecks = [Object.keys(mine || {}), Object.keys(theirs || {})]; const wait = document.createElement('div'); wait.style.cssText = 'position:fixed; inset:0; z-index:1139; background:#1a120c;'; document.body.appendChild(wait);
+  const open = on=>{ if(!wait.isConnected) return; wait.remove(); let up = false; try{ up = on && drawOpen(m); }catch(e){ console.error('[draw]', e); } if(!up){ m.drawing = false; if(matchState === m) maybeAutoSkip(); } };
+  drawFile().then(()=> open(true), ()=> open(false)); setTimeout(()=> open(false), 8000); }
+// DRAW1:END
 
 // HIDE1:BEGIN 2027-01-02 (package HIDE1): hide one for a friend: a creature in a map's painting, sent as a link, ?hide=<map>-<place>-<creature>&from=<name>. The scene, its places and
 // its check of the link are a late file (bramblewood-hide.js, canonical/hide.json); here are its doors: the link, the map's menu (cqMapMenu), the Play a friend window.

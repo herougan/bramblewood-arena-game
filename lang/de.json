@@ -8034,5 +8034,22 @@
  "Put 3 in": "3 hineinlegen",
  "Not now": "Nicht jetzt",
  "Done. Your deck has {n}× {name}.": "Fertig. Dein Deck hat {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Deine Karten warten auf der Hand auf Holz. Du hast {n}× {name}: ganz ohne Holz."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Deine Karten warten auf der Hand auf Holz. Du hast {n}× {name}: ganz ohne Holz.",
+ "Draw a card first": "Erst eine Karte malen",
+ "Which one can you draw?": "Wen kannst du malen?",
+ "Draw the {card}": "Male: {card}",
+ "{name} will watch it line by line.": "{name} sieht es Strich für Strich.",
+ "What is {name} drawing?": "Was malt {name} da?",
+ "{name} is looking for a pencil…": "{name} sucht einen Stift…",
+ "Guess it, and it fights exactly as drawn.": "Errate es, dann kämpft es genau so.",
+ "{name} is guessing yours…": "{name} rät noch bei dir…",
+ "Into the fight, just as drawn!": "So gemalt, so gekämpft!",
+ "Guessed!": "Erraten!",
+ "Taken for: {card}": "Gehalten für: {card}",
+ "Nobody can tell what it is.": "Keiner weiß, was das ist.",
+ "You muted {name}, so the painted card fights.": "{name} ist stumm: Es kämpft die gemalte Karte von sonst.",
+ "Is that... a potato?": "Ist das... eine Kartoffel?",
+ "He is beautiful.": "Er ist wunderschön.",
+ "That is his good side.": "Das ist seine Schokoladenseite.",
+ "He would not hold still.": "Er wollte nicht stillhalten."
 }

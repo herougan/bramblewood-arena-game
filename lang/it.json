@@ -8035,5 +8035,22 @@
  "Put 3 in": "Mettine 3",
  "Not now": "Non ora",
  "Done. Your deck has {n}× {name}.": "Fatto. Il tuo mazzo ha {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Le tue carte aspettano legname in mano. Hai {n}× {name}: non ne serve."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Le tue carte aspettano legname in mano. Hai {n}× {name}: non ne serve.",
+ "Draw a card first": "Prima disegna una carta",
+ "Which one can you draw?": "Quale sai disegnare?",
+ "Draw the {card}": "Disegna: {card}",
+ "{name} will watch it line by line.": "{name} lo vedrà tratto per tratto.",
+ "What is {name} drawing?": "Che cosa disegna {name}?",
+ "{name} is looking for a pencil…": "{name} cerca una matita…",
+ "Guess it, and it fights exactly as drawn.": "Indovina, e lotterà proprio così.",
+ "{name} is guessing yours…": "{name} indovina il tuo…",
+ "Into the fight, just as drawn!": "In campo, proprio così!",
+ "Guessed!": "Indovinato!",
+ "Taken for: {card}": "Scambiato per: {card}",
+ "Nobody can tell what it is.": "Nessuno sa che cos'è.",
+ "You muted {name}, so the painted card fights.": "Hai silenziato {name}: lotta la carta di sempre.",
+ "Is that... a potato?": "Ma è... una patata?",
+ "He is beautiful.": "È bellissimo.",
+ "That is his good side.": "È il suo lato migliore.",
+ "He would not hold still.": "Non stava mai fermo."
 }

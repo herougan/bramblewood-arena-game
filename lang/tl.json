@@ -8034,5 +8034,22 @@
  "Put 3 in": "Ipasok ang 3",
  "Not now": "Huwag muna",
  "Done. Your deck has {n}× {name}.": "Tapos na. May {n}× {name} na ang deck mo.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Naghihintay ng troso ang mga baraha mo. May {n}× {name} ka: walang kailangang troso."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Naghihintay ng troso ang mga baraha mo. May {n}× {name} ka: walang kailangang troso.",
+ "Draw a card first": "Mag-drowing muna ng kard",
+ "Which one can you draw?": "Alin ang kaya mong iguhit?",
+ "Draw the {card}": "Iguhit: {card}",
+ "{name} will watch it line by line.": "Makikita ito ni {name}, guhit-guhit.",
+ "What is {name} drawing?": "Ano ang iginuguhit ni {name}?",
+ "{name} is looking for a pencil…": "Naghahanap ng lapis si {name}…",
+ "Guess it, and it fights exactly as drawn.": "Hulaan mo, at ganyan mismo itong lalaban.",
+ "{name} is guessing yours…": "Hinuhulaan ni {name} ang sa iyo…",
+ "Into the fight, just as drawn!": "Lalaban nang ganito mismo!",
+ "Guessed!": "Nahulaan!",
+ "Taken for: {card}": "Napagkamalang: {card}",
+ "Nobody can tell what it is.": "Walang makapagsabi kung ano ito.",
+ "You muted {name}, so the painted card fights.": "Naka-mute si {name}, kaya ang dating kard ang lalaban.",
+ "Is that... a potato?": "Patatas ba... 'yan?",
+ "He is beautiful.": "Ang ganda niya.",
+ "That is his good side.": "'Yan ang magandang anggulo niya.",
+ "He would not hold still.": "Ayaw kasi niyang pumirmi."
 }

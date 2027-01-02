@@ -2096,6 +2096,7 @@ function closeLanguagePanel(){
 }
 function castleEmotesOn(){ try{ return localStorage.getItem(CASTLE_EMOTE_KEY) !== 'off'; }catch(e){ return true; } }
 function standsTagHTML(m){ const n = m.watch ? 0 : m.liveRole === 'host' ? (m.duel ? standsN() : 0) : m.eyes | 0; return m.watch ? `<span class="m2-eyes">👀 ${escapeHtml(TX('ui.multi2-watching'))}</span>` : n ? `<span class="m2-eyes" role="img" aria-label="${escapeAttr(TX('ui.multi2-eyes', {n}))}" title="${escapeAttr(TX('ui.multi2-eyes', {n}))}">👀 ${n}</span>` : ''; }
+function drawFile(){ return ensureGroup('draw'); }
 function rankMerge(a, b){
   const A = rankParse(a), B = rankParse(b), n = st=> !st ? -1 : (st.games | 0) + (st.pts != null ? 9 : st.placement.games.length);
   if(A.srv !== B.srv) return JSON.stringify(A.srv ? A : B);

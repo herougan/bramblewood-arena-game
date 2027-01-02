@@ -8035,5 +8035,22 @@
  "Put 3 in": "3枚入れる",
  "Not now": "今はしない",
  "Done. Your deck has {n}× {name}.": "完了。デッキの {name} は {n} 枚です。",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "手札が木材待ちです。{name} を {n} 枚持っています。木材は不要です。"
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "手札が木材待ちです。{name} を {n} 枚持っています。木材は不要です。",
+ "Draw a card first": "先にカードを描く",
+ "Which one can you draw?": "どれなら描ける？",
+ "Draw the {card}": "描こう：{card}",
+ "{name} will watch it line by line.": "{name}が一本ずつ見るよ。",
+ "What is {name} drawing?": "{name}は何を描いてる？",
+ "{name} is looking for a pencil…": "{name}は鉛筆を探し中…",
+ "Guess it, and it fights exactly as drawn.": "当てれば、この絵のまま戦うよ。",
+ "{name} is guessing yours…": "{name}がきみの絵を考え中…",
+ "Into the fight, just as drawn!": "このまま出陣！",
+ "Guessed!": "当たり！",
+ "Taken for: {card}": "{card}だと思われた",
+ "Nobody can tell what it is.": "だれにも分からない。",
+ "You muted {name}, so the painted card fights.": "{name}をミュート中。いつものカードが戦うよ。",
+ "Is that... a potato?": "それ…ジャガイモ？",
+ "He is beautiful.": "なんて美しいんだ。",
+ "That is his good side.": "こっちが自慢の横顔。",
+ "He would not hold still.": "じっとしてくれなくて。"
 }

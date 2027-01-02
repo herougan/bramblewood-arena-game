@@ -8035,5 +8035,22 @@
  "Put 3 in": "Masukkan 3",
  "Not now": "Nanti saja",
  "Done. Your deck has {n}× {name}.": "Selesai. Dekmu punya {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Kartumu menunggu kayu di tangan. Kamu punya {n}× {name}: tanpa kayu."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Kartumu menunggu kayu di tangan. Kamu punya {n}× {name}: tanpa kayu.",
+ "Draw a card first": "Gambar kartu dulu",
+ "Which one can you draw?": "Mana yang bisa kamu gambar?",
+ "Draw the {card}": "Gambarlah: {card}",
+ "{name} will watch it line by line.": "{name} akan melihatnya garis demi garis.",
+ "What is {name} drawing?": "{name} sedang menggambar apa?",
+ "{name} is looking for a pencil…": "{name} sedang mencari pensil…",
+ "Guess it, and it fights exactly as drawn.": "Tebak, lalu ia bertarung persis seperti ini.",
+ "{name} is guessing yours…": "{name} sedang menebak gambarmu…",
+ "Into the fight, just as drawn!": "Bertarung persis seperti ini!",
+ "Guessed!": "Tertebak!",
+ "Taken for: {card}": "Dikira: {card}",
+ "Nobody can tell what it is.": "Tak ada yang tahu ini apa.",
+ "You muted {name}, so the painted card fights.": "{name} dibisukan, jadi kartu aslinya yang bertarung.",
+ "Is that... a potato?": "Itu... kentang?",
+ "He is beautiful.": "Dia indah sekali.",
+ "That is his good side.": "Itu sisi terbaiknya.",
+ "He would not hold still.": "Dia tidak mau diam."
 }

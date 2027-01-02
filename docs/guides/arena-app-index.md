@@ -24,7 +24,7 @@
 
 ## Most-called helpers in arena_app.js (reuse before writing a new one)
 
-`escapeHtml` 2109, `escapeAttr` 1538, `getCardDefs` 699, `numOr` 451, `boardCardEl` 408, `showToast` 343, `reducedMotion` 311, `floatText` 228, `fxAtLeast` 211, `fnoise` 203, `hasGsap` 164, `iconHTML` 155, `switchTab` 140, `cardTileHTML` 139, `mapNumberOf` 132, `fightSafe` 105, `loadConquestProgress` 97, `sk1Patch` 96, `conquestNodeId` 94, `denyShake` 92, `sleep` 80, `hqTileEl` 80, `isSignedIn` 79, `cardBaseLevel` 76, `fxHook` 75, `viewerHandPid` 72, `renderBoard` 71, `tabOpen` 69, `findConquestNode` 68, `mainConquestMaps` 67, `baseKind` 67, `fxLevel` 66, `loadTutorialDone` 64, `grantText` 61, `loadDialogueFlags` 58, `grantCurrency` 58, `renderPlay` 57, `updateCardStatusDisplay` 54, `updateCardHpDisplay` 54, `saveCurrencies` 50, `parseGrantText` 50, `unlockCardForPlayer` 49, `mapIdAt` 49, `dnFloat` 47, `skillDefOf` 46, `setDialogueFlag` 46, `deckTotal` 46, `isMapUnlocked` 45, `featureUnlocked` 45, `renderForge` 43, `loadTutorial2Done` 43, `maxCopiesForRarity` 41, `animMs` 41, `invalidateCardDefs` 39, `cardSourceOf` 39, `dnLogNum` 37, `blip` 36, `loadFactionChoice` 35, `copyLevel` 35, `isEasterEgg` 34
+`escapeHtml` 2135, `escapeAttr` 1541, `getCardDefs` 704, `numOr` 451, `boardCardEl` 409, `showToast` 345, `reducedMotion` 313, `floatText` 228, `fxAtLeast` 213, `fnoise` 204, `hasGsap` 165, `iconHTML` 155, `switchTab` 141, `cardTileHTML` 140, `mapNumberOf` 132, `fightSafe` 105, `loadConquestProgress` 99, `sk1Patch` 96, `conquestNodeId` 95, `denyShake` 92, `sleep` 81, `hqTileEl` 81, `isSignedIn` 79, `cardBaseLevel` 76, `fxHook` 75, `viewerHandPid` 74, `renderBoard` 71, `tabOpen` 69, `findConquestNode` 69, `mainConquestMaps` 67, `baseKind` 67, `fxLevel` 66, `loadTutorialDone` 64, `grantText` 61, `renderPlay` 59, `loadDialogueFlags` 58, `grantCurrency` 58, `updateCardStatusDisplay` 54, `updateCardHpDisplay` 54, `saveCurrencies` 50, `parseGrantText` 50, `unlockCardForPlayer` 49, `mapIdAt` 49, `skillDefOf` 47, `dnFloat` 47, `setDialogueFlag` 46, `deckTotal` 46, `isMapUnlocked` 45, `featureUnlocked` 45, `renderForge` 43, `loadTutorial2Done` 43, `maxCopiesForRarity` 41, `animMs` 41, `invalidateCardDefs` 39, `cardSourceOf` 39, `dnLogNum` 37, `blip` 36, `loadFactionChoice` 35, `isEasterEgg` 35, `copyLevel` 35
 
 ## Blocks that tests cut out and evaluate (keep the `NAME:BEGIN` / `NAME:END` lines; edit inside them with care)
 
@@ -35,6 +35,7 @@
 - `CODEX_ANIMAL_UT`: animal-tags-2026-10-19.js
 - `CODEX_UX`: ux-2026-10-19.js
 - `UI18_CODEX_SKILLS`: ui18-2026-11-03.js
+- `CODEX5`: no test names it
 - `CARDSTAT2`: no test names it
 - `UI36_ACHVCARDS`: no test names it
 - `CLOUD_READS`: fixpack1-2026-11-26.js, opt2b-2026-12-31.js, opt2c-2026-12-31.js, opt2d-2026-12-31.js
@@ -51,6 +52,7 @@
 - `MATERIA_SOCKET_H1`: h1-2026-10-24.js
 - `RANKDECK1`: rankdeck1-2026-12-16.js, secrev3-2026-12-16.js
 - `SECREV2_NETCLEAN`: secrev2-2026-12-16.js
+- `MULTI2_ROUND`: no test names it
 - `SECDB1C_LIVE`: secdb1c-2026-12-09.js
 - `SECREV3_DISPUTE`: secrev3-2026-12-16.js
 - `SYNC3`: no test names it
@@ -75,6 +77,7 @@
 - `NE_DECK`: ne-2026-10-24.js
 - `PERSONAL2`: no test names it
 - `PERSONAL3`: no test names it
+- `HINT1`: no test names it
 - `CHEST1`: chest1-2026-12-02.js
 - `LOOT1`: chest4-2026-12-24.js
 - `FX1206`: fx1206-2026-12-05.js, fx1207-2026-12-05.js
@@ -104,6 +107,9 @@
 - `UI17_FULL_RESET`: ui17-2026-11-03.js
 - `SECREV3_MARKET`: secrev3-2026-12-16.js
 - `MULTI1`: no test names it
+- `MULTI2`: no test names it
+- `DRAW1`: no test names it
+- `HIDE1`: no test names it
 
 ## Engine: AI (CPU) functions
 
@@ -115,5 +121,5 @@
 
 ## Saved state
 
-195 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
+196 localStorage key constants: `grep -n "_KEY = '" arena_app.js`. The cloud save is the `PROGRESS_KEYS` blob
 (docs/guides/networking-api.md).
