@@ -2001,7 +2001,7 @@ function renderMatchUI(){
         ${m.raidersTook ? raidersTookHTML(m) : ''  }
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : ''  }${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : ''  }
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best})  }</p>` : ''  }
-        ${m.mode==='rogue' ? expResultRunHTML(m)   : (!isPc && !isTutorial && m.winner===2 && !m.duel  ) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
+        ${m.mode==='rogue' ? expResultRunHTML(m)   : (!isPc && !isTutorial && m.winner===2 && !m.duel  ) ? lossTipHTML(m) + (m.hint1 ? '' : defeatQuoteHTML(m))   : ''}
         ${m.watch ? standsStayHTML(m) : m.duel ? duelNextHTML(m) : ''  }<div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${m.watch ? escapeHtml(TX('ui.ar3-leave')) : isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>'   : '')}</button>
@@ -2176,6 +2176,7 @@ function renderMatchUI(){
       if(won && conquestSelectedNodeKey === won.nodeId && conquestSelectedMap === won.mapId){ conquestSelectedNodeKey = null; try{ if(currentTab === 'play' && playSubTab === 'conquest') renderConquestSubTab(document.getElementById('playSubBody')); }catch(e){} }
     });
     const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); fix8AutoCamp();   deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+    hint1Wire(m);
     const wlToDeck = document.getElementById('wlToDeckBtn'); if(wlToDeck) wlToDeck.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); showToast(TX('toast.your-new-cards-are-in-the'), 'ok'); });
     dlgDropStale(); stackSync();
     if(hasGsap()){
@@ -2433,6 +2434,16 @@ function cos2OpenWardrobe(tab){
 function p3Rival(m){ m = m || matchState; if(!m) return COS.cleanLook(null);
   return m._p3Rival || (m._p3Rival = COS.cleanLook(m.rivalLook || (m.asyncGhost || m.pvpGhost || {}).avatar)); }
 function p3LookOf(pid, m){ m = m || matchState; return m && pid != null && pid !== localPid(m) ? p3Rival(m) : COS.myLook(); }
+function hint1Wire(m){
+  const box = document.querySelector('.winloss-card .hint1-body'); if(!box) return;
+  box.addEventListener('click', e=>{ const b = e.target.closest('[data-h1]'), h = m.hint1; if(!b || !h) return; const act = b.dataset.h1;
+    if(act === 'later'){ const s = hint1Load(); s.no = Date.now(); hint1Save(s); m.hint1 = null; box.closest('.loss-tip').remove(); return; }
+    if(act === 'undo'){ h.undo(); h.undo = null; }
+    else if(JSON.stringify(myDeckCounts) === h.was && !deckDraftActive()) h.undo = deckSwapApply({outs: h.out, in: h.card, n: 3});
+    else return;
+    box.innerHTML = hint1BodyHTML(h); const f = box.querySelector('[data-h1]'); if(f) f.focus({preventScroll: true});
+  });
+}
 function res3EggCardId(kind){ const id = 'egg-' + (EGG_KINDS[kind] ? kind : 'woodland'); return getCardDefs()[id] ? id : null; }
 function hasGsap(){ return typeof gsap !== 'undefined'; }
 function boardCardEl(uid){ return document.querySelector(`.board-card[data-uid="${uid}"]`); }

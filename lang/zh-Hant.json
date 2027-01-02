@@ -8027,5 +8027,10 @@
  "Watching: {n}": "觀戰人數：{n}",
  "Stay here: their next fight shows by itself.": "別走開：下一局會自動出現。",
  "{name} wins!": "{name}獲勝！",
- "Their fight has ended.": "他們的對局結束了。"
+ "Their fight has ended.": "他們的對局結束了。",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "你的卡牌要花很多木材，只能留在手裡。你有 {n}× {name}：不花木材。",
+ "Put 3 in": "放入 3 張",
+ "Not now": "暫時不用",
+ "Done. Your deck has {n}× {name}.": "好了。你的牌組裡有 {n}× {name}。",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "你的卡牌在手裡等木材。你有 {n}× {name}：不花木材。"
 }

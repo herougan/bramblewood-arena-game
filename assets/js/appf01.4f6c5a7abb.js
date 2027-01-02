@@ -2452,6 +2452,19 @@ function cos2MapFights(n, kinds){
   return CONQUEST_MAPS.filter(m=> m.id === id || m.parent === id).reduce((t, m)=> t + m.nodes.filter(x=> x.kind !== 'tutorial' && (!kinds || kinds.includes(baseKind(x.kind || 'skirmish'))) && p.completed.includes(conquestNodeId(m.id, x.key))).length, 0);
 }
 function expProgPeek(){ if(typeof BramblewoodExProgress === 'undefined') return null; let raw = null; try{ raw = localStorage.getItem(BramblewoodExProgress.KEY); }catch(e){} return BramblewoodExProgress.parse(raw); }
+function hint1Note(m){
+  const c = m.conquestNode, id = conquestNodeId(c.mapId, c.nodeId), s = hint1Load(); let h = null;
+  if(m.winner === 1) delete s.losses[id];
+  else if(m.winner === 2){
+    const n = s.losses[id] = (s.losses[id] | 0) + 1, f = findConquestNode(c.mapId, c.nodeId);
+    if(n >= 2 && f && !f.node.tower && !m.dungeon && !m.dungeonOutcome && !isDailyDungeonMap(f.map) && !m.puzzle && !m.coop && nodeMapNumber(f.node) >= 21 && !s.seen.includes(id) && !(Date.now() - s.no < 864e5) && eng24DefeatAdviceOk() && !deckDraftActive()){
+      const defs = getCardDefs(), mine = new Set(getDraftableIds());
+      h = hint1Rule(defs, myDeckCounts, myLeaderId, ownedCopiesOf, x=> deckCopyLimit(x, defs), x=> skirmishCardScore(defs[x]), {ok: x=> mine.has(x) && !deckRankBlockFor(myDeckCounts, x, defs, [myLeaderId])});
+      if(h){ s.seen.push(id); h.was = JSON.stringify(myDeckCounts); h.have = ownedCopiesOf(h.card); }
+    }
+  }
+  hint1Save(s); return h;
+}
 function res3BabyCardDef(type){
   const bi = babyRewardInfo(type), egg = getCardDefs()[res3EggCardId(bi.type) || ''] || {};
   return Object.assign({}, egg, {id: 'res3-baby-' + bi.type, name: TX('results.res3-baby-name', {type: bi.name}), icon: bi.icon, art: (getCardDefs()[NEST_BABY_ART[bi.type]] || {}).art || null  , artUrl: null, image: null, effects: {}, rarity: 'rare'});

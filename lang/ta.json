@@ -8028,5 +8028,10 @@
  "Watching: {n}": "பார்ப்போர்: {n}",
  "Stay here: their next fight shows by itself.": "இங்கேயே இருங்கள்: அடுத்த சண்டை தானாகவே தோன்றும்.",
  "{name} wins!": "{name} வென்றார்!",
- "Their fight has ended.": "அவர்கள் சண்டை முடிந்தது."
+ "Their fight has ended.": "அவர்கள் சண்டை முடிந்தது.",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "உங்கள் அட்டைகளுக்கு நிறைய மரம் தேவை, அதனால் அவை கையிலேயே காத்திருக்கின்றன. உங்களிடம் {n}× {name} உள்ளது: மரம் தேவையில்லை.",
+ "Put 3 in": "3 ஐச் சேர்",
+ "Not now": "இப்போது வேண்டாம்",
+ "Done. Your deck has {n}× {name}.": "முடிந்தது. உங்கள் தொகுப்பில் {n}× {name} உள்ளது.",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "உங்கள் அட்டைகள் மரத்துக்காகக் கையில் காத்திருக்கின்றன. உங்களிடம் {n}× {name} உள்ளது: மரம் தேவையில்லை."
 }

@@ -8028,5 +8028,10 @@
  "Watching: {n}": "관전자: {n}",
  "Stay here: their next fight shows by itself.": "기다리면 다음 판이 저절로 나와요.",
  "{name} wins!": "{name}님 승리!",
- "Their fight has ended.": "두 사람의 싸움이 끝났어요."
+ "Their fight has ended.": "두 사람의 싸움이 끝났어요.",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "카드에 목재가 많이 들어 손에 묶여 있어요. {name} {n}장이 있어요. 목재가 들지 않아요.",
+ "Put 3 in": "3장 넣기",
+ "Not now": "나중에",
+ "Done. Your deck has {n}× {name}.": "완료. 덱에 {name} {n}장이 있어요.",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "카드가 목재를 기다리며 손에 있어요. {name} {n}장은 목재가 안 들어요."
 }

@@ -1,0 +1,64 @@
+{
+ "tx": {
+  "ui.hint1-why": [
+   "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.",
+   "Vos cartes attendent du bois dans votre main. Vous avez {n}× {name} : sans bois.",
+   "Deine Karten warten auf der Hand auf Holz. Du hast {n}× {name}: ganz ohne Holz.",
+   "Tus cartas esperan madera en tu mano. Tienes {n}× {name}: no la piden.",
+   "Le tue carte aspettano legname in mano. Hai {n}× {name}: non ne serve.",
+   "Suas cartas esperam madeira na mão. Você tem {n}× {name}: sem madeira.",
+   "Naghihintay ng troso ang mga baraha mo. May {n}× {name} ka: walang kailangang troso.",
+   "உங்கள் அட்டைகள் மரத்துக்காகக் கையில் காத்திருக்கின்றன. உங்களிடம் {n}× {name} உள்ளது: மரம் தேவையில்லை.",
+   "Kartumu menunggu kayu di tangan. Kamu punya {n}× {name}: tanpa kayu.",
+   "你的卡牌在手里等木材。你有 {n}× {name}：不花木材。",
+   "你的卡牌在手裡等木材。你有 {n}× {name}：不花木材。",
+   "手札が木材待ちです。{name} を {n} 枚持っています。木材は不要です。",
+   "카드가 목재를 기다리며 손에 있어요. {name} {n}장은 목재가 안 들어요."
+  ],
+  "ui.hint1-put": [
+   "Put 3 in",
+   "En mettre 3",
+   "3 hineinlegen",
+   "Meter 3",
+   "Mettine 3",
+   "Colocar 3",
+   "Ipasok ang 3",
+   "3 ஐச் சேர்",
+   "Masukkan 3",
+   "放入 3 张",
+   "放入 3 張",
+   "3枚入れる",
+   "3장 넣기"
+  ],
+  "ui.hint1-later": [
+   "Not now",
+   "Pas maintenant",
+   "Nicht jetzt",
+   "Ahora no",
+   "Non ora",
+   "Agora não",
+   "Huwag muna",
+   "இப்போது வேண்டாம்",
+   "Nanti saja",
+   "暂时不用",
+   "暫時不用",
+   "今はしない",
+   "나중에"
+  ],
+  "ui.hint1-done": [
+   "Done. Your deck has {n}× {name}.",
+   "C’est fait. Votre deck a {n}× {name}.",
+   "Fertig. Dein Deck hat {n}× {name}.",
+   "Hecho. Tu mazo tiene {n}× {name}.",
+   "Fatto. Il tuo mazzo ha {n}× {name}.",
+   "Pronto. Seu baralho tem {n}× {name}.",
+   "Tapos na. May {n}× {name} na ang deck mo.",
+   "முடிந்தது. உங்கள் தொகுப்பில் {n}× {name} உள்ளது.",
+   "Selesai. Dekmu punya {n}× {name}.",
+   "好了。你的卡组里有 {n}× {name}。",
+   "好了。你的牌組裡有 {n}× {name}。",
+   "完了。デッキの {name} は {n} 枚です。",
+   "완료. 덱에 {name} {n}장이 있어요."
+  ]
+ }
+}

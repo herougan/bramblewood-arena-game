@@ -1,4 +1,14 @@
-# The cheap-card hint (ROAD5-4 a): spec, not built
+# The cheap-card hint (ROAD5-4 a): built (HINT1, 2027-01-02)
+
+**HINT1 changed two things** (HINT1-1). The card order is now the game's `HINT1_CARDS`: Pseudoscorpion, Pike Lancer, Newt Doctor, Snail Mail, Cone-cutter Squirrel, then the rest as below. "Not now" keeps every fight's hint away for a day. Measured with the incoming card at its own level (never forged) and the deck at the fight's level, `docs/balance/road6/hint1-own.jsonl.gz`:
+
+| Deck | First order | Game's order |
+|---|---|---|
+| Map 21, player 2 | +11.2 | +11.2 (Pseudoscorpion) |
+| Map 31, player 3 | +5.5 | +7.9 (Pike Lancer) |
+| Map 36, player 8 | +2.0 | +6.3 (Pseudoscorpion) |
+
+Four decks not used to pick the order (one seed, 200 games a fight): +15.9, +8.7, +7.9, +3.6. The numbers further down are the first order's, at the fight's level.
 
 A player who loses a fight twice with a deck of costly cards is shown one free card he already owns and can put three copies in with one tap. Rule and numbers: `tools/road6/hint.js` (`hint()`, `HINT_CARDS`). Rows: `docs/balance/road6/hint-*.jsonl`.
 

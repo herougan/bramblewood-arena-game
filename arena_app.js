@@ -33439,13 +33439,14 @@ function deckSwapSuggestion(outId, skip){
   return window.BramblewoodDeckCheck.suggest(myDeckCounts, pool, {defs, swapClearlyBetter, swapOutAllowed: (o, i)=> swapOutAllowed(o, i, !!outId), strength: swapStrength,
     eligible: swapEligibleDef, copyLimit: id=> deckCopyLimit(id, defs), costBracket: swapCostBracket, levelOf: getCardLevel, leaderId: myLeaderId, only: outId}, skip);
 }
-function deckSwapApply(s){
-  const was = [s.out, s.in].map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
-  myDeckCounts[s.out]--; if(myDeckCounts[s.out] <= 0) delete myDeckCounts[s.out];
-  myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + 1;
-  setDeckCopyPicks(s.out, was[0].picks.slice(0, myDeckCounts[s.out] | 0));
-  saveMyDeck(); renderMyDeckPanels();
-  return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); renderMyDeckPanels(); };
+function deckSwapApply(s){ // 2027-01-02 (HINT1): also {outs: {id: copies}, in, n}, several at once
+  const paint = ()=>{ if(document.getElementById('myDeckList')) renderMyDeckPanels(); }; // off the Camp there is no list to draw
+  const outs = s.outs || {[s.out]: 1}, was = Object.keys(outs).concat(s.in).map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
+  Object.entries(outs).forEach(([id, k])=>{ myDeckCounts[id] -= k; if(myDeckCounts[id] <= 0) delete myDeckCounts[id]; });
+  myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + (s.n || 1);
+  was.forEach(w=>{ if(outs[w.id]) setDeckCopyPicks(w.id, w.picks.slice(0, myDeckCounts[w.id] | 0)); });
+  saveMyDeck(); paint();
+  return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); paint(); };
 }
 function openDeckSwapSheet(outId){
   const el = document.createElement('div'); el.className = 'deck-swap'; const skip = [];
@@ -45704,7 +45705,7 @@ function renderMatchUI(){
         ${m.raidersTook ? raidersTookHTML(m) : '' /* the surprise challenge lost (2026-10-15) */}
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : '' /* 2026-10-24 (package PRO); 2026-10-25 (PREF): a reference-set fight */}${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : '' /* 2026-10-18 (package Z) */}
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best}) /* 2026-10-18 (package DK): the key was used at the start either way */}</p>` : '' /* 2026-10-16: the key is gone, back to floor 1 */}
-        ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2 && !m.duel /* MULTI2: the next fight stands there */) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
+        ${m.mode==='rogue' ? expResultRunHTML(m) /* 2026-12-25 (EXSHELL1, CRIT1-5): a run's match says what it did to the run */ : (!isPc && !isTutorial && m.winner===2 && !m.duel /* MULTI2: the next fight stands there */) ? lossTipHTML(m) + (m.hint1 ? '' : defeatQuoteHTML(m)) /* HINT1: the card takes the quote's room */ : ''}
         ${m.watch ? standsStayHTML(m) : m.duel ? duelNextHTML(m) : '' /* MULTI2 */}<div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${m.watch ? escapeHtml(TX('ui.ar3-leave')) : isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue')) /* ROGUE4: back to the run, never the same fight again */:isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>' /* FIRSTHOUR1 */ : '')}</button>
@@ -45967,6 +45968,7 @@ function renderMatchUI(){
     });
     // 2026-10-04 (D18): a new reward card is only useful once it's in your deck — one tap there.
     const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); fix8AutoCamp(); /* FIRSTHOUR1: opens the Camp when it can be and is not yet */ deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
+    hint1Wire(m); // HINT1 (2027-01-02)
     const wlToDeck = document.getElementById('wlToDeckBtn'); if(wlToDeck) wlToDeck.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); showToast(TX('toast.your-new-cards-are-in-the'), 'ok'); });
     // GSAP entrance (2026-09-16, "GSAP-quality" pass): the win/loss modal previously had zero
     // mount animation at all -- it just appeared instantly via innerHTML. Backdrop fades in
@@ -53199,6 +53201,7 @@ async function resolveRoundCore(opts){
     try{ if(m.mode==='conquest' && typeof cheat2FightEnd === 'function') cheat2FightEnd(m); }catch(e){} // CHEAT2 (2026-11-16): flags only (before the hand-in, so its record lists them)
     if(m.mode==='conquest' && m.fightSession) setTimeout(()=> handInFight(m), 0);
     if(m.mode==='conquest' && m.winner!==1 && m.conquestNode && !m.adminTest){ try{ m.conquestRankEarned = lossRankFor(m); }catch(e){} freeRetryNote(m); } // F / FF / FFF (2026-10-11); FIRSTHOUR1: the next try is free
+    if(m.mode==='conquest' && m.conquestNode && !m.adminTest && m.hint1 === undefined) try{ m.hint1 = hint1Note(m); }catch(e){ m.hint1 = null; } // HINT1 (2027-01-02)
     // Daily dungeons (2026-10-16): a lost or forfeited floor keeps the key and sends the climb back to floor 1 (dungeonRunLost);
     // a won floor moves the best floor up (dungeonFloorWon, below, after the first-clear check has read the best floor).
     // 2026-10-18 (package DK): the key was used when the fight started, so neither gives one back.
@@ -56325,7 +56328,60 @@ function pickNextBattle(m, newFights){
 // 2026-12-25 (package FIRSTHOUR1, PT1-3): "opens by itself" waits for the map, so a loss at 0-3 straight after 0-2 had the advice but no way to follow it.
 // As soon as the Camp can be opened (0-1 and 0-2 won) the button is there and opens it; before that the tip is about play.
 function eng24DefeatAdviceOk(){ try{ const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return tabOpen('deck') || (loadTutorialDone() && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
+// HINT1:BEGIN
+// 2027-01-02 (package HINT1, ROAD5-4 a, ROAD6-3): after a second loss in a row to a fight on Maps 21+, a deck that costs Lumber is offered three copies of a free card you own.
+// The list is ordered by what each card gained with itself at its own starting level and the deck at the fight's (docs/balance/road6/hint1-*.jsonl.gz); the first you hold 3 spare copies of.
+const HINT1_CARDS = ['cave-pseudoscorpion', 'pike-lancer', 'newt-doctor', 'snail-mail', 'cone-cutter-squirrel', 'owl-fletcher', 'royal-flush-sea-slug', 'field-mouse', 'bee-drone', 'night-watchman', 'field-crow'];
+// null, or {card, out: {id: copies}, deck}. own(id) = copies held, cap(id) = copy limit, score = skirmishCardScore (tools/road6/hint.js reads this function)
+function hint1Rule(D, deck, leader, own, cap, score, o){
+  o = Object.assign({over: 0.5, list: HINT1_CARDS, out: 'dear', ok: ()=> true}, o);
+  const size = Object.values(deck).reduce((t, k)=> t + k, 0), lumber = Object.entries(deck).reduce((t, [id, k])=> t + k * ((D[id] || {}).cost || 0), 0);
+  if(!(lumber / size > o.over)) return null;
+  const card = o.list.find(id=> D[id] && id !== leader && !(D[id].cost > 0) && !D[id].stoneCost && Math.min(own(id), cap(id)) - (deck[id] || 0) >= 3 && o.ok(id)); if(!card) return null;
+  const d = Object.assign({}, deck), out = {}, cost = id=> (D[id] || {}).cost || 0, sc = id=> D[id] ? score(id) : 0;
+  const by = o.out === 'dear' ? (a, b)=> cost(b) - cost(a) || sc(a) - sc(b) || (a < b ? -1 : 1) : (a, b)=> sc(a) - sc(b) || (a < b ? -1 : 1);
+  for(let i = 0; i < 3; i++){ const ids = Object.keys(d).filter(id=> id !== card), spare = ids.filter(id=> d[id] > 1), x = (o.out === 'dear' && spare.length ? spare : ids).sort(by)[0]; out[x] = (out[x] || 0) + 1; if(!--d[x]) delete d[x]; } // one copy of each card stays while it can
+  d[card] = (d[card] || 0) + 3; return {card, out, deck: d};
+}
+const HINT1_KEY = 'bramblewood_hint1_v1'; // this device: {losses: {fight: in a row}, seen: [fight], no: when "Not now" was tapped}
+function hint1Load(){ let s = null; try{ s = JSON.parse(localStorage.getItem(HINT1_KEY)); }catch(e){} return Object.assign({losses: {}, seen: [], no: 0}, s); }
+function hint1Save(s){ try{ localStorage.setItem(HINT1_KEY, JSON.stringify(s)); }catch(e){} }
+// Once a fight (seen); "Not now" also keeps every fight's hint away for a day.
+function hint1Note(m){
+  const c = m.conquestNode, id = conquestNodeId(c.mapId, c.nodeId), s = hint1Load(); let h = null;
+  if(m.winner === 1) delete s.losses[id];
+  else if(m.winner === 2){
+    const n = s.losses[id] = (s.losses[id] | 0) + 1, f = findConquestNode(c.mapId, c.nodeId);
+    if(n >= 2 && f && !f.node.tower && !m.dungeon && !m.dungeonOutcome && !isDailyDungeonMap(f.map) && !m.puzzle && !m.coop && nodeMapNumber(f.node) >= 21 && !s.seen.includes(id) && !(Date.now() - s.no < 864e5) && eng24DefeatAdviceOk() && !deckDraftActive()){
+      const defs = getCardDefs(), mine = new Set(getDraftableIds());
+      h = hint1Rule(defs, myDeckCounts, myLeaderId, ownedCopiesOf, x=> deckCopyLimit(x, defs), x=> skirmishCardScore(defs[x]), {ok: x=> mine.has(x) && !deckRankBlockFor(myDeckCounts, x, defs, [myLeaderId])});
+      if(h){ s.seen.push(id); h.was = JSON.stringify(myDeckCounts); h.have = ownedCopiesOf(h.card); }
+    }
+  }
+  hint1Save(s); return h;
+}
+function hint1BodyHTML(h){
+  const defs = getCardDefs(), tile = id=> cardTileHTML(defs[id], {inPlay: true, size: 'compact'}), name = _t(defs[h.card].name);
+  const btn = (act, key, cls)=> `<button type="button" class="btn small ${cls}" data-h1="${act}">${escapeHtml(TX(key))}</button>`;
+  if(h.undo) return `<p role="status">✓ ${escapeHtml(TX('ui.hint1-done', {n: h.deck[h.card], name}))}</p><div class="hint1-acts">${btn('undo', 'ui.deck2-undo', '')}</div>`;
+  const fig = (id, key, k, cls)=> `<figure class="${cls}">${tile(id)}<figcaption><span>${escapeHtml(TX(key))}</span> ×${k}</figcaption></figure>`; // the word alone, so the page translator finds it
+  return `<p>${escapeHtml(TX('ui.hint1-why', {n: h.have, name}))}</p>
+    <div class="hint1-row">${fig(h.card, 'ui.deck2-in', 3, 'is-in')}${Object.entries(h.out).map(([id, k])=> fig(id, 'ui.deck2-out', k, 'is-out')).join('')}</div>
+    <div class="hint1-acts">${btn('put', 'ui.hint1-put', 'primary')}${btn('later', 'ui.hint1-later', '')}</div>`;
+}
+function hint1Wire(m){
+  const box = document.querySelector('.winloss-card .hint1-body'); if(!box) return;
+  box.addEventListener('click', e=>{ const b = e.target.closest('[data-h1]'), h = m.hint1; if(!b || !h) return; const act = b.dataset.h1;
+    if(act === 'later'){ const s = hint1Load(); s.no = Date.now(); hint1Save(s); m.hint1 = null; box.closest('.loss-tip').remove(); return; }
+    if(act === 'undo'){ h.undo(); h.undo = null; }
+    else if(JSON.stringify(myDeckCounts) === h.was && !deckDraftActive()) h.undo = deckSwapApply({outs: h.out, in: h.card, n: 3});
+    else return;
+    box.innerHTML = hint1BodyHTML(h); const f = box.querySelector('[data-h1]'); if(f) f.focus({preventScroll: true});
+  });
+}
+// HINT1:END
 function lossTipHTML(m){
+  if(m.hint1) return `<div class="loss-tip hint1"><div class="loss-tip-body"><div class="hint1-body">${hint1BodyHTML(m.hint1)}</div>${'<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>'}</div></div>`;
   const enemy = m.players[2].hq, mine = m.players[1].hq;
   const enemyLeft = enemy.maxHp ? enemy.hp / enemy.maxHp : 1;
   let tip; const canDeck = eng24DefeatAdviceOk();
@@ -56843,7 +56899,7 @@ function matchStatsHTML(m){
       <span role="button" tabindex="0" title="${escapeAttr(m.mode==='raidOffline' ? TX('results.nv-dealt-side-tip', {dealt: totals.B.dealt}) : TX('results.damage-you-dealt-enemy', {dealt: totals.B.dealt}))}">${TX('results.dealt', {dealt: totals.A.dealt})}</span>${m.mode==='raidOffline' && m.raidBrambleDealt != null ? `<span role="button" tabindex="0" title="${escapeAttr(TX('results.nv-bramble-dealt-tip'))}">${TX('results.nv-bramble-dealt', {n: m.raidBrambleDealt})}</span>` : '' /* 2026-10-19 (NV): the part of it the raid scores */}
       <span role="button" tabindex="0" title="${escapeAttr(TX('results.damage-you-took-enemy-took', {taken: totals.B.taken}))}">${TX('results.taken', {taken: totals.A.taken})}</span>
       <span role="button" tabindex="0" title="${escapeAttr(TX('results.your-biggest-single-hit-enemy', {biggestHit: totals.B.biggestHit}))}">${TX('results.best-hit', {biggestHit: totals.A.biggestHit})}</span>
-    </div>${uxgLegendHTML()}
+    </div>${m.hint1 ? '' : uxgLegendHTML() /* HINT1: its room goes to the card */}
   </div>`;
 }
 // 2026-12-08 (package UXG): first-session labels. The fight stats get a one-line legend on the first 3 results screens; a tap on a stat says what it is (hover titles do not exist on a phone); the map says once what Energy / Road / Trek are

@@ -8027,5 +8027,10 @@
  "Watching: {n}": "Spettatori: {n}",
  "Stay here: their next fight shows by itself.": "Resta qui: la prossima sfida appare da sola.",
  "{name} wins!": "Vince {name}!",
- "Their fight has ended.": "La loro sfida è finita."
+ "Their fight has ended.": "La loro sfida è finita.",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "Le tue carte costano molto legname, così restano in mano. Hai {n}× {name}: non serve legname.",
+ "Put 3 in": "Mettine 3",
+ "Not now": "Non ora",
+ "Done. Your deck has {n}× {name}.": "Fatto. Il tuo mazzo ha {n}× {name}.",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Le tue carte aspettano legname in mano. Hai {n}× {name}: non ne serve."
 }

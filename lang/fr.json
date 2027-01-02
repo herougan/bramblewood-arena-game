@@ -8027,5 +8027,10 @@
  "Watching: {n}": "Spectateurs : {n}",
  "Stay here: their next fight shows by itself.": "Reste là : leur prochain combat s'affichera tout seul.",
  "{name} wins!": "{name} gagne !",
- "Their fight has ended.": "Leur combat est terminé."
+ "Their fight has ended.": "Leur combat est terminé.",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "Vos cartes coûtent beaucoup de bois, alors elles attendent dans votre main. Vous avez {n}× {name} : aucun bois requis.",
+ "Put 3 in": "En mettre 3",
+ "Not now": "Pas maintenant",
+ "Done. Your deck has {n}× {name}.": "C’est fait. Votre deck a {n}× {name}.",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Vos cartes attendent du bois dans votre main. Vous avez {n}× {name} : sans bois."
 }

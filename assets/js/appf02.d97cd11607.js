@@ -2008,6 +2008,7 @@ function cos2Boot(){
   cos2SyncAvatar();
   if(n && !cos2Toasted){ cos2Toasted = true; showToast(TX('ui.cos2-toast-catchup', {n}), 'ok'); }
 }
+function hint1Save(s){ try{ localStorage.setItem(HINT1_KEY, JSON.stringify(s)); }catch(e){} }
 function res3FanHTML(tiles, kind){
   const order = [], by = new Map();
   (tiles || []).forEach(t=>{ if(!by.has(t.key)){ by.set(t.key, []); order.push(t.key); } by.get(t.key).push(t); });

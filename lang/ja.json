@@ -8027,5 +8027,10 @@
  "Watching: {n}": "観戦者：{n}",
  "Stay here: their next fight shows by itself.": "このまま待てば次の対戦が始まります。",
  "{name} wins!": "{name}の勝ち！",
- "Their fight has ended.": "対戦は終わりました。"
+ "Their fight has ended.": "対戦は終わりました。",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "手札は木材が多くかかり、なかなか出せません。{name} を {n} 枚持っています。木材は不要です。",
+ "Put 3 in": "3枚入れる",
+ "Not now": "今はしない",
+ "Done. Your deck has {n}× {name}.": "完了。デッキの {name} は {n} 枚です。",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "手札が木材待ちです。{name} を {n} 枚持っています。木材は不要です。"
 }
