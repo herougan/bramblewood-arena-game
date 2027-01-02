@@ -7,7 +7,8 @@
 - Hearthstone keeps one family page for upgraded hero powers and one for Justicar Trueheart: https://hearthstone.wiki.gg/wiki/Upgraded_Hero_Power · https://hearthstone.wiki.gg/wiki/Justicar_Trueheart
 - Effects that touch both players are a design topic of their own in Magic, and "breaking the symmetry" is the play: https://magic.wizards.com/en/news/making-magic/symmetry-symmetrical-effects-2014-04-07 · https://magic.wizards.com/en/news/feature/symmetric-effects-2014-09-01
 - Marvel Snap's locations are shared fields, collected in lists of "every effect explained": https://dexerto.com/gaming/all-marvel-snap-locations-every-unique-effect-explained-1837043
-- Claw marks on trees and bell buoys are read as in the lore lines only (a mark left by a large animal; a buoy that rings in the swell).
+- Claw marks are called a bear's "warning sign" on forest trees: https://a-z-animals.com/articles/the-bear-warning-sign-hidden-on-forest-trees/ ; rub trees are studied as where brown bears communicate: https://peerj.com/articles/10447
+- A bell buoy is a mark at sea that is heard as well as seen: https://www.slashgear.com/2284890/why-some-buoys-have-bells/ · https://si.edu/object/navigational-bell-buoy%3Anmah_842594
 
 **What failed for others**
 - Health given for a while is the part players trip over: "The flawed mechanics of Hearthstone: aura health" https://www.gosugamers.net/hearthstone/features/45923-the-flawed-mechanics-of-hearthstone-aura-health
@@ -18,4 +19,4 @@
 - Do: three faces, one sentence. Same numbers, same words, same place on the board; only the picture, the sound and the motion change.
 - Don't: a number that depends on a level the card does not print. The card, the tile and the toast all say the same +1 / +2.
 
-**Not found.** Measured win rates of a leader-only bonus in another game; whether players read a shared field as "mine". The pages above were not read in full.
+**Not found.** Measured win rates of a leader-only bonus in another game; whether players read a shared field as "mine". None of the pages above was read.

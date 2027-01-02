@@ -8052,5 +8052,14 @@
  "Is that... a potato?": "Ma è... una patata?",
  "He is beautiful.": "È bellissimo.",
  "That is his good side.": "È il suo lato migliore.",
- "He would not hold still.": "Non stava mai fermo."
+ "He would not hold still.": "Non stava mai fermo.",
+ "Danger Sign": "Segnale di pericolo",
+ "Claw Marks": "Segni d'artigli",
+ "Bell Buoy": "Boa campana",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "Ogni Capo in campo ha +{a} Attacco e +{h} Salute. Un lato senza Capo non riceve nulla.",
+ "Leaders +{a}/+{h}": "Capi +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "Entrambi i lati, anche un Capo che arriva dopo. Alla fine se ne va prima la Salute in più e nessun Capo cade per questo.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who} gioca {field}: Capi +{a}/+{h} per {n} round.",
+ "{name} stands taller: +{a}/+{h}.": "{name} si fa più grande: +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name} torna com'era: −{a}/−{h}."
 }

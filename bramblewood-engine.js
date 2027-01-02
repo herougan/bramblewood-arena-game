@@ -1560,19 +1560,19 @@ function makeSimEngine(CARD_DEFS, rnd, opts){
         if(h !== ph0){ const d = h - ph0; c.maxHp = Math.max(1, c.maxHp + d); c.hp = d > 0 ? c.hp + d : Math.max(1, Math.min(c.hp, c.maxHp)); c.phaseHp = h; }
         if(recordEvents && events) events.push({type:'statusFx', kind: (a > pa || h > ph0) ? 'phaseGrow' : 'phaseFade', side:sideOf ? sideOf(pid) : (pid===1?'A':'B'), attUid:c.uid, attDefId:c.defId, targetUid:c.uid, targetDefId:c.defId, amount:a - pa, hp:h - ph0, phase:ph, sign: (sd && sd[0] === a - pa && sd[1] === h - ph0) || undefined /* SIGN1: all of it the field's */});
       }));
-      if(isGladiator && sg) syncGladiatorHq(pl); // SIGN1: his Health is the castle's
+      if(isGladiator && (sg || pl._signed)){ pl._signed = !!sg; syncGladiatorHq(pl); } // SIGN1: his Health is the castle's
     });
     computeSpeeds(players); // Speed and Haste (2026-10-14)
   }
   // SIGN1 (2027-01-02): a unit's part of the sign field: sets c.signAtk / c.signHp, says so once (statusFx 'leaderSign' {on, atk, hp: the change}) and returns the
   // change, or null. own: a unit of the middle or back row, whose other situational bonuses syncPhaseStats leaves as they are: its numbers move here.
   function signSync(c, sg, side, events, own){
-    const g = sg && !c.cageOf && !relictOf(c) && en20IsLeader(c, CARD_DEFS[c._condBase || c.defId]) ? sg : null, a = g ? g.atk : 0, h = g ? g.hp : 0, da = a - (c.signAtk || 0), dh = h - (c.signHp || 0);
-    if(!da && !dh) return null;
-    c.signAtk = a; c.signHp = h;
-    if(own){ c.phaseAtk = (c.phaseAtk || 0) + da; c.phaseHp = (c.phaseHp || 0) + dh; c.maxHp = Math.max(1, c.maxHp + dh); c.hp = dh > 0 ? c.hp + dh : Math.max(1, Math.min(c.hp, c.maxHp)); }
-    if(recordEvents && events){ const o = {side, attUid:c.uid, attDefId:c.defId, targetSide:side, targetUid:c.uid, targetDefId:c.defId}; events.push(Object.assign({type:'statusFx', kind:'leaderSign', on: !!g, field: field ? field.id : null, atk:da, hp:dh}, o));
-      if(own) events.push(Object.assign({type:'statusFx', kind: da > 0 || dh > 0 ? 'phaseGrow' : 'phaseFade', amount:da, hp:dh, sign:true}, o)); }
+    const g = sg && !c.cageOf && !relictOf(c) && en20IsLeader(c, CARD_DEFS[c._condBase || c.defId]) ? sg : null, a = g ? g.atk : 0, h = g ? g.hp : 0, da = a - (c.signAtk || 0), dh = h - (c.signHp || 0), id = g ? field.id : null;
+    if(!da && !dh && (c.signId || null) === id) return null;
+    c.signAtk = a; c.signHp = h; c.signId = id; // signId: which face, for the Leader's frame
+    if(own && (da || dh)){ c.phaseAtk = (c.phaseAtk || 0) + da; c.phaseHp = (c.phaseHp || 0) + dh; c.maxHp = Math.max(1, c.maxHp + dh); c.hp = dh > 0 ? c.hp + dh : Math.max(1, Math.min(c.hp, c.maxHp)); }
+    if(recordEvents && events){ const o = {side, attUid:c.uid, attDefId:c.defId, targetSide:side, targetUid:c.uid, targetDefId:c.defId}; events.push(Object.assign({type:'statusFx', kind:'leaderSign', on: !!g, field: field ? field.id : null, now: g ? {atk:a, hp:h} : null, atk:da, hp:dh}, o));
+      if(own && (da || dh)) events.push(Object.assign({type:'statusFx', kind: da > 0 || dh > 0 ? 'phaseGrow' : 'phaseFade', amount:da, hp:dh, sign:true}, o)); }
     return [da, dh]; }
   function phaseBonus(card){ return (card && card.phaseAtk) || 0; }
   // Pack N, reworked 2026-10-14 (user: "Pack not so much. Packs try to be adjacent to each other. Each in the chain gives a massive

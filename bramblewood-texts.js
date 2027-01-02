@@ -6424,7 +6424,16 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.draw1-potato": "Is that... a potato?",
   "ui.draw1-say1": "He is beautiful.",
   "ui.draw1-say2": "That is his good side.",
-  "ui.draw1-say3": "He would not hold still."
+  "ui.draw1-say3": "He would not hold still.",
+  "ui.sg1-danger": "Danger Sign",
+  "ui.sg1-claws": "Claw Marks",
+  "ui.sg1-buoy": "Bell Buoy",
+  "ui.sg1-field": "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.",
+  "ui.sg1-short": "Leaders +{a}/+{h}",
+  "ui.sg1-codex": "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.",
+  "ui.sg1-log-set": "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.",
+  "ui.sg1-log-on": "{name} stands taller: +{a}/+{h}.",
+  "ui.sg1-log-off": "{name} is back to size: −{a}/−{h}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

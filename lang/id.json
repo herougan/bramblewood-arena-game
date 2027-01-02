@@ -8052,5 +8052,14 @@
  "Is that... a potato?": "Itu... kentang?",
  "He is beautiful.": "Dia indah sekali.",
  "That is his good side.": "Itu sisi terbaiknya.",
- "He would not hold still.": "Dia tidak mau diam."
+ "He would not hold still.": "Dia tidak mau diam.",
+ "Danger Sign": "Papan Bahaya",
+ "Claw Marks": "Bekas Cakar",
+ "Bell Buoy": "Pelampung Lonceng",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "Setiap Pemimpin di papan mendapat +{a} Serangan dan +{h} Nyawa. Pihak tanpa Pemimpin tidak mendapat apa-apa.",
+ "Leaders +{a}/+{h}": "Pemimpin +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "Kedua pihak, juga Pemimpin yang datang kemudian. Saat berakhir, Nyawa tambahan hilang lebih dulu dan tak ada Pemimpin yang gugur karenanya.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who} memainkan {field}: Pemimpin +{a}/+{h} selama {n} ronde.",
+ "{name} stands taller: +{a}/+{h}.": "{name} menjulang: +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name} kembali seperti semula: −{a}/−{h}."
 }

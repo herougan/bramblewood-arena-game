@@ -1751,6 +1751,7 @@
   .match-field-tile.field-rain{background:linear-gradient(180deg,#9fc4e6,#4f7fa8) !important; color:#fff;}
   .match-field-tile.field-fog{background:linear-gradient(180deg,#e4e8ee,#9aa6b4) !important; color:#26303a;}
   .match-field-tile.field-heatwave{background:linear-gradient(180deg,#ffcf73,#e2562b) !important; color:#3a1406;}
+  .match-field-tile.field-dangersign{background:linear-gradient(180deg,#8d9378,#4f5a34) !important; color:#fff;} .match-field-tile.field-clawmarks{background:linear-gradient(180deg,#5a4028,#1f2f1a) !important; color:#fff;} .match-field-tile.field-bellbuoy{background:linear-gradient(180deg,#9cc8e0,#2b6f80) !important; color:#fff;} /* SIGN1 (2027-01-02) */
   .match-field-tile.field-moon{background:linear-gradient(180deg,#3b4c8c,#121a3d) !important; color:#e8edff;}
   .match-field-tile .nm{color:inherit;}
   .match-field-tile .fc-trig{position:absolute; left:50%; bottom:-11px; transform:translateX(-50%); z-index:5; padding:1px 7px; border-radius:999px; background:rgba(30,26,22,.88); border:1px solid rgba(255,255,255,.25); font-size:12px; line-height:1.5; box-shadow:0 2px 6px rgba(0,0,0,.35);}
@@ -5955,6 +5956,12 @@
     animation:leaderGlowSpin 3.2s linear infinite; pointer-events:none;
   }
   .board-card.is-leader > .fx-under{box-shadow:0 0 9px 3px rgba(255,180,80,.5);}
+  /* 2027-01-02 (SIGN1): a Leader under a sign field wears it: hazard stripes, bark and pale wood, a buoy's red and white. Still, so nothing repaints */
+  .board-card.is-signed::before{animation:none; filter:none;}
+  .board-card.sg-dangersign::before{background:repeating-linear-gradient(135deg, #ffd23a 0 6px, #1f1a18 6px 12px);}
+  .board-card.sg-clawmarks::before{background:repeating-linear-gradient(112deg, #5a3520 0 5px, #ffd9a0 5px 7px, #8a5230 7px 11px);}
+  .board-card.sg-bellbuoy::before{background:repeating-linear-gradient(135deg, #e0382c 0 7px, #fff6e8 7px 14px);}
+  .board-card.sg-dangersign > .fx-under{box-shadow:0 0 10px 3px rgba(255,210,58,.6);} .board-card.sg-clawmarks > .fx-under{box-shadow:0 0 10px 3px rgba(200,120,60,.55);} .board-card.sg-bellbuoy > .fx-under{box-shadow:0 0 10px 3px rgba(90,210,225,.6);}
   /* 2026-09-19 ("the leader itself should just be the card itself but with a red dotted line
      larger border — it's just the slot border, not the card"): the frame sits OUTSIDE the real
      card-tile (padding pushes the dashed line out past the card's own edge, "larger" than the

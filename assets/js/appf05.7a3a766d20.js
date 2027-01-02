@@ -38,6 +38,7 @@ function enMigrateCard(c){
   return Object.assign({}, c, {effects: ne});
 } function skillDefaultGet(k){ return skillDefaultGets[k] || (skillDefaultGets[k] = e=> e[k]); }
 function deckLeaderIds(){ try{ const l = matchLeaderId(); return l ? [l] : []; }catch(e){ return []; } }
+function signNums(v){ if(v && typeof v === 'object') return {a: Number(v.atk) || 0, h: Number(v.hp) || 0}; const n = Math.max(1, Math.round(Number(v) || 1)); return {a: n, h: 2 * n}; }
 function skillText(p, v, e){ const f = SKILL_TEXT[p.key], n = p.numberKey ? (e||{})[p.numberKey] : undefined; try{ return f ? f(v, n, e) : p.desc(v, n, e); }catch(_){ return p.desc(v, n, e); } }
 function skillOrderSortChips(out, kOf){ let prev = ''; const ks = new Map(); out.forEach(h=>{ const k = kOf.get(h) || (/data-sk="(\w+)"/.exec(h) || [])[1] || prev; ks.set(h, k); prev = k; });
   const sorted = skillOrderSort(out, h=> ks.get(h)); out.length = 0; sorted.forEach(h=> out.push(h)); }
@@ -691,6 +692,7 @@ function fieldConditionRows(r, defs){
     const SH = {lavaTide:'Lava may flood a column', petrify:'A unit may turn to stone', eruption:'Eruptions, then comets'};
     VOLCANO_HAZARDS.forEach(h=>{ if(!(o[h.key] > 0)) return; const w = volcanoChanceWord(r, h.key); add(h.key, h.icon, `${h.name} · ${w}`, `${h.text(r)} Chance each round: ${w}.`, `Chance each round: ${w}`, `${SH[h.key]} (${w})`, h.codex); }); }
   else if(Number(r.eruption) > 0) add('eruption', '🔥', SCORCHED_NAME, scorchedGroundText(), '', TX('ui.fx-scorched-short'), TX('ui.fxx-scorched'));
+  if(SIGN_FIELDS[r.field]){ const s = SIGN_FIELDS[r.field]; add(r.field, s.icon, fieldGradeName(s.name, weatherGradeOf(r.field, r)), signFieldText(r.sign), '', TX('ui.sg1-short', signNums(r.sign)), TX('ui.sg1-codex')); }
   const wind = r.wind || ((r.sandstorm || r.glassStorm) ? 'windy' : null);
   const en20W = (Number(r.heavyWind) > 0 || Number(r.crosswind) > 0) ? ' ' + TX('ui.eng20-wind-codex') : '';
   if(r.tunnelWind) add('tunnelWind', '🌬️', TX('ui.b3-tunnel-wind'), TX('ui.b3-tunnel-wind-text'), '', TX('ui.b3-tunnel-wind-short'));
@@ -819,7 +821,7 @@ function resumeAbandonedMatchNow(){
     const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), snap.mode === 'raidOffline' ? raidResumeEngineOpts(snap) : {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     storyBeforeFight();
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
-    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round, snap.tiles);
+    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round, snap.tiles); engine.setFieldState(snap.fieldNow); delete matchState.fieldNow;
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     if(snap.mode === 'raidOffline') raidResumeWire(matchState);
     if(matchState.mode === 'rogue' && matchState.rogue && matchState.rogue.v4) expeditionWatch(matchState);
@@ -1596,10 +1598,11 @@ function fieldEffectCardHTML(m){
   const id = fieldEffectOf(m), f = id && m.engine.getField(); if(!f) return '';
   const left = f.rounds != null ? ` · ${f.rounds} ${f.rounds===1 ? 'round' : 'rounds'} left` : '';
   const fr0 = matchFieldRules(m) || {}; if(id === 'fog' && Number(fr0.fogOdds) > 0) f.text = TX('ui.f3-fog-odds', {n: Number(fr0.fogOdds)});
-  f.name = fieldGradeName(f.name, weatherGradeOf(id, fr0));
+  const sg = SIGN_FIELDS[id]; if(sg){ f.name = sg.name; f.text = signFieldText(f); }
+  f.name = fieldGradeName(f.name, sg ? weatherGradeOf(id, {sign: f}) : weatherGradeOf(id, fr0));
   const def = {id:'__field', name: f.name, icon: f.icon, art: fieldArtOf(FIELD_EFFECT_ART_KEY[id]), rarity:'common', field:{label: f.rounds != null ? `🌐 ${f.rounds} left` : '🌐 Field', title: f.text}};
   return matchFieldTileHTML(def, `field-weather env-card field-${id}`, `tabindex="0" data-fieldhover="1" aria-label="${escapeAttr('Field effect, ' + f.name + ': ' + f.text + left)}"`,
-    `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : ''));
+    (sg ? `<div class="env-line">${escapeHtml(TX('ui.sg1-short', signNums(f)))}</div>` : '') + `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : ''));
 }
 function tideSceneSet(m, k){
   if(!m || !TIDE_SCENE_Y[k]) return; const cur = m._tideScene; if(cur && cur.k === k) return;

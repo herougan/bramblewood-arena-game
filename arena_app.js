@@ -3227,6 +3227,12 @@ const FIELD_TEXT = {
   fog:      {name:'Thick Fog', text:'Every attack has a 1-in-3 chance to miss (Flying units see over it).'},
   moon:     {name:'Full Moon', text:'It stays night while the moon is up.'},
 };
+// SIGN1 (2027-01-02, owner 18:24: "Field effect: [Danger Sign] - and 2 other with same effect but different thematics ... Leader gets bonus +N/+M, usually
+// +1/2"): one rule, three faces. The engine's FIELDS has the rule (signNow); a level L is +L/+2L (rules.sign), or its own {atk, hp}.
+const SIGN_FIELDS = {dangersign:{icon:'⚠️', name:TX('ui.sg1-danger'), biome:'alpine', bit:'🪵'}, clawmarks:{icon:'🐾', name:TX('ui.sg1-claws'), biome:'forest', bit:'🍂'}, bellbuoy:{icon:'🔔', name:TX('ui.sg1-buoy'), biome:'water', bit:'💧'}};
+function signNums(v){ if(v && typeof v === 'object') return {a: Number(v.atk) || 0, h: Number(v.hp) || 0}; const n = Math.max(1, Math.round(Number(v) || 1)); return {a: n, h: 2 * n}; } // the engine's signOf
+function signFieldText(v){ return TX('ui.sg1-field', signNums(v)); }
+Object.keys(SIGN_FIELDS).forEach(k=>{ FIELD_TEXT[k] = {name: SIGN_FIELDS[k].name, text: signFieldText(1)}; });
 // Species and phyla (2026-10-10, user: "There can't be units without a animal type ... Can there be hybrids? ... Beasts -
 // this phylum contains canids, bovines, felids, mustelids, etc."). Every card carries `species` (one, or two for a
 // hybrid); the phylum groups them. See docs/card-types-2026-10-10.md for the audit.
@@ -4184,8 +4190,8 @@ function describeEffects(def, liveCard, opt){
   // 2026-10-10 (user): no "Costs N lumber to play" line; the cost badge on the card already says it.
   if(def.field){ // Field cards (2026-10-09)
     const F = FIELD_TEXT;
-    const f = F[def.field.id] || {};
-    lines.push(`Field — ${f.name||def.field.id} for ${def.field.rounds||3} rounds: ${f.text||''}`); lines.push(TX('ui.de-field-replaces')); // 2026-10-18 (package D): two short lines
+    const f = F[def.field.id] || {}, sg = SIGN_FIELDS[def.field.id] && signFieldText(def.field.sign);
+    lines.push(`Field — ${f.name||def.field.id} for ${def.field.rounds||3} rounds: ${sg || f.text || ''}`); lines.push(TX('ui.de-field-replaces')); // 2026-10-18 (package D): two short lines
     lines.push(`A free extra action (one field card a turn): it doesn't use your play, and you draw a card.`);
   }
   if(def.cardType==='spell'){ lines.push(`✨ Spell — ${spellText(def)}`); lines.push(def.hazard ? TX('ui.eq-hz-how') : TX('ui.de-spell')); } // 2026-10-18 (package D): two short lines; a slot hazard says where it goes (EQ, 2026-10-19)
@@ -8511,7 +8517,7 @@ function liveCardFromHoverEl(el){
 // The field explained on hover (2026-10-12, user: "Hovering over the field effect should explain it!").
 function fieldHoverHTML(){
   const m = matchState; if(!m || !m.engine || !m.engine.getField) return '';
-  const f = m.engine.getField(); if(!f) return '';
+  const f = m.engine.getField(); if(!f) return ''; if(SIGN_FIELDS[f.id]) Object.assign(f, {name: SIGN_FIELDS[f.id].name, text: signFieldText(f)}); // SIGN1
   const node = m.conquestNode && (()=>{ try{ return findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node; }catch(e){ return null; } })(), r = (node && node.rules) || {};
   const extra = [];
   let rowsHTML = '';
@@ -21199,6 +21205,7 @@ function liveStateOf(m, noLog){ return {
     players: m.players, stats: m.stats, log: noLog ? [] : m.log, round: m.round,
     active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
     coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null, // MULTI1 (2027-01-02): the second player's own engine never plays, so its coin never moved
+    fieldNow: m.engine.fieldState ? m.engine.fieldState() : null, // SIGN1 (2027-01-02): a played field card never showed on the second player's page
     eyes: m.duel ? standsN() : 0, // MULTI2: how many are watching
   }; }
 
@@ -21226,6 +21233,7 @@ function liveBoardTake(m, snapshot){
   [1, 2].forEach(i=>{ snapshot.players[i] = liveBound(snapshot.players[i], '', 0, 400, 999); snapshot.players[i].character = m.players[i].character; }); return true; }
 function liveTakeState(m, snapshot){
   m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
+  if(snapshot.fieldNow && m.engine && m.engine.setFieldState) m.engine.setFieldState(snapshot.fieldNow); // SIGN1
   const wasOver = m.over; m.eyes = Math.max(0, Math.min(STANDS_MAX, snapshot.eyes | 0));
   m.players = snapshot.players; m.stats = liveBound(snapshot.stats, '', 0, 400, 1e7) || {}; if(!m.watch){ m.log = Array.isArray(snapshot.log) ? snapshot.log.slice(-200) : []; m.statTally = null; } // the totals read the host's log
   m.round = Number.isInteger(snapshot.round) && snapshot.round > 0 && snapshot.round < 1000 ? snapshot.round : m.round; m.active = snapshot.active === 1 || snapshot.active === 2 ? snapshot.active : m.active;
@@ -24412,7 +24420,7 @@ function fieldRowHidden(key){ return fieldRowState(key) === 'unknown' && !(typeo
 // 2026-10-18 (package U, user: "Psychic Dampener is ? until you win Map 41+."): a FIELD2 row with revealAfter stays "?" (unknown)
 // until its gate is met (revealAfterMet, in the SKILL_REVEAL block), even once it has happened; admins still read it (fieldRowHidden).
 function fieldRowGated(key){ try{ const f = FIELD2[key]; return !!(f && f.revealAfter && !revealAfterMet(f.revealAfter)); }catch(e){ return false; } }
-function fieldRowState(key){ if(key === 'boon' || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24); a field kind too (FIELDKINDS2, 2026-12-18) */ if(matchState && matchState.mode === 'rogue') return 'known'; /* EXMODES (2027-01-01): an Expedition fight marks nothing seen (markFieldRow), so its rows stayed "?" for good; it hides no skill either */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
+function fieldRowState(key){ if(key === 'boon' || SIGN_FIELDS[key] /* SIGN1: a sign says what it is */ || /^fk-/.test(key)){ const v = fieldRowsSeen()[key]; return v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'; } /* a selfish boon always says what it does (DF3, 2026-10-24); a field kind too (FIELDKINDS2, 2026-12-18) */ if(matchState && matchState.mode === 'rogue') return 'known'; /* EXMODES (2027-01-01): an Expedition fight marks nothing seen (markFieldRow), so its rows stayed "?" for good; it hides no skill either */ if(fieldRowGated(key)) return 'unknown'; const v = fieldRowsSeen()[key]; return v == null ? 'unknown' : (v === fightSerial() && matchState && !matchState.over ? 'new' : 'known'); }
 // Rows that are in force from the first round (no event to wait for) count as happening when the fight starts.
 const FIELD_ROWS_AT_START = new Set(['boon' /* 2026-10-24 (package DF3): a selfish boon */, 'quietContemplation' /* 2026-10-19 (package RV): in force all fight */, 'lumberEvery', 'midsummer', 'dusk', 'restless', 'firstBlood', 'actions', 'collapse', 'terrain', 'night', 'bossSurge', 'enemyOre', 'secondWind', 'permaTide', 'misty', 'rookRow', 'bishopPath', 'canopy', 'undergrowth', 'tallGrass', 'leylines1', 'ashy', 'volcanoGlow', 'fogOfWar' /* 2026-10-21 (package FOG): in force all fight */, 'tunnelWind' /* BIOME3 (2026-12-06) */, 'gatorChannels', 'highBranches' /* TILES1-FIELDS20 (2026-12-14): their tiles lie there from the start */]); // + field effects 2 that have no event of their own (2026-10-16); Ashy all fight and the Volcano Glow (2026-10-17)
 // Volcano hazards with odds (2026-10-14, user: "Volcano: Lava Tide, Petrification, Eruption - 1%, 2%, 3% (Hovering says 'Very Low'),
@@ -24531,7 +24539,7 @@ const TF20_N = {gatorChannels:['ui.tf20-gator', 2], highBranches:['ui.tf20-branc
 function tf20RowN(k, v){ const d = TF20_N[k][1], n = v === true ? d : Math.round(Number(v)) || d; return k === 'stalactites' || k === 'timberfall' ? Math.min(100, n) : Math.max(1, Math.min(5, n)); }
 // the owner's grades (design session 12-13 FIELDS: "the base level has no numeral (Spring Rain); stronger versions are II, III ..."): a row's or a
 // weather card's name with its numeral; the pack keys "{name} II" / "{name} III" let the page translate the name inside it
-function weatherGradeOf(id, r){ r = r || {}; if(id === 'heatwave') return Math.max(1, Math.min(3, Number(r.heatLevel) || 1)); if(id === 'frozen') return Math.max(1, Number(r.frostCount) || 1, Number(r.frostWait) || 1); if(id === 'fog') return Number(r.fogOdds) >= 50 ? 2 : 1; return 1; } // the weather card's grade (Scorching II, Frigid II, Thick Fog II)
+function weatherGradeOf(id, r){ r = r || {}; if(id === 'heatwave') return Math.max(1, Math.min(3, Number(r.heatLevel) || 1)); if(id === 'frozen') return Math.max(1, Number(r.frostCount) || 1, Number(r.frostWait) || 1); if(id === 'fog') return Number(r.fogOdds) >= 50 ? 2 : 1; if(SIGN_FIELDS[id]){ const s = signNums(r.sign); return s.h === 2*s.a ? s.a : 1; } /* SIGN1 */ return 1; } // the weather card's grade (Scorching II, Frigid II, Thick Fog II)
 function fieldGradeName(name, g){ g = Math.round(Number(g) || 1); if(!(g > 1)) return name; return g <= 3 ? TX('ui.tf20-grade-' + g, {name}) : name + ' ' + (['IV', 'V', 'VI'][g - 4] || g); }
 // BIOME3 (2026-12-06, owner BIOMESURVEY1-3): a built rule under a map's own name. rules.<key>As names the entry (canonical/map-fields.json, a side map's
 // mapField or node rules); fieldConditionRows swaps the row's name and icon (and its text where the base's words don't fit). art: a base picture that fits, else the icon.
@@ -24567,6 +24575,7 @@ function fieldConditionRows(r, defs){
     const SH = {lavaTide:'Lava may flood a column', petrify:'A unit may turn to stone', eruption:'Eruptions, then comets'};
     VOLCANO_HAZARDS.forEach(h=>{ if(!(o[h.key] > 0)) return; const w = volcanoChanceWord(r, h.key); add(h.key, h.icon, `${h.name} · ${w}`, `${h.text(r)} Chance each round: ${w}.`, `Chance each round: ${w}`, `${SH[h.key]} (${w})`, h.codex); }); }
   else if(Number(r.eruption) > 0) add('eruption', '🔥', SCORCHED_NAME, scorchedGroundText(), '', TX('ui.fx-scorched-short'), TX('ui.fxx-scorched')); // 2026-10-23 (FX3): was `Burns a unit a side for ${r.eruption}` (the map's 2 / 3 / 5)
+  if(SIGN_FIELDS[r.field]){ const s = SIGN_FIELDS[r.field]; add(r.field, s.icon, fieldGradeName(s.name, weatherGradeOf(r.field, r)), signFieldText(r.sign), '', TX('ui.sg1-short', signNums(r.sign)), TX('ui.sg1-codex')); } // SIGN1 (2027-01-02): named before the fight and in the Map Codex; on the board its weather card says it (matchFieldCondRows)
   // 2026-10-16 (user: "Should sandstorm also have windy rules? I think so."): a Sandstorm or Glass-storm brings Windy's wind (unless the fight sets one).
   const wind = r.wind || ((r.sandstorm || r.glassStorm) ? 'windy' : null);
   const en20W = (Number(r.heavyWind) > 0 || Number(r.crosswind) > 0) ? ' ' + TX('ui.eng20-wind-codex') : ''; // ENG20-4 (2026-11-02): heavy and cross gusts, Map 30+
@@ -27983,7 +27992,7 @@ function saveResumeSnapshot(){
   if(m.mode === 'coop') return gdSaveRun(m); // RAIDPOLISH1 (2026-12-25): its run is the seed and the list of plays
   if(m.over || m.resultDecided){ clearResumeSnapshot(); return; } // 2026-10-21 (package ED): a decided match is never saved to come back to
   matchUidOf(m);
-  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */, tiles: m.engine && m.engine.getFloors ? m.engine.getFloors() : undefined /* ZONES1 (2027-01-01) */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
+  try{ const snap = {savedAt: Date.now(), log: (m.log||[]).slice(-60), coin: m.engine && m.engine.coinHolder ? m.engine.coinHolder() : undefined /* COIN1 */, tiles: m.engine && m.engine.getFloors ? m.engine.getFloors() : undefined /* ZONES1 (2027-01-01) */, fieldNow: m.engine && m.engine.fieldState ? m.engine.fieldState() : undefined /* SIGN1 (2027-01-02): a played field card was gone after a reload */}; RESUME_FIELDS.forEach(k=>{ if(m[k]!==undefined) snap[k] = m[k]; });
     // 2026-12-15 (package MOBFIX1, owner "permanently stuck after refreshing"): + the derived cards the board names (matchDefsOverlay); without them the resumed engine threw every round
     const ov = (typeof matchDefsOverlay !== 'undefined' && matchDefsOverlay) || {}, js = JSON.stringify(snap); snap.defsOverlay = {};
     Object.keys(ov).forEach(k=>{ if(js.includes('"' + k + '"')) snap.defsOverlay[k] = /^data:/.test(ov[k].art || '') ? Object.assign({}, ov[k], {art: null}) : ov[k]; }); // an uploaded picture stays out (size)
@@ -28015,7 +28024,7 @@ function resumeAbandonedMatchNow(){
     const engine = makeSimEngine(getCardDefs(), rogueRng || nextMatchRng(), snap.mode === 'raidOffline' ? raidResumeEngineOpts(snap) : {recordEvents:true, battleMode: snap.battleMode || 'open', rules: (snap.arenaRuleset && snap.arenaRuleset.rules) || (snap.rogue && snap.rogue.rules) || (snap.conquestNode && fightRules(snap.conquestNode.mapId, (findConquestNode(snap.conquestNode.mapId, snap.conquestNode.nodeId)||{node:{}}).node)) || undefined});
     storyBeforeFight(); // 2026-12-18 (STORYSAFE1): a resumed fight closes the stage and the dock's lines too
     matchState = Object.assign({engine, sideOf:id=> id===1?'A':'B', over:false, winner:0, log:snap.log||[], resolving:false, active:1, turnDone:{1:false,2:false}, awaitingPass:false, speedMult:1}, snap);
-    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round, snap.tiles); // RAIDPOLISH1 (2026-12-25): new cards never take a unit's id; the Tide and the night go on
+    engine.resumeAt(matchState.players, matchState.mode === 'tutorial' ? 0 : matchState.round, snap.tiles); engine.setFieldState(snap.fieldNow); delete matchState.fieldNow; // RAIDPOLISH1 (2026-12-25): new cards never take a unit's id; the Tide and the night go on
     if(rogueRng){ rogueRng.round(snap.round || 1, rogueRn); matchState._rogueRng = rogueRng; }
     if(snap.mode === 'raidOffline') raidResumeWire(matchState);
     if(matchState.mode === 'rogue' && matchState.rogue && matchState.rogue.v4) expeditionWatch(matchState); // 2026-12-24 (EXPASYNC5L): its deaths counted again (fight facts)
@@ -42249,6 +42258,7 @@ const FXL_FIELDS = [
   {key:'rain', icon:'🌧️', name:'Spring Rain', text:()=> FIELD_TEXT.rain.text, rules:{field:'rain'}, rainy:true, note:'One round of blows first, so the rain has wounds to heal.'},
   {key:'fog', icon:'🌫️', name:'Thick Fog', text:()=> FIELD_TEXT.fog.text, rules:{field:'fog'}, units:{mine:[{role:'subject', slot:0}, {role:'ally', slot:-1, def:{name:'Hawk', icon:'🦅', effects:{flying:true}}}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:-1}]}},
   {key:'moon', icon:'🌕', name:'Full Moon', text:()=> FIELD_TEXT.moon.text, rules:{field:'moon', phase:'night'}, units:{mine:[{role:'subject', slot:0, def:{name:'Moon Hare', icon:'🐇', effects:{moonborn:2}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}},
+  ...Object.keys(SIGN_FIELDS).map(k=> ({key:k, icon:SIGN_FIELDS[k].icon, name:SIGN_FIELDS[k].name, text:()=> signFieldText(1), rules:{field:k}, units:{mine:[{role:'subject', slot:0, def:{name:'Pack Chief', icon:'🐺', effects:{leader:true}}}, {role:'ally', slot:-1}], foes:[{role:'foe', slot:0}, {role:'foe2', slot:1}]}, note:'Your Leader has it, the units beside it do not.'})), // SIGN1 (2027-01-02)
   {key:'night', icon:'🌙', name:'Night all fight', text:()=> 'Night all match: Nocturnal units get their bonus. Night-blind units miss 1 attack in 2. (Night alone makes no one else miss, 2026-10-15.)', rules:{phase:'night'}, units:FXL_PHASE_UNITS},
   {key:'dayToNight', icon:'🌗', name:'Day → Night', text:()=> 'Day and night alternate. Nocturnal units gain their bonus at night, Diurnal units by day.', rules:{phase:'cycle', phaseLen:1}, units:FXL_PHASE_UNITS, note:'The phase length is set to 1 round so night falls at once.'},
   {key:'nightToDay', icon:'🌅', name:'Night → Dawn', text:()=> 'At dawn (the first round of a new day) both sides draw a card.', rules:{phase:'nightFirst', phaseLen:1}, units:FXL_PHASE_UNITS, decks:true},
@@ -44354,6 +44364,7 @@ const FIELD_EFFECTS = [
   {id:'fog',       group:'field', icon:'🌫️', name:'Fog',            weird:2, cost:1, rules:{field:'fog'}, text:'Thick Fog: attacks miss 1 in 3, except from Flying units.'},
   {id:'rain',      group:'field', icon:'🌧️', name:'Spring Rain',    weird:1, cost:1, rules:{field:'rain'}, text:'Spring Rain: every unit heals 2 at the start of each round.'},
   {id:'heatwave',  group:'field', icon:'🔥', name:'Scorching',      weird:2, cost:1, rules:{field:'heatwave'}, text:TX('ui.e11-scorching1')}, // ENG11 (K10): by day // 2026-10-23 (FX3): the real rule
+  ...Object.keys(SIGN_FIELDS).map(k=> ({id:k, group:'field', icon:SIGN_FIELDS[k].icon, name:SIGN_FIELDS[k].name, weird:2, cost:1, rules:{field:k}, text:signFieldText(1), editorOnly:true})), // SIGN1 (2027-01-02): out of the Arena's daily roll, where few decks bring a Leader
   {id:'timber',    group:'lumber', icon:'🪵', name:'Timber Fair',   weird:1, cost:1, rules:{lumberEvery:3}, text:TX('ui.i2-lumber-every-n', {n: 3})},
   {id:'lumberrush',group:'lumber', icon:'🪓', name:'Lumber Rush',   weird:2, cost:1, rules:{lumberEvery:2}, text:TX('ui.i2-lumber-every-n', {n: 2})},
   {id:'firstblood',group:'firstBlood', icon:'🩸', name:'First Blood', weird:2, cost:1, rules:{firstBlood:2}, text:'The first Speed 2 unit to attack each round, on either side, hits +2.'},
@@ -44486,7 +44497,7 @@ function arenaExtraRows(rs){
 // named when the day's rules name it), then the rows a fight shows.
 function arenaAllRows(rs){
   const r = (rs && rs.rules) || {}, rows = [];
-  if(r.field && r.field !== 'none'){ const f = FIELD_EFFECTS.find(x=> x.group === 'field' && x.rules.field === r.field) || {}; const ft = (typeof FIELD_TEXT !== 'undefined' && FIELD_TEXT[r.field]) || {};
+  if(r.field && r.field !== 'none' && !SIGN_FIELDS[r.field] /* SIGN1: a row of its own below */){ const f = FIELD_EFFECTS.find(x=> x.group === 'field' && x.rules.field === r.field) || {}; const ft = (typeof FIELD_TEXT !== 'undefined' && FIELD_TEXT[r.field]) || {};
     rows.push({key:'field:' + r.field, icon: f.icon || ft.icon || '🌦️', name: fieldGradeName(ft.name || f.name || r.field, weatherGradeOf(r.field, r)) /* TILES1-FIELDS20: its grade */, text: ft.text || f.text || '', short: ({frozen:'A card a side gets +1 Wait', fog:'Attacks miss 1 in 3', rain:'Units heal 2 a round', heatwave:'Units take 1 a round', moon:'Full Moon all fight'})[r.field] || '', art: FIELD_EFFECT_ART_KEY[r.field]}); }
   const named = rs && rs.portent ? rs.portent.effects.some(f=> f.id === 'daynight') : rs && rs.id === 'standard';
   if(named && r.phase === 'cycle' && !(Number(r.phaseLen) === 1)) rows.push({key:'daynight', icon:'🌗', name:'Day and Night', text:`Day and night trade places every ${Number(r.phaseLen) || 3} rounds. Draw +1 on each new Day.`, short:'They trade every 3 rounds', art:'twilight'});
@@ -46837,7 +46848,7 @@ function renderBoard(opts){
     // poison/bleed/scar/corrode already correctly did) makes every status effect survive any
     // number of later reflows within the same round, exactly like the hit that applied it.
     // 2026-12-09 (package BUGS1): rallyBonus comes from the pre-round snapshot, so a rallied unit keeps its Attack during playback.
-    return {uid, slot:rc.slot, gladiatorLeader:!!rc.gladiatorLeader, isLeader:!!rc.isLeader /* LEADER1 */, defId:rc.defId, hp:rc.hp, maxHp:rc.maxHp, atk: rc.atk!=null ? rc.atk : (d.attack||0), rallyBonus:rc.rallyBonus||0, worshipBonus:rc.worshipBonus||0, phaseAtk:rc.phaseAtk||0, ...pl1AuraSnap(rc) /* PL1 (2026-10-24, P24-12) */, shellUntil:rc.shellUntil, shellArmor:rc.shellArmor||0, armorLoss:rc.armorLoss||0, tempered:rc.tempered||0, magicArmorLoss:rc.magicArmorLoss||0, readyDone:!!rc.readyDone, devoured:!!rc.devoured, carnageSeen:rc.carnageSeen||0 /* PIPS2 (2026-12-11) */, bloomDeath:!!rc.bloomDeath /* CARDNEW3 */, momentumKills:rc.momentumKills||0 /* PIPS4 (2026-12-11) */, tempHp:rc.tempHp||0, shield:rc.shield||0, thornsBonus:rc.thornsBonus||0, inspired:rc.inspired||0, dauntN:rc.dauntN||0 /* EN8 */, /* 2026-10-10: was the printed base (Sunspire Envoy's attack flickered back to base mid-round) */ poison:rc.poison||0, bleed:rc.bleed||0, scar:rc.scar||0, stunned:!!rc.stunned, wait:rc.wait||0, chained:!!rc.chained, chains:rc.chains||0 /* ENG-RC1 */, frozen:rc.frozen||0, permafrost:rc.permafrost||0 /* FROSTBITE2 */, asleep:rc.asleep||0, paralyzed:rc.paralyzed||0, blind:rc.blind||0, smoke:rc.smoke||0, tipsy:rc.tipsy||0, confused:rc.confused||0, shocked:rc.shocked||0, corrode:rc.corrode||0, exposed:rc.exposed||0, exploit:rc.exploit||0, sk1Atk:rc.sk1Atk||0, vulnerable:rc.vulnerable||0, feeble:rc.feeble||0 /* ENG50 */, ffCounters:rc.ffCounters||0 /* ENG23 */, inspTokens:rc.inspTokens||0, pounceSpent:!!rc.pounceSpent, helmetGone:!!rc.helmetGone /* ENG27 */ /* ENG21 */ /* SK1 */, _hasteQuick:!!rc._hasteQuick /* HASTENUI (2026-12-09) */, creativity:rc.creativity||0, prayerTokens:rc.prayerTokens||0, staggered:rc.staggered||0, bound:rc.bound||0, webbed:rc.webbed||0, pinDown:rc.pinDown||0 /* ENG14 */, lassoed:rc.lassoed||0, cowering:!!rc.cowering /* ENG15 */, brittle:rc.brittle||0 /* 2026-10-19 (GI) */, hardened:rc.hardened||0, emboldened:rc.emboldened||0 /* FOCUS2 */, ...sk3Snap(rc) /* 2026-10-19 (SK3) */, toxin:rc.toxin||0, gpoison:rc.gpoison||0 /* EN4 */, en5On:rc.en5On||'' /* EN5 */, ctxOn:rc.ctxOn||'' /* ENG25 */, hibernating:!!rc.hibernating /* EN6 */, invisible:rc.invisible||0, invincible:rc.invincible||0, daunts: rc.daunts ? rc.daunts.slice() : [], inBloom:!!rc.inBloom, bloomed:!!rc.bloomed, bloomCopy:!!rc.bloomCopy /* BL */, packChain:rc.packChain||0, packChainBonus:rc.packChainBonus||0, revivedOnce:!!rc.revivedOnce, rememberSpent:!!rc.rememberSpent, water:rc.water||0, burn:rc.burn||0 /* ENG20 */, ...eq2Snap(rc) /* EQ2 (2026-10-24): the piece, its durability, the temporary Health, the Parasite */}; // + revivedOnce (2026-10-17: the Revive mark and its used line)
+    return {uid, slot:rc.slot, gladiatorLeader:!!rc.gladiatorLeader, isLeader:!!rc.isLeader /* LEADER1 */, signId:rc.signId, signAtk:rc.signAtk||0 /* SIGN1 */, defId:rc.defId, hp:rc.hp, maxHp:rc.maxHp, atk: rc.atk!=null ? rc.atk : (d.attack||0), rallyBonus:rc.rallyBonus||0, worshipBonus:rc.worshipBonus||0, phaseAtk:rc.phaseAtk||0, ...pl1AuraSnap(rc) /* PL1 (2026-10-24, P24-12) */, shellUntil:rc.shellUntil, shellArmor:rc.shellArmor||0, armorLoss:rc.armorLoss||0, tempered:rc.tempered||0, magicArmorLoss:rc.magicArmorLoss||0, readyDone:!!rc.readyDone, devoured:!!rc.devoured, carnageSeen:rc.carnageSeen||0 /* PIPS2 (2026-12-11) */, bloomDeath:!!rc.bloomDeath /* CARDNEW3 */, momentumKills:rc.momentumKills||0 /* PIPS4 (2026-12-11) */, tempHp:rc.tempHp||0, shield:rc.shield||0, thornsBonus:rc.thornsBonus||0, inspired:rc.inspired||0, dauntN:rc.dauntN||0 /* EN8 */, /* 2026-10-10: was the printed base (Sunspire Envoy's attack flickered back to base mid-round) */ poison:rc.poison||0, bleed:rc.bleed||0, scar:rc.scar||0, stunned:!!rc.stunned, wait:rc.wait||0, chained:!!rc.chained, chains:rc.chains||0 /* ENG-RC1 */, frozen:rc.frozen||0, permafrost:rc.permafrost||0 /* FROSTBITE2 */, asleep:rc.asleep||0, paralyzed:rc.paralyzed||0, blind:rc.blind||0, smoke:rc.smoke||0, tipsy:rc.tipsy||0, confused:rc.confused||0, shocked:rc.shocked||0, corrode:rc.corrode||0, exposed:rc.exposed||0, exploit:rc.exploit||0, sk1Atk:rc.sk1Atk||0, vulnerable:rc.vulnerable||0, feeble:rc.feeble||0 /* ENG50 */, ffCounters:rc.ffCounters||0 /* ENG23 */, inspTokens:rc.inspTokens||0, pounceSpent:!!rc.pounceSpent, helmetGone:!!rc.helmetGone /* ENG27 */ /* ENG21 */ /* SK1 */, _hasteQuick:!!rc._hasteQuick /* HASTENUI (2026-12-09) */, creativity:rc.creativity||0, prayerTokens:rc.prayerTokens||0, staggered:rc.staggered||0, bound:rc.bound||0, webbed:rc.webbed||0, pinDown:rc.pinDown||0 /* ENG14 */, lassoed:rc.lassoed||0, cowering:!!rc.cowering /* ENG15 */, brittle:rc.brittle||0 /* 2026-10-19 (GI) */, hardened:rc.hardened||0, emboldened:rc.emboldened||0 /* FOCUS2 */, ...sk3Snap(rc) /* 2026-10-19 (SK3) */, toxin:rc.toxin||0, gpoison:rc.gpoison||0 /* EN4 */, en5On:rc.en5On||'' /* EN5 */, ctxOn:rc.ctxOn||'' /* ENG25 */, hibernating:!!rc.hibernating /* EN6 */, invisible:rc.invisible||0, invincible:rc.invincible||0, daunts: rc.daunts ? rc.daunts.slice() : [], inBloom:!!rc.inBloom, bloomed:!!rc.bloomed, bloomCopy:!!rc.bloomCopy /* BL */, packChain:rc.packChain||0, packChainBonus:rc.packChainBonus||0, revivedOnce:!!rc.revivedOnce, rememberSpent:!!rc.rememberSpent, water:rc.water||0, burn:rc.burn||0 /* ENG20 */, ...eq2Snap(rc) /* EQ2 (2026-10-24): the piece, its durability, the temporary Health, the Parasite */}; // + revivedOnce (2026-10-17: the Revive mark and its used line)
   }
   function rowsFor(pl){
     const rr = m.replayRows && m.replayRows[pl.id];
@@ -49229,7 +49240,8 @@ function boardCardHTML(c, defs, opts){
     opts.dance ? 'is-dancing' : '', // victory dance (2026-09-16), see rowHTML above
     opts.scatter ? 'is-scattering' : '', // unit scatter on loss/draw (2026-09-17), see rowHTML above
     boardIsLeader(c) ? 'is-leader' : '', // 2026-12-02 (LEADER1): every leader on the board (the CPU's and a raid ally's too), not only yours
-    (c.phaseAtk || c.phaseHp) ? ('phase-aura ' + ((matchState && matchState.engine && ((matchState.engine.zeitPhase ? matchState.engine.zeitPhase() : matchState.engine.getPhase && matchState.engine.getPhase()) === 'night') /* ENG11 (K6): a dark fight is night */) ? 'phase-night' : 'phase-day')) : '', // Leader summon (2026-09-18, Epic A) — the glowing-border treatment reads matchState directly rather than threading a flag through all 3 rowHTML call sites
+    c.signId && SIGN_FIELDS[c.signId] ? 'is-signed sg-' + c.signId : '', // SIGN1 (2027-01-02): a Leader under a sign field: his frame is the field's
+    ((c.phaseAtk||0) - (c.signAtk||0) || (c.phaseHp||0) - (c.signHp||0)) ? ('phase-aura ' + ((matchState && matchState.engine && ((matchState.engine.zeitPhase ? matchState.engine.zeitPhase() : matchState.engine.getPhase && matchState.engine.getPhase()) === 'night') /* ENG11 (K6): a dark fight is night */) ? 'phase-night' : 'phase-day')) : '', // Leader summon (2026-09-18, Epic A) — the glowing-border treatment reads matchState directly rather than threading a flag through all 3 rowHTML call sites
   ].filter(Boolean).join(' ');
   // Item #14 (Rally): the atk badge shows the LIVE effective attack (base + this round's Rally
   // aura), so the board visibly reflects the buff even though it's never baked into c.atk.
@@ -52746,7 +52758,7 @@ async function resolveRoundCore(opts){
   [1,2].forEach(pid=>{
     ['left','center','right'].forEach(side=>{
       m.players[pid].row[side].forEach(c=>{
-        m.replayCards[c.uid] = {slot:c.slot, gladiatorLeader:!!c.gladiatorLeader, isLeader:!!c.isLeader /* LEADER1 */, atk:c.atk, rallyBonus:c.rallyBonus||0, worshipBonus:c.worshipBonus||0, phaseAtk:c.phaseAtk||0, ...pl1AuraSnap(c) /* PL1 (2026-10-24, P24-12) */, shellUntil:c.shellUntil, shellArmor:c.shellArmor||0, armorLoss:c.armorLoss||0, tempered:c.tempered||0, magicArmorLoss:c.magicArmorLoss||0 /* CARDSTAT2 */, readyDone:!!c.readyDone, devoured:!!c.devoured, carnageSeen:c.carnageSeen||0 /* PIPS2 (2026-12-11) */, bloomDeath:!!c.bloomDeath /* CARDNEW3 */, momentumKills:c.momentumKills||0 /* PIPS4 (2026-12-11) */, tempHp:c.tempHp||0, shield:c.shield||0, thornsBonus:c.thornsBonus||0, inspired:c.inspired||0, dauntN:c.dauntN||0 /* EN8 */, daunts:(c.daunts||[]).map(x=> ({n:x.n})) /* ENG16 (2026-11-24): last round's Daunt marks still cut this round, so the replay's 😨 pip counts them */, hp:c.hp, maxHp:c.maxHp, poison:c.poison||0, bleed:c.bleed||0, scar:c.scar||0, stunned:!!c.stunned, defId:c.defId, wait:c.wait||0, chained:!!c.chained, chains:c.chains||0 /* ENG-RC1 */, frozen:c.frozen||0, permafrost:c.permafrost||0 /* FROSTBITE2 */, asleep:c.asleep||0, paralyzed:c.paralyzed||0, blind:c.blind||0, smoke:c.smoke||0, tipsy:c.tipsy||0, confused:c.confused||0, shocked:c.shocked||0, corrode:c.corrode||0, exposed:c.exposed||0, creativity:c.creativity||0, prayerTokens:c.prayerTokens||0, staggered:c.staggered||0, bound:c.bound||0, webbed:c.webbed||0, pinDown:c.pinDown||0 /* ENG14 */, lassoed:c.lassoed||0, cowering:!!c.cowering /* ENG15 */, brittle:c.brittle||0 /* 2026-10-19 (GI) */, hardened:c.hardened||0, emboldened:c.emboldened||0 /* FOCUS2 */, exploit:c.exploit||0, sk1Atk:c.sk1Atk||0, vulnerable:c.vulnerable||0, feeble:c.feeble||0 /* ENG50 */, ffCounters:c.ffCounters||0 /* ENG23 */, inspTokens:c.inspTokens||0, pounceSpent:!!c.pounceSpent, helmetGone:!!c.helmetGone /* ENG27 */ /* ENG21 */ /* 2026-10-19 (SK1) */, _hasteQuick:!!c._hasteQuick /* HASTENUI (2026-12-09): Hasten's Quick, for the replay's boots */, ...sk3Snap(c) /* 2026-10-19 (SK3) */, toxin:c.toxin||0, gpoison:c.gpoison||0 /* EN4 */, en5On:c._en5On||'' /* EN5 (2026-10-24): the state skills on */, ctxOn:c._ctxOn||'' /* ENG25 (2026-11-05): Loyal / Usurper / Liege on */, hibernating:!!c.hibernating /* EN6 (2026-10-24): Hibernate asleep */, invisible:c.invisible||0, invincible:c.invincible||0, irradiation:c.irradiation||0, inBloom:!!c.inBloom, bloomed:!!c.bloomed, bloomCopy:!!c.bloomCopy /* BL */, packChain:c.packChain||0, packChainBonus:c.packChainBonus||0, revivedOnce:!!c.revivedOnce, rememberSpent:!!c.rememberSpent, water:c.water||0, burn:c.burn||0 /* ENG20 */, crowned:!!c.crowned, transformed:!!c.transformed /* TR (2026-10-21) */, ...eq2Snap(c) /* EQ2 (2026-10-24) */};
+        m.replayCards[c.uid] = {slot:c.slot, gladiatorLeader:!!c.gladiatorLeader, isLeader:!!c.isLeader /* LEADER1 */, signId:c.signId, signAtk:c.signAtk||0 /* SIGN1 */, atk:c.atk, rallyBonus:c.rallyBonus||0, worshipBonus:c.worshipBonus||0, phaseAtk:c.phaseAtk||0, ...pl1AuraSnap(c) /* PL1 (2026-10-24, P24-12) */, shellUntil:c.shellUntil, shellArmor:c.shellArmor||0, armorLoss:c.armorLoss||0, tempered:c.tempered||0, magicArmorLoss:c.magicArmorLoss||0 /* CARDSTAT2 */, readyDone:!!c.readyDone, devoured:!!c.devoured, carnageSeen:c.carnageSeen||0 /* PIPS2 (2026-12-11) */, bloomDeath:!!c.bloomDeath /* CARDNEW3 */, momentumKills:c.momentumKills||0 /* PIPS4 (2026-12-11) */, tempHp:c.tempHp||0, shield:c.shield||0, thornsBonus:c.thornsBonus||0, inspired:c.inspired||0, dauntN:c.dauntN||0 /* EN8 */, daunts:(c.daunts||[]).map(x=> ({n:x.n})) /* ENG16 (2026-11-24): last round's Daunt marks still cut this round, so the replay's 😨 pip counts them */, hp:c.hp, maxHp:c.maxHp, poison:c.poison||0, bleed:c.bleed||0, scar:c.scar||0, stunned:!!c.stunned, defId:c.defId, wait:c.wait||0, chained:!!c.chained, chains:c.chains||0 /* ENG-RC1 */, frozen:c.frozen||0, permafrost:c.permafrost||0 /* FROSTBITE2 */, asleep:c.asleep||0, paralyzed:c.paralyzed||0, blind:c.blind||0, smoke:c.smoke||0, tipsy:c.tipsy||0, confused:c.confused||0, shocked:c.shocked||0, corrode:c.corrode||0, exposed:c.exposed||0, creativity:c.creativity||0, prayerTokens:c.prayerTokens||0, staggered:c.staggered||0, bound:c.bound||0, webbed:c.webbed||0, pinDown:c.pinDown||0 /* ENG14 */, lassoed:c.lassoed||0, cowering:!!c.cowering /* ENG15 */, brittle:c.brittle||0 /* 2026-10-19 (GI) */, hardened:c.hardened||0, emboldened:c.emboldened||0 /* FOCUS2 */, exploit:c.exploit||0, sk1Atk:c.sk1Atk||0, vulnerable:c.vulnerable||0, feeble:c.feeble||0 /* ENG50 */, ffCounters:c.ffCounters||0 /* ENG23 */, inspTokens:c.inspTokens||0, pounceSpent:!!c.pounceSpent, helmetGone:!!c.helmetGone /* ENG27 */ /* ENG21 */ /* 2026-10-19 (SK1) */, _hasteQuick:!!c._hasteQuick /* HASTENUI (2026-12-09): Hasten's Quick, for the replay's boots */, ...sk3Snap(c) /* 2026-10-19 (SK3) */, toxin:c.toxin||0, gpoison:c.gpoison||0 /* EN4 */, en5On:c._en5On||'' /* EN5 (2026-10-24): the state skills on */, ctxOn:c._ctxOn||'' /* ENG25 (2026-11-05): Loyal / Usurper / Liege on */, hibernating:!!c.hibernating /* EN6 (2026-10-24): Hibernate asleep */, invisible:c.invisible||0, invincible:c.invincible||0, irradiation:c.irradiation||0, inBloom:!!c.inBloom, bloomed:!!c.bloomed, bloomCopy:!!c.bloomCopy /* BL */, packChain:c.packChain||0, packChainBonus:c.packChainBonus||0, revivedOnce:!!c.revivedOnce, rememberSpent:!!c.rememberSpent, water:c.water||0, burn:c.burn||0 /* ENG20 */, crowned:!!c.crowned, transformed:!!c.transformed /* TR (2026-10-21) */, ...eq2Snap(c) /* EQ2 (2026-10-24) */};
       });
     });
   });
@@ -53775,7 +53787,7 @@ function fieldEffectOf(m){
     // BAL7 (2026-10-28, CONTENT4-4): the three Tundra-family maps now carry field:'frozen' in mapField, so fightRules sets it and the engine starts
     // with it; this line stays only as the fallback for a fight on those maps built without fightRules (it changes nothing when the field is set).
   }
-  const f = m.engine.getField(); return f ? f.id : null;
+  const f = m.engine.getField(); if(f && SIGN_FIELDS[f.id]) m._vr2Field = f.id; /* SIGN1: the map's own sign lays its patches too (FX.V fieldGround) */ return f ? f.id : null;
 }
 // Field looks (2026-10-09): each field gets its own layer over the board, like Frozen Ground's snow.
 function fieldOverlayHTML(id){
@@ -54224,7 +54236,7 @@ function matchFieldTileHTML(def, cls, attrs, badges){
 // lasting field rule (the High Tide, the Tide-spout, the darkness, the wind…), fanned in a little stack beside the enemy's Deck.
 // Each card says one short line; hover (or hold) shows that rule in full. The stack keeps the old #fieldCondCard id, so the
 // terrain banner still flies into it and a new row still lights it.
-const FIELD2_BIOME = {quicksand:'desert' /* ENG16 (2026-11-02) */, quietContemplation:'alpine' /* 2026-10-19: the Quiet Summit */, psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'}; // 2026-10-16
+const FIELD2_BIOME = {...Object.fromEntries(Object.keys(SIGN_FIELDS).map(k=> [k, SIGN_FIELDS[k].biome])), /* SIGN1 */ quicksand:'desert' /* ENG16 (2026-11-02) */, quietContemplation:'alpine' /* 2026-10-19: the Quiet Summit */, psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'}; // 2026-10-16
 function fieldEnvBiome(key){ if(FIELD2_BIOME[key]) return FIELD2_BIOME[key]; if(/^fk-/.test(key)) return (FIELD_KIND_LOOK[key.slice(3)] || [0, 'forest'])[1]; /* FIELDKINDS2 */ return key === 'dark' ? 'cave' : (key === 'gale' || key === 'wind') ? 'alpine' : /tide|Spout/i.test(key) ? 'water' : /frost/.test(key) ? 'tundra' : (key === 'night' || key === 'twilight' || key === 'misty') ? 'cave' : 'ash'; }
 // The field's rows in a fight (2026-10-15): Map 0's Mist is only a pill (its hover says "?"), not a card; a misty map that cares about
 // the moon adds "The Moon is not visible." to its Mist card.
@@ -54232,6 +54244,7 @@ function matchFieldCondRows(m, fr){
   let rows = fieldConditionRows(fr || {}, fr && fr.fieldKinds ? matchFieldKindDefs(m) : null); // + the decks, for a field kind's `when` (FIELDKINDS2, 2026-12-18)
   if(m && m.arenaRuleset && !m.conquestNode && !m.raidFieldRules) rows = rows.concat(arenaExtraRows(m.arenaRuleset)); // the Arena's rules (2026-10-17)
   if(matchFieldUnrevealed(m)) rows = rows.filter(r=> r.key !== 'misty');
+  rows = rows.filter(r=> !SIGN_FIELDS[r.key]); // SIGN1: the board shows it as its field card (fieldEffectCardHTML)
   rows.forEach(r=>{ if(r.key === 'misty' && mistHidesMoon(m)){ r.text = MISTY_TEXT + ' ' + MISTY_MOON_TEXT; r.short = MISTY_SHORT + ', no moon'; } });
   rows.forEach(r=>{ if(r.selfish) boonRowWithCount(r, boonCountOfMatch(m)); }); // a selfish boon's count, from the enemy's dealt deck (DF3, 2026-10-24)
   return rows;
@@ -54277,6 +54290,7 @@ FIELD_ART.funkyspores = FIELD_ART.sporecloud; FIELD_ART.icefall = FIELD_ART.hail
 // TILES1-FIELDS20 (2026-12-14): the six tile fields' own scenes (/home/claude/briefs/art-fields20.json lists them; art comes later: until a file
 // exists the card shows its icon)
 ['gatorchannels', 'stalactites', 'timberfall', 'mudflats', 'highbranches', 'desertchill'].forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; });
+Object.keys(SIGN_FIELDS).forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; }); // SIGN1 (tools/sign1_art_2027_01_02.py)
 function fieldArtKeyOfRow(row, fr){
   fr = fr || {}; const k = row && row.key;
   if(row && row.as) return (FIELD_AS[row.as] || {}).art || null; // BIOME3 (2026-12-06): a renamed field's own picture or its icon, never its base's (Haunted's ghosts)
@@ -54284,6 +54298,7 @@ function fieldArtKeyOfRow(row, fr){
   if(k === 'permaTide') return fr.rapids ? 'rapids' : 'permatide';
   if(k === 'boon' && row.selfish) return String(row.selfish).toLowerCase(); // a selfish boon's own scene (ART13, 2026-11-14)
   if(k === 'lumberEvery' && /every 2 rounds/.test(row.text || '')) return 'lumberrush'; // Lumber Rush's sawmill, not the Timber Fair (2026-10-18)
+  if(SIGN_FIELDS[k]) return k; // SIGN1
   const map = {gale:'gale', wind:'wind', cloudy:'cloudy', misty:'misty', night:'night', twilight:'twilight', highTide:'hightide', tideSpout:'tidespout',
     swampFever:'swampfever', freezing:'freezing', frost:'frost', frostbite:'frostbite', sandstorm:'sandstorm', heatwave:'scorching', scorching:'scorching',
     eruption:'eruption', lavaTide:'lavatide', petrify:'petrify', bossSurge:'surge', enemyOre:'mines', ashyAfter:'ashy', volcanoGlow:'volcanoglow', awash:'awash',
@@ -54293,7 +54308,7 @@ function fieldArtKeyOfRow(row, fr){
   return map[k] || null;
 }
 function fieldArtOf(key){ const a = key && FIELD_ART[key]; return a && a.art && !/^art\//.test(a.art) ? a.art : ''; } // an unbuilt repo path (no picture yet) shows the icon
-const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon'};
+const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon', ...Object.fromEntries(Object.keys(SIGN_FIELDS).map(k=> [k, k])) /* SIGN1 */};
 /* 2026-11-28 (UIPOLISH1 #5, owner: "a context pip on non-passive field effects: play, pitch, die, per turn; it lights when it triggers, then fades"): per turn, on play / cast, pitch, die. The
    rows below are the ones the engine fires (fieldTick); the Environment card lights them (envCardsFire) and the pip glows with it. */
 const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall' /* FIELD3 */, 'stalactites', 'timberfall', 'mudFlats', 'desertChill' /* TILES1-FIELDS20 */, 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
@@ -54329,10 +54344,11 @@ function fieldEffectCardHTML(m){
   const id = fieldEffectOf(m), f = id && m.engine.getField(); if(!f) return '';
   const left = f.rounds != null ? ` · ${f.rounds} ${f.rounds===1 ? 'round' : 'rounds'} left` : '';
   const fr0 = matchFieldRules(m) || {}; if(id === 'fog' && Number(fr0.fogOdds) > 0) f.text = TX('ui.f3-fog-odds', {n: Number(fr0.fogOdds)}); // FIELD3 (2026-12-01): the Stag-Lord's thicker fog
-  f.name = fieldGradeName(f.name, weatherGradeOf(id, fr0)); // TILES1-FIELDS20 (2026-12-14): Scorching II, Thick Fog II ... (the owner's grades)
+  const sg = SIGN_FIELDS[id]; if(sg){ f.name = sg.name; f.text = signFieldText(f); } // SIGN1
+  f.name = fieldGradeName(f.name, sg ? weatherGradeOf(id, {sign: f}) : weatherGradeOf(id, fr0)); // TILES1-FIELDS20 (2026-12-14): Scorching II, Thick Fog II ... (the owner's grades)
   const def = {id:'__field', name: f.name, icon: f.icon, art: fieldArtOf(FIELD_EFFECT_ART_KEY[id]), rarity:'common', field:{label: f.rounds != null ? `🌐 ${f.rounds} left` : '🌐 Field', title: f.text}};
   return matchFieldTileHTML(def, `field-weather env-card field-${id}`, `tabindex="0" data-fieldhover="1" aria-label="${escapeAttr('Field effect, ' + f.name + ': ' + f.text + left)}"`,
-    `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : '')); // 2026-11-30 (package VFX5): the same pip as the field rows (was a 🕐 tab that never lit); no title, so the emoji set draws it
+    (sg ? `<div class="env-line">${escapeHtml(TX('ui.sg1-short', signNums(f)))}</div>` : '') + `<div class="env-ribbon" aria-hidden="true">Environment</div>` + (FIELD_EVERY_ROUND.has(id) ? `<span class="env-pip" aria-label="Acts every round">⏱</span>` : '')); // 2026-11-30 (package VFX5): the same pip as the field rows (was a 🕐 tab that never lit); no title, so the emoji set draws it
 }
 // Frost strength (2026-10-12, user: "On the +2 and +3 frost effect maps, the frost is a little thicker"): the fight's +Wait.
 function frostLevelOf(m){
@@ -57355,7 +57371,7 @@ function logText(ev){
     case 'positionBeam': return {cls:'', text: ev.lane === 'centre' ? TX('ui.log-position-beam-centre', {name: nm(ev.defId), n: ev.amount}) : ev.lane === 'edge' ? TX('ui.log-position-beam-edge', {name: nm(ev.defId), n: ev.amount}) : TX('ui.log-position-beam-side', {name: nm(ev.defId), n: ev.amount})}; // 2026-10-19 (package EE)
     case 'spell': return {cls:'gold', text:`${sideLabel(ev.side)} cast ${nm(ev.defId)}: ${spellText(getCardDefs()[ev.defId])}`};
     case 'darkCast': return {cls:'', text: ev.on ? TX('ui.log-dark-cast', {name: nm(ev.defId)}) : TX('ui.log-dark-lift')}; // Cast Darkness (2026-10-18, package D)
-    case 'fieldSet': return {cls:'gold', text:`${sideLabel(ev.side)} played ${nm(ev.defId)}: the field changes for ${ev.rounds} rounds.`};
+    case 'fieldSet': if(SIGN_FIELDS[ev.field]) return {cls:'gold', text: TX('ui.sg1-log-set', Object.assign({who: sideLabel(ev.side), field: SIGN_FIELDS[ev.field].name, n: ev.rounds}, signNums(ev.sign)))}; return {cls:'gold', text:`${sideLabel(ev.side)} played ${nm(ev.defId)}: the field changes for ${ev.rounds} rounds.`};
     case 'fieldEnd': return {cls:'', text: ev.back ? 'The played field ends; the ground returns to how it was.' : 'The field clears.'};
     case 'fieldTick': return ev.field==='lavaTide' ? {cls:'', text:`🌋 A lava tide floods the column: ${nm(ev.defId)} takes ${dnLogNum(ev.dmg, ev)} 🔥 fire damage.`} : ev.field==='petrify' ? {cls:'', text:`🪨 ${nm(ev.defId)} turns to stone: no attack this round, and it takes half damage.`} : ev.field==='irradiated' ? {cls:'', text: ev.self ? `☢️ ${nm(ev.defId)} soaks in its own glow: +${ev.tokens||1} Irradiation.` : `☢️ ${nm(ev.srcDefId)} irradiates ${nm(ev.defId)}: +${ev.tokens||0} Irradiation.`} : ev.field==='tideSpout' ? {cls:'', text:`⛲ A tide-spout bursts up through the column${ev.tideIn ? ', and the Tide comes in' : ''}.`} : ev.field==='eruption' ? {cls:'', text:`🌋 The mountain erupts: ${nm(ev.defId)} takes ${dnLogNum(ev.dmg, ev)} 🔥 fire damage.`} : ev.field==='wildfireSweep' || ev.field==='scorchedSweep' ? {cls:'', text: TX('ui.fx-wildfire-sweep-log')} /* FX3; FX4: Wildfire Front */ : ev.field==='wildfire' ? {cls:'', text: TX('ui.fx-wildfire-log', {name: nm(ev.defId), n: dnLogNum(ev.dmg, ev)})} /* FX4 */ : ev.field==='scorched' ? {cls:'', text:`🔥 The scorched ground burns ${nm(ev.defId)}: ${dnLogNum(ev.dmg, ev)} 🔥 fire damage.`} : ev.field==='comet' ? {cls:'', text:`☄️ A comet strikes ${nm(ev.defId)}: ${dnLogNum(ev.dmg, ev)} 🔥 fire damage.`} : ev.field==='cometRain' ? {cls:'', text:`☄️ Comets rain down${ev.left ? ` (${ev.left} more round${ev.left===1?'':'s'})` : ' (the last of them)'}.`} : ev.field==='eruptionReset' ? {cls:'', text:`🌋 The mountain settles: its odds reset, and comets will fall for ${ev.comets||3} rounds.`} : ev.field==='immolation' ? {cls:'', text:`🔥 ${nm(ev.srcDefId)} burns ${nm(ev.defId)} for ${dnLogNum(ev.dmg, ev)}.`} : ev.field==='frozen' ? {cls:'', text:`❄️ ${nm(ev.defId)} is chilled: a freeze counter, +${ev.freeze||ev.wait||1} on its clock.`} : ev.field==='heatwave' ? {cls:'', text:`🔥 ${nm(ev.defId)} wilts in the heat (${ev.dmg != null ? dnLogNum(ev.dmg, ev) : 1}).`} : ev.field==='swampFever' ? {cls:'', text:`🤢 ${nm(ev.defId)} catches swamp fever: +1 Poison.`} : ev.field==='freezing' ? {cls:'', text:`🧊 ${nm(ev.defId)} arrives frozen: a freeze counter, +1 on its clock.`} : {cls:'heal', text:`🌧️ ${nm(ev.defId)} heals ${ev.heal}.`};
     case 'overdraw': return {cls:'', text: `${sideLabel(ev.side)} had a full hand — ${nm(ev.defId)} went to the graveyard for +${ev.lumber||1} 🪵.`};
@@ -59694,6 +59710,9 @@ function statChangeVfx(uid, dAtk, dHp, quiet){
   if(dAtk) statPillPulse(uid, dAtk > 0 ? 'up' : 'down', 'atk');
   if(dHp) statPillPulse(uid, dHp > 0 ? 'up' : 'down', 'hp');
 }
+// SIGN1 (2027-01-02): a Leader answers a sign field: his frame takes its colours (or gives them back) and its mark runs over his picture (FX.V.signLeader)
+function signLeaderFx(el, ev){ if(!el) return; Object.keys(SIGN_FIELDS).forEach(k=> el.classList.toggle('sg-' + k, !!ev.on && k === ev.field)); el.classList.toggle('is-signed', !!ev.on);
+  if(reducedMotion() || !fxAtLeast('low')) return; try{ if(window.FX && FX.V && FX.V.signLeader) FX.V.signLeader(el, {field: ev.field, on: ev.on, level: fxAtLeast('med') ? 'high' : 'low'}); }catch(e){} }
 // Killing blows (2026-10-16, user: "For killing blows, no need to put the additiona - N X. But the 'X' is useful if there's something
 // that triggers based on it. I think if the attacking unit has a trigger ... there is a cross animation on the target. Then the X moves
 // into the attacking card - as if it gained something. This happens quite fast, and early, so that the triggered event happens just as
@@ -61321,6 +61340,7 @@ function field2LogText(ev, nm){
   // ENG26 (2026-11-06, owner 09:29 #3, #4, #6): the escalating Bloom, an Undead unit's heal and cure, a Banner Knoll Leader
   if(ev.type === 'undeadHeal') return {cls:'dmg', text: TX('ui.eng26-log-undead-heal', {name: nm(ev.defId), n: dnLogNum(ev.dmg, ev)})};
   if(ev.type === 'undeadCure') return {cls:'', text: TX('ui.eng26-log-undead-cure', {name: nm(ev.defId), n: ev.bleed})};
+  if(ev.type === 'statusFx' && ev.kind === 'leaderSign') return ev.atk || ev.hp ? {cls: ev.on ? 'gold' : '', text: TX(ev.on ? 'ui.sg1-log-on' : 'ui.sg1-log-off', {name: nm(ev.targetDefId), a: Math.abs(ev.atk), h: Math.abs(ev.hp)})} : null; // SIGN1 (2027-01-02)
   if(ev.type === 'statusFx' && ev.kind === 'leaderBoon') return {cls:'gold', text: TX('ui.eng26-log-leader-boon', {name: nm(ev.targetDefId), a: ev.atk, h: ev.hp})};
   if(ev.type === 'bloom' && ev.parasite) return {cls:'poison', text: TX('ui.en7-log-para-bloom', {unit: nm(ev.defId), target: nm(ev.targetDefId)})}; // EN7 (2026-10-24)
   if(ev.type === 'bloom' && ev.failed) return {cls:'', text: TX('ui.eng9-bloom-fail-log', {name: nm(ev.defId)})}; // ENG9 (2026-10-26, EN7-2)
@@ -63746,6 +63766,7 @@ function renderVfxForEvent(ev){
     if(ev.kind==='sacrificed'){ const se = boardCardEl(ev.attUid); if(se){ floatText(se, '🦷 Sacrifice', 'debuff'); se.classList.add('sac-chomp'); setTimeout(()=> se.classList.remove('sac-chomp'), 700); } }
     // 2026-10-12 skills
     if(ev.kind==='leaderBoon'){ setTimeout(()=>{ const e2 = boardCardEl(ev.targetUid); if(e2){ floatText(e2, `🚩 +${ev.atk}/+${ev.hp}`, 'heal slow'); e2.classList.add('surge-glow'); setTimeout(()=> e2.classList.remove('surge-glow'), 1400); } }, 450); } // ENG26 (2026-11-06): Banner Knoll's Leader +2/+3, once the card has landed
+    if(ev.kind==='leaderSign'){ if(rc){ rc.signId = ev.on ? ev.field : null; rc.signAtk = ev.now ? ev.now.atk : 0; } signLeaderFx(el, ev); } // SIGN1 (2027-01-02)
     if(ev.kind==='surge'){ try{ SoundKit.rageRoar ? SoundKit.rageRoar() : SoundKit.swipeTone(); }catch(e){} if(el){ floatText(el, `🌋 +${ev.atk}/+${ev.hp}`, 'heal slow'); el.classList.add('surge-glow'); setTimeout(()=> el.classList.remove('surge-glow'), 1400); } }
     // 2026-10-12 (09:48, user: "The shell words comes out too fast. And don't say anything just say Shell!. There should be
     // animation across the card over 0.5s"): a pale-blue shell sweeps up the card over half a second, then "Shell!".
@@ -64265,8 +64286,8 @@ function renderVfxForEvent(ev){
   if(ev.type==='statusFx' && (ev.kind==='phaseGrow' || ev.kind==='phaseFade')){
     const grow = ev.kind==='phaseGrow';
     statChangeVfx(ev.attUid, ev.amount||0, ev.hp||0, true);
-    try{ if(grow) SoundKit.growthSwell(); }catch(e){}
-    const el = boardCardEl(ev.attUid);
+    try{ if(grow && !ev.sign) SoundKit.growthSwell(); }catch(e){}
+    const el = ev.sign ? null : boardCardEl(ev.attUid); // SIGN1: a sign field's own look is on the Leader already (signLeaderFx)
     if(el){ el.classList.toggle('phase-aura', grow); el.classList.toggle('phase-night', ev.phase==='night'); if(grow){ el.classList.remove('phase-burst'); void el.offsetWidth; el.classList.add('phase-burst'); setTimeout(()=> el.classList.remove('phase-burst'), 1400); } }
   }
   if(ev.type==='spell'){
@@ -64277,7 +64298,8 @@ function renderVfxForEvent(ev){
     setTimeout(()=>{ try{ renderBoard(); }catch(e){} }, 300);
   }
   if(ev.type==='fieldSet' && matchState){ matchState._vr2Field = ev.field; if(!reducedMotion() && fxAtLeast('low')) matchState._vr2Wait = performance.now() + 450; /* the front lays them as it passes: a redraw meanwhile leaves them alone */ else setTimeout(()=>{ try{ FX.V.fieldGround(document.getElementById('battlefieldEl'), ev.field); }catch(e){} }, 80); } // VFXRUN2: the patches say a field lies here, so they come at every Effects level (the front runs from FX.B)
-  if(ev.type==='fieldSet'){ try{ const F = matchState && matchState.engine && matchState.engine.FIELDS && matchState.engine.FIELDS[ev.field]; if(F) battleToast(`${F.icon} ${F.name}: ${F.text}`, 'ok', 'field'); }catch(e){} }
+  if(ev.type==='fieldSet'){ try{ const F = matchState && matchState.engine && matchState.engine.FIELDS && matchState.engine.FIELDS[ev.field]; if(F) battleToast(SIGN_FIELDS[ev.field] ? `${F.icon} ${SIGN_FIELDS[ev.field].name}: ${signFieldText(ev.sign)}` : `${F.icon} ${F.name}: ${F.text}`, 'ok', 'field'); }catch(e){} }
+  if(ev.type==='fieldEnd' && matchState && (SIGN_FIELDS[ev.field] || SIGN_FIELDS[ev.back])) matchState._vr2Field = SIGN_FIELDS[ev.back] ? ev.back : null; // SIGN1: the map's own sign stands again
   if(ev.type==='elementalEnergy') floatResourceGain(ev, '✨', 'hudElementalEnergyPill', SoundKit.grace);
   // Item drop (item #3, 2026-09-16): a bounty payout now visibly drops a coin out of the
   // kill (gravity + side variation + a little rotation), sourced from the dying card's own

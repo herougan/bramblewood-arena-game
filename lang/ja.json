@@ -8052,5 +8052,14 @@
  "Is that... a potato?": "それ…ジャガイモ？",
  "He is beautiful.": "なんて美しいんだ。",
  "That is his good side.": "こっちが自慢の横顔。",
- "He would not hold still.": "じっとしてくれなくて。"
+ "He would not hold still.": "じっとしてくれなくて。",
+ "Danger Sign": "危険の立て札",
+ "Claw Marks": "爪あと",
+ "Bell Buoy": "鐘つきブイ",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "場のすべてのリーダーは攻撃+{a}、体力+{h}。リーダーのいない側には何もない。",
+ "Leaders +{a}/+{h}": "リーダー+{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "両側とも、あとから来たリーダーにも。終わるときは増えた体力から減り、それで倒れることはない。",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who}が{field}を出した：{n}ラウンドの間リーダー+{a}/+{h}。",
+ "{name} stands taller: +{a}/+{h}.": "{name}が胸を張る：+{a}/+{h}。",
+ "{name} is back to size: −{a}/−{h}.": "{name}は元の大きさに：−{a}/−{h}。"
 }

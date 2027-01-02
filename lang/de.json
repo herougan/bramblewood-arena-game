@@ -8051,5 +8051,14 @@
  "Is that... a potato?": "Ist das... eine Kartoffel?",
  "He is beautiful.": "Er ist wunderschön.",
  "That is his good side.": "Das ist seine Schokoladenseite.",
- "He would not hold still.": "Er wollte nicht stillhalten."
+ "He would not hold still.": "Er wollte nicht stillhalten.",
+ "Danger Sign": "Warnschild",
+ "Claw Marks": "Krallenspuren",
+ "Bell Buoy": "Glockenboje",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "Jeder Anführer auf dem Feld hat +{a} Angriff und +{h} Leben. Eine Seite ohne Anführer bekommt nichts.",
+ "Leaders +{a}/+{h}": "Anführer +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "Beide Seiten, auch ein Anführer, der später kommt. Am Ende geht zuerst das zusätzliche Leben; kein Anführer stirbt daran.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who} spielt {field}: Anführer +{a}/+{h} für {n} Runden.",
+ "{name} stands taller: +{a}/+{h}.": "{name} wächst: +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name} ist wieder wie zuvor: −{a}/−{h}."
 }

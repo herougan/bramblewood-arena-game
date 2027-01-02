@@ -8052,5 +8052,14 @@
  "Is that... a potato?": "Isso é... uma batata?",
  "He is beautiful.": "Ele é lindo.",
  "That is his good side.": "Esse é o melhor lado dele.",
- "He would not hold still.": "Ele não parava quieto."
+ "He would not hold still.": "Ele não parava quieto.",
+ "Danger Sign": "Sinal de Perigo",
+ "Claw Marks": "Marcas de Garras",
+ "Bell Buoy": "Boia de Sino",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "Cada Líder no tabuleiro tem +{a} Ataque e +{h} Vida. Um lado sem Líder não recebe nada.",
+ "Leaders +{a}/+{h}": "Líderes +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "Ambos os lados, e um Líder que chegue depois. No fim, sai primeiro a Vida extra e nenhum Líder cai por isso.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who} jogou {field}: Líderes +{a}/+{h} por {n} rondas.",
+ "{name} stands taller: +{a}/+{h}.": "{name} cresce: +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name} volta ao normal: −{a}/−{h}."
 }

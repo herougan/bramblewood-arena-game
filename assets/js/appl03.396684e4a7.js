@@ -1607,10 +1607,12 @@ function liveStateOf(m, noLog){ return {
     players: m.players, stats: m.stats, log: noLog ? [] : m.log, round: m.round,
     active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
     coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null,
+    fieldNow: m.engine.fieldState ? m.engine.fieldState() : null,
     eyes: m.duel ? standsN() : 0,
   }; }
 function liveTakeState(m, snapshot){
   m.liveCoinPid = snapshot.coinPid === 1 || snapshot.coinPid === 2 ? snapshot.coinPid : null;
+  if(snapshot.fieldNow && m.engine && m.engine.setFieldState) m.engine.setFieldState(snapshot.fieldNow);
   const wasOver = m.over; m.eyes = Math.max(0, Math.min(STANDS_MAX, snapshot.eyes | 0));
   m.players = snapshot.players; m.stats = liveBound(snapshot.stats, '', 0, 400, 1e7) || {}; if(!m.watch){ m.log = Array.isArray(snapshot.log) ? snapshot.log.slice(-200) : []; m.statTally = null; }
   m.round = Number.isInteger(snapshot.round) && snapshot.round > 0 && snapshot.round < 1000 ? snapshot.round : m.round; m.active = snapshot.active === 1 || snapshot.active === 2 ? snapshot.active : m.active;

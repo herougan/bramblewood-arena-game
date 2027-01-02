@@ -4981,5 +4981,8 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1} 托起了 {v2}，但它被卡住了：只能在原地晃动。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1} 把 {v2} 向{v3}猛撞到旁边的单位上！",
  "＋ Add": "＋ 添加",
- "＋ Befriend": "＋ 交个朋友"
+ "＋ Befriend": "＋ 交个朋友",
+ "Somebody put it up. Nobody stayed to explain.": "有人把它立在这里，却没人留下来解释。",
+ "Too high for a bear. Everyone agrees not to measure.": "熊也够不着这么高。大家一致同意：别量了。",
+ "It used to ring for the rocks. There are no rocks here.": "它从前为礁石而响。这里没有礁石。"
 }

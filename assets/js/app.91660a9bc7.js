@@ -1454,6 +1454,8 @@ const FIELD_TEXT = {
   fog:      {name:'Thick Fog', text:'Every attack has a 1-in-3 chance to miss (Flying units see over it).'},
   moon:     {name:'Full Moon', text:'It stays night while the moon is up.'},
 };;
+const SIGN_FIELDS = {dangersign:{icon:'⚠️', name:TX('ui.sg1-danger'), biome:'alpine', bit:'🪵'}, clawmarks:{icon:'🐾', name:TX('ui.sg1-claws'), biome:'forest', bit:'🍂'}, bellbuoy:{icon:'🔔', name:TX('ui.sg1-buoy'), biome:'water', bit:'💧'}};;
+Object.keys(SIGN_FIELDS).forEach(k=>{ FIELD_TEXT[k] = {name: SIGN_FIELDS[k].name, text: signFieldText(1)}; });;
 const TAXO = (typeof BramblewoodTaxonomy !== 'undefined' && BramblewoodTaxonomy) || null;;
 const PHYLUM_ICON = (TAXO && TAXO.PHYLUM_ICON) || {Beast:'🐾', Bird:'🪶', Arthropod:'🐜', Scaled:'🦎', Fish:'🐟', Cephalopod:'🐙', Cnidaria:'🪼', Echinoderm:'⭐', Crawler:'🐌', Elemental:'🔥'};;
 const SPECIES_PHYLUM = (TAXO && TAXO.SPECIES_PHYLUM) || {
@@ -6801,6 +6803,7 @@ const FIELD_EFFECTS = [
   {id:'fog',       group:'field', icon:'🌫️', name:'Fog',            weird:2, cost:1, rules:{field:'fog'}, text:'Thick Fog: attacks miss 1 in 3, except from Flying units.'},
   {id:'rain',      group:'field', icon:'🌧️', name:'Spring Rain',    weird:1, cost:1, rules:{field:'rain'}, text:'Spring Rain: every unit heals 2 at the start of each round.'},
   {id:'heatwave',  group:'field', icon:'🔥', name:'Scorching',      weird:2, cost:1, rules:{field:'heatwave'}, text:TX('ui.e11-scorching1')},
+  ...Object.keys(SIGN_FIELDS).map(k=> ({id:k, group:'field', icon:SIGN_FIELDS[k].icon, name:SIGN_FIELDS[k].name, weird:2, cost:1, rules:{field:k}, text:signFieldText(1), editorOnly:true})),
   {id:'timber',    group:'lumber', icon:'🪵', name:'Timber Fair',   weird:1, cost:1, rules:{lumberEvery:3}, text:TX('ui.i2-lumber-every-n', {n: 3})},
   {id:'lumberrush',group:'lumber', icon:'🪓', name:'Lumber Rush',   weird:2, cost:1, rules:{lumberEvery:2}, text:TX('ui.i2-lumber-every-n', {n: 2})},
   {id:'firstblood',group:'firstBlood', icon:'🩸', name:'First Blood', weird:2, cost:1, rules:{firstBlood:2}, text:'The first Speed 2 unit to attack each round, on either side, hits +2.'},
@@ -7173,6 +7176,7 @@ const BfPillTip = (()=>{
   return {show, hide};
 })();;
 document.addEventListener('click', e=>{ const p = e.target.closest && e.target.closest('.bf-pill, .cnp-fpill'); document.querySelectorAll('.bf-pill.open, .cnp-fpill.open').forEach(x=>{ if(x !== p){ x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } }); if(p){ const on = !p.classList.contains('open'); p.classList.toggle('open', on); p.setAttribute('aria-expanded', String(on)); if(on) BfPillTip.show(p); else BfPillTip.hide(); } else BfPillTip.hide(); });;
+const FIELD2_BIOME = {...Object.fromEntries(Object.keys(SIGN_FIELDS).map(k=> [k, SIGN_FIELDS[k].biome])),   quicksand:'desert'  , quietContemplation:'alpine'  , psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'};;
 const FIELD_ART = {
   darkness:{art:'assets/fields/darkness.png?v=cf29adff7a'}, pitch:{art:'assets/fields/pitch.png?v=780c4fa802'}, absolute:{art:'assets/fields/absolute.png?v=545d05f10c'},
   gale:{art:'assets/fields/gale.png?v=1844e83e30'}, wind:{art:'assets/fields/wind.png?v=9a4df2888c'}, cloudy:{art:'assets/fields/cloudy.png?v=48cf23f899'}, misty:{art:'assets/fields/misty.png?v=61309565e7'},
@@ -7198,7 +7202,8 @@ const FIELD_ART = {
 };;
 FIELD_ART.funkyspores = FIELD_ART.sporecloud;; FIELD_ART.icefall = FIELD_ART.hail;;
 ['gatorchannels', 'stalactites', 'timberfall', 'mudflats', 'highbranches', 'desertchill'].forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; });;
-const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon'};;
+Object.keys(SIGN_FIELDS).forEach(k=>{ FIELD_ART[k] = {art:'art/fields/' + k + '.png'}; });;
+const FIELD_EFFECT_ART_KEY = {frozen:'freezing', heatwave:'scorching', rain:'rain', fog:'misty', moon:'fullmoon', ...Object.fromEntries(Object.keys(SIGN_FIELDS).map(k=> [k, k]))  };;
 const TIDE_SCENE_Y = {none:'calc(100% + 40px)', ebb:'calc(100% - 12px)', flow:'0%', high:'0%'};;
 const TIDE_BOARD_CARDS = '#battlefieldInner .board-row > .board-card';;
 const TIDE_SCENE_MOVE_MS = 1800, TIDE_SCENE_DRY_MS = 7000, TIDE_SCENE_RANK = {none:0, ebb:1, flow:2, high:3};;

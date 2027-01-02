@@ -8051,5 +8051,14 @@
  "Is that... a potato?": "Patatas ba... 'yan?",
  "He is beautiful.": "Ang ganda niya.",
  "That is his good side.": "'Yan ang magandang anggulo niya.",
- "He would not hold still.": "Ayaw kasi niyang pumirmi."
+ "He would not hold still.": "Ayaw kasi niyang pumirmi.",
+ "Danger Sign": "Babala ng Panganib",
+ "Claw Marks": "Bakas ng Kuko",
+ "Bell Buoy": "Boyang may Kampana",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "May +{a} Atake at +{h} Buhay ang bawat Pinuno sa board. Walang makukuha ang panig na walang Pinuno.",
+ "Leaders +{a}/+{h}": "Mga Pinuno +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "Dalawang panig, pati Pinunong dumating nang huli. Pagtapos, ang dagdag na Buhay ang unang mawawala at walang Pinunong babagsak dito.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who}: {field}. Mga Pinuno +{a}/+{h} sa {n} round.",
+ "{name} stands taller: +{a}/+{h}.": "Lumaki si {name}: +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "Balik sa dati si {name}: −{a}/−{h}."
 }

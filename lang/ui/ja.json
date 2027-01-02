@@ -4981,5 +4981,8 @@
  "〰️ {v1} lifts {v2}, but it's boxed in: it bobs in place.": "〰️ {v1}が{v2}を持ち上げたが、挟まれていてその場で揺れるだけ。",
  "〰️ {v1} slams {v2} {v3} into the unit beside it!": "〰️ {v1}が{v2}を{v3}へ隣のユニットに叩きつけた！",
  "＋ Add": "＋ 追加",
- "＋ Befriend": "＋ 友だちになる"
+ "＋ Befriend": "＋ 友だちになる",
+ "Somebody put it up. Nobody stayed to explain.": "誰かが立てた。わけを話す者は残らなかった。",
+ "Too high for a bear. Everyone agrees not to measure.": "熊には高すぎる。測らないことに皆が賛成した。",
+ "It used to ring for the rocks. There are no rocks here.": "昔は岩を知らせて鳴った。ここに岩はない。"
 }

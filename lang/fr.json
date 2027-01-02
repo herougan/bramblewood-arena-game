@@ -8052,5 +8052,14 @@
  "Is that... a potato?": "C'est... une patate ?",
  "He is beautiful.": "Il est magnifique.",
  "That is his good side.": "C'est son meilleur profil.",
- "He would not hold still.": "Il n'arrêtait pas de bouger."
+ "He would not hold still.": "Il n'arrêtait pas de bouger.",
+ "Danger Sign": "Panneau de danger",
+ "Claw Marks": "Marques de griffes",
+ "Bell Buoy": "Bouée à cloche",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "Chaque Chef sur le plateau a +{a} Attaque et +{h} Santé. Un camp sans Chef ne reçoit rien.",
+ "Leaders +{a}/+{h}": "Chefs +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "Les deux camps, et un Chef arrivé plus tard. À la fin, la Santé en plus part d’abord et aucun Chef n’en meurt.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who} joue {field} : Chefs +{a}/+{h} pendant {n} manches.",
+ "{name} stands taller: +{a}/+{h}.": "{name} se dresse : +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name} reprend sa taille : −{a}/−{h}."
 }

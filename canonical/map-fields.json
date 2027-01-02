@@ -1485,7 +1485,8 @@
     "rain",
     "windy",
     "timberFair",
-    "seasons"
+    "seasons",
+    "clawMarks"
    ],
    "fights": {
     "25-1": {
@@ -1586,11 +1587,13 @@
     "25-6": {
      "fields": [
       "windy",
-      "timberFair"
+      "timberFair",
+      "clawMarks"
      ],
      "rules": {
       "wind": "windy",
       "lumberEvery": 3,
+      "field": "clawmarks",
       "misty": false,
       "dark": false,
       "permaTide": false,
@@ -2062,7 +2065,8 @@
    "pool": [
     "awash",
     "tide",
-    "thunderstorm"
+    "thunderstorm",
+    "bellBuoy"
    ],
    "fights": {
     "10-1": {
@@ -2196,10 +2200,12 @@
     },
     "10-8": {
      "fields": [
-      "awash"
+      "awash",
+      "bellBuoy"
      ],
      "rules": {
       "awash": true,
+      "field": "bellbuoy",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3486,7 +3492,8 @@
    "pool": [
     "thunderstorm",
     "oceanSwell",
-    "windy"
+    "windy",
+    "bellBuoy"
    ],
    "fights": {
     "63-1": {
@@ -3585,12 +3592,14 @@
     "63-6": {
      "fields": [
       "oceanSwell",
-      "windy"
+      "windy",
+      "bellBuoy"
      ],
      "rules": {
       "awash": true,
       "awashAs": "oceanSwell",
       "wind": "windy",
+      "field": "bellbuoy",
       "misty": false,
       "dark": false,
       "permaTide": false,
@@ -3635,7 +3644,8 @@
     "landslide",
     "midsummer",
     "fog",
-    "windy"
+    "windy",
+    "dangerSign"
    ],
    "fights": {
     "64-1": {
@@ -3699,10 +3709,12 @@
     },
     "64-4": {
      "fields": [
-      "midsummer"
+      "midsummer",
+      "dangerSign"
      ],
      "rules": {
       "phase": "day",
+      "field": "dangersign",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -3785,7 +3797,8 @@
     "slippery",
     "rain",
     "windy",
-    "wolfHowl"
+    "wolfHowl",
+    "dangerSign"
    ],
    "fights": {
     "65-1": {
@@ -3867,10 +3880,12 @@
     },
     "65-5": {
      "fields": [
-      "slippery"
+      "slippery",
+      "dangerSign"
      ],
      "rules": {
       "slippery": 30,
+      "field": "dangersign",
       "misty": false,
       "dark": false,
       "wind": false,
@@ -4971,7 +4986,8 @@
    "pool": [
     "midsummer",
     "stranglerFig",
-    "jungleDusk"
+    "jungleDusk",
+    "clawMarks"
    ],
    "fights": {
     "29-1": {
@@ -5017,12 +5033,14 @@
     "29-3": {
      "fields": [
       "midsummer",
-      "jungleDusk"
+      "jungleDusk",
+      "clawMarks"
      ],
      "rules": {
       "phase": "day",
       "twilight": true,
       "twilightAs": "jungleDusk",
+      "field": "clawmarks",
       "misty": false,
       "dark": false,
       "wind": false,

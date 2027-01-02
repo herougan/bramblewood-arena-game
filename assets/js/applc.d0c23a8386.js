@@ -506,7 +506,6 @@ const QUEST_COUNTING_MODES = new Set(['ai','conquest','gauntlet','dungeon','asyn
 const SKY_CREEP_BV = {ms: 8500, peak: .1, tail: 2400};;
 const TIDE_TIPS = {high: ['Tide goes in, Ebb goes out.'], flow: ['Tide goes in, Ebb goes out.'], ebb: ['Tide goes in, Ebb goes out.']};;
 const TIDE_TIPS_HIDDEN = {high: ['The water is very high.'], flow: ['The water rises.'], ebb: ['The water falls back.']};;
-const FIELD2_BIOME = {quicksand:'desert'  , quietContemplation:'alpine'  , psychicDampener:'cave', lumberEvery:'forest', firstBlood:'ash', actions:'alpine', collapse:'alpine', midsummer:'desert', dusk:'cave', restless:'cave', awash:'water', lavaSpout:'ash', crushingDepths:'water', hail:'tundra', slippery:'tundra', canopy:'forest', undergrowth:'forest', tallGrass:'forest', glassStorm:'desert', haunted:'cave', landslide:'alpine'};;
 const FIELD_PIP = Object.fromEntries(['funkySpores', 'icefall'  , 'stalactites', 'timberfall', 'mudFlats', 'desertChill'  , 'sporeCloud', 'thunderstorm', 'tangledRoots', 'graspingBriars', 'quicksand', 'haunted', 'consternation', 'hail', 'glassStorm', 'landslide', 'crushingDepths', 'lavaSpout', 'mirage', 'sulphurFumes', 'ashRain', 'arrowSlits', 'awash', 'swampFever', 'frost', 'tideSpout', 'ashyAfter', 'leylines3', 'wildfire', 'eruption', 'lavaTide', 'petrify', 'lumberEvery', 'irradiated', 'immolation',
   'frostbite', 'tide', 'highTide', 'windfall', 'enemyOre'  ].map(k=> [k, '⏱']).concat([['psychicDampener', '⬆️'], ['freezing', '⬆️'], ['bossSurge', '⬆️']  ]));;
 const TIDE_FLOOD_LIFT = 12;;

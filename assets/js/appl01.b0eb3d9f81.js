@@ -66,8 +66,8 @@ function describeEffects(def, liveCard, opt){
   const e = def.effects || {};
   if(def.field){
     const F = FIELD_TEXT;
-    const f = F[def.field.id] || {};
-    lines.push(`Field — ${f.name||def.field.id} for ${def.field.rounds||3} rounds: ${f.text||''}`); lines.push(TX('ui.de-field-replaces'));
+    const f = F[def.field.id] || {}, sg = SIGN_FIELDS[def.field.id] && signFieldText(def.field.sign);
+    lines.push(`Field — ${f.name||def.field.id} for ${def.field.rounds||3} rounds: ${sg || f.text || ''}`); lines.push(TX('ui.de-field-replaces'));
     lines.push(`A free extra action (one field card a turn): it doesn't use your play, and you draw a card.`);
   }
   if(def.cardType==='spell'){ lines.push(`✨ Spell — ${spellText(def)}`); lines.push(def.hazard ? TX('ui.eq-hz-how') : TX('ui.de-spell')); }

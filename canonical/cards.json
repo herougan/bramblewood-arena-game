@@ -18754,6 +18754,78 @@
     "art": "art/cards/full-moon.png"
   },
   {
+    "id": "danger-sign",
+    "name": "Danger Sign",
+    "icon": "⚠️",
+    "cost": 0,
+    "wait": 0,
+    "attack": 0,
+    "health": 1,
+    "rarity": "uncommon",
+    "locked": true,
+    "archetypes": [
+      "Field"
+    ],
+    "field": {
+      "id": "dangersign",
+      "rounds": 3,
+      "sign": 1
+    },
+    "flavor": "Somebody put it up. Nobody stayed to explain.",
+    "effects": {},
+    "numericId": 9632,
+    "uuid": "7072bfd6-2b18-571a-b9f3-dd6d77c52acd",
+    "art": "art/fields/dangersign.png"
+  },
+  {
+    "id": "claw-marks",
+    "name": "Claw Marks",
+    "icon": "🐾",
+    "cost": 0,
+    "wait": 0,
+    "attack": 0,
+    "health": 1,
+    "rarity": "uncommon",
+    "locked": true,
+    "archetypes": [
+      "Field"
+    ],
+    "field": {
+      "id": "clawmarks",
+      "rounds": 3,
+      "sign": 1
+    },
+    "flavor": "Too high for a bear. Everyone agrees not to measure.",
+    "effects": {},
+    "numericId": 9633,
+    "uuid": "05d20d2f-ba68-50d2-a93c-3183dea75853",
+    "art": "art/fields/clawmarks.png"
+  },
+  {
+    "id": "bell-buoy",
+    "name": "Bell Buoy",
+    "icon": "🔔",
+    "cost": 0,
+    "wait": 0,
+    "attack": 0,
+    "health": 1,
+    "rarity": "uncommon",
+    "locked": true,
+    "archetypes": [
+      "Field"
+    ],
+    "field": {
+      "id": "bellbuoy",
+      "rounds": 3,
+      "sign": 1
+    },
+    "flavor": "It used to ring for the rocks. There are no rocks here.",
+    "effects": {},
+    "numericId": 9634,
+    "uuid": "271f8b22-e9aa-5198-978e-cecc1dffa6a6",
+    "art": "art/fields/bellbuoy.png"
+  },
+  {
     "id": "beaver-lumberjack",
     "name": "Beaver Lumberjack",
     "icon": "\ud83e\uddab",

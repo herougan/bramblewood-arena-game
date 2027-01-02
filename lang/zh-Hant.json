@@ -8052,5 +8052,14 @@
  "Is that... a potato?": "那是……馬鈴薯？",
  "He is beautiful.": "他多美啊。",
  "That is his good side.": "這是他好看的一面。",
- "He would not hold still.": "他就是不肯站好。"
+ "He would not hold still.": "他就是不肯站好。",
+ "Danger Sign": "危險告示牌",
+ "Claw Marks": "爪痕",
+ "Bell Buoy": "鐘浮標",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "場上每位領袖+{a}攻擊、+{h}生命。沒有領袖的一方什麼也得不到。",
+ "Leaders +{a}/+{h}": "領袖+{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "雙方都有，後來登場的領袖也有。結束時先失去額外生命，領袖不會因此倒下。",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who}打出{field}：{n}回合內領袖+{a}/+{h}。",
+ "{name} stands taller: +{a}/+{h}.": "{name}昂首挺立：+{a}/+{h}。",
+ "{name} is back to size: −{a}/−{h}.": "{name}恢復原樣：−{a}/−{h}。"
 }

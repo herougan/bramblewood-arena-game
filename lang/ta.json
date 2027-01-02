@@ -8053,5 +8053,14 @@
  "Is that... a potato?": "அது... உருளைக்கிழங்கா?",
  "He is beautiful.": "அவன் அழகாக இருக்கிறான்.",
  "That is his good side.": "அதுதான் அவனுடைய அழகான பக்கம்.",
- "He would not hold still.": "அவன் அசையாமல் நிற்கவே இல்லை."
+ "He would not hold still.": "அவன் அசையாமல் நிற்கவே இல்லை.",
+ "Danger Sign": "அபாயப் பலகை",
+ "Claw Marks": "நகக் கீறல்கள்",
+ "Bell Buoy": "மணி மிதவை",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "களத்திலுள்ள ஒவ்வொரு தலைவருக்கும் +{a} தாக்குதல், +{h} உயிர். தலைவர் இல்லாத பக்கத்துக்கு எதுவும் இல்லை.",
+ "Leaders +{a}/+{h}": "தலைவர்கள் +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "இரு பக்கங்களுக்கும், பின்னர் வரும் தலைவருக்கும். முடியும்போது கூடுதல் உயிர் முதலில் போகும்; எந்தத் தலைவரும் அதனால் வீழ்வதில்லை.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who}: {field}. {n} சுற்றுகளுக்குத் தலைவர்கள் +{a}/+{h}.",
+ "{name} stands taller: +{a}/+{h}.": "{name} நிமிர்கிறது: +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name} பழையபடி: −{a}/−{h}."
 }

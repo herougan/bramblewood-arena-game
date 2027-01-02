@@ -821,6 +821,30 @@
    "rules": {
     "seasons": true
    }
+  },
+  "dangerSign": {
+   "name": "Danger Sign",
+   "rules": {
+    "field": "dangersign"
+   },
+   "slot": "W",
+   "built": true
+  },
+  "clawMarks": {
+   "name": "Claw Marks",
+   "rules": {
+    "field": "clawmarks"
+   },
+   "slot": "W",
+   "built": true
+  },
+  "bellBuoy": {
+   "name": "Bell Buoy",
+   "rules": {
+    "field": "bellbuoy"
+   },
+   "slot": "W",
+   "built": true
   }
  },
  "0": {
@@ -1304,7 +1328,8 @@
    "rain",
    "windy",
    "timberFair",
-   "seasons"
+   "seasons",
+   "clawMarks"
   ],
   "fights": {
    "25-1": [
@@ -1328,7 +1353,8 @@
    ],
    "25-6": [
     "windy",
-    "timberFair"
+    "timberFair",
+    "clawMarks"
    ]
   },
   "boss": {
@@ -1484,7 +1510,8 @@
   "pool": [
    "awash",
    "tide",
-   "thunderstorm"
+   "thunderstorm",
+   "bellBuoy"
   ],
   "fights": {
    "10-1": [
@@ -1512,7 +1539,8 @@
     "thunderstorm"
    ],
    "10-8": [
-    "awash"
+    "awash",
+    "bellBuoy"
    ]
   },
   "boss": {
@@ -1934,7 +1962,8 @@
   "pool": [
    "thunderstorm",
    "oceanSwell",
-   "windy"
+   "windy",
+   "bellBuoy"
   ],
   "fights": {
    "63-1": [
@@ -1956,7 +1985,8 @@
    ],
    "63-6": [
     "oceanSwell",
-    "windy"
+    "windy",
+    "bellBuoy"
    ]
   },
   "boss": {
@@ -1976,7 +2006,8 @@
    "landslide",
    "midsummer",
    "fog",
-   "windy"
+   "windy",
+   "dangerSign"
   ],
   "fights": {
    "64-1": [
@@ -1991,7 +2022,8 @@
     "fog"
    ],
    "64-4": [
-    "midsummer"
+    "midsummer",
+    "dangerSign"
    ],
    "64-5": [
     "landslide"
@@ -2018,7 +2050,8 @@
    "slippery",
    "rain",
    "windy",
-   "wolfHowl"
+   "wolfHowl",
+   "dangerSign"
   ],
   "fights": {
    "65-1": [
@@ -2036,7 +2069,8 @@
     "rain"
    ],
    "65-5": [
-    "slippery"
+    "slippery",
+    "dangerSign"
    ],
    "65-6": [
     "rain",
@@ -2353,7 +2387,8 @@
   "pool": [
    "midsummer",
    "stranglerFig",
-   "jungleDusk"
+   "jungleDusk",
+   "clawMarks"
   ],
   "fights": {
    "29-1": [
@@ -2365,7 +2400,8 @@
    ],
    "29-3": [
     "midsummer",
-    "jungleDusk"
+    "jungleDusk",
+    "clawMarks"
    ],
    "29-4": [
     "stranglerFig"

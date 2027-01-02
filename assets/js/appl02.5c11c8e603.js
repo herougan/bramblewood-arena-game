@@ -356,7 +356,7 @@ function cardActionLogHTML(uid){
 }
 function fieldHoverHTML(){
   const m = matchState; if(!m || !m.engine || !m.engine.getField) return '';
-  const f = m.engine.getField(); if(!f) return '';
+  const f = m.engine.getField(); if(!f) return ''; if(SIGN_FIELDS[f.id]) Object.assign(f, {name: SIGN_FIELDS[f.id].name, text: signFieldText(f)});
   const node = m.conquestNode && (()=>{ try{ return findConquestNode(m.conquestNode.mapId, m.conquestNode.nodeId).node; }catch(e){ return null; } })(), r = (node && node.rules) || {};
   const extra = [];
   let rowsHTML = '';
@@ -5499,7 +5499,7 @@ function pvpPortentHTML(){
 }
 function arenaAllRows(rs){
   const r = (rs && rs.rules) || {}, rows = [];
-  if(r.field && r.field !== 'none'){ const f = FIELD_EFFECTS.find(x=> x.group === 'field' && x.rules.field === r.field) || {}; const ft = (typeof FIELD_TEXT !== 'undefined' && FIELD_TEXT[r.field]) || {};
+  if(r.field && r.field !== 'none' && !SIGN_FIELDS[r.field]  ){ const f = FIELD_EFFECTS.find(x=> x.group === 'field' && x.rules.field === r.field) || {}; const ft = (typeof FIELD_TEXT !== 'undefined' && FIELD_TEXT[r.field]) || {};
     rows.push({key:'field:' + r.field, icon: f.icon || ft.icon || '🌦️', name: fieldGradeName(ft.name || f.name || r.field, weatherGradeOf(r.field, r))  , text: ft.text || f.text || '', short: ({frozen:'A card a side gets +1 Wait', fog:'Attacks miss 1 in 3', rain:'Units heal 2 a round', heatwave:'Units take 1 a round', moon:'Full Moon all fight'})[r.field] || '', art: FIELD_EFFECT_ART_KEY[r.field]}); }
   const named = rs && rs.portent ? rs.portent.effects.some(f=> f.id === 'daynight') : rs && rs.id === 'standard';
   if(named && r.phase === 'cycle' && !(Number(r.phaseLen) === 1)) rows.push({key:'daynight', icon:'🌗', name:'Day and Night', text:`Day and night trade places every ${Number(r.phaseLen) || 3} rounds. Draw +1 on each new Day.`, short:'They trade every 3 rounds', art:'twilight'});

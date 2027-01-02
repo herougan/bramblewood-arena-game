@@ -1110,7 +1110,7 @@ M.fieldEnd = function(host, opts){
   opts = Object.assign({}, opts, host && host.nodeType ? {host} : {}); const f = opts.field || 'frozen'; const {r, box} = skyBox(opts);
   const tile = opts.tile || document.getElementById('fieldCondCard'); const tr = tile && tile.getBoundingClientRect && tile.getBoundingClientRect();
   const tb = tr && tr.width ? over(tr, '') : null; if(tb) tb.style.overflow = 'visible';
-  const glyph = {frozen:'💧', rain:'☀', fog:'·', heatwave:'💨', moon:'✦'}[f] || '🍃';
+  const glyph = {frozen:'💧', rain:'☀', fog:'·', heatwave:'💨', moon:'✦', dangersign:'🪵', clawmarks:'🍂', bellbuoy:'💧'}[f] || '🍃';
   const tp = tb ? bits(tb, 12, ()=> ({cls:'fxb-bit', text:glyph, style:`left:${rnd(10, 90)}%; top:${rnd(10, 90)}%; font-size:13px; color:#fff;`})) : [];
   return run([box, tb], opts, (t)=>{
     if(f === 'frozen'){ const w = bits(box, 1, ()=> ({cls:'fxb-fwash', style:'box-shadow:inset 0 0 40px 10px rgba(235,250,255,.8);'}))[0]; const dr = bits(box, 14, ()=> ({cls:'fxb-drip', style:`left:${rnd(3, 97)}%; top:${rnd(0, 6)}%;`}));
@@ -1414,7 +1414,7 @@ M.onEvent = function(ev, env){
     if(mo.windFrom && mo.windFrom !== from && med){   } else if(med) M.windGust(bf, {from});
     mo.windFrom = from; break; }
   case 'fieldSet': { const V = root.FX && root.FX.V, calm = typeof reducedMotion === 'function' && reducedMotion();
-    { const S = root.SoundKit || (typeof SoundKit !== 'undefined' ? SoundKit : null), q = {frozen:'freezeChime', heatwave:'fireIgnite', rain:'rainPatter', fog:'puff'}[ev.field]; if(q) env.at(90, ()=>{ if(q === 'puff' && V && V.zoneCue) V.zoneCue(q); else if(S && typeof S[q] === 'function') S[q](); }); }
+    { const S = root.SoundKit || (typeof SoundKit !== 'undefined' ? SoundKit : null), q = {frozen:'freezeChime', heatwave:'fireIgnite', rain:'rainPatter', fog:'puff', dangersign:'signPost', clawmarks:'clawRake', bellbuoy:'buoyBell'  }[ev.field]; if(q) env.at(90, ()=>{ if((q === 'puff' || /^(signPost|clawRake|buoyBell)$/.test(q)) && V && V.zoneCue) V.zoneCue(q); else if(S && typeof S[q] === 'function') S[q](); }); }
     if(bf && V && V.fieldFront) env.at(70, ()=>{ const h = document.getElementById('battlefieldEl');   if(h && env.fxAtLeast('low') && !calm) V.fieldFront(h, {field:ev.field, up: !ev.side || isMineSide(m, ev.side), level: med ? 'high' : 'low'}); });
     else if(med) M.fieldSet(bf, {field:ev.field}); }
     env.at(700, ()=> M.fieldLayer(document.getElementById('battlefieldEl'), ev.field)); break;

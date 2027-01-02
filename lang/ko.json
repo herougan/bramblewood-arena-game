@@ -8053,5 +8053,14 @@
  "Is that... a potato?": "저거… 감자야?",
  "He is beautiful.": "정말 아름다워.",
  "That is his good side.": "저게 잘 나온 쪽이야.",
- "He would not hold still.": "가만히 있질 않더라고."
+ "He would not hold still.": "가만히 있질 않더라고.",
+ "Danger Sign": "위험 표지판",
+ "Claw Marks": "발톱 자국",
+ "Bell Buoy": "종 부표",
+ "Every Leader on the board has +{a} Attack and +{h} Health. A side without one gets nothing.": "보드의 모든 리더는 공격 +{a}, 체력 +{h}. 리더가 없는 쪽은 아무것도 얻지 못합니다.",
+ "Leaders +{a}/+{h}": "리더 +{a}/+{h}",
+ "Both sides, and a Leader who arrives later. When it ends, the extra Health goes first and no Leader falls to it.": "양쪽 모두, 나중에 온 리더도 받습니다. 끝나면 늘어난 체력부터 사라지고 그 때문에 쓰러지지 않습니다.",
+ "{who} played {field}: Leaders +{a}/+{h} for {n} rounds.": "{who}: {field}. {n}라운드 동안 리더 +{a}/+{h}.",
+ "{name} stands taller: +{a}/+{h}.": "{name}: 더 커졌습니다, +{a}/+{h}.",
+ "{name} is back to size: −{a}/−{h}.": "{name}: 원래대로, −{a}/−{h}."
 }
