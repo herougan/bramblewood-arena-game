@@ -1,0 +1,652 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:36:33.609Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mbc",
+  "num": 31,
+  "name": "Bone Canyon"
+ },
+ "level": 1,
+ "pool": [
+  "ammonite-fossil",
+  "ashwing-ptarmigan",
+  "badger-trench-digger",
+  "beetle-battering-ram",
+  "dire-wolf-fossil",
+  "dust-devil-kestrel",
+  "ember-jackal",
+  "ent",
+  "fennec-fox",
+  "fire-hawk",
+  "flagellant-vulture",
+  "frillneck-duelist",
+  "horned-lizard",
+  "night-watchman",
+  "ossuary-lammergeier",
+  "pangolin-roller",
+  "prospector-mole",
+  "raptor-fossil",
+  "ravenous-wolverine",
+  "roadrunner-courier",
+  "sabretooth-fossil",
+  "skull-vulture",
+  "squires-mount",
+  "stoat-cutthroat",
+  "tasmanian-devil",
+  "trilobite-fossil",
+  "walrus-icebreaker",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Ammonite",
+  "Rock Ptarmigan",
+  "Badger Trench Digger",
+  "Beetle Battering-Ram",
+  "Dire Wolf Bones",
+  "Common Kestrel",
+  "Ember Jackal",
+  "Barn Owl",
+  "Fennec Fox",
+  "Fire Hawk",
+  "Flagellant Vulture",
+  "Frilled Lizard",
+  "Horned Lizard",
+  "Night Watchman",
+  "Lammergeier",
+  "Pangolin Roller",
+  "Prospector Mole",
+  "Raptor Skeleton",
+  "Wolverine",
+  "Roadrunner",
+  "Sabre-tooth Skull",
+  "Skull Vulture",
+  "Squire's Mount",
+  "Stoat",
+  "Tasmanian Devil",
+  "Trilobite",
+  "Walrus",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "ammonite-fossil",
+   "badger-trench-digger",
+   "dire-wolf-fossil",
+   "ember-jackal",
+   "ent",
+   "fire-hawk",
+   "flagellant-vulture",
+   "night-watchman",
+   "ossuary-lammergeier",
+   "pangolin-roller",
+   "raptor-fossil",
+   "ravenous-wolverine",
+   "sabretooth-fossil",
+   "skull-vulture",
+   "tasmanian-devil",
+   "trilobite-fossil"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:69-1",
+   "label": "vs 69-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-2",
+   "label": "vs 69-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-3",
+   "label": "vs 69-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-4",
+   "label": "vs 69-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-5",
+   "label": "vs 69-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-6",
+   "label": "vs 69-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-7",
+   "label": "vs 69-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 69-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road31",
+   "label": "vs reference deck (Map 31) under 69-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "ammonite-fossil",
+    "ashwing-ptarmigan",
+    "badger-trench-digger",
+    "beetle-battering-ram",
+    "dire-wolf-fossil",
+    "dust-devil-kestrel",
+    "ember-jackal",
+    "ent",
+    "fennec-fox",
+    "fire-hawk",
+    "flagellant-vulture",
+    "frillneck-duelist",
+    "horned-lizard",
+    "ossuary-lammergeier",
+    "pangolin-roller",
+    "prospector-mole",
+    "raptor-fossil",
+    "ravenous-wolverine",
+    "roadrunner-courier",
+    "sabretooth-fossil",
+    "skull-vulture",
+    "squires-mount",
+    "stoat-cutthroat",
+    "tasmanian-devil",
+    "trilobite-fossil",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "ashwing-ptarmigan",
+    "dust-devil-kestrel",
+    "ent",
+    "night-watchman",
+    "ossuary-lammergeier",
+    "skull-vulture"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 6,
+   "moves": 5,
+   "games": 2060,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:flying",
+   "steps": 6,
+   "moves": 1,
+   "games": 2000,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "open",
+   "steps": 6,
+   "moves": 4,
+   "games": 2080,
+   "apartFromEarlier": 14
+  }
+ ],
+ "apart": 6,
+ "seconds": 219,
+ "games": 6620,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "flying x6"
+   ],
+   "deck": {
+    "ent": 3,
+    "night-watchman": 3,
+    "pangolin-roller": 3,
+    "roadrunner-courier": 4,
+    "sabretooth-fossil": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "roadrunner-courier",
+     "name": "Roadrunner",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "sabretooth-fossil",
+     "name": "Sabre-tooth Skull",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "night-watchman",
+     "name": "Night Watchman",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "pangolin-roller",
+     "name": "Pangolin Roller",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8333,
+   "ci": [
+    0.7906,
+    0.876
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 0.45,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "flying",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "label": "vs 69-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "label": "vs 69-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "label": "vs 69-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "label": "vs 69-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "label": "vs 69-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "label": "vs 69-6 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "label": "vs 69-7 miniboss's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 69-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "label": "vs reference deck (Map 31) under 69-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (20 copies at 1+ Lumber, average 1.0)",
+    "economy (4 resource makers)"
+   ],
+   "deck": {
+    "ammonite-fossil": 4,
+    "ember-jackal": 3,
+    "flagellant-vulture": 4,
+    "pangolin-roller": 3,
+    "squires-mount": 3,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "ammonite-fossil",
+     "name": "Ammonite",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "flagellant-vulture",
+     "name": "Flagellant Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "pangolin-roller",
+     "name": "Pangolin Roller",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6708,
+   "ci": [
+    0.6145,
+    0.7271
+   ],
+   "avgLumber": 1,
+   "avgWait": 0.65,
+   "curve": {
+    "1": 20
+   },
+   "resourceMakers": 4,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "label": "vs 69-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "label": "vs 69-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "label": "vs 69-3 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "label": "vs 69-4 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "label": "vs 69-5 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "label": "vs 69-6 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "label": "vs 69-7 miniboss's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 69-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "label": "vs reference deck (Map 31) under 69-2's field",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  },
+  {
+   "focus": "family:flying",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "flying x10"
+   ],
+   "deck": {
+    "ammonite-fossil": 4,
+    "ashwing-ptarmigan": 3,
+    "night-watchman": 3,
+    "pangolin-roller": 3,
+    "prospector-mole": 3,
+    "skull-vulture": 4
+   },
+   "cards": [
+    {
+     "id": "ammonite-fossil",
+     "name": "Ammonite",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "ashwing-ptarmigan",
+     "name": "Rock Ptarmigan",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "night-watchman",
+     "name": "Night Watchman",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "pangolin-roller",
+     "name": "Pangolin Roller",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.6625,
+   "ci": [
+    0.6096,
+    0.7154
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 0.5,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "flying",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "label": "vs 69-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "label": "vs 69-2 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "label": "vs 69-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "label": "vs 69-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "label": "vs 69-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "label": "vs 69-6 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "label": "vs 69-7 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 69-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "label": "vs reference deck (Map 31) under 69-2's field",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 14
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,ashwing-ptarmigan,badger-trench-digger,beetle-battering-ram,dire-wolf-fossil,dust-devil-kestrel,ember-jackal,ent,fennec-fox,fire-hawk,flagellant-vulture,frillneck-duelist,horned-lizard,night-watchman,ossuary-lammergeier,pangolin-roller,prospector-mole,raptor-fossil,ravenous-wolverine,roadrunner-courier,sabretooth-fossil,skull-vulture,squires-mount,stoat-cutthroat,tasmanian-devil,trilobite-fossil,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:flying,open --anchor ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --anchor-min 10 --level 1 --mode map-true"
+}

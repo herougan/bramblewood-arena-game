@@ -1,0 +1,606 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:43:20.460Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mbc",
+  "num": 31,
+  "name": "Bone Canyon"
+ },
+ "level": 1,
+ "pool": [
+  "ammonite-fossil",
+  "badger-trench-digger",
+  "dire-wolf-fossil",
+  "ember-jackal",
+  "ent",
+  "fire-hawk",
+  "flagellant-vulture",
+  "night-watchman",
+  "ossuary-lammergeier",
+  "pangolin-roller",
+  "raptor-fossil",
+  "ravenous-wolverine",
+  "sabretooth-fossil",
+  "skull-vulture",
+  "tasmanian-devil",
+  "trilobite-fossil"
+ ],
+ "poolNames": [
+  "Ammonite",
+  "Badger Trench Digger",
+  "Dire Wolf Bones",
+  "Ember Jackal",
+  "Barn Owl",
+  "Fire Hawk",
+  "Flagellant Vulture",
+  "Night Watchman",
+  "Lammergeier",
+  "Pangolin Roller",
+  "Raptor Skeleton",
+  "Wolverine",
+  "Sabre-tooth Skull",
+  "Skull Vulture",
+  "Tasmanian Devil",
+  "Trilobite"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:69-1",
+   "label": "vs 69-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-2",
+   "label": "vs 69-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-3",
+   "label": "vs 69-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-4",
+   "label": "vs 69-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-5",
+   "label": "vs 69-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-6",
+   "label": "vs 69-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:69-7",
+   "label": "vs 69-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 69-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road31",
+   "label": "vs reference deck (Map 31) under 69-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "ammonite-fossil",
+    "badger-trench-digger",
+    "dire-wolf-fossil",
+    "ember-jackal",
+    "ent",
+    "fire-hawk",
+    "flagellant-vulture",
+    "ossuary-lammergeier",
+    "pangolin-roller",
+    "raptor-fossil",
+    "ravenous-wolverine",
+    "sabretooth-fossil",
+    "skull-vulture",
+    "tasmanian-devil",
+    "trilobite-fossil"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "ent",
+    "night-watchman",
+    "ossuary-lammergeier",
+    "skull-vulture"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 6,
+   "moves": 5,
+   "games": 2000,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:flying",
+   "steps": 10,
+   "moves": 2,
+   "games": 2100,
+   "apartFromEarlier": 7
+  },
+  {
+   "focus": "open",
+   "steps": 7,
+   "moves": 2,
+   "games": 2140,
+   "apartFromEarlier": 7
+  }
+ ],
+ "apart": 6,
+ "seconds": 403,
+ "games": 6720,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "economy (4 resource makers)",
+    "flying x7"
+   ],
+   "deck": {
+    "ember-jackal": 3,
+    "fire-hawk": 3,
+    "flagellant-vulture": 4,
+    "night-watchman": 3,
+    "pangolin-roller": 3,
+    "skull-vulture": 4
+   },
+   "cards": [
+    {
+     "id": "flagellant-vulture",
+     "name": "Flagellant Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "night-watchman",
+     "name": "Night Watchman",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "pangolin-roller",
+     "name": "Pangolin Roller",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6875,
+   "ci": [
+    0.6348,
+    0.7402
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 0.85,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "label": "vs 69-1 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "label": "vs 69-2 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "label": "vs 69-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "label": "vs 69-4 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "label": "vs 69-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "label": "vs 69-6 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "label": "vs 69-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 69-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "label": "vs reference deck (Map 31) under 69-2's field",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "economy (4 resource makers)",
+    "flying x6"
+   ],
+   "deck": {
+    "ember-jackal": 3,
+    "ent": 3,
+    "flagellant-vulture": 4,
+    "night-watchman": 3,
+    "pangolin-roller": 3,
+    "sabretooth-fossil": 4
+   },
+   "cards": [
+    {
+     "id": "flagellant-vulture",
+     "name": "Flagellant Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "sabretooth-fossil",
+     "name": "Sabre-tooth Skull",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "ember-jackal",
+     "name": "Ember Jackal",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "night-watchman",
+     "name": "Night Watchman",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "pangolin-roller",
+     "name": "Pangolin Roller",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6625,
+   "ci": [
+    0.6057,
+    0.7193
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 0.5,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "flying",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "label": "vs 69-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "label": "vs 69-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "label": "vs 69-3 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "label": "vs 69-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "label": "vs 69-5 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "label": "vs 69-6 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "label": "vs 69-7 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 69-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "label": "vs reference deck (Map 31) under 69-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+     "p": 0.7083,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:flying",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 1.1)",
+    "flying x10"
+   ],
+   "deck": {
+    "badger-trench-digger": 4,
+    "ent": 3,
+    "fire-hawk": 3,
+    "night-watchman": 3,
+    "pangolin-roller": 3,
+    "skull-vulture": 4
+   },
+   "cards": [
+    {
+     "id": "badger-trench-digger",
+     "name": "Badger Trench Digger",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "ent",
+     "name": "Barn Owl",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "fire-hawk",
+     "name": "Fire Hawk",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "night-watchman",
+     "name": "Night Watchman",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "pangolin-roller",
+     "name": "Pangolin Roller",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6292,
+   "ci": [
+    0.5724,
+    0.686
+   ],
+   "avgLumber": 1.05,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 3,
+    "1": 13,
+    "2": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "flying",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:69-1",
+     "label": "vs 69-1 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-2",
+     "label": "vs 69-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-3",
+     "label": "vs 69-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-4",
+     "label": "vs 69-4 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-5",
+     "label": "vs 69-5 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-6",
+     "label": "vs 69-6 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:69-7",
+     "label": "vs 69-7 miniboss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 69-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road31",
+     "label": "vs reference deck (Map 31) under 69-2's field",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 69-3's field",
+     "p": 0.5417,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:flying,open --level 1 --mode map-true"
+}
