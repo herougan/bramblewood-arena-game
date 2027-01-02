@@ -75273,12 +75273,12 @@ function duelNextIn(p){
 // both have said what they want: the same, the coin, or a plain fight when one of them tapped Play again
 function duelNextTry(m){
   const N = duelNextOf(m); if(N.done || !N.mine || !N.foe || !m.over) return; N.done = true; duelNextSend(m);
-  const a = m.duel.host ? N.mine : N.foe, b = m.duel.host ? N.foe : N.mine, plain = N.foe.k === 'again', same = a.k === b.k, k = plain ? '' : same ? a.k : ((a.n + b.n) % 2 ? b : a).k, go = ()=>{ if(matchState !== m) return; const d = m.duel; m._nextGo = true; endMatch(); duelAgain(d, k); };
-  if(plain) return go(); duelCoin(N.mine.k, N.foe.k, k, same, go); }
-function duelCoin(mine, foe, k, same, go){ // the Expedition's coin (.ex8-coin), a twist on each face
+  const a = m.duel.host ? N.mine : N.foe, b = m.duel.host ? N.foe : N.mine, plain = N.foe.k === 'again', same = a.k === b.k, k = plain ? '' : same ? a.k : ((a.n + b.n) % 2 ? b : a).k, nextFight = ()=>{ if(matchState !== m) return; const d = m.duel; m._nextGo = true; endMatch(); duelAgain(d, k); };
+  if(plain) return nextFight(); duelCoin(N.mine.k, N.foe.k, k, same, nextFight); }
+function duelCoin(mine, foe, k, same, landed){ // the Expedition's coin (.ex8-coin), a twist on each face
   const still = reducedMotion() || !fxAtLeast('low'), ov = document.createElement('div'); ov.className = 'ex8-coin m2-coin' + (still ? ' still' : ''); ov.setAttribute('role', 'status');
   ov.innerHTML = `<div class="ex8-disc ${k === mine ? 'me' : 'foe'}"><i>${DUEL_TWISTS[mine]}</i><i>${DUEL_TWISTS[foe]}</i></div><p>${escapeHtml(TX('ui.multi2-' + k))}<small>${escapeHtml(TX(same ? 'ui.multi2-same' : 'ui.multi2-coin'))}</small></p>`;
-  document.body.appendChild(ov); try{ SoundKit.coinRegister && SoundKit.coinRegister(); }catch(e){} setTimeout(()=>{ try{ SoundKit.shieldDrop(); }catch(e){} }, still ? 0 : 1050); setTimeout(()=>{ ov.remove(); go(); }, still ? 1400 : 2300); }
+  document.body.appendChild(ov); try{ SoundKit.coinRegister && SoundKit.coinRegister(); }catch(e){} setTimeout(()=>{ try{ SoundKit.shieldDrop(); }catch(e){} }, still ? 0 : 1050); setTimeout(()=>{ ov.remove(); landed(); }, still ? 1400 : 2300); }
 function duelNextPlain(m){ const d = m.duel; if(duelNextOf(m).done) return; duelNextSend(m, 'again'); m._nextGo = true; endMatch(); duelAgain(d); }
 function duelNextBye(m){ if(m && m.duel && m.over && !m._nextGo && liveMatchSub) duelNextSend(m, 'bye'); }
 function duelNextHTML(m){
@@ -75338,7 +75338,7 @@ function standsSend(m, t, x){
   try{ duelOld.net.send(JSON.parse(JSON.stringify(o))); }catch(e){} }
 function standsTagHTML(m){ const n = m.watch ? 0 : m.liveRole === 'host' ? (m.duel ? standsN() : 0) : m.eyes | 0; return m.watch ? `<span class="m2-eyes">👀 ${escapeHtml(TX('ui.multi2-watching'))}</span>` : n ? `<span class="m2-eyes" role="img" aria-label="${escapeAttr(TX('ui.multi2-eyes', {n}))}" title="${escapeAttr(TX('ui.multi2-eyes', {n}))}">👀 ${n}</span>` : ''; }
 function standsPaint(m){ const c = document.querySelector('.live-opponent-tag'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterend', standsTagHTML(m)); }
-function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, heard: Date.now(), timer: 0}; const beat = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> beat(true); beat(true); STAND.timer = setInterval(()=> beat(!(matchState && matchState.watch && !matchState.over)) /* no fight on the page: the board is asked for */, STANDS_BEAT_MS); }
+function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, heard: Date.now(), timer: 0}; const sayHere = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> sayHere(true); sayHere(true); STAND.timer = setInterval(()=> sayHere(!(matchState && matchState.watch && !matchState.over)) /* no fight on the page: the board is asked for */, STANDS_BEAT_MS); }
 function standsIn(msg){
   const S = STAND; if(!S || !msg || (msg.t !== 'board' && msg.t !== 'blows' && msg.t !== 'gone')) return; const m = matchState, mine = m && m.watch && m.watch.seat === S; S.heard = Date.now(); if(m && !mine) return;
   if(msg.t === 'gone'){ if(mine && !m.over && !(m._peerRound && m._peerRound.state && m._peerRound.state.over) /* the last blows are still playing */){ showToast(TX('ui.multi2-ended'), 'warn'); endMatch(); } return; }
