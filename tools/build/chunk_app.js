@@ -9,7 +9,7 @@
 'use strict';
 function load(){ for(const p of ['acorn', __dirname + '/../node_modules/acorn', '/opt/npm-tools/node_modules/acorn']){ try{ return require(p); }catch(e){} } throw new Error('acorn not found'); }
 const fs = require('fs'), acorn = load(), parse = s=> acorn.parse(s, {ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true, allowHashBang: true});
-const N = 6, L = 4; // 2026-12-31: about 300 kB of start functions a file, 500 kB of late ones
+const N = 8, L = 4; // 2026-12-31: about 300 kB of start functions a file, 500 kB of late ones; 2027-01-02 (APPSIZE2): 8 files, not 6: a fix resends less
 const src = fs.readFileSync(0, 'utf8'), ast = parse(src);
 if(ast.body.some(n=> n.directive)) throw new Error('the app script starts with a directive: each file would need it');
 const [listFile, otherFile] = process.argv.slice(2);
@@ -38,9 +38,12 @@ walk(ast);
 // name and what that names stay (50 kB sent).
 const body = new Map(ast.body.filter(n=> n.type === 'FunctionDeclaration').map(n=> [n.id.name, n]));
 const names = (n, out)=>{ if(!n || typeof n.type !== 'string') return out; if(n.type === 'Identifier' && declared.has(n.name)) out.add(n.name); for(const k in n){ const v = n[k]; if(Array.isArray(v)) v.forEach(x=> names(x, out)); else if(v && typeof v.type === 'string') names(v, out); } return out; };
+// 2027-01-02 (APPSIZE2): a screen is not a loader. Those a loader names (to draw again what is open) may leave the start like any other:
+// kept, they were about 100 kB of the first download. app_cover.js --held is the check.
+const SCREEN = /^(render|wire|playDialogue$|openTavern$|openGuild|openCharacterEditor$)|(Panel|Card|Medals|Upgrades|Hero|Track|Fan)HTML$/;
 let saved = new Set([...declared.keys()].filter(n=> /^(load|migrate|cloud|wallet|progress|sf1|deckSync|applySession|livePull|buildCardDefs|res3|awardXp|refreshLevelBadge|grant|unlockCardForPlayer|purchasePackOnce|deckRefit|clampDeck|deckSizeOk)|Migrate|Merge/.test(n)));
-for(let d = 0; d < 2; d++) for(const n of [...saved]) names(body.get(n), saved);
-saved.forEach(n=> keep.add(n));
+for(let d = 0; d < 2; d++) for(const n of [...saved]) if(!SCREEN.test(n)) names(body.get(n), saved);
+saved.forEach(n=> SCREEN.test(n) || keep.add(n));
 // the page's other scripts: a name they declare (a screen group's real function behind the app's stub) or change must not be declared again late
 for(const t of (otherFile ? JSON.parse(fs.readFileSync(otherFile, 'utf8')) : [])){ const a = parse(t); for(const n of a.body){ if(n.type === 'FunctionDeclaration') keep.add(n.id.name); if(n.type === 'VariableDeclaration') n.declarations.forEach(d=> hold(d.id)); } walk(a); }
 
