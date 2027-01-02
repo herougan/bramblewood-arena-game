@@ -2659,14 +2659,14 @@ function pl2BrambleChips(tile, opts){
     if(a) a.onfinish = ()=> c.remove(); else setTimeout(()=> c.remove(), 700);
   }
 }
-function pl2BrambleHitFx(el, tier){
+function pl2BrambleHitFx(el, tier, blocks){
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
   if(typeof fxAtLeast !== 'function' || fxAtLeast('low')){
     const f = document.createElement('span'); f.className = 'pl2-hq-flash'; f.setAttribute('aria-hidden', 'true'); tile.appendChild(f);
     const a = f.animate ? f.animate([{opacity: .85}, {opacity: 0}], {duration: 220 + 40 * (tier || 1), easing: 'ease-out', fill: 'forwards'}) : null;
     if(a) a.onfinish = ()=> f.remove(); else setTimeout(()=> f.remove(), 300);
   }
-  pl2BrambleChips(tile, {n: 2 + 2 * Math.min(4, tier || 1), dir: 'out'});
+  if(!blocks) pl2BrambleChips(tile, {n: 2 + 2 * Math.min(4, tier || 1), dir: 'out'});
 }
 function uip1Bones(d){ return !!d && (d.subtype === 'undead' || (d.species || []).includes('Undead')); }
 function uip1Riser(defId){ try{ const d = getCardDefs()[defId]; return !!d && (uip1Bones(d) || /worm|grub|maggot|mole|larva|burrow|meerkat|skeleton|revenant|ghoul|lich\b/i.test(String(d.animal || '') + ' ' + defId)); }catch(e){ return false; } }

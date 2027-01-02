@@ -2763,7 +2763,7 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 
 ## 2027-01-02 (package VFXRUN4): five more moments [small canvases stepped by transform]
 `bramblewood-fx-v.js` section 24 (`FX.V`). Lab: `manifest/vfxrun4.js`.
-- ✅ **Lumber paid** (`lumberPaid`, 0.43 s, one to three logs) [logChop]: on your deck pile, called when your Lumber goes down while you plan. New: there was nothing.
+- ✅ **Lumber paid** (`lumberPaid`, 0.43 s, one to three logs; the price in pixel digits, 0.8 s) [logChop]: on your deck pile, called when your Lumber goes down while you plan. New: there was nothing.
 - ✅ **Lumber gained** (`lumberGained`, a log every 75 ms, 0.34 s in the air) [logLand]: replaces `SkillFX.lootArc` for Lumber, `FX.B.lumberEvery`, and the emoji of a pitch. Forestry, Midas and a castle's own gain keep theirs.
 - ✅ **A death by what killed it** (`deathBy`, `how: poison | burn | water`, 0.6 s): replaces `bleedOutVfx('poison')`, `burnAwayVfx` and `FX.C.deathWater` in a fight. Water uses the splash of ART36's sheet (`.an36`).
 - ✅ **A low bramble** (`brambleFire`: a small loop from a third of its Health down, larger from 15%; `brambleCrumble`, 0.54 s, when it is struck) [brickFall], beside the cracks it had. `body.castle-danger`: three hard steps down the two sides.
