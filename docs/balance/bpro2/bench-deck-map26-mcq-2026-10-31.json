@@ -1,0 +1,571 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:02:43.179Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mcq",
+  "num": 26,
+  "name": "Copper Quarry"
+ },
+ "level": 1,
+ "pool": [
+  "badger-sapper",
+  "badger-stonemason",
+  "gravel-mole",
+  "honey-badger-fury",
+  "horned-lizard",
+  "magpie-collector",
+  "marmot-stonecutter",
+  "ore-smelter-mole",
+  "pika-hoarder",
+  "prospector-mole",
+  "quarry-troll",
+  "tithe-collector"
+ ],
+ "poolNames": [
+  "Badger Sapper",
+  "Badger Stonemason",
+  "Gravel Mole",
+  "Honey Badger",
+  "Horned Lizard",
+  "Magpie Collector",
+  "Marmot Stonecutter",
+  "Ore-Smelter Mole",
+  "Pika",
+  "Prospector Mole",
+  "Quarry Troll",
+  "Tithe Collector"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:64-1",
+   "label": "vs 64-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-2",
+   "label": "vs 64-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-3",
+   "label": "vs 64-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-4",
+   "label": "vs 64-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-5",
+   "label": "vs 64-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-6",
+   "label": "vs 64-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:64-7",
+   "label": "vs 64-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 64-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road26",
+   "label": "vs reference deck (Map 26) under 64-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "badger-sapper",
+    "badger-stonemason",
+    "honey-badger-fury",
+    "horned-lizard",
+    "magpie-collector",
+    "ore-smelter-mole",
+    "prospector-mole",
+    "quarry-troll"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "gravel-mole",
+    "marmot-stonecutter",
+    "pika-hoarder",
+    "tithe-collector"
+   ],
+   "need": 14
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 6,
+   "moves": 2,
+   "games": 2160,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 18,
+   "moves": 6,
+   "games": 2020,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "open",
+   "steps": 8,
+   "moves": 5,
+   "games": 2060,
+   "apartFromEarlier": 6
+  }
+ ],
+ "apart": 6,
+ "seconds": 447,
+ "games": 6720,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.8)"
+   ],
+   "deck": {
+    "gravel-mole": 3,
+    "honey-badger-fury": 4,
+    "horned-lizard": 4,
+    "magpie-collector": 4,
+    "marmot-stonecutter": 1,
+    "prospector-mole": 4
+   },
+   "cards": [
+    {
+     "id": "honey-badger-fury",
+     "name": "Honey Badger",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "magpie-collector",
+     "name": "Magpie Collector",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "marmot-stonecutter",
+     "name": "Marmot Stonecutter",
+     "copies": 1,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6833,
+   "ci": [
+    0.6293,
+    0.7374
+   ],
+   "avgLumber": 0.8,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 4,
+    "1": 16
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)"
+   ],
+   "deck": {
+    "gravel-mole": 3,
+    "horned-lizard": 3,
+    "magpie-collector": 4,
+    "pika-hoarder": 3,
+    "prospector-mole": 4,
+    "quarry-troll": 3
+   },
+   "cards": [
+    {
+     "id": "magpie-collector",
+     "name": "Magpie Collector",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "horned-lizard",
+     "name": "Horned Lizard",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "pika-hoarder",
+     "name": "Pika",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "quarry-troll",
+     "name": "Quarry Troll",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.6667,
+   "ci": [
+    0.6119,
+    0.7215
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.7917,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)"
+   ],
+   "deck": {
+    "badger-sapper": 3,
+    "gravel-mole": 3,
+    "marmot-stonecutter": 3,
+    "pika-hoarder": 4,
+    "prospector-mole": 3,
+    "tithe-collector": 4
+   },
+   "cards": [
+    {
+     "id": "pika-hoarder",
+     "name": "Pika",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "tithe-collector",
+     "name": "Tithe Collector",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "badger-sapper",
+     "name": "Badger Sapper",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "gravel-mole",
+     "name": "Gravel Mole",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "marmot-stonecutter",
+     "name": "Marmot Stonecutter",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.5,
+   "ci": [
+    0.4418,
+    0.5582
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.95,
+   "curve": {
+    "0": 14,
+    "1": 3,
+    "2": 3
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:64-1",
+     "label": "vs 64-1 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-2",
+     "label": "vs 64-2 skirmish's deck",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-3",
+     "label": "vs 64-3 skirmish's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-4",
+     "label": "vs 64-4 elite's deck",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-5",
+     "label": "vs 64-5 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-6",
+     "label": "vs 64-6 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:64-7",
+     "label": "vs 64-7 miniboss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 64-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road26",
+     "label": "vs reference deck (Map 26) under 64-2's field",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 64-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mcq --pool badger-sapper,badger-stonemason,gravel-mole,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-troll,tithe-collector --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,open --level 1 --mode map-true"
+}
