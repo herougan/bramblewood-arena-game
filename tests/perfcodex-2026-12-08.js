@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'); let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
 const app = fs.readFileSync(path.join(ROOT, 'arena_app.js'), 'utf8'), log = fs.readFileSync(path.join(ROOT, 'docs/CHANGELOG.md'), 'utf8');
-ok(/<div class="ico">\$\{cardIcoHTML\(d, !!opts\.lazyArt\)/.test(app), 'the card face passes lazyArt to the art');
+ok(/<div class="ico">\$\{cardIcoHTML\((?:d|[^\n]*? : d), !!opts\.lazyArt\)/.test(app), 'the card face passes lazyArt to the art');
 ok(/function skillBookKeys\(\)/.test(app) && /function ui18SeenSkillKeys\(\)\{ try\{\s*const now = Date\.now\(\)/.test(app), 'seen skill keys come from skillBookKeys, kept 400 ms');
 ok(/if\(met\.has\(p\.key\)\) return;/.test(app), 'skillBookSeen skips a skill already met');
 ok(/const pre = TAXO \? list\.map\(d=> \(\{chg: TAXO\.isChangeling/.test(app), 'txTypeGroups reads each card type set once');

@@ -3108,7 +3108,7 @@ M.stunPix = function(el, o){ o = o || {}; const b = el && el.querySelector && el
   if(t.animate) t.animate([{rotate: '0deg', scale: '1 1'}, {rotate: '0deg', scale: '1.06 .9', offset: .14}, {rotate: '-5deg', scale: '1 1', offset: .36}, {rotate: '4deg', offset: .58}, {rotate: '-2.5deg', offset: .8}, {rotate: '0deg', scale: '1 1'}], {duration: 480/sp, delay: hit});
   later(()=>{ if(!el.isConnected) return; snd('woodKnock'); const n = 2 + Math.min(3, Math.max(1, o.n || 1)), W = b.offsetWidth, px = Math.max(2, Math.round(W/22)), gw = Math.ceil(W/px), gh = Math.ceil(b.offsetHeight/px), ms = Array(8).fill(58/sp); vrRun(b, vrFilm(['stun', gw, gh, n].join(), ()=> v3Stars(gw, gh, n)), px, '0px', '0px', low ? ms.slice(0, 4) : ms); }, hit); return 1; };
 { const seen = new Set(), was = M.hooks.boardRendered; let got = 0; M.hooks.boardRendered = (m, env)=>{ was(m, env); if(got || !env.fxAtLeast('med') || RM()) return; [...rowCards(true), ...rowCards(false)].forEach(c=>{ const id = c.getAttribute('data-defid'), d = env.defs[id]; if(got || seen.has(id)) return; seen.add(id); if(!d || !/stun/i.test(JSON.stringify(d.effects || {}))) return; got = 1;
-  const i = document.createElement('i'); i.className = 'an36'; i.style.cssText = '--an:2px; position:fixed; left:0; top:0; opacity:.01;'; document.body.append(i); setTimeout(()=> i.remove(), 3000); }); }; }
+  const i = document.createElement('i'); i.className = 'an36'; i.style.cssText = '--an:2px; position:fixed; left:0; top:0; opacity:.01;'; document.body.append(i); const u = (/url\("?([^")]+)/.exec(getComputedStyle(i).backgroundImage) || [])[1]; i.remove(); if(u) new Image().src = u; }); }; }
 function v3Empty(W, H, dir, s){ const rn = vrRnd(s), L = Array.from({length: 7}, ()=> ({x: W*(.25 + rn()*.5), y: H*(.1 + rn()*.45), vx: -dir*(1.2 + rn()*2), vy: 1 + rn()*1.4, c: rn() < .5 ? '#6fd06a' : '#3f9a4a'})), S = [.16, .3, .47, .63, .8].map(y=> [Math.round(H*y), .5 + rn()*.5]);
   return v3Film(W, H, 7, (t, p)=>{ const gap = t < 5 ? 3 : 1, P = 2*(W + H) - 4; if(t < 6) for(let i = 0; i < P; i++){ if((i + t*2) % 6 >= gap) continue; const [x, y] = i < W ? [i, 0] : i < W + H - 1 ? [W - 1, i - W + 1] : i < 2*W + H - 2 ? [2*W + H - 3 - i, H - 1] : [0, P - i]; p(x, y, t < 2 ? '#ffffff' : '#cfe9ff'); }
     if(t < 4) S.forEach(([y, k], i)=>{ const len = W*k*[.7, 1, .7, .35][t], x0 = dir > 0 ? W*(.1 + t*.2) : W*(.9 - t*.2); for(let j = 0; j < len; j++){ const x = x0 + dir*j; p(x, y, j > len*.6 ? '#ffffff' : '#a9d4f5'); if(i % 2 && j > len*.3) p(x, y + 1, '#6aa6d8'); } });
@@ -3227,7 +3227,7 @@ const KICK = {art: ['🖼️', 'ui.bb1-won'], drop: ['✨', 'ui.cos2-drop'], pac
 let cur = null;
 function show(list){
   if(cur) cur.close();
-  const rank = it=> (COS2_DRAWN.has(it.category) ? 100 : 0) + COS.rank(it.rarity);
+  const rank = it=> (cos2Shows(it) ? 100 : 0) + COS.rank(it.rarity);
   const all = list.filter(x=> x && x.it).sort((a, b)=> rank(a.it) - rank(b.it)); if(!all.length) return Promise.resolve();
   const packs = all.filter(x=> x.kind === 'pack'), rest = all.filter(x=> x.kind !== 'pack'), many = all.length > MANY, turn = many ? (packs.length ? packs : rest.slice(-1)) : packs.concat(rest), still = !fxAtLeast('low') || reducedMotion() || !V() || !V().track, back = document.activeElement;
   const ov = document.createElement('div'); ov.className = 'modal-overlay cos2-reveal arv' + (still ? ' is-still' : ''); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov);
@@ -3236,7 +3236,7 @@ function show(list){
   const onKey = e=>{ if(e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); close(); };
   const focus = s=> setTimeout(()=>{ const b = !gone && ov.querySelector(s); if(b) b.focus({preventScroll: true}); }, 30);
   const next = ()=>{ clearTimeout(tm); if(shelved) close(); else if(i + 1 < turn.length) step(); else if(many) shelf(); else close(); };
-  function step(){ if(scene) scene.stop(); const x = turn[++i], it = x.it, k = KICK[x.kind] || ['🎨', COS2_CAT_TX[it.category]], more = i + 1 < turn.length || many, tier = chest1Tier(it.rarity), later = !COS2_DRAWN.has(it.category);
+  function step(){ if(scene) scene.stop(); const x = turn[++i], it = x.it, k = KICK[x.kind] || ['🎨', COS2_CAT_TX[it.category]], more = i + 1 < turn.length || many, tier = chest1Tier(it.rarity), later = !cos2Shows(it);
     ov.style.setProperty('--cos-r', cos2RarColor(it.rarity)); ov.dataset.tier = tier; ov.setAttribute('aria-label', TX(k[1]) + ': ' + _t(it.name));
     ov.innerHTML = `<i class="arv-rays" aria-hidden="true"></i><div class="modal arv-col"><div class="cos2-reveal-kick">${k[0]} ${escapeHtml(TX(k[1]))}${turn.length > 1 ? ` <span class="arv-of">${i + 1}/${turn.length}</span>` : ''}</div>
       <div class="arv-view"><div class="arv-stage" aria-hidden="true"></div></div>

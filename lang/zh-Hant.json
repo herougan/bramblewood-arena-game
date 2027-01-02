@@ -7969,5 +7969,8 @@
  "The Caldera Komodo: Red Moon": "火山口科莫多巨蜥：紅月",
  "Tap the chest!": "點擊寶箱！",
  "Hold to skip": "長按跳過",
- "Hold to see all {n}": "長按查看全部 {n} 個"
+ "Hold to see all {n}": "長按查看全部 {n} 個",
+ "{name} has gone quiet": "{name}沒有回應",
+ "Their phone may be asleep. The fight goes on when they are back.": "對方手機可能休眠了。回來後繼續戰鬥。",
+ "Keep waiting": "繼續等待"
 }

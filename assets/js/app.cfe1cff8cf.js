@@ -7342,6 +7342,7 @@ const COS2_CAT_TX = {profile: 'ui.cos2-cat-profile', avatar: 'ui.cos2-cat-avatar
   'bramble-look': 'ui.cos2-cat-bramble-look', 'lane-pip': 'ui.cos2-cat-lane-pip', 'trigger-plate': 'ui.cos2-cat-trigger-plate', 'tribe-flourish': 'ui.cos2-cat-tribe-flourish', emote: 'ui.cos2-cat-emote', 'map-marker': 'ui.cos2-cat-map-marker',
   trail: 'ui.cos2-cat-trail', 'victory-sting': 'ui.cos2-cat-victory-sting', 'codex-cover': 'ui.cos2-cat-codex-cover', 'ex-heart': 'ui.cos2-cat-ex-heart', 'ex-tally': 'ui.cos2-cat-ex-tally', 'ex-stamp': 'ui.cos2-cat-ex-stamp', 'ex-badge-frame': 'ui.cos2-cat-ex-badge-frame'};;
 const COS2_DRAWN = new Set(['avatar', 'title', 'name-effect', 'banner', 'border', 'decor', 'pet', 'card-skin', 'foil', 'arrival', 'farewell', 'card-back', 'ex-heart', 'ex-tally', 'ex-stamp', 'ex-badge-frame']);;
+const cos2Shows = it=> COS2_DRAWN.has(it.category) || (it.category === 'emote' && !!CASTLE_EMOTE_SKIN[it.id.split(':')[1]]);;
 const COS2_DECOR = ['decor1', 'decor2', 'decor3'];;
 COS.items().forEach(it=>{ if(it.legacy == null) return;
   if(it.category === 'avatar' && !AVATAR_CHARACTERS.some(c=> c.id === it.legacy)) AVATAR_CHARACTERS.push({id: it.legacy, name: it.name, emoji: it.glyph});
@@ -7351,6 +7352,7 @@ COS.items().forEach(it=>{ if(it.legacy == null) return;
 let cos2Toasted = false;;
 if(typeof document !== 'undefined') setTimeout(()=>{ try{ cos2Boot(); }catch(e){} }, 3500);;
 const cos2Pending = [];;
+let cos2SwapWait = 0;;
 let econ4Pend = null;;
 { let pebble = 'Pebble Beach'; try{ const pm = CONQUEST_MAPS.find(m=> m.id === 'mb'  ); if(pm) pebble = pm.name; }catch(e){}
   ACHIEVEMENT_DEFS.push(
@@ -8757,7 +8759,7 @@ const SPEECH_BANKS = {
 const bubbleFollowers = new Set();; let bubbleFollowOn = false;;
 const EMOTE_RARITY = 0.45, EMOTE_GAP_MS = 1400;; let lastEmoteAt = 0;;
 const CHATTER_GAP_MS = 7000, CHATTER_EMOTES = {kill:1, death:1, hurtBig:1, win:1, loss:1}, chatterLast = {A:0, B:0};;
-const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '😅', 'ui.multi1-oops']];;
+const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '🙈', 'ui.multi1-oops']];;
 const castleEmoteOf = id=> CASTLE_EMOTES.find(e=> e[0] === id) || null;;
 const CASTLE_EMOTE_SKIN = {wave:'hello', 'tip-of-the-hat':'hello', ribbit:'hello', nice:'gg', 'good-game':'gg', 'hat-toss':'gg', wow:'wow', cheer:'wow', zoom:'wow', 'seal-laugh':'laugh', howl:'laugh', 'tiny-roar':'laugh', 'campfire-song':'laugh', thinking:'think', 'upside-down-map':'think', sleepy:'think', oops:'oops', phew:'oops'};;
 const CASTLE_CAST = {traveller:1, 'thistle-baron':1, frog:1, beetle:1, hedgehog:1, otternarian:1, shieldback:1, vesper:1, 'raider-otter':0, 'smoke-raccoon':0, 'harp-seal-pup':0, 'snow-ermine':0, 'prospector-mole':0, 'salvager-hermit-crab':0, 'courier-pigeon':0, courier:0};;
@@ -8776,14 +8778,17 @@ document.addEventListener('click', e=>{
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.querySelector('.m1-wheel')){ e.stopPropagation(); castleWheelClose(true); } }, true);;
 window.addEventListener('resize', ()=> castleWheelClose());;
 const DUEL_KEY = 'bw_duel_code_v1', DUEL_HI_MS = 1500, DUEL_SLOW_MS = 12000, DUEL_LIVE_URL = 'https://bramblewood-arena.vercel.app/';;
-const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search), code = gdCodeClean(q.get('duel')), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24); if(!q.has('duel')) return null;
-  const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return gdCodeValid(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();;
+const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search); if(!q.has('duel')) return null;
+  const code = String(q.get('duel')).toUpperCase(), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24);
+  const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return /^[A-Z0-9]{4,6}$/.test(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();;
+let duelOld = null;;
 let DUEL = null;;
+const DUEL_QUIET_MS = 30000;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
-  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return location.reload();
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} });;
-document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(!document.hidden && m && m.mode === 'liveRanked' && m.liveRole === 'peer' && !m.over) p3SendLook(liveMatchSub, false); });;
+document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);;
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [

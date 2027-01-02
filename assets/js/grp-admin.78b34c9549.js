@@ -25,6 +25,7 @@ function resistTypeOptionsList(){
 function resistOptionsList(){
   return [...new Set([...resistElementOptionsList(), ...resistTypeOptionsList()])].sort((a,b)=>resistOptionLabel(a).localeCompare(resistOptionLabel(b)));
 }
+function swarmWhat(t){ const k = String(t).startsWith('skill:') ? String(t).slice(6) : '', d = k && skillDefOf(k); return k ? (d && d.label) || k : String(t); }
 function allSpeciesNames(){ const out = new Set(Object.keys(SPECIES_PHYLUM)); try{ Object.values(getCardDefs()).forEach(d=> (d.species||[]).forEach(x=> x && out.add(x))); }catch(e){} return [...out].sort(); }
 async function deleteCustomCard(id){
   const snapshot = getCardDefs()[id] || null;

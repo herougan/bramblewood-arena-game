@@ -149,6 +149,7 @@ const RUN = `window.__m = {
         return {seen, rush: window.__rush.length, big: window.__rush[0] && window.__rush[0].big, ready: document.querySelectorAll('.achv-claim-btn').length}; });
       ok(ca.seen.length === 1 && ca.seen[0] >= 1 && ca.rush === 1 && ca.big && ca.ready === 0, 'Claim all: one stamp moment for the rows, one big rush, all claimed ' + JSON.stringify(ca));
       await pg.evaluate(()=>{ rewardRush = window.__oRush; switchTab('play'); }); }
+    const noArrival = ()=> pg.evaluate(()=>{ cos2Pending.length = 0; clearTimeout(cos2ShowSoon._t); BWArrive.stop(); }); await noArrival(); // 2027-01-02 (OPEN1): a claimed achievement's cosmetic arrives in its own window after the stamp; closed here as the player would
     // e4. notice claim: the seal stamps and cracks, the ribbon and rush at the crack (not before)
     { const q = await pg.evaluate(async()=>{ openQuestsModal(); await new Promise(r=> setTimeout(r, 400)); dailyNoticeProgress = (q, x)=> x.goal; openQuestsModal(); await new Promise(r=> setTimeout(r, 400));
         window.__qf = []; const o = questRewardFlight; window.__oQf = o; const os = FX.V.sealCrack; window.__oSeal = os; FX.V.sealCrack = (a, b)=>{ window.__sealAt = performance.now(); return os(a, b); }; questRewardFlight = (r, res)=>{ window.__qf.push({at: performance.now(), title: res && res.title}); return o(r, res); };
@@ -163,6 +164,7 @@ const RUN = `window.__m = {
     { const f = await pg.evaluate(async()=>{ const d = window.__def, seen = []; const oc = FX.V.statCount; FX.V.statCount = (c, st, o)=>{ seen.push(st.map(s=> s.k + ':' + s.from + '>' + s.to)); return oc(c, st, o); };
         dopa2ForgeCount(Object.assign({}, d, {attack: d.attack - 1, health: d.health}), d); await new Promise(r=> setTimeout(r, 100)); const k = FX.V.dopaState().kind; FX.V.dopaStop(); FX.V.statCount = oc; return {seen, k, a: d.attack}; });
       ok(f.k === 'statCount' && f.seen.length === 1 && f.seen[0].join() === `atk:${f.a - 1}>${f.a}`, 'Forge: only the stats that grew count ' + JSON.stringify(f)); }
+    await noArrival();
     // f. the queue: a claim cuts a non-blocking moment short and it plays again after; soft busy holds the others, not a claim; a hard window holds a claim; never two at once
     { const q = await pg.evaluate(async()=>{ dopaQ.length = 0; FX.V.dopaStop(); window.__most = 0; const kinds = []; const wrap = k=>{ const o = FX.V[k]; FX.V[k] = (...a)=>{ kinds.push(k); return o(...a); }; return ()=> FX.V[k] = o; };
         const un = ['achvPop', 'sealCrack', 'itemGet', 'statCount'].map(wrap), sleep = ms=> new Promise(r=> setTimeout(r, ms));

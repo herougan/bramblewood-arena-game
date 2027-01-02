@@ -2099,10 +2099,10 @@ function suddenDeathPillHTML(m){
   return bfPillHTML('sd-pill sd-' + st, st >= 2 ? '☠️☠️' : '☠️', name, '', pillTipHTML(name, lines), name, 'bf:sd' + st);
 }
 function cos2ShowSoon(tries){
-  tries = tries || 0; if(!cos2Pending.length || tries > 300) return; clearTimeout(cos2ShowSoon._t);
+  tries = tries || 0; if(!cos2Pending.length) return; clearTimeout(cos2ShowSoon._t);
   cos2ShowSoon._t = setTimeout(()=>{ let ready = false;
-    try{ ready = res3XpScreenReady() && !pl1XpPending && !packRevealBusy() && !storyWindowUp() && (tries > 60 || !(pendingDeckSwap && pendingDeckSwap.length)) && !document.querySelector('.fxf-rcs, .starter-step, .way-scene, .pz-screen, .rr-stage, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest'  ); }catch(e){}
-    if(ready){ const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries ? 400 : 900);
+    try{ ready = res3XpScreenReady() && !pl1XpPending && !packRevealBusy() && !storyWindowUp() && dopaFree('item') && !document.querySelector('.starter-step, .way-scene, .pz-screen, .pass-overlay:not([hidden]), .cos2-reveal, .fxv-chest'  ) && !(pendingDeckSwap && pendingDeckSwap.length && ++cos2SwapWait < 60); }catch(e){}
+    if(ready){ cos2SwapWait = 0; const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries > 300 ? 3000 : tries ? 400 : 900);
 }
 function expCosSync(p){ p = p || expProgPeek(); if(!p) return []; const owned = COS.load().owned; return BramblewoodExProgress.itemsEarned(p).filter(id=> !owned[id] && COS.grant(id, 'expedition')); }
 function pl2BrambleMendFx(el){
@@ -2688,7 +2688,7 @@ function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
   if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
   const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
-  return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔕' : '🔔'}</button>`;
+  return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔇' : '🔔'}</button>`;
 }
 function castleWheelClose(focus){ const w = document.querySelector('.m1-wheel'); if(!w) return; w.remove(); if(focus){ const b = document.querySelector('[data-m1="open"]'); if(b) b.focus(); } }
 function castleWheelOpen(){
