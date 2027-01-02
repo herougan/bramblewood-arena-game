@@ -31,3 +31,4 @@ Read as search extracts only (no page opened whole) unless marked otherwise.
 - Marvel Snap's collection level: https://marvelsnap.com/?p=90269
 - Goal gradient and endowed progress: https://uxdesign.cc/the-power-of-perceived-progress-motivating-users-through-design-e91b1957266b
 What we did with it: sets by default; one line on top with the cards left to the next Collection level and the next missing card; held cards first, missing ones a quiet silhouette with one line.
+What we learned (2027-01-02): sets by default opened no slower than the old All view (390 px first frame 1185 -> 1035 ms at 4x CPU): fewer cards stand on the first page. Not measured: whether players fill sets more.

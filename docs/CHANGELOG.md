@@ -19,6 +19,7 @@
 - **Players, messages:** the Collection level news shows in that line, and talks and toasts stay off the album pages. A continued page no longer repeats the count.
 - Refers to: (a) Animal Crossing's museum, Pokemon TCG Pocket's empty places · (b) goal gradient effect, recognition rather than recall (Nielsen). Titles only: `docs/knowledge/codex-book.md`.
 - Code: CODEX5 marks in `arena_app.js`, `arena_template.html`. Tests: `codex5`; `visui1` and `nav2` follow the new line. Two directions and before / after pictures: `docs/design/codex5/`. Decisions CODEX5-1, -2.
+- Opening the album (tools/perf/perfcodex.js, 4x CPU, 5 runs, same machine back to back), first frame cold / warm: 390 px 1185 / 491 -> 1035 / 392 ms; 1366 px 1600 / 697 -> 1487 / 645 ms.
 
 ## 2027-01-02 Package ROAD6: three easy fights get harder, one hard fight easier
 - **Players, The Ancient Sloth Titan (40-9):** four Gaur stand with him in place of four Glacial Ape-Kings. Won 28 / 22% by the Map reference deck (was 38 / 34, target 27).
