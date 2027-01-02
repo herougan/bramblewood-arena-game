@@ -78,6 +78,8 @@ SCREENS = {
 SCREENS.update({f'way-{k}': S(f"pzCall('wayCurio', MAP_CURIOSITIES.find(c=> c.key === '{k}'))", 'wayCurio wayTalk', r'\.way-', f'way-{k}', '.way-scene')
                 for k in re.findall(r"\{key:'([\w-]+)', map:'\w+', icon:[^\n]*dialogue:'cur_", open(os.path.join(ROOT, 'arena_app.js'), encoding='utf-8').read())})
 
+SCREENS['hide'] = S("hideCall('hdOpen', {map: 'mp'})", 'bramblewood-hide.js', r'\.hd-', 'hide', '.hd')  # 2027-01-02 (HIDE1)
+SCREENS['hide-seek'] = S("hideCall('hdOpen', {map: 'mp', spot: 1, who: 'frog', from: 'Hazel'})", 'bramblewood-hide.js', r'\.hd-', 'seek', '.hd')
 # (screen or '*', rule, regex on the element's name, why it stays). Keep it short; every row needs a reason.
 EXCEPT = [
     ('*', 'small', r'(card-tile|board-card|hq-tile|div\.nm|div\.stats)', 'card-face text is drawn at card scale (style guide section 2)'),
