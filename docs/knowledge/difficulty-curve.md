@@ -45,3 +45,13 @@
 - Before changing a deck, take the leader away and measure. 17-2 went from 76 to 94% without its Spotted Hyena (100 games); 48 card swaps had not passed 80.
 - Decks built for fun are too expensive more than too weak: 0.8 Lumber a card against the reference's 0.3. By cost, three copies of a card change their win rate by +2.4 (free), +1.2 (1 Lumber), -1.6 (2) and -3.9 (3 or more) points on average.
 - Two good free cards add up to more than their sum there: +16 and +16 alone, +38 together (1,152 games, seed 9100).
+
+## What we learned (01-02, ROAD5)
+- The leader is the strongest single knob we have. On 30-3, 466 leaders over the same deck gave 22 to 93% wins; every legal swap of its deck gave 68 to 80%. Free leaders (0 Lumber) left the three decks tried 6 to 12 points harder on average than 1-Lumber ones (200 games each), probably because the others compete with the deck for Lumber.
+- Look at the map's story lines before changing a leader: Map 31's names its boss's vulture.
+- Twice the Shield rule is worth 5 to 6 points on a boss of Maps 31-38 and about 2 on a skirmish (30-3).
+- Seed 7300 read the four changed fights 2 to 5 points harder than fresh seeds did: it is the seed the decks were tuned on. Compare a trial with its own start, never with the target.
+
+## Cheap cards a player owns and leaves out (ROAD5-3)
+- Searched 01-02, titles only (an agent sees no page text); the questions are for a later read. Hearthstone's Smart Deck Builder: *does it look at what a card costs, or only at what other players add?* https://hearthstone.blizzard.com/en-us/news/22938500 · Balatro's signposting: *how does the game point at a strong card without naming it?* https://gamedeveloper.com/design/balatro-creator-unveils-a-few-slick-signposting-strategies · Clash Royale's average Elixir number: *do beginners act on one cost number?* https://royaleapi.com/blog/deck-search-average-elixir
+- Our own measure: fun decks cost 0.6 to 1.05 Lumber a card on Map 31 (one costs 0) and their players hold about 500 free copies each.

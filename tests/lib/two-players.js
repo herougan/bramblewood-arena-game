@@ -24,7 +24,7 @@ async function start(errs){
     await pg.exposeBinding('__relay', ({page}, c, e, p)=>{ pages.forEach(x=>{ if(x !== page) x.evaluate(([c, e, p])=>{ window.__deliver && window.__deliver(c, e, p); }, [c, e, p]).catch(()=>{}); }); }); pg.on('pageerror', e=> errs.push(String(e)));
     if(known) await pg.addInitScript(nm=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); localStorage.setItem('bramblewood_arena_faction', 'otters'); localStorage.setItem('bramblewood_arena_profile', JSON.stringify({name: nm})); sessionStorage.setItem('bramblewood_seen_splash', '1'); }, known);
     await pg.addInitScript(()=> localStorage.setItem('bw_sfxVolume', '0')); await pg.goto(url, {waitUntil: 'domcontentloaded'});
-    await pg.waitForFunction(()=> typeof duelOpen === 'function' && typeof BramblewoodCoop !== 'undefined', null, {timeout: 90000}); await pg.evaluate(NET); return pg; };
+    await pg.waitForFunction(()=> typeof duelOpen === 'function' && typeof BramblewoodCoop !== 'undefined', null, {timeout: 90000}); await pg.evaluate(async()=>{ await Promise.race([cloudInitPromise, new Promise(r=> setTimeout(r, 90000))]).catch(()=>{}); }); /* the start's own client comes a moment after the first screen and would take the place of this one */ await pg.evaluate(NET); return pg; };
   return {b, base, pages, open, until: (pg, fn, arg, ms)=> pg.waitForFunction(fn, arg, {timeout: ms || 20000}).then(()=> true, ()=> false), close: async()=>{ await b.close(); srv.close(); }};
 }
 module.exports = {start, NET};

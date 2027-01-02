@@ -6,6 +6,16 @@
 - Nothing is stored, paid, rated or counted. No rule changed, no database, guests too.
 - **Refers to:** blows (a) Super Auto Pets, a fight worked out once and played on each screen · (b) visibility of system status (Nielsen). Twist (a) Clash Royale's Party Mode, Tekken's endless rematch · (b) the peak-end rule, autonomy. High five (a) Journey and Sky, a gesture instead of words · (b) feedback on every action (juice, Jonasson and Purho). Seats (a) Jackbox's audience, Hearthstone's spectator mode · (b) no dead ends (error recovery, Nielsen). Read first: `docs/knowledge/multiplayer.md`, part 2 (titles only, sizes measured).
 - **Code:** blocks MULTI2_ROUND and MULTI2 in `arena_app.js`; `resolveRound`'s `settle`; `fightFallAndSign` is the old end of a round, shared. Test: `tests/multi2-2027-01-02.js` (three browsers, `tests/lib/two-players.js`). Film: `docs/design/multi2/`. Decisions MULTI2-1 to MULTI2-3.
+## 2027-01-02 Package ACT10: ten new things to do, as pictures (owner 02:53: "suggesting new activities")
+- **Nothing in the game changes.** Ten small activities for the village, the road, both Expedition modes and playing together, each drawn as a phone screen: `docs/design/act10/ten.webp`. None pays, counts or repeats daily.
+- **Build first:** Hide one for a friend (a creature tucked into a painting, sent as a link), The boast (a rival lies about his first hand, or doesn't; then you leave a boast for strangers), Draw it, then fight with it. Step by step: `hide.webp`, `boast.webp`, `draw.webp` beside it. (ACT10-1.)
+- **Refers to:** (a) Hidden Folks, Red Dead Redemption's Liar's Dice, Gartic Phone (the others: `docs/design/act10-log-2027-01-02.md`) · (b) juice, Hick's law, peak-end rule. Read first: `docs/knowledge/small-activities.md` (titles only).
+- **Out of the tree:** 11 pictures of 2026-11-07 (`docs/screens/ui27`), still in the history.
+
+## 2027-01-02 RELEASE0102: the noon release (owner 02:52: "release at 12pm. see you then")
+- **In it:** MAPLOOK1 (boss names, winding road), PUZZLE3 (things to find, win screen, three stone puzzles), BIGBOSS1 (big bosses arrive in their painting, second card pictures), STORYFX1 (18 story scenes you can touch), MULTI1 (play a friend by link, castle emotes), OPEN1 (chests on three taps, cosmetics arrive), EXANIM1 and EXLUPUS1 (both Expedition modes move; Curse of Lupus), VFXRUN3 (shield, ice, risen, arrow, buff, stun, dodge), IDLE1 (creatures breathe), VILLAGE2D, FORGE3, PAGES4, NOTES1 (his skill notes), ROAD3, ROAD4, ROAD5, DEITY1 (lore and pictures only), APPSIZE1, TESTDEBT22.
+- **Fixed, live until now:** a Wilds run could not pass Act 1 (its boss did not open from the map); on small phones the buttons of a lost fight lay below the screen; in live fights the second player sat at the top of their own screen and read Defeat on a win; a unit revived by Restless Dead showed 1 Health.
+- Live data: see the line added after the release.
 
 ## 2027-01-02 Package STORYFX1: the story has pictures you can touch (owner 02:43: "if deserved, I want a good nice effect ... to make our story from 0-40+ interactive and entertaining")
 - **Eighteen of the story's 21 talks (Maps 3 to 49) play in a living picture**, each with its sound and one thing to touch. It turns on the line that is about it.
@@ -17,6 +27,16 @@
 - **Refers to:** (a) Night in the Woods, things in a small scene answer a poke · (b) juice (Jonasson and Purho), staging (Disney).
 - **Code:** `bramblewood-storyfx.js` (in the story's own lazy file), `fx:` on each beat of `bramblewood-story2.js`, `opts.fx` of `StoryUI.stage`, `tools/audio/story.json` + `build_story.py`. Test: `tests/storyfx1-2027-01-02.js`. The table of every beat: `docs/design/storyfx1/plan.md`. Decisions STORYFX1-1, -2. No line, rule, number or reward changed.
 
+## 2027-01-02 Package ROAD5: four easy fights get harder
+- **Players, The Doe Mother (11-7):** two Grey Squirrels stand with her in place of two Dormice. Won 42% by the Map reference deck (was 51 to 52, target 40). Same reward.
+- **Players, Mammoth Rib (30-3):** a Jaguar leads the wolves and the Sabretooth Fossils. Won 64% (was 74 to 75, target 64).
+- **Players, The Bone Keeper (31-7) and The Cathedral Eagle (38-6):** twice the Shield. 37 to 39 -> 31 to 33% (target 27), 31 to 32 -> 26 to 29% (target 20.5). (ROAD5-1.)
+- **Measured:** Maps 0-40, 400 games a fight, two fresh seeds (220033 / 440077), main fights in band: Maps 0-20 134 / 133 -> 135 / 134 of 142, Maps 21-40 132 / 131 -> 135 / 134 of 139; none beyond 20. Each change was accepted on two other seeds (660011 / 880099). No other fight moved.
+- **Left:** 39-7, 8-4, 15-3 are in band; 6-6 has no swap that holds on every seed. (ROAD5-2.)
+- **Fun decks, Maps 31-40:** Bee Drone and Eastern Newt lift them because they are free and the Drone brings a bee at each attack; the players already own them and leave them out. Two ways to show them are proposed, none built. (ROAD5-3, ROAD5-4.)
+- **PRO marks** measured again (4,176 pairings, `docs/balance/pro-ease-road5.json.gz`): Maps 0-40, your reference deck beats the strongest deck of a map 25% of the time, as before. Maps 22, 23 and 25-37 have no PRO fights to measure.
+- **Tools:** `tools/road5/leads.js` (every card as a fight's leader, and its Shield steps), `tools/road5/owns.js` (do the fun-deck players own a card), `tools/road4/funlift.js` takes `mod` (a card with one skill off). Measures in `docs/balance/road5/`. No card or engine number changed.
+- **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when two fresh seeds agree, and accepted on two others.
 ## 2027-01-02 Package EXANIM1: both Expedition modes move, and the Wilds can be finished (owner 02:53: "We need anims for those modes as well!")
 - **Fixed, the Wilds:** the boss at the end of an act could not be entered from the map, so no run could pass Act 1. Live since 01-01 (EXMODES). It opens now, by mouse and by touch, in all three acts.
 - **Two cards merge:** they run into each other and one comes out, with its new numbers.
@@ -24,7 +44,9 @@
 - **Your token walks** the map to the stop you choose. A new act unrolls from your feet to the boss, who comes out of the dark last.
 - **A rival stomps in** from the side with the army behind it. A card you take flies to your army; the one it replaces drops away.
 - **A run begins** with the mode's painting opening over the screen; leaders and starting cards answer your tap; ten wins are counted one by one and stamped.
-- **The run's end** shows the army and artefacts that got you there, and the leader you are nearest to unlocking, with how far.
+- **The run's end** shows the army and artefacts that got you there, and how far you are from the next leader (who it is stays a secret).
+- **Taps without an answer** in a whole run: Rivals 52 to 34 of about 140, the Wilds 31 to 16 of about 100.
+- **Start a run** stays in sight at the run's end, also at 360 x 740. **"Quest done"** is read at the top, never on Continue.
 - 0.2 to 0.9 s each, a tap goes on at once, off with reduced motion or Effects None. No rule, number or reward changed.
 - **Refers to:** (a) Super Auto Pets (two of a kind become one), Slay the Spire (the walk on the map), Balatro (a number that lands) · (b) anticipation and follow-through (Disney), visibility of system status (Nielsen), goal gradient, peak-end rule.
 - **Code:** the EXANIM1 block in `bramblewood-expedition-ui.js` / `.css`; `tools/rogue/exfilm.js` plays both modes by taps and lists every cut. Test: `tests/exanim1-2027-01-02.js`. Design and the table against six games: `docs/design/exanim1-2027-01-02.md`. Decisions EXANIM1-1, -2.
