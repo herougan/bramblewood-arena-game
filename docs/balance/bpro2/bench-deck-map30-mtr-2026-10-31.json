@@ -1,0 +1,754 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:32:50.958Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mtr",
+  "num": 30,
+  "name": "The Tar Pits"
+ },
+ "level": 1,
+ "pool": [
+  "barrow-leech-bat",
+  "basalt-boar",
+  "bison-bulldozer",
+  "carrion-crow",
+  "corpse-flower-beetle",
+  "dire-wolf-fossil",
+  "dune-packrat",
+  "flagellant-vulture",
+  "grindstone-boar",
+  "raven-scout",
+  "sabretooth-fossil",
+  "sandstorm-roc",
+  "skull-vulture",
+  "timber-wolf-pack"
+ ],
+ "poolNames": [
+  "Common Vampire Bat",
+  "Wild Boar",
+  "Bison",
+  "Carrion Crow",
+  "Burying Beetle",
+  "Dire Wolf Bones",
+  "Dune Packrat",
+  "Flagellant Vulture",
+  "Grindstone Boar",
+  "Raven Scout",
+  "Sabre-tooth Skull",
+  "Vulture",
+  "Skull Vulture",
+  "Grey Wolf"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": null,
+  "anchorMin": 0
+ },
+ "settings": {
+  "seed": "bpro2",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:68-1",
+   "label": "vs 68-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-2",
+   "label": "vs 68-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-3",
+   "label": "vs 68-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-4",
+   "label": "vs 68-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-5",
+   "label": "vs 68-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-6",
+   "label": "vs 68-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-7",
+   "label": "vs 68-7 boss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 68-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road30",
+   "label": "vs reference deck (Map 30) under 68-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "carrion-crow",
+    "flagellant-vulture"
+   ],
+   "need": 6
+  },
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "barrow-leech-bat",
+    "basalt-boar",
+    "bison-bulldozer",
+    "corpse-flower-beetle",
+    "dire-wolf-fossil",
+    "dune-packrat",
+    "flagellant-vulture",
+    "grindstone-boar",
+    "sabretooth-fossil",
+    "sandstorm-roc",
+    "skull-vulture",
+    "timber-wolf-pack"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "barrow-leech-bat",
+    "carrion-crow",
+    "raven-scout",
+    "skull-vulture"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 5,
+   "moves": 2,
+   "games": 1700,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": 14
+  },
+  {
+   "focus": "family:flying",
+   "steps": 5,
+   "moves": 3,
+   "games": 1560,
+   "apartFromEarlier": 7
+  },
+  {
+   "focus": "open",
+   "steps": 4,
+   "moves": 1,
+   "games": 1520,
+   "apartFromEarlier": 9
+  }
+ ],
+ "apart": 6,
+ "seconds": 379,
+ "games": 6940,
+ "decks": [
+  {
+   "focus": "family:flying",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "economy (7 resource makers)",
+    "flying x9"
+   ],
+   "deck": {
+    "basalt-boar": 3,
+    "carrion-crow": 3,
+    "flagellant-vulture": 4,
+    "grindstone-boar": 4,
+    "raven-scout": 3,
+    "skull-vulture": 3
+   },
+   "cards": [
+    {
+     "id": "flagellant-vulture",
+     "name": "Flagellant Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "grindstone-boar",
+     "name": "Grindstone Boar",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "basalt-boar",
+     "name": "Wild Boar",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.6292,
+   "ci": [
+    0.5733,
+    0.6851
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 0.85,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "flying",
+     "n": 9
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.5417,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "flying x6"
+   ],
+   "deck": {
+    "basalt-boar": 3,
+    "carrion-crow": 3,
+    "dune-packrat": 3,
+    "grindstone-boar": 4,
+    "raven-scout": 3,
+    "sabretooth-fossil": 4
+   },
+   "cards": [
+    {
+     "id": "grindstone-boar",
+     "name": "Grindstone Boar",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "sabretooth-fossil",
+     "name": "Sabre-tooth Skull",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "basalt-boar",
+     "name": "Wild Boar",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6042,
+   "ci": [
+    0.5481,
+    0.6603
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "flying",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.4167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 12
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "flying x10"
+   ],
+   "deck": {
+    "carrion-crow": 3,
+    "corpse-flower-beetle": 4,
+    "grindstone-boar": 2,
+    "raven-scout": 3,
+    "skull-vulture": 4,
+    "timber-wolf-pack": 4
+   },
+   "cards": [
+    {
+     "id": "corpse-flower-beetle",
+     "name": "Burying Beetle",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "timber-wolf-pack",
+     "name": "Grey Wolf",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "grindstone-boar",
+     "name": "Grindstone Boar",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.5833,
+   "ci": [
+    0.5252,
+    0.6415
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1.05,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "flying",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.1667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.4583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "economy",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "economy (7 resource makers)",
+    "flying x6"
+   ],
+   "deck": {
+    "basalt-boar": 3,
+    "bison-bulldozer": 3,
+    "carrion-crow": 3,
+    "corpse-flower-beetle": 4,
+    "flagellant-vulture": 4,
+    "skull-vulture": 3
+   },
+   "cards": [
+    {
+     "id": "corpse-flower-beetle",
+     "name": "Burying Beetle",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "flagellant-vulture",
+     "name": "Flagellant Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "basalt-boar",
+     "name": "Wild Boar",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "bison-bulldozer",
+     "name": "Bison",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.5167,
+   "ci": [
+    0.4583,
+    0.575
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "flying",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.5,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mtr --pool barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:flying,open --level 1 --mode map-true"
+}

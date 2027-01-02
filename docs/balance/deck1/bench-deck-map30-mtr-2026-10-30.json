@@ -1,0 +1,807 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:26:29.206Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mtr",
+  "num": 30,
+  "name": "The Tar Pits"
+ },
+ "level": 1,
+ "pool": [
+  "anhinga-spearbird",
+  "baby-horned-capybara",
+  "banded-sea-krait",
+  "barrow-leech-bat",
+  "basalt-boar",
+  "beetle-battering-ram",
+  "bison-bulldozer",
+  "carrion-crow",
+  "corpse-flower-beetle",
+  "dire-wolf-fossil",
+  "dune-packrat",
+  "fishing-cat",
+  "flagellant-vulture",
+  "grindstone-boar",
+  "mosquito-cloud",
+  "prospector-mole",
+  "raven-scout",
+  "sabretooth-fossil",
+  "sandstorm-roc",
+  "skull-vulture",
+  "squires-mount",
+  "stoat-cutthroat",
+  "swamp-rabbit",
+  "timber-wolf-pack",
+  "walrus-icebreaker",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Anhinga",
+  "Capybara",
+  "Sea Krait",
+  "Common Vampire Bat",
+  "Wild Boar",
+  "Beetle Battering-Ram",
+  "Bison",
+  "Carrion Crow",
+  "Burying Beetle",
+  "Dire Wolf Bones",
+  "Dune Packrat",
+  "Fishing Cat",
+  "Flagellant Vulture",
+  "Grindstone Boar",
+  "Mosquito",
+  "Prospector Mole",
+  "Raven Scout",
+  "Sabre-tooth Skull",
+  "Vulture",
+  "Skull Vulture",
+  "Squire's Mount",
+  "Stoat",
+  "Swamp Rabbit",
+  "Grey Wolf",
+  "Walrus",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "barrow-leech-bat",
+   "basalt-boar",
+   "bison-bulldozer",
+   "carrion-crow",
+   "corpse-flower-beetle",
+   "dire-wolf-fossil",
+   "dune-packrat",
+   "flagellant-vulture",
+   "grindstone-boar",
+   "raven-scout",
+   "sabretooth-fossil",
+   "sandstorm-roc",
+   "skull-vulture",
+   "timber-wolf-pack"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:68-1",
+   "label": "vs 68-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-2",
+   "label": "vs 68-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-3",
+   "label": "vs 68-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-4",
+   "label": "vs 68-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-5",
+   "label": "vs 68-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-6",
+   "label": "vs 68-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:68-7",
+   "label": "vs 68-7 boss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 68-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road30",
+   "label": "vs reference deck (Map 30) under 68-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "carrion-crow",
+    "flagellant-vulture"
+   ],
+   "need": 6
+  },
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "anhinga-spearbird",
+    "banded-sea-krait",
+    "barrow-leech-bat",
+    "basalt-boar",
+    "beetle-battering-ram",
+    "bison-bulldozer",
+    "corpse-flower-beetle",
+    "dire-wolf-fossil",
+    "dune-packrat",
+    "fishing-cat",
+    "flagellant-vulture",
+    "grindstone-boar",
+    "prospector-mole",
+    "sabretooth-fossil",
+    "sandstorm-roc",
+    "skull-vulture",
+    "squires-mount",
+    "stoat-cutthroat",
+    "timber-wolf-pack",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "baby-horned-capybara",
+    "carrion-crow",
+    "mosquito-cloud",
+    "raven-scout",
+    "swamp-rabbit"
+   ],
+   "need": 14
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 4,
+   "moves": 2,
+   "games": 1540,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "big",
+   "steps": 5,
+   "moves": 1,
+   "games": 1720,
+   "apartFromEarlier": 17
+  },
+  {
+   "focus": "swarm",
+   "steps": 5,
+   "moves": 4,
+   "games": 1680,
+   "apartFromEarlier": 8
+  },
+  {
+   "focus": "open",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": 10
+  }
+ ],
+ "apart": 6,
+ "seconds": 161,
+ "games": 7100,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 0.8)",
+    "flying x9",
+    "evasion x6"
+   ],
+   "deck": {
+    "anhinga-spearbird": 2,
+    "carrion-crow": 3,
+    "dune-packrat": 3,
+    "grindstone-boar": 4,
+    "skull-vulture": 4,
+    "timber-wolf-pack": 4
+   },
+   "cards": [
+    {
+     "id": "grindstone-boar",
+     "name": "Grindstone Boar",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "timber-wolf-pack",
+     "name": "Grey Wolf",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "anhinga-spearbird",
+     "name": "Anhinga",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.675,
+   "ci": [
+    0.621,
+    0.729
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 1,
+   "curve": {
+    "0": 3,
+    "1": 17
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "flying",
+     "n": 9
+    },
+    {
+     "f": "evasion",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "flying x14"
+   ],
+   "deck": {
+    "carrion-crow": 3,
+    "corpse-flower-beetle": 2,
+    "mosquito-cloud": 4,
+    "raven-scout": 3,
+    "skull-vulture": 4,
+    "swamp-rabbit": 4
+   },
+   "cards": [
+    {
+     "id": "mosquito-cloud",
+     "name": "Mosquito",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "swamp-rabbit",
+     "name": "Swamp Rabbit",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "corpse-flower-beetle",
+     "name": "Burying Beetle",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.6417,
+   "ci": [
+    0.5858,
+    0.6976
+   ],
+   "avgLumber": 0.3,
+   "avgWait": 0.55,
+   "curve": {
+    "0": 14,
+    "1": 6
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "flying",
+     "n": 14
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.5417,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "flying x10"
+   ],
+   "deck": {
+    "barrow-leech-bat": 4,
+    "carrion-crow": 3,
+    "dune-packrat": 3,
+    "grindstone-boar": 4,
+    "raven-scout": 3,
+    "squires-mount": 3
+   },
+   "cards": [
+    {
+     "id": "barrow-leech-bat",
+     "name": "Common Vampire Bat",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "grindstone-boar",
+     "name": "Grindstone Boar",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "dune-packrat",
+     "name": "Dune Packrat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "raven-scout",
+     "name": "Raven Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6333,
+   "ci": [
+    0.5805,
+    0.6862
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "flying",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.375,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "economy",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "economy (7 resource makers)",
+    "flying x7"
+   ],
+   "deck": {
+    "carrion-crow": 3,
+    "corpse-flower-beetle": 4,
+    "flagellant-vulture": 4,
+    "skull-vulture": 4,
+    "swamp-rabbit": 3,
+    "walrus-icebreaker": 2
+   },
+   "cards": [
+    {
+     "id": "corpse-flower-beetle",
+     "name": "Burying Beetle",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "flagellant-vulture",
+     "name": "Flagellant Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "carrion-crow",
+     "name": "Carrion Crow",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "swamp-rabbit",
+     "name": "Swamp Rabbit",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.6,
+   "ci": [
+    0.5462,
+    0.6538
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1.15,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "flying",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:68-1",
+     "label": "vs 68-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-2",
+     "label": "vs 68-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-3",
+     "label": "vs 68-3 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-4",
+     "label": "vs 68-4 skirmish's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-5",
+     "label": "vs 68-5 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-6",
+     "label": "vs 68-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:68-7",
+     "label": "vs 68-7 boss's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 68-1's field",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road30",
+     "label": "vs reference deck (Map 30) under 68-2's field",
+     "p": 0,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 68-3's field",
+     "p": 0.4583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mtr --pool anhinga-spearbird,baby-horned-capybara,banded-sea-krait,barrow-leech-bat,basalt-boar,beetle-battering-ram,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,fishing-cat,flagellant-vulture,grindstone-boar,mosquito-cloud,prospector-mole,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,squires-mount,stoat-cutthroat,swamp-rabbit,timber-wolf-pack,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --anchor-min 10 --level 1 --mode map-true"
+}
