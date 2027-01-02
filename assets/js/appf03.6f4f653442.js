@@ -688,7 +688,8 @@ function progressReload(){
   try{ codexReloadSticky(); }catch(e){}
   try{ cos2Boot(); }catch(e){}
 }
-function storyBeforeFight(){ try{ document.querySelectorAll('#toastHost .toast').forEach(t=>{ if(t._q.road && !toastUrgent(t._q.kind)) toastCut(t); }); clearTimeout(toastTimer); toastTimer = setTimeout(toastTurn, 1500);   if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} } function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
+function storyBeforeFight(){ try{ document.querySelectorAll('#toastHost .toast').forEach(t=>{ if(t._q.road && !toastUrgent(t._q.kind)) toastCut(t); }); clearTimeout(toastTimer); toastTimer = setTimeout(toastTurn, 1500);   if(window.StoryUI && StoryUI.dismiss) StoryUI.dismiss('fight'); storyClearDock(); }catch(e){} }
+function dlgResultsUp(){ return !!document.querySelector('.winloss-overlay'); } function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
 function playDialogue(id, opts){
   opts = opts || {};
   const script = dialogueScript(id); if(!script) return Promise.resolve(null);
@@ -698,7 +699,11 @@ function playDialogue(id, opts){
   if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
   dialoguesPending.add(id);
   const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); });
+  const fight0 = typeof matchState !== 'undefined' && matchState && !matchState.over ? matchState : null, map0 = !fight0 && dlgMapNow();
+  const stale = ()=> fight0 ? matchState !== fight0 || !!fight0.over : !!(map0 && dlgMapNow() && dlgMapNow() !== map0);
   const run0 = async ()=>{
+    if(stale()){ if(opts.onDone) opts.onDone([]); return {replies:[], interrupted:true}; }
+    dlgStale = stale;
     if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7));   if(opts.onDone) opts.onDone([]); return null; }
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
@@ -721,6 +726,7 @@ function playDialogue(id, opts){
       b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
       b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
       while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250);
+      if(stale()) dialogueEpoch++;
       if(epoch0 !== dialogueEpoch) break;
       dock.appendChild(b);
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
@@ -788,7 +794,7 @@ function playDialogue(id, opts){
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } } };
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} dlgStale = null;   if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h);   } } };
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
@@ -802,8 +808,8 @@ function fadeNewBang(el){
 }
 function rel2FirstMapHint(){
   try{ if(matchState || conquestSelectedMap !== 'm1' || !loadTutorial2Done() || loadDialogueFlags()['rel2_map0_hint']) return;
-    if(loadConquestProgress().completed.includes(conquestNodeId('m1', '0-1'))) return;
-    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok', {tab: 'play'}), 900);
+    const still = ()=> !['0-1', '0-2'].every(k=> loadConquestProgress().completed.includes(conquestNodeId('m1', k))); if(!still()) return;
+    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok', {tab: 'play', still}), 900);
   }catch(e){}
 }
 function subMapIsDark(map){ if(!map) return false; if(isCaveSubMap(map) || map.dark || DARK_MAPS.has(map.id)) return true; try{ if(isCaveMap(map)) return true; }catch(e){}

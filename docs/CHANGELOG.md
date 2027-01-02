@@ -6,6 +6,14 @@
 - **Measured:** Maps 0-40, 400 games a fight, two fresh seeds (1310021 / 1570043), main fights in band: Maps 0-20 135 / 138 -> 136 / 138 of 142, Maps 21-40 137 / 130 -> 138 / 130 of 139; none beyond 20. Each change was accepted on two other seeds (1810013 / 2030027). No other fight moved. 6-6 read 0 and +5: in band, left alone (ROAD6-2).
 - **Spec, nothing built:** the cheap-card hint after a second loss (ROAD5-4 a, ROAD6-3): `docs/design/road6-cheap-card-hint-2027-01-02.md`; the rule and its measure: `tools/road6/hint.js`.
 - **Refers to:** (a) Slay the Spire (one knob at a time, then measure again) · (b) a fight is moved only when two fresh seeds agree, and accepted on two others. Measures in `docs/balance/road6/`.
+## 2027-01-02 Package PLAYFIX1: what a player trips over
+- **"4x unlocked!"** waits for the versus card and a boss's scene, then shows.
+- **Talks** wait for the Victory window. A fight's line ends with its fight, a map's line with its map. "Win 0-1 and 0-2 to open your Camp" no longer comes once both are won.
+- **Skill tips** say the pointed card's number ("take 2 damage"), not "N".
+- **Album at a computer:** cards 57 to 68 px, no name broken inside a word (13 before), level plates clear of the skill chips at every width.
+- **Also:** the results box holds its row of cards seen; the title tip stands beside the panel; a solved puzzle's name has a dark ground; the Wilds' bottom-row line opens upward; one "Keep my deck" answers every card waiting.
+- **Refers to:** (a) Slay the Spire (the number on screen is the one that will happen) and Hearthstone (one announcement at a time) · (b) visibility of system status, error prevention, recognition rather than recall (Nielsen). Read (after the build, titles only): `docs/knowledge/interruptions-and-tips.md`.
+- **Code:** PLAYFIX1 marks in `arena_app.js`, `arena_template.html`, `bramblewood-expedition-ui.js` / `.css`. No new text. Test: `tests/playfix1-2027-01-02.js`.
 
 ## 2027-01-02 Package PLAYRC: the noon build played by taps; one fault fixed
 - **Players, the Wilds and Rivals:** after a boss you take a card, then a boon. If the card you gave up was one of the three on offer, a tap there said "That did not work." (with all three on it the run stood still). Its boon now goes to the card you took.

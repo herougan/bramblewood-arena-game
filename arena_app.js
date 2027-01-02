@@ -15979,7 +15979,8 @@ function refreshAccountUI(){
 const toastQ = [], toastUrgent = k=> /error|warn/.test(k || ''); let toastTimer = 0;
 function toastTurn(){
   clearTimeout(toastTimer); const host = document.getElementById('toastHost'), t = host && host.firstElementChild;
-  if(!t){ if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, #deckSwapOverlay') || !matchState && mapTitleHold(), scene = document.querySelector('.way-scene'), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !((quiet && !q.reply || scene && !q.scene) && Date.now() - q.at < 30000 || q.road && matchState || q.tab && (matchState || q.tab !== currentTab)));
+  if(!t){ for(let j = toastQ.length - 1; j >= 0; j--) if(toastQ[j].still && !toastQ[j].still()) toastQ.splice(j, 1); // 2027-01-02 (PLAYFIX1): news that stopped being true while it waited
+    if(!toastQ.length) return; const quiet = document.querySelector('.coach-tip, .sty-stage, #deckSwapOverlay') || !matchState && mapTitleHold(), scene = document.querySelector('.way-scene'), i = toastQ.findIndex(q=> toastUrgent(q.kind) || !((quiet && !q.reply || scene && !q.scene) && Date.now() - q.at < 30000 || q.road && matchState || q.tab && (matchState || q.tab !== currentTab)));
     if(i < 0) toastTimer = setTimeout(toastTurn, 700); else toastShow(toastQ.splice(i, 1)[0]); return; } if(t._out) return;
   const left = t._at + (toastQ.length ? Math.min(4500, 900 + t.textContent.length * 55) : 4500) - Date.now();
   if(left > 0){ toastTimer = setTimeout(toastTurn, left); return; }
@@ -15987,7 +15988,7 @@ function toastTurn(){
 }
 function toastCut(t){ if(!t._out && Date.now() - t._at < 1500) toastQ.unshift(t._q); t.remove(); } // not read yet: once more afterwards
 function showToast(message, kind, o){
-  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene') /* said in a map stop's own scene: about it */, reply: /^(click|change|input|keydown)$/.test((window.event || {}).type), tab: o && o.tab};
+  const host = document.getElementById('toastHost'), up = host && host.firstElementChild, q = {message, kind, at: Date.now(), road: !matchState, scene: !!document.querySelector('.way-scene') /* said in a map stop's own scene: about it */, reply: /^(click|change|input|keydown)$/.test((window.event || {}).type), tab: o && o.tab, still: o && o.still};
   if(up && !up._out && up._q.message === message){ up._at = Date.now(); toastTurn(); return; } // the same words again: they stay, not twice
   if(toastQ.some(x=> x.message === message)) return; if(up && toastUrgent(kind) && !toastUrgent(up._q.kind)) toastCut(up);
   if(toastUrgent(kind)) toastQ.unshift(q); else toastQ.push(q); toastTurn();
@@ -22382,10 +22383,15 @@ function stackBusy(){ const h = document.getElementById('toastHost'); return !!(
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
   if(host && host.firstElementChild) stackPlace(host); // no free place: a toast or bubble keeps its default spot
-  if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
+  if(dock){ const under = busy || dlgResultsUp() /* PLAYFIX1 */; dock.classList.toggle('is-under', under); if(!under && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
   if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
 }catch(e){} }
-function dlgHeld(){ stackSync(); return stackBusy(); }
+function dlgHeld(){ stackSync(); return stackBusy() || dlgResultsUp(); }
+// 2027-01-02 (PLAYFIX1): talks wait for the results too; one asked in a fight or on a map is dropped once that fight is over or that map is left (dlgStale, set per conversation)
+function dlgResultsUp(){ return !!document.querySelector('.winloss-overlay'); }
+const dlgMapNow = ()=> !matchState && currentTab === 'play' && playSubTab === 'conquest' ? conquestSelectedMap : null;
+let dlgStale = null;
+function dlgDropStale(){ if(dlgStale && dlgStale()){ dialogueEpoch++; if(dialogueAdvance) dialogueAdvance(false); const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
 var stackQueued = 0; function stackLater(){ if(stackQueued) return; stackQueued = setTimeout(()=>{ stackQueued = 0; stackSync(); }, 60); }
 if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));
 function loadDialogueFlags(){ try{ return JSON.parse(localStorage.getItem(DIALOGUE_FLAGS_KEY)||'{}') || {}; }catch(e){ return {}; } }
@@ -22612,7 +22618,11 @@ function playDialogue(id, opts){
   if(!opts.force && dialogueLastPlayed[id] && Date.now() - dialogueLastPlayed[id] < DIALOGUE_REPEAT_MS) return Promise.resolve(null);
   dialoguesPending.add(id);
   const tip = /^ex-tut:/.test(id); let at = '', gone = false; if(tip) queueMicrotask(()=>{ at = dlgTipKey(); }); // the screen is read once this render is over
+  const fight0 = typeof matchState !== 'undefined' && matchState && !matchState.over ? matchState : null, map0 = !fight0 && dlgMapNow(); // PLAYFIX1: where it was asked
+  const stale = ()=> fight0 ? matchState !== fight0 || !!fight0.over : !!(map0 && dlgMapNow() && dlgMapNow() !== map0);
   const run0 = async ()=>{
+    if(stale()){ if(opts.onDone) opts.onDone([]); return {replies:[], interrupted:true}; }
+    dlgStale = stale;
     if(tip && dlgTipKey() !== at){ gone = true; if(typeof expTutAsked !== 'undefined') expTutAsked.delete(id.slice(7)); /* never shown: its screen asks again */ if(opts.onDone) opts.onDone([]); return null; }
     const epoch0 = dialogueEpoch;
     dialogueLastPlayed[id] = Date.now();
@@ -22636,6 +22646,7 @@ function playDialogue(id, opts){
       b.className = 'dlg-line' + (line.options ? ' dlg-to-you' : '');
       b.innerHTML = `${speakerPortraitHTML(sp)}<div class="dlg-body"><div class="dlg-name">${escapeHtml(sp.name)}</div><div class="dlg-text">${escapeHtml(line.text)}</div></div>`;
       while(epoch0 === dialogueEpoch && dlgHeld()) await sleep(250); // 2026-12-25: added once it can be seen, so a screen reader hears it
+      if(stale()) dialogueEpoch++;
       if(epoch0 !== dialogueEpoch) break;
       dock.appendChild(b);
       while(dock.children.length > dialogueMaxLines()) dock.firstElementChild.remove();
@@ -22709,7 +22720,7 @@ function playDialogue(id, opts){
     if(opts.onDone) try{ opts.onDone(replies); }catch(e){}
     return whole ? {replies} : {replies, interrupted:true};
   };
-  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } } }; // 2026-11-13 (UIFX3): the scene ends with its conversation; 2026-12-25 (TESTDEBT8): before the tip's redraw, so an error there never leaves it up
+  const run = async ()=>{ try{ return await run0(); } finally { dialoguesPending.delete(id); try{ if(window.StoryUI) StoryUI.end(id); }catch(e){} dlgStale = null; /* PLAYFIX1 */ if(tip){ dlgTipPlace(false); const h = document.getElementById('playSubBody'); if(gone && h && currentTab === 'play' && playSubTab === 'expedition' && !matchState) renderExpeditionSubTab(h); /* the new screen's own tip */ } } }; // 2026-11-13 (UIFX3): the scene ends with its conversation; 2026-12-25 (TESTDEBT8): before the tip's redraw, so an error there never leaves it up
   const p = dialogueQueue.then(run, run);
   dialogueQueue = p.catch(()=>{});
   return p;
@@ -23280,8 +23291,8 @@ function rel2TellMurgle(){
 // 2026-11-19 (package REL2): the first map view after Tutorial II says what to do next (once)
 function rel2FirstMapHint(){
   try{ if(matchState || conquestSelectedMap !== 'm1' || !loadTutorial2Done() || loadDialogueFlags()['rel2_map0_hint']) return;
-    if(loadConquestProgress().completed.includes(conquestNodeId('m1', '0-1'))) return;
-    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok', {tab: 'play'}), 900);
+    const still = ()=> !['0-1', '0-2'].every(k=> loadConquestProgress().completed.includes(conquestNodeId('m1', k))); if(!still()) return; // 2027-01-02 (PLAYFIX1): it waited out a run of fights and came after the Camp had opened
+    setDialogueFlag('rel2_map0_hint', true); setTimeout(()=> showToast(TX('ui.rel2-map0-hint'), 'ok', {tab: 'play', still}), 900);
   }catch(e){}
 }
 function subMapEntrancesHTML(map, progress){
@@ -33678,7 +33689,7 @@ function maybeOfferDeckSwap(){
   // transition to a bounce then fade shrink down! like its happy."): the window fades in growing from small (CSS ds2Grow), and goes
   // fading while it shrinks (.is-out); after a Swap it first does a happy bounce (.is-happy), then the same fade-and-shrink.
   const close = ()=>{ ov.classList.add('is-out'); if(item.forced) setDialogueFlag(SWAP_TUTORIAL_FLAG, true); setTimeout(()=>{ ov.remove(); setTimeout(maybeOfferDeckSwap, 300); }, reducedMotion() ? 60 : 240); };
-  const keep = ov.querySelector('#dsKeep'); if(keep) keep.onclick = ()=>{ try{ localStorage.setItem(SWAP_DECLINES_KEY, String((+localStorage.getItem(SWAP_DECLINES_KEY) || 0) + 1)); }catch(e){} close(); };
+  const keep = ov.querySelector('#dsKeep'); if(keep) keep.onclick = ()=>{ pendingDeckSwap = pendingDeckSwap.filter(x=> x.forced || x.multi); /* 2027-01-02 (PLAYFIX1): one Keep answers the other cards waiting too */ try{ localStorage.setItem(SWAP_DECLINES_KEY, String((+localStorage.getItem(SWAP_DECLINES_KEY) || 0) + 1)); }catch(e){} close(); };
   // 2026-10-15 (user: "The Swap dialogue (Map 0) should be an option w/ a Cancel button."): the teaching swap can be turned down too;
   // the card stays in your collection (the Camp can still put it in), and it doesn't count as a "no thanks" to later offers.
   const cancel = ov.querySelector('#dsCancel'); if(cancel) cancel.onclick = ()=>{ cancel.disabled = true; close(); };
@@ -33825,6 +33836,7 @@ function renderConquestSubTab(body){
     if(!hid && c13IsAdminMap(conquestSelectedMap)) conquestSelectedMap = 'm1'; } // 2026-11-07 (CONTENT13): the Drill Grounds left open after Admin Mode went off // 2026-10-23 (TU2): a hidden daily dungeon left open in a save
   { const id = conquestSelectedMap; setTimeout(()=>{ if(id === conquestSelectedMap) bossSplashFetch(id); }, 1500); } // 2027-01-02 (BIGBOSS1): a big boss's painting comes when his map opens, never at the start
   if(loadTutorial2Done() && !matchState) healMapProgress(); // 2026-10-23 (package MK): a save's old fight names; 2026-12-30 (NAVMAP2): nothing moves the view on by itself any more, the next map is a stop
+  dlgDropStale(); // 2027-01-02 (PLAYFIX1): another map's line leaves with it
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900); // 2026-11-03 (FIX8, QA2 M1)
   setTimeout(raidgateOpen, 1000); // 2026-11-19 (RAIDGATE)
@@ -45960,6 +45972,7 @@ function renderMatchUI(){
     // mount animation at all -- it just appeared instantly via innerHTML. Backdrop fades in
     // while the card itself pops in with a spring overshoot and the trophy/skull/handshake
     // icon gets its own slightly-delayed bounce so it reads as a little "beat" of its own.
+    dlgDropStale(); stackSync(); // 2027-01-02 (PLAYFIX1): a fight's line leaves before the results
     if(hasGsap()){
       const overlayEl = document.querySelector('.winloss-overlay');
       const cardEl = document.querySelector('.winloss-card');
@@ -46543,7 +46556,12 @@ function speedUnlockNews(steps){
 }
 function speedUnlockBanner(m, ffBtn){
   if(!m || adminModeEnabled || !(m.mode === 'conquest' || m.mode === 'dungeon')) return; // a skirmish (Admin Mode has every speed)
-  const sp = speedUnlockNews(speedSteps()); if(!sp) return;
+  // 2027-01-02 (PLAYFIX1): the plate waits for the versus card and a boss's scene; it lay over their heading (a timer first: the card mounts after this render)
+  setTimeout(function show(){ if(matchState !== m || m.over) return; if(document.querySelector('.vs-opener, .vs-screen, .sty-stage')) return void setTimeout(show, 300);
+    speedUnlockPlate(speedSteps(), document.getElementById('ffBtn') || ffBtn); }, 60);
+}
+function speedUnlockPlate(steps, ffBtn){
+  const sp = speedUnlockNews(steps); if(!sp) return;
   const b = document.createElement('div'); b.className = 'rw5-speed-banner'; b.setAttribute('role', 'status');
   b.innerHTML = `<b>${escapeHtml(TX('ui.rw5-speed-unlocked', {speed: sp}))}</b><small>${escapeHtml(TX('ui.rw5-speed-unlocked-tip'))}</small>`;
   document.body.appendChild(b);
@@ -54727,10 +54745,11 @@ function passiveTipCandidates(){
   // "Natural Leader does not need a tutorial. this just might confuse the player").
   // 2026-10-15: a skill still hidden as "?" (SKILL_REVEAL) gets no tip yet; it comes once the skill is revealed. Retired skills none.
   Registry.skills().filter(sd=> sd.key !== 'leader' && !sd.retired && !skillHiddenNow(sd.key)).forEach(sd=>{
-    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = v=>{ try{ return p ? skillText(p, v, {}) : sd.desc(v); }catch(e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return ui23NoNumbers(_t(at(1)), _t(at(2))); }; // UI23 (#31); 2026-12-31 (FIRSTHOUR2): in the player's language, and only for the tip that shows (it was made for every skill at every look)
+    let shown = null; // 2027-01-02 (PLAYFIX1): the card the tip points at; its own numbers, never a bare "N"
+    const desc = ()=>{ const p = PASSIVE_DEFS.find(x=> x.key === sd.key), at = (v, e)=>{ try{ return p ? skillText(p, v, e || {}) : sd.desc(v); }catch(_e){ try{ return sd.desc(v); }catch(_){ return ''; } } }; return shown ? _t(at(sd.get(shown), shown)) : ui23NoNumbers(_t(at(1)), _t(at(2))); }; // UI23 (#31); 2026-12-31 (FIRSTHOUR2): in the player's language, and only for the tip that shows (it was made for every skill at every look)
     // 2026-11-16 (package COACH2, owner 23:38): Diurnal / Nocturnal / Crepuscular are taught only while the phase pill shows (a day/night cycle runs); skipped, it stays unseen for a later fight
     const dayNightLesson = /^(diurnal|nocturnal|crepuscular)/.test(sd.key);
-    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> d.effects && sd.get(d.effects)!==undefined)});
+    out.push({id:'skill-'+sd.key, get text(){ return `✨ ${_t(sd.label)}: ${desc()}`; }, anchor:()=> (dayNightLesson && !phasePillShows(m)) ? null : coachBoardEl(d=> !!(d.effects && sd.get(d.effects)!==undefined && (shown = d.effects)))});
   });
   // statuses, the first time one shows up on any card
   STATUS_TIPS.forEach(t=> out.push({id:t.id, get text(){ return typeof t.text === 'function' ? t.text() : t.text; }, anchor:()=>{

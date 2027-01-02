@@ -5005,6 +5005,8 @@ let DIALOGUE_GAP_MS = 1000, DIALOGUE_READ_MAX_MS = 8000;;
 const DIALOGUE_SPEED_KEY = 'bramblewood_dialogue_speed_v1', DIALOGUE_SPEEDS = {slow:1.5, medium:1, fast:0.6};;
 let dialogueEpoch = 0;;
 let dialogueAdvance = null;;
+const dlgMapNow = ()=> !matchState && currentTab === 'play' && playSubTab === 'conquest' ? conquestSelectedMap : null;;
+let dlgStale = null;;
 var stackQueued = 0;;
 if(typeof document !== 'undefined') ['click', 'scroll'].forEach(ev=> document.addEventListener(ev, stackLater, {capture: true, passive: true}));;
 let dialogueQueue = Promise.resolve();;

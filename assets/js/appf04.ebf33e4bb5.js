@@ -524,9 +524,10 @@ function sf1ProgressMarkOf(uid, any){ let v = null; try{ v = JSON.parse(localSto
 function stackSync(){ try{
   const $ = id=> document.getElementById(id), dock = $('dialogueDock'), host = $('toastHost'), ban = $('signInBanner'), busy = stackBusy();
   if(host && host.firstElementChild) stackPlace(host);
-  if(dock){ dock.classList.toggle('is-under', busy); if(!busy && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
+  if(dock){ const under = busy || dlgResultsUp()  ; dock.classList.toggle('is-under', under); if(!under && !dock.classList.contains('is-tip')) stackPlace(dock, dock.querySelector('.dlg-lines')); }
   if(ban) ban.classList.toggle('is-under', busy || !!(dock && dock.querySelector('.dlg-line')) || !stackPlace(ban));
 }catch(e){} }
+function dlgDropStale(){ if(dlgStale && dlgStale()){ dialogueEpoch++; if(dialogueAdvance) dialogueAdvance(false); const dl = document.querySelector('#dialogueDock .dlg-lines'); if(dl) dl.replaceChildren(); } }
 function s1lBusy(){ try{ return !!(storyWindowUp() || document.querySelector('#toastHost .toast')   || toastQ.some(q=> !q.tab || q.tab === currentTab)   || mapTitleHold() || window.__pl2MapReturnBusy || (matchState && !matchState.over) || (window.StoryUI && StoryUI.staging && StoryUI.staging()) || dialoguesPending.size); }catch(e){ return false; } }
 function storyBaronBark(m){
   if(!m || !m.conquestNode || m.conquestNode.mapId !== 'mf' || m.conquestNode.nodeId !== '1-5') return;
@@ -1080,6 +1081,7 @@ function renderConquestSubTab(body){
     if(!hid && c13IsAdminMap(conquestSelectedMap)) conquestSelectedMap = 'm1'; }
   { const id = conquestSelectedMap; setTimeout(()=>{ if(id === conquestSelectedMap) bossSplashFetch(id); }, 1500); }
   if(loadTutorial2Done() && !matchState) healMapProgress();
+  dlgDropStale();
   setTimeout(maybeOfferDeckSwap, 600);
   setTimeout(fix8AutoCamp, 900);
   setTimeout(raidgateOpen, 1000);
@@ -2175,6 +2177,7 @@ function renderMatchUI(){
     });
     const wlRework = document.getElementById('wlReworkDeckBtn'); if(wlRework) wlRework.addEventListener('click', ()=>{ endMatch(); fix8AutoCamp();   deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); });
     const wlToDeck = document.getElementById('wlToDeckBtn'); if(wlToDeck) wlToDeck.addEventListener('click', ()=>{ endMatch(); deckOpenBuilderOnce = true; deckShowList = false; deckEditingId = null; switchTab('deck'); showToast(TX('toast.your-new-cards-are-in-the'), 'ok'); });
+    dlgDropStale(); stackSync();
     if(hasGsap()){
       const overlayEl = document.querySelector('.winloss-overlay');
       const cardEl = document.querySelector('.winloss-card');
@@ -2232,7 +2235,11 @@ function updateControlsDisabled(){
 }
 function speedUnlockBanner(m, ffBtn){
   if(!m || adminModeEnabled || !(m.mode === 'conquest' || m.mode === 'dungeon')) return;
-  const sp = speedUnlockNews(speedSteps()); if(!sp) return;
+  setTimeout(function show(){ if(matchState !== m || m.over) return; if(document.querySelector('.vs-opener, .vs-screen, .sty-stage')) return void setTimeout(show, 300);
+    speedUnlockPlate(speedSteps(), document.getElementById('ffBtn') || ffBtn); }, 60);
+}
+function speedUnlockPlate(steps, ffBtn){
+  const sp = speedUnlockNews(steps); if(!sp) return;
   const b = document.createElement('div'); b.className = 'rw5-speed-banner'; b.setAttribute('role', 'status');
   b.innerHTML = `<b>${escapeHtml(TX('ui.rw5-speed-unlocked', {speed: sp}))}</b><small>${escapeHtml(TX('ui.rw5-speed-unlocked-tip'))}</small>`;
   document.body.appendChild(b);
