@@ -186,6 +186,10 @@ function applyFxStyle(){
   }catch(e){}
 }
 function cfDefaults(){ return {archetype:'', animal:'', phylum:'', rarity:'', mechLine:'', skills:[], sort:'cost', dir:'asc'}; }
+function cx5Where(d, shelf){
+  const sec = vs1Section(d, shelf === 'pack' ? 'pack' : 'map', loadConquestProgress(), playerMapReach()); if(!sec || !sec.where) return '';
+  return !shelf && sec.no != null ? TX('ui.cx5-at', {n: sec.no, where: sec.where}) : sec.where;
+}
 function bwArtRetryAll(){
   if(document.hidden || navigator.onLine === false) return;
   bwArtRetry.forEach(img=>{ bwArtRetry.delete(img); const u = img.getAttribute('src'); if(!img.isConnected || !u) return;

@@ -753,7 +753,7 @@ function netRedraw(){
   window.scrollTo(0, y);
 }
 function stackFree(el, b, free){
-  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner, [inert]'   + (free || ''))).map(c=> [c, c.getBoundingClientRect()]).filter(([c, r])=>{ if(!(r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight)) return false;
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile, .al-page'  )].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner, [inert]'   + (free || ''))).map(c=> [c, c.getBoundingClientRect()]).filter(([c, r])=>{ if(!(r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight)) return false;
     const h = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return !h || c.contains(h) || h.contains(c) || !!h.closest('.dialogue-dock, .toast-host, .signin-banner'); }).map(x=> x[1]);
   for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
   return null;

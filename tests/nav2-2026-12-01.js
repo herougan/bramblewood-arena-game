@@ -95,8 +95,8 @@ async function browser(){
       ok(w < 900 ? r.nt > r.gt : r.nl >= r.gr && Math.abs(r.nt - r.gt) < 4, `${w}x${h} Home: Ascend ${w < 900 ? 'under' : 'beside'} Exploration (${JSON.stringify(r)})`);
       ok(r.nb <= h, `${w}x${h} Home: the destinations are above the fold (${Math.round(r.nb)} <= ${h})`);
       await pg.evaluate("homeGo('codex','browse'); 1"); await pg.waitForTimeout(900);
-      const c = await pg.evaluate("(()=>{ const a = document.querySelector('#codexBody > .nav2-rail').getBoundingClientRect(), g = document.getElementById('codexGrid').getBoundingClientRect(); return {ar: a.right, gl: g.left, at: a.top, gt: g.top, gw: g.width, plaque: getComputedStyle(document.getElementById('view-codex'), '::after').content}; })()");
-      ok(c.gl >= c.ar && Math.abs(c.gt - c.at) < 60 && c.gw > 380 /* 2026-12-18 (TESTFIX1218B): layout A's 92 px rail narrows the page at 820 */, `${w}x${h} Codex Browse: the filter rail left of the grid (${JSON.stringify(c)})`);
+      const c = await pg.evaluate("(()=>{ const a = document.querySelector('#codexBody > .nav2-rail').getBoundingClientRect(), g = document.getElementById('codexGrid').getBoundingClientRect(); return {ab: a.bottom, ar: a.right, gl: g.left, at: a.top, gt: g.top, gw: g.width, plaque: getComputedStyle(document.getElementById('view-codex'), '::after').content}; })()");
+      ok(c.ab <= c.gt && c.gt - c.at < 90 && c.gw > 380, `${w}x${h} Codex Browse: the filters are one line above the grid (${JSON.stringify(c)})`); // 2027-01-02 (CODEX5): was a rail at its left
       ok(c.plaque !== 'none', `${w}x${h}: the Codex plaque shows on a wide screen`);
       await ctx.close();
     }

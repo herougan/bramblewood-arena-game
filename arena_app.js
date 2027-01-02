@@ -9645,13 +9645,14 @@ function renderCodexGrid(keepPage){
     // 2026-10-13 (user: "There's Hidden, Locked, Unlocked, In Possession ... shown together! Those Locked and Unlocked (0 copies)
     // will be greyed out. Those locked will have a locked symbol on them"): one list; no copies = greyed; locked = 🔒.
     const owned = (myCardCopies[id]||[]).length > 0;
+    const ghost = !owned && codexViewMode === 'album' && !adminModeEnabled, where = ghost ? cx5Where(d, shelf) : ''; // 2027-01-02 (CODEX5): a missing card is a quiet silhouette with where it waits
     // 2026-10-18 (Codex perf, owner: "Codex is still abit laggy"): a tile's HTML is kept (codexTileCache), keyed on everything it
     // is drawn from (the card itself, owned or not, an edited card, Admin Mode, the emoji style, the skills not met yet), so turning
     // back a page, flipping a sort or coming back to the Codex reuses it. Its emoji are turned into pictures in the string
     // (EmojiStyle.htmlBlock, as the board rows do), so the emoji observer has nothing to swap node by node after it lands.
     // 2026-10-18 (audit 4): the key also carries whether the card's revealAfter gate is met, so a masked "?" tile (Quarry Mole)
     // is redrawn once Map 0 is cleared, without a reload.
-    let sig = ''; try{ const ra = cardRevealAfter(d); sig = tileEnv + (owned ? 'o' : '-') + (liveCards[id] ? 'e' : '-') + (ra ? (revealAfterMet(ra) ? 'R' : 'r') : '-') + '|' + ui18LateSkillFlags(id, d) + '|' + JSON.stringify(d); }catch(e){ sig = ''; }
+    let sig = ''; try{ const ra = cardRevealAfter(d); sig = tileEnv + (owned ? 'o' : ghost ? 'g' + where : '-') + (liveCards[id] ? 'e' : '-') + (ra ? (revealAfterMet(ra) ? 'R' : 'r') : '-') + '|' + ui18LateSkillFlags(id, d) + '|' + JSON.stringify(d); }catch(e){ sig = ''; }
     // Easter eggs (2026-10-19, package EE): one not seen yet is a "???" tile (easterEggMaskDef), not the card.
     if(easterEggMasked(d) && easterEggsShown()){ let mh = `<div class="cx-tile-wrap cx-unowned cx-ee-mask" title="${escapeAttr(TX('ui.ee-mask-tip'))}">${cardTileHTML(easterEggMaskDef(d), {lazyArt:true, extraClass:'ee-masked', size:'full'})}</div>`; try{ mh = EmojiStyle.htmlBlock(mh); }catch(e){} return mh; }
     const hit = sig && codexTileCache.get(id);
@@ -9663,7 +9664,7 @@ function renderCodexGrid(keepPage){
     else if(adminModeEnabled && isUnattainable(d)) tags.push('<span class="cx-tag cx-tag-unob cx-tag-sym" title="Not obtainable yet: the card editor\'s Obtainable box" aria-label="Not obtainable">🚫<span class="cx-tag-words"> Not obtainable</span></span>');
     const lateFlags = ui18LateSkillFlags(id, d); // 2026-11-03 (package UI18): "Swarm [Lvl 1]" for a skill the shown copy gets later (Codex only)
     const src = d.source && d.source.kind==='event' && d.source.name ? `<span class="cx-tag cx-tag-event">${escapeHtml(d.source.name)}</span>` : '';
-    let html = `<div class="cx-tile-wrap${owned ? '' : ' cx-unowned'}${d.locked ? ' cx-locked' : ''}">${cardTileHTML(d, {editable:true, lazyArt:true, extraClass:'cx-editable' + (owned ? p3TileCls(id, 'tile') : '') /* 2026-12-02 (package PERSONAL3) */, size:'full' /* 2026-10-30 (CS-A) */})}${d.locked ? '<span class="cx-lock" aria-label="Locked">🔒</span>' : ''}${tags.join('')}${src}${lateFlags}</div>`;
+    let html = `<div class="cx-tile-wrap${owned ? '' : ' cx-unowned'}${ghost ? ' cx-ghost' : ''}${d.locked ? ' cx-locked' : ''}">${cardTileHTML(d, {editable:true, lazyArt:true, extraClass:'cx-editable' + (owned ? p3TileCls(id, 'tile') : '') /* 2026-12-02 (package PERSONAL3) */, size:'full' /* 2026-10-30 (CS-A) */})}${d.locked ? '<span class="cx-lock" aria-label="Locked">🔒</span>' : ''}${tags.join('')}${src}${lateFlags}${where ? `<small class="cx-where">${escapeHtml(where)}</small>` : ''}</div>`;
     try{ html = EmojiStyle.htmlBlock(html); }catch(e){}
     if(sig) codexTileCache.set(id, {sig, html});
     return html;
@@ -9672,9 +9673,11 @@ function renderCodexGrid(keepPage){
   { const gEl = document.getElementById('codexGrid'), album = codexViewMode === 'album';
     gEl.classList.toggle('grid-view', !album); gEl.classList.toggle('al-host', album);
     if(album){
-      const sortG = g=> g.ids.slice().sort(codexFlatById ? ((x, y)=> (Number(defs[x].numericId)||1e9) - (Number(defs[y].numericId)||1e9) || x.localeCompare(y)) : cmp);
+      const has = id=> (myCardCopies[id]||[]).length ? 0 : 1; // 2027-01-02 (CODEX5): in the usual order, what you hold stands first
+      const sortG = g=> g.ids.slice().sort(codexFlatById ? ((x, y)=> (Number(defs[x].numericId)||1e9) - (Number(defs[y].numericId)||1e9) || x.localeCompare(y)) : codexFilter.sort === 'advance' && codexFilter.dir !== 'asc' ? ((x, y)=> has(x) - has(y) || cmp(x, y)) : cmp);
       const gIds = {}; shelved.forEach(g=>{ gIds[g.sec.key] = g.ids; });
       { const al = shelved.map(g=> ({sec:g.sec, ids:sortG(g).concat(g.miss || []), all:g.ids})); codexNavIds = al.flatMap(g=> g.ids).filter(id=> id[0] !== '?'); /* UI27 #17 */ codexDrawAlbum(gEl, al, tileFor, gIds, keepPage === true, shelves && shelves.slots); }
+      cx5Line(defs, codexVisible);
       return;
     }
     codexTurnFn = null; codexAlbumState = null; }
@@ -10135,7 +10138,7 @@ function albumLayout(){
 }
 // 2026-12-31 (package VISUI1; refs Hollow Knight's journal, Hearthstone's collection): the book's shelves. "By map" / "By pack" give every card of a
 // reached map or pack its place (an unmet one is a pocket: "?" and where to look, never a name or a picture), from the lists the rewards come from.
-function vs1Shelf(){ return codexViewMode === 'album' && !codexFlatById && (codexFilter.shelf === 'map' || codexFilter.shelf === 'pack') ? codexFilter.shelf : ''; }
+function vs1Shelf(){ const k = codexFilter.shelf == null && !adminModeEnabled ? 'map' : codexFilter.shelf; return codexViewMode === 'album' && !codexFlatById && (k === 'map' || k === 'pack') ? k : ''; } // 2027-01-02 (CODEX5): a page is a set unless All was picked
 function vs1Unfiltered(){ const f = codexFilter; return !(f.q || f.archetype || f.mechLine || f.phylum || f.animal || f.rarity || f.sub || f.series || f.kind || f.showTest || codexSkillsChosen().length); }
 // The card's section on a shelf: its map (a side map's cards with its parent) or its pack when the player has reached it, else the Codex's usual band.
 function vs1Section(d, shelf, progress, reach){
@@ -10196,6 +10199,51 @@ function vs1SealCue(gridEl){
   try{ localStorage.setItem('bramblewood_codex_sealed_v1', JSON.stringify([...new Set(had)])); }catch(e){}
   try{ SoundKit.woodKnock(); }catch(e){}
 }
+// CODEX5:BEGIN
+// 2027-01-02 (package CODEX5; refs Animal Crossing's museum, Pokemon TCG Pocket; goal gradient, docs/knowledge/codex-book.md): one line on top says what comes
+// next (the cards to the next Collection level and its chromatic look, and where the next missing card waits); a tap turns the book to its set.
+function cx5Where(d, shelf){
+  const sec = vs1Section(d, shelf === 'pack' ? 'pack' : 'map', loadConquestProgress(), playerMapReach()); if(!sec || !sec.where) return '';
+  return !shelf && sec.no != null ? TX('ui.cx5-at', {n: sec.no, where: sec.where}) : sec.where;
+}
+// the first card not held, in road order, among the reached maps' places
+function cx5Next(defs, visible){
+  const pr = loadConquestProgress(), reach = playerMapReach(); let best = null;
+  Object.keys(defs).forEach(id=>{ const d = defs[id];
+    if((myCardCopies[id]||[]).length || d.test || d.token || d.cardType === 'materia' || (SPELLS_SHELVED && d.cardType === 'spell') || isEasterEgg(d) || isHofVariant(d)) return;
+    if(!visible(id) && [null, 'secret'].includes(cardObtainableFrom(d))) return;
+    const sec = vs1Section(d, 'map', pr, reach); if(!sec || !sec.place || !sec.where) return;
+    const rank = String(sec.no).padStart(3, '0') + sec.rank;
+    if(!best || rank.localeCompare(best.rank, undefined, {numeric:true}) < 0) best = {id, rank, no: sec.no, where: sec.where, key: sec.key}; });
+  return best;
+}
+let cx5T = 0;
+function cx5Line(defs, visible){
+  const bar = document.querySelector('#codexBody > .nav2-rail .ib-bar'); if(!bar) return;
+  let b = bar.querySelector('.cx-goal');
+  if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'cx-goal'; bar.insertBefore(b, bar.firstChild); }
+  const lad = bar.querySelector('.cx-ladder'); if(lad) lad.dataset.word = TX('ui.cx5-owned'); // what the two numbers count
+  const up = document.querySelector('body > .coll-up'); if(up){ up.classList.add('in-line'); bar.insertBefore(up, b); } // a level told on the way here leaves the cards
+  clearTimeout(cx5T); cx5T = setTimeout(()=>{ try{ if(!b.isConnected) return; // after the open's first frame
+    const c = collectionScoreInfo(), nx = adminModeEnabled ? null : cx5Next(defs, visible);
+    const lv = TX('ui.cx5-goal', {n: Math.ceil((c.next - c.score) / 10), m: c.level + 1}), to = nx ? TX('ui.cx5-next', {where: TX('ui.cx5-at', {n: nx.no, where: nx.where})}) : '';
+    b.innerHTML = `<span class="cx-goal-lv">${escapeHtml(lv)}</span><i class="cx-goal-bar" aria-hidden="true"><b style="width:${c.pct}%"></b></i>${to ? `<span class="cx-goal-next">${escapeHtml(to)} ›</span>` : ''}`;
+    b.setAttribute('aria-label', lv + (to ? ' · ' + to : ''));
+    b.onclick = nx ? ()=>{ codexFilter.shelf = 'map'; codexFilter.q = ''; const q = document.getElementById('cxSearch'); if(q) q.value = ''; codexClearFilters(); const S = codexAlbumState; if(!S) return; const i = S.pages.findIndex(p=> p.parts.some(q=> q.sec.key === nx.key && (q.ids.includes('?' + nx.id) || q.ids.includes(nx.id)))); if(i >= 0) albumGo(i); } : null;
+  }catch(e){ console.warn(e); } }, 60);
+}
+// a map's own painting, faint in the room its cards leave at the foot of its page
+function cx5Plates(gridEl){
+  const put = [];
+  gridEl.querySelectorAll(':scope > .al-album > .al-page').forEach(pg=>{
+    const S = codexAlbumState, i = codexPage + (pg.classList.contains('pg-right') ? 1 : 0), p = S && S.pages[i], q = p && p.parts[p.parts.length - 1], id = q && q.sec.key.startsWith('vs1-m-') ? q.sec.key.slice(6) : '';
+    if(!id) return;
+    const grid = [...pg.querySelectorAll('.al-grid')].pop(), foot = pg.querySelector('.al-foot'), full = grid && [...grid.children].filter(e=> !e.matches('.al-slot:not(.cx-pocket)')).pop(); if(!full || !foot) return;
+    const box = pg.getBoundingClientRect(), room = foot.getBoundingClientRect().top - full.getBoundingClientRect().bottom - 16;
+    if(room >= 60) put.push({pg, id, h: Math.min(room, Math.round(box.width * 9 / 16)), b: box.bottom - foot.getBoundingClientRect().top + 6}); });
+  put.forEach(o=>{ const e = document.createElement('i'); e.className = 'al-plate'; e.setAttribute('aria-hidden', 'true'); e.style.cssText = `height:${o.h}px; bottom:${Math.round(o.b)}px; background-image:url(${artUrl('maps/' + o.id)})`; o.pg.appendChild(e); });
+}
+// CODEX5:END
 // groups [{sec, ids (sorted), all}] -> album pages [{sec, ids, all, cont}]: a section starts a page; a long one runs on (cont).
 function albumPaginate(groups, per, cols){
   // 2026-11-18 (UI60, owner 21:32: "when you can fit multiple sections in one page, please do ... avoids every page having 1-2 cards"): a page is {parts:[{sec, ids, all, cont}], ids (all its cards), sec/all/cont of the first part}.
@@ -10242,7 +10290,7 @@ function albumPageHTML(p, i, side){
     const fill = !last ? rowEnd : parts.length === 1 ? per - q.ids.length : rowEnd + Math.max(0, Math.floor(S.L.rows - rowsUsed)) * cols; // the last part pads the page to full height; the others only finish their row
     const sleeves = q.ids.map(id=> id[0] === '?' ? S.tileFor(id) /* VISUI1: a pocket is its own slot */ : `<div class="al-sleeve">${S.tileFor(id)}</div>`).join('') + '<div class="al-slot" aria-hidden="true"></div>'.repeat(Math.max(0, fill));
     const jump = S.jump && !k && i === codexPage; // VISUI1b: tap the page's title to go to a section
-    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec${jump ? ' al-jump' : ''}"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : '' /* 2026-10-19 (package CX): the detail as a tooltip */}>${escapeHtml(title)}${jump ? ` <span aria-hidden="true">▾</span><select class="pg-jump" data-pgjump aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><option value="">${escapeHtml(TX('ui.codex-go-to-section'))}</option>${S.jump.map(s=> `<option value="${s.page}">${escapeHtml(s.label)}</option>`).join('')}</select>` : ''}</span><span class="al-count">${escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
+    return `<header class="al-head${k ? ' al-head-next' : ''}"><span class="al-sec${jump ? ' al-jump' : ''}"${sec.tip ? ' title="' + escapeAttr(sec.tip) + '"' : '' /* 2026-10-19 (package CX): the detail as a tooltip */}>${escapeHtml(title)}${jump ? ` <span aria-hidden="true">▾</span><select class="pg-jump" data-pgjump aria-label="${escapeAttr(TX('ui.codex-go-to-section'))}"><option value="">${escapeHtml(TX('ui.codex-go-to-section'))}</option>${S.jump.map(s=> `<option value="${s.page}">${escapeHtml(s.label)}</option>`).join('')}</select>` : ''}</span><span class="al-count">${q.cont ? '' : escapeHtml(sec.total ? TX('ui.vs1-count', {n: q.all.length, count: owned, all: sec.total}) : TX('ui.codex-section-seen', {n: q.all.length, count: owned}))}</span>${sec.total && owned === sec.total && !q.cont ? `<span class="al-seal" data-seal="${escapeAttr(sec.key)}" role="img" title="${escapeAttr(TX('ui.vs1-seal'))}" aria-label="${escapeAttr(TX('ui.vs1-seal'))}">✓</span>` : ''}${editBtn}${getAll}</header>
     <div class="al-grid" style="--al-cols:${cols}; --al-sar:${codexSleeveAR[S.L.key] || .66}">${sleeves}</div>`;
   }).join('');
   return `<section class="al-page pg-${side}" aria-label="${escapeAttr(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}">${body}<footer class="al-foot" aria-live="polite">${escapeHtml(TX('ui.codex-page-of', {n: i + 1, total: S.pages.length}))}</footer></section>`;
@@ -10262,6 +10310,7 @@ function albumDraw(){
   gridEl.innerHTML = `<div class="al-album pg-book al-${sides.length === 2 ? 'two' : 'one'}">${sides.map((sd, k)=> albumPageHTML(pages[codexPage + k], codexPage + k, sd)).join(sides.length === 2 ? '<div class="al-spine" aria-hidden="true"></div>' : '')}${codexEdgeTabsHTML(codexPage, L.pages, pages.length)}${ribbons ? vs1RibbonsHTML(S.slots, sections, pages.slice(codexPage, codexPage + L.pages).flatMap(p=> (p.parts || [p]).map(q=> q.sec.key))) : ''}</div>`;
   gridEl.querySelectorAll('[data-ribbon]').forEach(b=> b.addEventListener('click', ()=> albumGo(+b.dataset.ribbon)));
   vs1SealCue(gridEl);
+  if(S.plated) cx5Plates(gridEl); else setTimeout(()=>{ if(codexAlbumState === S && gridEl.isConnected){ S.plated = true; cx5Plates(gridEl); } }, 80); // 2027-01-02 (CODEX5): the painting is asked for after the album has opened
   // 2026-12-09 (package PERFCODEX2): the sleeve's proportions are read after this frame's layout (a forced layout in the middle of the open cost about 200 ms on a slow phone) unless an empty slot is waiting for them
   const measureAR = ()=>{
   try{ const sl = gridEl.querySelector('.al-sleeve'); if(sl){ const q = sl.getBoundingClientRect(); if(q.width > 20 && q.height > 20){ const ar = Math.round(q.width / q.height * 1000) / 1000; if(Math.abs((codexSleeveAR[L.key] || 0) - ar) > .004){ codexSleeveAR[L.key] = ar; try{ localStorage.setItem('bramblewood_sleeve_ar_v1', JSON.stringify(codexSleeveAR)); }catch(e){} gridEl.querySelectorAll('.al-grid').forEach(g=> g.style.setProperty('--al-sar', String(ar))); } } } }catch(e){} // VIS5 (L12): the empty slots' proportions
@@ -22366,7 +22415,7 @@ function dialogueWait(ms){ return new Promise(res=>{ let t = 0, left = ms; const
   const step = ()=>{ const d = Math.min(250, left); t = setTimeout(()=>{ if(!dlgHeld()) left -= d; if(left > 0) step(); else done(false); }, d); }; step(); dialogueAdvance = done; }); } // 2026-12-25: a hidden line's clock holds
 // 2026-12-25 (UISWARM1, CRIT2-5): toasts, guide bubbles and the sign-in banner are one stack: one at a time (toast, then bubble, then banner), none over a button
 function stackFree(el, b, free){ // the top at which box b crosses no control (free: these do not count), or null
-  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile')].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner, [inert]' /* 2027-01-02 (EXANIM1): behind an open window (a hit test passes through it to the page, which holds every control) */ + (free || ''))).map(c=> [c, c.getBoundingClientRect()]).filter(([c, r])=>{ if(!(r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight)) return false;
+  const ctl = [...document.querySelectorAll('button, a[href], input, select, [role="button"], .card-tile, .al-page' /* 2027-01-02 (CODEX5): no talk or toast on an album page */)].filter(c=> !c.closest('.dialogue-dock, .toast-host, .signin-banner, [inert]' /* 2027-01-02 (EXANIM1): behind an open window (a hit test passes through it to the page, which holds every control) */ + (free || ''))).map(c=> [c, c.getBoundingClientRect()]).filter(([c, r])=>{ if(!(r.width && r.height && r.right > b.left && r.left < b.right && r.bottom > 0 && r.top < innerHeight)) return false;
     const h = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2); return !h || c.contains(h) || h.contains(c) || !!h.closest('.dialogue-dock, .toast-host, .signin-banner'); }).map(x=> x[1]); // 2026-12-31: what an open window hides is no control (the village's places under the pack opener left a message no room but over its closing buttons)
   for(let y = b.top, i = 0; y >= 0; i++){ const hit = ctl.filter(r=> r.top < y + b.height && r.bottom > y); if(!hit.length) return y; y = i ? Math.min(...hit.map(r=> r.top)) - b.height - 4 : innerHeight - b.height - 4; }
   return null;
@@ -71778,7 +71827,7 @@ function collCheck(){
   const first = !s.top; s.top = lv; if(!s.on.includes(COLL_GIFT) && c.ids.includes(COLL_GIFT)) s.on.push(COLL_GIFT); collSave(s);
   const picks = collPicks(s, lv), el = document.createElement('button'); el.type = 'button'; el.className = 'coll-up';
   el.innerHTML = `<b>🌈 ${escapeHtml(TX('ui.col-level', {n: lv}))}</b>${first ? `<span>${escapeHtml(TX('ui.col-gift-first'))}</span>` : ''}${picks ? `<span>${escapeHtml(TX('ui.col-gift', {n: picks}))}</span>` : ''}`;
-  el.onclick = ()=> el.remove(); document.body.appendChild(el); setTimeout(()=> el.remove(), 3500);
+  el.onclick = ()=> el.remove(); const line = currentTab === 'codex' && document.querySelector('#codexBody > .nav2-rail .ib-bar'); if(line){ el.classList.add('in-line'); line.prepend(el); } else document.body.appendChild(el); setTimeout(()=> el.remove(), 3500); // 2027-01-02 (CODEX5)
   try{ SoundKit.unlock && SoundKit.unlock(); }catch(e){}
 }
 function collectionScoreInfo(){

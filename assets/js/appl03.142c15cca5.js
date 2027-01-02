@@ -649,7 +649,7 @@ function cfWire(root, f, P, onChange, keep){
   if(sp) sp.addEventListener('click', onPick); { const act = $('SkillActive'); if(act) act.addEventListener('click', onPick); }
   ui();
 }
-function vs1Shelf(){ return codexViewMode === 'album' && !codexFlatById && (codexFilter.shelf === 'map' || codexFilter.shelf === 'pack') ? codexFilter.shelf : ''; }
+function vs1Shelf(){ const k = codexFilter.shelf == null && !adminModeEnabled ? 'map' : codexFilter.shelf; return codexViewMode === 'album' && !codexFlatById && (k === 'map' || k === 'pack') ? k : ''; }
 function vs1Unfiltered(){ const f = codexFilter; return !(f.q || f.archetype || f.mechLine || f.phylum || f.animal || f.rarity || f.sub || f.series || f.kind || f.showTest || codexSkillsChosen().length); }
 function vs1Shelves(defs, shelf, visible){
   const progress = loadConquestProgress(), reach = playerMapReach(), slots = new Map(), miss = new Map();
