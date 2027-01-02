@@ -8035,5 +8035,6 @@
  "Put 3 in": "放入 3 张",
  "Not now": "暂时不用",
  "Done. Your deck has {n}× {name}.": "好了。你的卡组里有 {n}× {name}。",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "你的卡牌在手里等木材。你有 {n}× {name}：不花木材。"
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "你的卡牌在手里等木材。你有 {n}× {name}：不花木材。",
+ "Dig for water": "挖水"
 }

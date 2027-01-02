@@ -12,11 +12,11 @@
 (function(root){
 'use strict';
 const BEATS = {
-  3: {size:'small', fx:'dry', lines:[ // Clovermead
+  3: {size:'small', fx:'dry', bg:'tentative/story-clovermead', lines:[ // Clovermead
     ['mouse', "Bridge here, says my map. Lovely bridge. Shame about the river."],
     ['traveller', "Keep the map, friend. Somebody may bring the river back."],
   ]},
-  6: {size:'small', fx:'dry', v:'pad', lines:[ // Gatorback Swamp
+  6: {size:'small', fx:'dry', v:'pad', bg:'tentative/story-gatorback', lines:[ // Gatorback Swamp
     ['frog', "My lily pad's been on dry ground since spring. It's not a pad now. It's a mat."],
   ]},
   7: {size:'big', fx:'flies', bg:'tentative/bg-m8', short:[1, 2], lines:[ // Sable Swampmire

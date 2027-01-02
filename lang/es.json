@@ -8034,5 +8034,6 @@
  "Put 3 in": "Meter 3",
  "Not now": "Ahora no",
  "Done. Your deck has {n}× {name}.": "Hecho. Tu mazo tiene {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Tus cartas esperan madera en tu mano. Tienes {n}× {name}: no la piden."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Tus cartas esperan madera en tu mano. Tienes {n}× {name}: no la piden.",
+ "Dig for water": "Cavar en busca de agua"
 }

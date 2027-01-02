@@ -1,3 +1,9 @@
+## 2027-01-02 Package STORYBG1: the two dry places are painted
+- **Players (owner 18:24):** the dry river at Clovermead and the dry pond at Gatorback Swamp now stand on paintings, each on its map's own. Clovermead: an old stone bridge over a cracked bed, meadow and fences round it. Gatorback: cypresses and reeds round a shrunken pond, lily pads lying on cracked mud.
+- **The touch:** "Dig for water". Water comes up in the bed in the painting's own pixels, flowers open, a pad floats; then it sinks away. The squeezed cloud and the blue ellipse are gone.
+- **Refers to:** (a) Stardew Valley and Octopath Traveller (a place reads in one look) · (b) figure and ground.
+- **Code and art:** `tools/art/storybg1_2027_01_02.py` builds `art/tentative/story-*.png` by code on the maps' paintings (PixelLab was not reachable: no browser connected). `SC.dry` in `bramblewood-storyfx.js`. Sheets and second tries: `docs/design/storybg1/`.
+
 ## 2027-01-02 GULL1: the village's gull flies, lands and leaves
 - **Players (owner 17:20):** the gull looks where it flies. It comes from beyond one edge of the window and leaves beyond the other; a redraw of the village no longer sends it back. Sometimes two or three come. Often one glides down, lands on a lamp post, a roof or a treetop, looks about for some seconds and flies off. 1.5 times as fast, 25% smaller. Tap beside a standing gull and it goes.
 - **Why it flipped:** the two wing pictures looked different ways. Seven new ones, drawn by hand on the village's own pixels (`tools/art/village_gull.py`), all look one way and are mirrored.

@@ -8035,5 +8035,6 @@
  "Put 3 in": "3枚入れる",
  "Not now": "今はしない",
  "Done. Your deck has {n}× {name}.": "完了。デッキの {name} は {n} 枚です。",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "手札が木材待ちです。{name} を {n} 枚持っています。木材は不要です。"
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "手札が木材待ちです。{name} を {n} 枚持っています。木材は不要です。",
+ "Dig for water": "水を掘り当てる"
 }

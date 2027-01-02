@@ -8036,5 +8036,6 @@
  "Put 3 in": "3장 넣기",
  "Not now": "나중에",
  "Done. Your deck has {n}× {name}.": "완료. 덱에 {name} {n}장이 있어요.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "카드가 목재를 기다리며 손에 있어요. {name} {n}장은 목재가 안 들어요."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "카드가 목재를 기다리며 손에 있어요. {name} {n}장은 목재가 안 들어요.",
+ "Dig for water": "물을 찾아 파기"
 }

@@ -8035,5 +8035,6 @@
  "Put 3 in": "Mettine 3",
  "Not now": "Non ora",
  "Done. Your deck has {n}× {name}.": "Fatto. Il tuo mazzo ha {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Le tue carte aspettano legname in mano. Hai {n}× {name}: non ne serve."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Le tue carte aspettano legname in mano. Hai {n}× {name}: non ne serve.",
+ "Dig for water": "Scava per l'acqua"
 }

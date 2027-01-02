@@ -6338,7 +6338,7 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sfx-quake": "Stamp your foot",
   "ui.sfx-build": "Let the beam go",
   "ui.sfx-bridge": "Lay a plank",
-  "ui.sfx-dry": "Squeeze the cloud",
+  "ui.sfx-dry": "Dig for water",
   "ui.sfx-rain": "Tip the leaf",
   "ui.multi1-quiet": "{name} has gone quiet",
   "ui.multi1-quiet-2": "Their phone may be asleep. The fight goes on when they are back.",
