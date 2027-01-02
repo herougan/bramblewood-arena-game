@@ -68,7 +68,6 @@ function vlPictures(el, S){
 function vlLife(shape){ return shape === 'wide' ? {glint: [[96, 60], [108, 84], [126, 62], [98, 230], [120, 214], [96, 248]], fly: [[176, 150], [236, 206], [332, 140], [424, 160], [284, 104], [352, 216]]} : {glint: [[104, 134], [112, 232], [98, 300], [104, 356], [94, 420]], fly: [[180, 220], [230, 290], [150, 360], [276, 330], [220, 430]]}; }
 // ---- GULL1 (2027-01-02, owner 17:20: "It should be facing the direction its going ... Should finish from off screen to past screen ... Sometimes, there can be >1 ... fly TO and land, then fly FROM and go off screen").
 // The sky is one layer that a redraw puts back as it was, so no bird starts again. A flight is a list of stops {x, y, s (seconds), dir, as}: two animations a bird (its way, its wings), no timer and no frame loop while it flies.
-const VL_GULL = {v: 19.5 /* art pixels a second: 1.5 times the old 12.9 */, beat: [0, 1, 2, 3, 2, 1], w: 24, foot: 21};
 // where a gull may stand: the top of a thing in the window, with no sign over it and nothing in front
 function vlPerches(el){
   const {items, win} = el.vl, kit = vlKit(), W = el.querySelector('.vl-world').getBoundingClientRect(), K = el.vl.K, signs = [...el.querySelectorAll('.vl-sg')].map(e=> e.getBoundingClientRect()).filter(r=> r.width).map(r=> [(r.left - W.left) / K, (r.top - W.top) / K, (r.right - W.left) / K, (r.bottom - W.top) / K]);
@@ -76,7 +75,7 @@ function vlPerches(el){
     .filter(([x, y, z])=> x > win[0] + 20 && x < win[2] - 20 && y > win[1] + 50 && y < win[4] - 10 && !signs.some(b=> x + 11 > b[0] && x - 11 < b[2] && y > b[1] && y - 17 < b[3]) && !items.some(([m, a, b])=> b > z && vlCover(kit, [x - 5, y - 12, x + 5, y], m, a, b) > 6));
 }
 function vlFlight(win, dir, perch, rnd = Math.random){ // pure: the stops of one flight
-  const v = VL_GULL.v, out = d=> d > 0 ? win[2] + 16 : win[0] - 16, h = win[4] - win[1], y0 = win[1] + 40 + rnd() * h * .4, far = (a, b)=> Math.hypot(a.x - b.x, a.y - b.y) / v;
+  const v = 19.5 /* art pixels a second: 1.5 times the old 12.9 */, out = d=> d > 0 ? win[2] + 16 : win[0] - 16, h = win[4] - win[1], y0 = win[1] + 40 + rnd() * h * .4, far = (a, b)=> Math.hypot(a.x - b.x, a.y - b.y) / v;
   const go = (L, p, as)=>{ L.push({...p, s: L[L.length - 1].s + (p.in || far(L[L.length - 1], p)), as}); return L; }, L = [{x: out(-dir), y: y0, s: 0, dir}];
   if(!perch) return go(go(L, {x: (out(dir) + out(-dir)) / 2, y: y0 - 6 - rnd() * 10, dir}, 'fly'), {x: out(dir), y: y0 - 14 + rnd() * 20, dir}, 'fly');
   const [x, y] = perch, off = rnd() < .7 ? dir : -dir, wait = 4 + rnd() * 6;
@@ -84,20 +83,20 @@ function vlFlight(win, dir, perch, rnd = Math.random){ // pure: the stops of one
   go(L, {x, y, dir, in: wait}, 'stand'); L.up = L[L.length - 1].s; go(L, {x, y, dir: off, in: .5}, 'stand'); go(L, {x: x + off * 5, y: y - 8, dir: off, in: .4}, 'beat'); go(L, {x: x + off * 24, y: y - 22, dir: off, in: 1}, 'beat');
   return go(L, {x: out(off), y: Math.max(win[1] + 30, y - 40 - rnd() * 30), dir: off}, 'fly');
 }
-function vlGull(sky, L, late){
-  const b = document.createElement('span'), i = document.createElement('i'), end = L[L.length - 1].s, T = {duration: end * 1000, delay: late * 1000, fill: 'both'}, px = n=> `calc(var(--k) * ${Math.round(n * 10) / 10})`, p = vlKit().pieces.gull, W = [];
-  b.className = 'vl-gull'; i.className = 'vl-p'; i.style.cssText = `left:${px(-12)};top:${px(-VL_GULL.foot - 1)};width:${px(24)};height:${px(24)}`; b.append(i);
-  const wing = (s, f, d)=>{ if(s < end) W.push({offset: s / end, easing: 'step-end', backgroundPosition: `${px(-p[4] - f * 24)} ${px(-p[5])}`, scale: `${-d} 1`}); };
-  L.slice(1).forEach((q, k)=>{ let s = L[k].s, n = 0; const step = (f, t)=>{ if(s < q.s - .01) wing(s, f, q.dir); s += t; };
-    while(s < q.s - .01){ if(q.as === 'stand') step(n % 2 ? 6 : 5, n++ % 2 ? .9 : 1.7); else if(q.as === 'glide') step(2, 9); else if(q.as === 'brake') step(n++ % 2 ? 1 : 4, .1); else { VL_GULL.beat.forEach(f=> step(f, .085)); if(q.as === 'fly' && ++n % 4 === 0) step(2, 1.3); } } });
-  W.push({...W[W.length - 1], offset: 1}); sky.append(b);
-  const way = b.animate(L.map((q, k)=> ({offset: q.s / end, translate: `${px(q.x)} ${px(q.y)}`, easing: (L[k + 1] || {}).as === 'fly' ? 'linear' : 'ease-in-out'})), T), beat = i.animate(W, T); b.vl = {L, way, beat, late};
-  way.onfinish = ()=>{ b.remove(); if(!sky.childElementCount) vlGulls(sky, 3 + Math.random() * 7); };
-}
 // the next flight: one bird, sometimes two or three; a bird alone often lands
-function vlGulls(sky, wait){
-  clearTimeout(sky.t); sky.t = setTimeout(()=>{ sky.t = 0; const el = sky.closest('.vl'); if(!el || sky.childElementCount || currentTab !== 'home' || matchState) return; // the next draw of the village starts it again
-    const r = Math.random(), n = r < .62 ? 1 : r < .88 ? 2 : 3, dir = Math.random() < .5 ? 1 : -1, P = vlPerches(el); for(let k = 0; k < n; k++){ const at = P.length && Math.random() < (n > 1 ? .3 : .6) ? P.splice(Math.random() * P.length | 0, 1)[0] : null; vlGull(sky, vlFlight(el.vl.win, dir, at), k * (1.1 + Math.random())); } }, wait * 1000);
+function vlGulls(sky, wait){ // one function with the bird in it: two that name each other would stay in the first download
+  sky.fly = (L, late)=>{
+    const b = document.createElement('span'), i = document.createElement('i'), end = L[L.length - 1].s, T = {duration: end * 1000, delay: late * 1000, fill: 'both'}, px = n=> `calc(var(--k) * ${Math.round(n * 10) / 10})`, p = vlKit().pieces.gull, W = [];
+    b.className = 'vl-gull'; i.className = 'vl-p'; i.style.cssText = `left:${px(-12)};top:${px(-22)};width:${px(24)};height:${px(24)}`; b.append(i);
+    const wing = (s, f, d)=>{ if(s < end) W.push({offset: s / end, easing: 'step-end', backgroundPosition: `${px(-p[4] - f * 24)} ${px(-p[5])}`, scale: `${-d} 1`}); };
+    L.slice(1).forEach((q, k)=>{ let s = L[k].s, n = 0; const step = (f, t)=>{ if(s < q.s - .01) wing(s, f, q.dir); s += t; };
+      while(s < q.s - .01){ if(q.as === 'stand') step(n % 2 ? 6 : 5, n++ % 2 ? .9 : 1.7); else if(q.as === 'glide') step(2, 9); else if(q.as === 'brake') step(n++ % 2 ? 1 : 4, .1); else { [0, 1, 2, 3, 2, 1].forEach(f=> step(f, .085)); if(q.as === 'fly' && ++n % 4 === 0) step(2, 1.3); } } });
+    W.push({...W[W.length - 1], offset: 1}); sky.append(b);
+    const way = b.animate(L.map((q, k)=> ({offset: q.s / end, translate: `${px(q.x)} ${px(q.y)}`, easing: (L[k + 1] || {}).as === 'fly' ? 'linear' : 'ease-in-out'})), T), beat = i.animate(W, T); b.vl = {L, way, beat, late};
+    way.onfinish = ()=>{ b.remove(); if(!sky.childElementCount) vlGulls(sky, 3 + Math.random() * 7); };
+  };
+  clearTimeout(sky.t); sky.t = setTimeout(()=>{ sky.t = 0; const el = sky.closest('.vl'); if(!el || sky.childElementCount || currentTab !== 'home' || matchState || !(el.vl.win[2] - el.vl.win[0] > 60)) return; // the next draw of the village starts it again
+    const r = Math.random(), n = r < .62 ? 1 : r < .88 ? 2 : 3, dir = Math.random() < .5 ? 1 : -1, P = vlPerches(el); for(let k = 0; k < n; k++){ const at = P.length && Math.random() < (n > 1 ? .3 : .6) ? P.splice(Math.random() * P.length | 0, 1)[0] : null; sky.fly(vlFlight(el.vl.win, dir, at), k * (1.1 + Math.random())); } }, wait * 1000);
 }
 function vlStanding(b){ const t = (b.vl.way.currentTime || 0) / 1000 - b.vl.late, L = b.vl.L; return !!L.up && t > L[4].s && t < L.up; }
 function vlUp(b){ [b.vl.way, b.vl.beat].forEach(a=>{ a.currentTime = (b.vl.L.up + .3 + b.vl.late) * 1000; }); }

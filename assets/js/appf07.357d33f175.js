@@ -1617,13 +1617,3 @@ function lightningStrike(m){
 }
 function rankLoad(){ let raw = null; try{ raw = localStorage.getItem(RANK_KEY); }catch(e){} return rankParse(raw); }
 function renderExpeditionSubTab(){ return ensureGroup("expedition").then(()=> renderExpeditionSubTab.apply(this, arguments)); }
-function vlGull(sky, L, late){
-  const b = document.createElement('span'), i = document.createElement('i'), end = L[L.length - 1].s, T = {duration: end * 1000, delay: late * 1000, fill: 'both'}, px = n=> `calc(var(--k) * ${Math.round(n * 10) / 10})`, p = vlKit().pieces.gull, W = [];
-  b.className = 'vl-gull'; i.className = 'vl-p'; i.style.cssText = `left:${px(-12)};top:${px(-VL_GULL.foot - 1)};width:${px(24)};height:${px(24)}`; b.append(i);
-  const wing = (s, f, d)=>{ if(s < end) W.push({offset: s / end, easing: 'step-end', backgroundPosition: `${px(-p[4] - f * 24)} ${px(-p[5])}`, scale: `${-d} 1`}); };
-  L.slice(1).forEach((q, k)=>{ let s = L[k].s, n = 0; const step = (f, t)=>{ if(s < q.s - .01) wing(s, f, q.dir); s += t; };
-    while(s < q.s - .01){ if(q.as === 'stand') step(n % 2 ? 6 : 5, n++ % 2 ? .9 : 1.7); else if(q.as === 'glide') step(2, 9); else if(q.as === 'brake') step(n++ % 2 ? 1 : 4, .1); else { VL_GULL.beat.forEach(f=> step(f, .085)); if(q.as === 'fly' && ++n % 4 === 0) step(2, 1.3); } } });
-  W.push({...W[W.length - 1], offset: 1}); sky.append(b);
-  const way = b.animate(L.map((q, k)=> ({offset: q.s / end, translate: `${px(q.x)} ${px(q.y)}`, easing: (L[k + 1] || {}).as === 'fly' ? 'linear' : 'ease-in-out'})), T), beat = i.animate(W, T); b.vl = {L, way, beat, late};
-  way.onfinish = ()=>{ b.remove(); if(!sky.childElementCount) vlGulls(sky, 3 + Math.random() * 7); };
-}

@@ -2233,5 +2233,3 @@ function scheduleLightning(m){
   lightningTimer = setTimeout(()=>{ lightningStrike(m); scheduleLightning(matchState); }, (lo + Math.random()*(hi-lo))*1000);
 }
 function mountEntranceShaders(){ document.querySelectorAll('.splash .entrance-bg').forEach(el=> mountSceneShader(el)); }
-function vlCover(kit, b, n, x, y){ const p = kit.pieces[n], s = kit.spans[n], X = x - p[2], Y = y - p[3], rows = s.length / 2; let o = 0; if(b[3] <= Y || b[1] >= Y + rows || b[2] <= X || b[0] >= X + p[0]) return 0;
-  for(let r = Math.max(0, Math.floor(b[1] - Y)); r < Math.min(rows, Math.ceil(b[3] - Y)); r++) if(s[2 * r + 1]) o += Math.max(0, Math.min(b[2], s[2 * r + 1] + X) - Math.max(b[0], s[2 * r] + X)); return o; }

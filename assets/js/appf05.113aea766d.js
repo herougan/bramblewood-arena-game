@@ -2102,12 +2102,3 @@ function rankMerge(a, b){
   RANK_KINDS.forEach(k=>{ const x = A[k], y = B[k]; if(y && (!x || y.season > x.season || y.season === x.season && n(y) > n(x))){ A[k] = y; if(B.last[k]) A.last[k] = B.last[k]; } });
   return JSON.stringify(A);
 }
-function vlFlight(win, dir, perch, rnd = Math.random){
-  const v = VL_GULL.v, out = d=> d > 0 ? win[2] + 16 : win[0] - 16, h = win[4] - win[1], y0 = win[1] + 40 + rnd() * h * .4, far = (a, b)=> Math.hypot(a.x - b.x, a.y - b.y) / v;
-  const go = (L, p, as)=>{ L.push({...p, s: L[L.length - 1].s + (p.in || far(L[L.length - 1], p)), as}); return L; }, L = [{x: out(-dir), y: y0, s: 0, dir}];
-  if(!perch) return go(go(L, {x: (out(dir) + out(-dir)) / 2, y: y0 - 6 - rnd() * 10, dir}, 'fly'), {x: out(dir), y: y0 - 14 + rnd() * 20, dir}, 'fly');
-  const [x, y] = perch, off = rnd() < .7 ? dir : -dir, wait = 4 + rnd() * 6;
-  go(L, {x: x - dir * 30, y: y - 9, dir}, 'fly'); go(L, {x: x - dir * 9, y: y - 2, dir, in: 1}, 'glide'); go(L, {x: x - dir * 2, y: y - 7, dir, in: .5}, 'brake'); go(L, {x, y, dir, in: .3}, 'brake');
-  go(L, {x, y, dir, in: wait}, 'stand'); L.up = L[L.length - 1].s; go(L, {x, y, dir: off, in: .5}, 'stand'); go(L, {x: x + off * 5, y: y - 8, dir: off, in: .4}, 'beat'); go(L, {x: x + off * 24, y: y - 22, dir: off, in: 1}, 'beat');
-  return go(L, {x: out(off), y: Math.max(win[1] + 30, y - 40 - rnd() * 30), dir: off}, 'fly');
-}

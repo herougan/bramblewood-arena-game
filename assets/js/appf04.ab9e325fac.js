@@ -1682,7 +1682,3 @@ function castleWheelClose(focus){ const w = document.querySelector('.m1-wheel');
 function castleFoeSay(m, id, ms){
   if(!m || m.mode === 'liveRanked' || !castleEmoteMode(m) || castleEmoteMuted() || (m._m1Foe || 0) >= 4) return false; m._m1Foe = (m._m1Foe || 0) + 1;
   clearTimeout(castleFoeSay.t); castleFoeSay.t = setTimeout(()=>{ if(matchState === m && !m.over) castleEmoteIn('B', {e: id, who: castleFoeCast(m)}); }, ms); return true; }
-function vlGulls(sky, wait){
-  clearTimeout(sky.t); sky.t = setTimeout(()=>{ sky.t = 0; const el = sky.closest('.vl'); if(!el || sky.childElementCount || currentTab !== 'home' || matchState) return;
-    const r = Math.random(), n = r < .62 ? 1 : r < .88 ? 2 : 3, dir = Math.random() < .5 ? 1 : -1, P = vlPerches(el); for(let k = 0; k < n; k++){ const at = P.length && Math.random() < (n > 1 ? .3 : .6) ? P.splice(Math.random() * P.length | 0, 1)[0] : null; vlGull(sky, vlFlight(el.vl.win, dir, at), k * (1.1 + Math.random())); } }, wait * 1000);
-}
