@@ -1447,6 +1447,13 @@ function res4TrailPayLeftovers(old, st){
     if(n) setTimeout(()=>{ try{ showToast('🚐 ' + TX('ui.res4-tr-leftovers', {n, month: res4MonthName(old.month)}), 'ok'); }catch(e){} }, 1600);
   }catch(e){}
 }
+function res4TrailEarn(st, n, why, vars){
+  if(!(n > 0)) return; const before = res4TrailTier(st.pts);
+  st.pts += n; st.log = [{n, why, vars: vars || null, t: Date.now()}].concat(st.log || []).slice(0, 8); res4TrailSave(st);
+  const after = res4TrailTier(st.pts);
+  if(after > before) setTimeout(()=>{ try{ showToast('🚐 ' + TX('ui.res4-tr-reached', {n: after}), 'ok'); }catch(e){} }, 900);
+  try{ res4TrailRefreshBadges(); }catch(e){}
+}
 function showInviteBanner(){
   const inv = Social.incomingInvites[0];
   if(!inv || (matchState && !matchState.over)){ hideInviteBanner(); return; }

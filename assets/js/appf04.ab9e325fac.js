@@ -1648,6 +1648,7 @@ function res4TrailOnCounter(counter, q){
   if(counter === 'wins' && st.winDay !== st.day){ st.winDay = st.day; res4TrailEarn(st, TRAIL_FIRST_WIN, 'ui.res4-why-win'); }
   res4TrailPayChallenges(st, q);
 }
+function res4TrailChallengeLabel(c){ return TX(c.label, {n: c.goal}); }
 function res4TrailRefreshBadges(){
   const n = res4TrailOpen() ? res4TrailClaimable() : 0;
   document.querySelectorAll('[data-trail-badge]').forEach(el=>{ el.querySelectorAll('.home-badge').forEach(b=> b.remove()); if(n > 0){ const s = document.createElement('span'); s.className = 'home-badge'; s.textContent = n; el.appendChild(s); } });

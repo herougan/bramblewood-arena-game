@@ -8748,7 +8748,6 @@ function res4TrailOnNotice(rank, claimedToday){
   const st = res4TrailState(); res4TrailEarn(st, TRAIL_NOTICE_PTS[rank] || TRAIL_NOTICE_PTS.C, 'ui.res4-why-notice', {rank});
   TRAIL_DAY_TIERS.forEach((t, i)=>{ if(claimedToday >= t.notices && !st.dayTiers.includes(i)){ st.dayTiers.push(i); res4TrailEarn(st, t.pts, 'ui.res4-why-day', {n: i + 1}); } });
 }
-function res4TrailChallengeLabel(c){ return TX(c.label, {n: c.goal}); }
 function res4TrailNoteDeckWin(deckId){
   if(!deckId) return; const st = res4TrailState(); if(st.decks.includes(deckId)) return;
   st.decks.push(deckId); res4TrailSave(st); bumpQuestCounter('decksWon', 1);

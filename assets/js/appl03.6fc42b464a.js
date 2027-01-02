@@ -8824,13 +8824,6 @@ function profileCollectionCardHTML(){
   </button>`;
 }
 function res4TrailDaysLeft(now){ now = now || new Date(); const next = new Date(now.getFullYear(), now.getMonth() + 1, 1); return Math.max(1, Math.ceil((next - now) / 86400000)); }
-function res4TrailEarn(st, n, why, vars){
-  if(!(n > 0)) return; const before = res4TrailTier(st.pts);
-  st.pts += n; st.log = [{n, why, vars: vars || null, t: Date.now()}].concat(st.log || []).slice(0, 8); res4TrailSave(st);
-  const after = res4TrailTier(st.pts);
-  if(after > before) setTimeout(()=>{ try{ showToast('🚐 ' + TX('ui.res4-tr-reached', {n: after}), 'ok'); }catch(e){} }, 900);
-  try{ res4TrailRefreshBadges(); }catch(e){}
-}
 function res4TrailOnWeeklyTier(idx){
   const st = res4TrailState(); if(st.weekTiers.includes(idx)) return; st.weekTiers.push(idx); res4TrailEarn(st, TRAIL_WEEK_TIER_PTS[idx] || 0, 'ui.res4-why-week', {n: idx + 1});
 }
