@@ -11,7 +11,7 @@ const app = rd('arena_app.js'), bank = JSON.parse(rd('canonical/sound-bank.json'
 
 // ---- 1. files
 { const used = bank.takes.sources.concat(bank.beds.sources).filter(s=> /^[GSN]:/.test(s)), cred = rd('CREDITS.md');
-  ok(used.length > 120 && used.every(s=> one[s]), `1. ${used.length} single recordings are used, all listed`); ok(Object.keys(one).every(k=> used.includes(k)), '1. none is listed that is not used');
+  ok(used.length > 120 && used.every(s=> one[s]), `1. ${used.length} single recordings are used, all listed`); const story = JSON.parse(rd('tools/audio/story.json')), told = Object.values(story.cues).flatMap(c=> c.takes.flat().map(l=> l[0])).concat(Object.values(story.loops).map(c=> c.src[0])); ok(Object.keys(one).every(k=> used.includes(k) || told.includes(k) /* 2027-01-02 (STORYFX1) */), '1. none is listed that is not used');
   ok(Object.values(one).every(v=> v.lic === 'CC0 1.0' && v.by && v.title && /^https:\/\/(opengameart\.org\/content\/|freesound\.org\/s\/\d)/.test(v.page) && /^https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[0-9a-f]{40}\//.test(v.url)), '1. each with its author, page, CC0 and an address pinned to a commit');
   ok(Object.values(one).every(v=> cred.includes('(' + v.page + ')')) && /CC0 1\.0 Universal/.test(rd('licenses/opengameart-freesound-CC0-1.0.txt')) && cred.includes('licenses/opengameart-freesound-CC0-1.0.txt'), '1. CREDITS.md names every page and the licence file');
   ok(bank.takes.bytes - 438380 <= 600*1024, `1. the takes grew by ${Math.round((bank.takes.bytes - 438380)/1024)} KB (600 at most)`);
