@@ -1543,8 +1543,9 @@ function wireBattleLogScroll(){
 function hqTileEl(side){ return document.querySelector(`[data-hq="${side}"]`); }
 function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
+  let blocks = 0;
   const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
-  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) vrLook('brambleCrumble', el, {dmg}); }
+  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) blocks = vrLook('brambleCrumble', el, {dmg}); }
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');
@@ -1567,7 +1568,7 @@ function hqHitBigVfx(el, dmg, ev, fells){
     burst.textContent = '💥';
     el.appendChild(burst);
     setTimeout(()=> burst.remove(), 560); }
-  pl2BrambleHitFx(el, tier);
+  pl2BrambleHitFx(el, tier, blocks);
   if(tier >= 3) playEarthquake(tier);
 }
 function rockSolidVfx(el){ fx7Run(el, 1100, (add, r)=>{ add('rim', '--c:#9a8e7a;', [{opacity:0, transform:'scale(1.06)'}, {opacity:.95, transform:'scale(1)', offset:.3}, {opacity:.4, offset:.7}, {opacity:0}], {still:true, ms:900, peak:.75});
