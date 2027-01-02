@@ -75190,7 +75190,7 @@ async function duelListen(){
   const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(D.again && Date.now() - D.t0 > DUEL_SLOW_MS){ D.again = false; duelRender(); } if(!D.host) duelHi(D); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
   beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
 }
-async function duelHi(D){ const box = D.key ? await duelSeal(D.key, duelMe()) : ''; if(DUEL === D && D.net && D.state !== 'go') D.net.send({t:'hi', from: D.me, pub: D.keys.pub, box, hash: GD.defsHash + DUEL_RULES}); }
+function duelHi(D){ if(DUEL === D && D.net && D.state !== 'go') D.net.send({t:'hi', from: D.me, pub: D.keys.pub, box: D.box || '', hash: GD.defsHash + DUEL_RULES}); }
 async function duelMsg(msg){ // friend: hi · host: key · friend: hi with a box · host: go (or no)
   const D = DUEL; if(!D || !msg || typeof msg.from !== 'string' || msg.from === D.me) return; if(D.state === 'watch') return standsIn(msg);
   if(D.host && msg.t === 'watch' && D.state === 'wait' && !D.again && !D.peer) return void D.net.send({t:'open', from: D.me, name: duelName()}); // the friend is gone: a watcher may take the seat
@@ -75208,7 +75208,7 @@ async function duelMsg(msg){ // friend: hi · host: key · friend: hi with a box
     D.net.send(D.answer); return duelStart(D, go.id, mine, you, go.lent); }
   if(!D.host && msg.to === D.me){
     if(msg.t === 'no'){ D.names = Array.isArray(msg.names) ? msg.names.slice(0, 2).map(x=> String(x || '').slice(0, 24) || TX('ui.multi1-guest')) : null; D.state = msg.why === 'version' ? 'version' : D.names && D.names.length === 2 ? 'stands' : 'taken'; return duelRender(); }
-    if(msg.t === 'key'){ let key = null; try{ key = await duelShared(D.keys.own, msg.pub); }catch(e){} if(DUEL !== D || !key || D.state === 'go') return; D.key = key; return duelHi(D); }
+    if(msg.t === 'key'){ let key = null, box = ''; try{ key = await duelShared(D.keys.own, msg.pub); box = await duelSeal(key, duelMe()); }catch(e){} if(DUEL !== D || !box || D.state === 'go') return; Object.assign(D, {key, box}); return duelHi(D); }
     if(msg.t === 'go' && D.key && D.state !== 'go'){ let g = null; try{ g = await duelUnseal(D.key, msg.box); }catch(e){} if(DUEL === D && D.state !== 'go' && g && g.host && g.you && DUEL_ID.test(g.id)){ D.twist = duelTwistOf(g.twist); return duelStart(D, g.id, g.you, g.host, !!g.lent); } } }
   if(!D.host && msg.t === 'gone' && D.state !== 'go'){ D.state = 'slow'; duelRender(); }
 }
@@ -75349,7 +75349,7 @@ function standsHost(D, net, msg){
 function standsBlind(p){ const o = Object.assign({}, p); ['deckCounts', 'character'].forEach(k=> delete o[k]); o.hand = (p.hand || []).map((c, i)=> ({uid: 'h' + i})); o.deck = (p.deck || []).map(()=> 0); return o; }
 function standsSend(m, t, x){
   if(!m.duel || !m.duel.host || !duelOld || !standsN()) return; const blind = b=> Object.assign({}, b, {log: [], stats: {}, players: {1: standsBlind(b.players[1]), 2: standsBlind(b.players[2])}}), D = duelOld.D;
-  const o = {t, from: D.me, id: D.seat, names: D.pair.map(x=> x.name), chars: D.pair.map(x=> x.character), twist: m.twist}; // never the match's id: the hands are on its channel if(t === 'board') o.s = blind(x); else o.p = {n: x.n, over: x.over, before: blind(x.before), after: blind(x.after), events: x.events.filter(e=> e.type !== 'draw').map(e=>{ const o = Object.assign({}, e); delete o.drewDefId; return o; })};
+  const o = {t, from: D.me, id: D.seat, names: D.pair.map(x=> x.name), chars: D.pair.map(x=> x.character), twist: m.twist}; /* never the match's id: the hands are on its channel */ if(t === 'board') o.s = blind(x); else o.p = {n: x.n, over: x.over, before: blind(x.before), after: blind(x.after), events: x.events.filter(e=> e.type !== 'draw').map(e=>{ const o = Object.assign({}, e); delete o.drewDefId; return o; })};
   try{ duelOld.net.send(JSON.parse(JSON.stringify(o))); }catch(e){} }
 function standsTagHTML(m){ const n = m.watch ? 0 : m.liveRole === 'host' ? (m.duel ? standsN() : 0) : m.eyes | 0; return m.watch ? `<span class="m2-eyes">👀 ${escapeHtml(TX('ui.multi2-watching'))}</span>` : n ? `<span class="m2-eyes" role="img" aria-label="${escapeAttr(TX('ui.multi2-eyes', {n}))}" title="${escapeAttr(TX('ui.multi2-eyes', {n}))}">👀 ${n}</span>` : ''; }
 function standsPaint(m){ const c = document.querySelector('.live-opponent-tag'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterend', standsTagHTML(m)); }
