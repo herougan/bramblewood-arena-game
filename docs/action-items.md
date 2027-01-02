@@ -24,13 +24,13 @@ Open items only: one short line each, with its package id, under the roadmap mil
 - [ ] MULTI1: one link fight on the live page between two phones without accounts (the guest's realtime channel could not be tested from here).
 - [ ] STORYPERF: earthquake (268 ms) and comet (289 ms) over the 250 ms aimed for.
 - [ ] Village: a locked place's name sign blinks out for a moment when touched (in HIDE1).
-- [ ] ROAD5-4: how a player finds the cheap cards he owns (hint after a second loss, or a lesson fight on Map 31).
+- [ ] ROAD5-4 a: build the cheap-card hint from its spec (`docs/design/road6-cheap-card-hint-2027-01-02.md`, rule in `tools/road6/hint.js`); first look at card levels in a real late save.
 - [ ] 24-BPRO-3, 20-B-PRO-1, 20-B-PRO-3 too weak, 14-WPRO-2 too strong; Maps 22, 23, 25-37 have no PRO fights.
 ### 01-01 state (12:20, after the release)
 - **RELEASE0101 is live (01-01 12:10, 73f8f53c6, build ca4b2b65868e): canary on 6 screens clean, hub updated, `20261231_clear_fold11.sql` run (18 rows, backup kept).** Everything of 12-30 to 01-01 is in it. Road Maps 0-40: 256 / 267 of 281 in band on two seeds, none beyond 20.
 - Next on the batch: opt24 (docs), bpro2 (after BPRO2-2), FUN1 option c (running), ZONEROAD2: Wellspring from Map 8 and Disarm from Map 9 to Maps 12-15 with the next road measure, A17 (scripts packed harder), style recalculation in fights, COLLECT1 B-F, SUBDROP1, the 431 leader lines, the art run (needs the owner's computer).
 - [ ] DEITY1: which animal gods become cards (owner), then numbers and maps. GEMI lines of the same message (Poison for all nearby, a large simple gem tree): asked whether GEMI is another game.
-- [ ] Road after ROAD5: measure the newest main once the owner's card edits of 01-02 are folded; then look at 33-7 and 40-9 (+9), 14-3 (-9), 6-6 (+9).
+- [ ] Road after ROAD6: 40-9, 33-7, 33-5 and 14-3 are near target, 6-6 was in band. Measure again once the owner's next card edits are folded. Worth a look: 40-8 and 39-1, both +5 to +9 on four seeds.
 - [ ] Rivals: results do not spread wider with chance before the choice (EXLUPUS1 measured twice); Gaunt may need a better price.
 - [ ] MAPS50-1..3: his answers on docs/design/maps50-2027-01-01.md.
 - Next when a slot is free: MAPS50-DESIGN with LORE0100-F1..F7, SUBDROP1, COLLECT1 B-F, FIRSTHOUR2's leftovers (431 leader lines are English only; tips on "+N Attack"), the art run (journey1's six prompts, map arts; needs the owner's computer).
