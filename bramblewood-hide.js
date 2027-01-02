@@ -6,6 +6,7 @@ var HD_HEE_MS = 18000, HD_HEE_MISS = 5; // he giggles after this long, or after 
 var hdOpenNow = null;
 // a text in the player's language now: a bubble is measured as it is drawn, before the page's translator would see it
 function hdT(k, o){ const s = TX(k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
+function hdL(w){ const s = _t(w); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } } // a word of the code or a name
 function hdCalm(){ return reducedMotion() || !fxAtLeast('low'); }
 function hdSfx(k, ...a){ try{ if(SoundKit[k]) SoundKit[k](...a); }catch(e){} }
 function hdOwn(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
@@ -13,7 +14,7 @@ function hdOwn(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
 function hdRead(s){ const m = /^([a-z0-9]{2,4})-(\d)-([a-z-]{3,30})$/.exec(String(s || '')); return m && hdOwn(HD.pics, m[1]) && HD.pics[m[1]].spots[+m[2]] && hdOwn(HD.cast, m[3]) ? {map: m[1], spot: +m[2], who: m[3]} : null; }
 // who can hide: everybody's four, and the creatures you own a card of (the newest first), five in all
 function hdCast(){ const ks = Object.keys(HD.cast), mine = ks.filter(k=>{ const c = HD.cast[k][7]; return c && ui23Owned(c); }); return mine.reverse().slice(0, 3).concat(ks.filter(k=> !HD.cast[k][7])).slice(0, 5); }
-function hdName(k){ const d = getCardDefs()[HD.cast[k][7] || k], sp = d ? null : speakerFor(k); return _t((d && d.name) || (sp && sp.name) || k); }
+function hdName(k){ const d = getCardDefs()[HD.cast[k][7] || k], sp = d ? null : speakerFor(k); return hdL((d && d.name) || (sp && sp.name) || k); }
 // where he stands, in the painting's pixels [x, y, w, h], and the line under which nothing of him is drawn (as in tools/hide/spots.py)
 function hdBox(s, who){ const c = HD.cast[who]; let h = s.h, w = h * c[3] / c[4]; if(w > h * 1.25){ w = h * 1.25; h = w * c[4] / c[3]; } const x = s.at[0], y = s.at[1], p = HD_PEEK[s.d];
   return {x: s.d === 'u' ? x - w / 2 : s.d === 'r' ? x - w * (1 - p) : x - w * p, y: s.d === 'u' ? y - h * p : y - h, w, h, low: Math.max(...s.cover.filter((v, i)=> i % 2)) - 3}; }
@@ -48,9 +49,9 @@ function hdOpen(o){
   let map = hdOwn(HD.pics, o.map || '') ? o.map : maps[maps.length - 1] || 'mf', P = HD.pics[map], spot = seek ? o.spot : -1, who = o.who || hdCast()[0], K = 2, X0 = 0, over = false, gone = false, misses = 0, hees = 0, last = Date.now(), cur = null;
   const scr = document.createElement('div'); scr.className = 'hd no-i18n'; scr.tabIndex = -1; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true');
   const title = seek ? hdT(friend ? 'ui.hide1-asks' : 'ui.hide1-asks-anon', {name: friend}) : hdT('ui.hide1-go'); scr.setAttribute('aria-label', title);
-  scr.innerHTML = `<div class="hd-head"><h2>${escapeHtml(title)}</h2><button type="button" class="hd-x" aria-label="${escapeAttr(_t('Close'))}">✕</button></div>
+  scr.innerHTML = `<div class="hd-head"><h2>${escapeHtml(title)}</h2><button type="button" class="hd-x" aria-label="${escapeAttr(hdL('Close'))}">✕</button></div>
     <div class="hd-pic"${seek ? ` tabindex="0" role="application" aria-label="${escapeAttr(hdT('ui.hide1-look'))}"` : ''}><div class="hd-in"><div class="hd-bg"></div><div class="hd-who" hidden><i></i></div><div class="hd-cover"></div></div></div>
-    <div class="hd-foot${seek ? ' is-seek' : ''}">${seek ? '' : `<div class="hd-map"><button type="button" data-k="prev" aria-label="${escapeAttr(_t('Previous'))}">‹</button><span></span><button type="button" data-k="next" aria-label="${escapeAttr(_t('Next'))}">›</button></div><div class="hd-tray" role="group"></div>`}
+    <div class="hd-foot${seek ? ' is-seek' : ''}">${seek ? '' : `<div class="hd-map"><button type="button" data-k="prev" aria-label="${escapeAttr(hdL('Previous'))}">‹</button><span></span><button type="button" data-k="next" aria-label="${escapeAttr(hdL('Next'))}">›</button></div><div class="hd-tray" role="group"></div>`}
       <p class="hd-line" aria-live="polite"></p><button type="button" class="hd-go" data-k="go" hidden></button><button type="button" class="hd-alt" data-k="alt" hidden></button></div>`;
   const $ = q=> scr.querySelector(q), pic = $('.hd-pic'), inn = $('.hd-in'), fig = $('.hd-who'), line = t=>{ $('.hd-line').textContent = t; }, btn = (k, t, off)=>{ const b = $(`[data-k="${k}"]`); b.hidden = !t; b.disabled = !!off; if(t) b.textContent = t; };
   const at = (x, y)=> `left:${x * K}px; top:${y * K}px;`, put = (html, x, y)=>{ inn.insertAdjacentHTML('beforeend', html); const e = inn.lastElementChild; e.style.cssText += at(x, y); return e; };
@@ -61,7 +62,7 @@ function hdOpen(o){
     $('.hd-head').style.width = Math.max(vw * K + 24, Math.min(innerWidth, 360)) + 'px'; pic.style.width = vw * K + 'px'; pic.style.height = HD_TALL * K + 'px'; inn.style.cssText = `left:${-X0 * K}px; top:${-HD_IN * K}px; width:${256 * K}px; height:${256 * K}px;`; const u = `url('${artUrl('battlefields/' + P.pic)}')`; $('.hd-bg').style.backgroundImage = u; $('.hd-cover').style.backgroundImage = u; scr.style.setProperty('--hd-bg', u); stand(over); spots(); };
   const spots = ()=>{ if(seek) return; inn.querySelectorAll('.hd-spot').forEach(e=> e.remove()); P.spots.forEach((S, i)=>{ const b = hdBox(S, who), e = put(`<button type="button" class="hd-spot" data-spot="${i}" aria-pressed="${i === spot}" aria-label="${escapeAttr(hdT('ui.hide1-place', {n: i + 1}))}"></button>`, b.x + b.w / 2, S.d === 'u' ? S.at[1] - 6 : S.at[1] - S.h / 2); e.style.zIndex = 5; }); };
   const tray = ()=>{ const t = $('.hd-tray'); if(!t) return; const cs = hdCast(); if(!cs.includes(who)) cs[cs.length - 1] = who; t.innerHTML = cs.map(k=>{ const c = HD.cast[k], w = Math.min(48, 48 * c[3] / c[4]); return `<button type="button" data-who="${k}" aria-pressed="${k === who}" aria-label="${escapeAttr(hdName(k))}" title="${escapeAttr(hdName(k))}"><i style="${escapeAttr(hdFig(k, w))}"></i></button>`; }).join('');
-    const m = CONQUEST_MAPS.find(x=> x.id === map); $('.hd-map span').textContent = m ? _t(m.name) : ''; scr.querySelectorAll('.hd-map button').forEach(b=>{ b.style.visibility = maps.length > 1 ? '' : 'hidden'; }); };
+    const m = CONQUEST_MAPS.find(x=> x.id === map); $('.hd-map span').textContent = m ? hdL(m.name) : ''; scr.querySelectorAll('.hd-map button').forEach(b=>{ b.style.visibility = maps.length > 1 ? '' : 'hidden'; }); };
   const hop = (e, k, ms)=>{ if(!calm && e.animate) e.animate(k, {duration: ms, easing: 'cubic-bezier(.3,.7,.3,1)'}); };
   const tuck = i=>{ spot = i; stand(); spots(); hdSfx('bushRustle'); hop(fig, [{transform: 'translateY(0) scale(.8,.6)', opacity: 0}, {transform: 'translateY(-14px) scale(.97,1.06)', opacity: 1, offset: .5}, {transform: 'none'}], 380); leaves(P.spots[i].at[0], P.spots[i].at[1], 4); line(hdT('ui.hide1-tucked')); btn('go', hdT('ui.multi1-send')); };
   // ---- what the painting answers
