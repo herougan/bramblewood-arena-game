@@ -1,3 +1,6 @@
+## 2027-01-02 SETZ1: Settings above the hand, smaller swords and hearts
+- **Players (owner 18:24):** in a fight the cards of your hand no longer lie over Settings. The swords and the heart on a card are a quarter smaller; the numbers keep their size.
+- Code: `body.settings-open` lifts the HUD row; `--cf-w` .4 -> .3, on small cards .5 -> .38 (`arena_template.html`). Test: `tests/setz1-2027-01-02.js`.
 ## 2027-01-02 GULL1: the village's gull flies, lands and leaves
 - **Players (owner 17:20):** the gull looks where it flies. It comes from beyond one edge of the window and leaves beyond the other; a redraw of the village no longer sends it back. Sometimes two or three come. Often one glides down, lands on a lamp post, a roof or a treetop, looks about for some seconds and flies off. 1.5 times as fast, 25% smaller. Tap beside a standing gull and it goes.
 - **Why it flipped:** the two wing pictures looked different ways. Seven new ones, drawn by hand on the village's own pixels (`tools/art/village_gull.py`), all look one way and are mirrored.
