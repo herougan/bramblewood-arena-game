@@ -58036,9 +58036,10 @@ function flashHqDamage(el){
 function hqHitTier(dmg){ const d = Number(dmg)||0; return d < 5 ? 1 : d < 10 ? 2 : d < 20 ? 3 : 4; }
 function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
+  let blocks = 0;
   // 2027-01-01 (VFXRUN1): the contact's star on the bramble's own tile (its emoji burst only where that is not drawn); the blow that fells it cracks its picture, and it stays cracked until it sinks
   const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
-  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) vrLook('brambleCrumble', el, {dmg}); } // 2027-01-02 (VFXRUN4): a low bramble loses blocks
+  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) blocks = vrLook('brambleCrumble', el, {dmg}); } // 2027-01-02 (VFXRUN4): a low bramble loses blocks
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');
@@ -58061,7 +58062,7 @@ function hqHitBigVfx(el, dmg, ev, fells){
     burst.textContent = '💥';
     el.appendChild(burst);
     setTimeout(()=> burst.remove(), 560); }
-  pl2BrambleHitFx(el, tier); // PL2 (2026-10-25, 21:54): an impact flash and chips off the bramble
+  pl2BrambleHitFx(el, tier, blocks); // PL2 (2026-10-25, 21:54): an impact flash and chips off the bramble
   if(tier >= 3) playEarthquake(tier);
 }
 // 2026-10-25 (package PL2, owner 21:54: "bramble animation should be improved as well."): one family of looks for a bramble being hit,
@@ -58090,14 +58091,14 @@ function pl2BrambleChips(tile, opts){
     if(a) a.onfinish = ()=> c.remove(); else setTimeout(()=> c.remove(), 700);
   }
 }
-function pl2BrambleHitFx(el, tier){
+function pl2BrambleHitFx(el, tier, blocks){ // blocks: VFXRUN4's are falling, no chips beside them
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
   if(typeof fxAtLeast !== 'function' || fxAtLeast('low')){
     const f = document.createElement('span'); f.className = 'pl2-hq-flash'; f.setAttribute('aria-hidden', 'true'); tile.appendChild(f);
     const a = f.animate ? f.animate([{opacity: .85}, {opacity: 0}], {duration: 220 + 40 * (tier || 1), easing: 'ease-out', fill: 'forwards'}) : null;
     if(a) a.onfinish = ()=> f.remove(); else setTimeout(()=> f.remove(), 300);
   }
-  pl2BrambleChips(tile, {n: 2 + 2 * Math.min(4, tier || 1), dir: 'out'});
+  if(!blocks) pl2BrambleChips(tile, {n: 2 + 2 * Math.min(4, tier || 1), dir: 'out'});
 }
 function pl2BrambleMendFx(el){
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
