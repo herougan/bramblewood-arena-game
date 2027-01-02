@@ -1,0 +1,848 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:49:04.558Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mrf",
+  "num": 32,
+  "name": "The Watchtowers"
+ },
+ "level": 1,
+ "pool": [
+  "armored-mastiff",
+  "beaver-builder",
+  "beetle-battering-ram",
+  "blue-ringed-octopus",
+  "border-collie",
+  "dhole-runner",
+  "ember-centipede",
+  "farm-dog",
+  "fleetfootd",
+  "goose-sentry",
+  "great-crested-grebe",
+  "great-gate",
+  "kamchatka-bear",
+  "marching-elephant",
+  "moat-snapper",
+  "muskrat-lodgekeeper",
+  "otter-riverguard",
+  "prospector-mole",
+  "shieldbearer-hound",
+  "snow-owl-sentinel",
+  "squires-mount",
+  "stoat-cutthroat",
+  "thornwood-palisade",
+  "trebuchet-crew",
+  "turtle-bastion",
+  "walrus-icebreaker",
+  "war-hound",
+  "wolf-spider-mother",
+  "woodpecker-sapper"
+ ],
+ "poolNames": [
+  "Armored Mastiff",
+  "Beaver",
+  "Beetle Battering-Ram",
+  "Blue-ringed Octopus",
+  "Border Collie",
+  "Dhole",
+  "Giant Centipede",
+  "Farm Dog",
+  "Fleetfoot'd",
+  "Goose Sentry",
+  "Grebe",
+  "Great Gate",
+  "Kamchatka Bear",
+  "Marching Elephant",
+  "Moat Snapper",
+  "Muskrat Lodgekeeper",
+  "Otter Riverguard",
+  "Prospector Mole",
+  "Shieldbearer Hound",
+  "Snowy Owl",
+  "Squire's Mount",
+  "Stoat",
+  "Hedgehog",
+  "Trebuchet Crew",
+  "Turtle Bastion",
+  "Walrus",
+  "War Hound",
+  "Wolf Spider",
+  "Woodpecker Sapper"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "armored-mastiff",
+   "beaver-builder",
+   "ember-centipede",
+   "great-gate",
+   "kamchatka-bear",
+   "marching-elephant",
+   "moat-snapper",
+   "muskrat-lodgekeeper",
+   "otter-riverguard",
+   "shieldbearer-hound",
+   "snow-owl-sentinel",
+   "squires-mount",
+   "thornwood-palisade",
+   "trebuchet-crew",
+   "turtle-bastion",
+   "war-hound",
+   "woodpecker-sapper"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:27-1",
+   "label": "vs 27-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:27-2",
+   "label": "vs 27-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:27-3",
+   "label": "vs 27-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:27-4",
+   "label": "vs 27-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:27-5",
+   "label": "vs 27-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:27-6",
+   "label": "vs 27-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:27-7",
+   "label": "vs 27-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 27-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road32",
+   "label": "vs reference deck (Map 32) under 27-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 27-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "armored-mastiff",
+    "beetle-battering-ram",
+    "blue-ringed-octopus",
+    "border-collie",
+    "dhole-runner",
+    "goose-sentry",
+    "great-crested-grebe",
+    "great-gate",
+    "kamchatka-bear",
+    "marching-elephant",
+    "moat-snapper",
+    "muskrat-lodgekeeper",
+    "otter-riverguard",
+    "prospector-mole",
+    "shieldbearer-hound",
+    "snow-owl-sentinel",
+    "squires-mount",
+    "stoat-cutthroat",
+    "thornwood-palisade",
+    "trebuchet-crew",
+    "turtle-bastion",
+    "walrus-icebreaker",
+    "war-hound",
+    "wolf-spider-mother",
+    "woodpecker-sapper"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "beaver-builder",
+    "ember-centipede",
+    "farm-dog",
+    "fleetfootd"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:guard",
+   "label": "guard (skill family)",
+   "cards": [
+    "beaver-builder",
+    "border-collie",
+    "goose-sentry",
+    "moat-snapper",
+    "muskrat-lodgekeeper",
+    "turtle-bastion",
+    "war-hound"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 1,
+   "games": 1580,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 6,
+   "moves": 2,
+   "games": 1640,
+   "apartFromEarlier": 14
+  },
+  {
+   "focus": "family:guard",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": 8
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 2,
+   "games": 1740,
+   "apartFromEarlier": 6
+  }
+ ],
+ "apart": 6,
+ "seconds": 339,
+ "games": 7120,
+ "decks": [
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)",
+    "poison x7",
+    "strike-first x6"
+   ],
+   "deck": {
+    "beaver-builder": 4,
+    "blue-ringed-octopus": 3,
+    "ember-centipede": 4,
+    "farm-dog": 3,
+    "fleetfootd": 4,
+    "squires-mount": 2
+   },
+   "cards": [
+    {
+     "id": "beaver-builder",
+     "name": "Beaver",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "blue-ringed-octopus",
+     "name": "Blue-ringed Octopus",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7917,
+   "ci": [
+    0.7448,
+    0.8385
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.75,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "poison",
+     "n": 7
+    },
+    {
+     "f": "strike-first",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:27-1",
+     "label": "vs 27-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-2",
+     "label": "vs 27-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-3",
+     "label": "vs 27-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-4",
+     "label": "vs 27-4 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-5",
+     "label": "vs 27-5 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-6",
+     "label": "vs 27-6 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-7",
+     "label": "vs 27-7 miniboss's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 27-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road32",
+     "label": "vs reference deck (Map 32) under 27-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 27-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (8 copies at 1+ Lumber, average 0.4)",
+    "tide x8",
+    "strike-first x8"
+   ],
+   "deck": {
+    "beaver-builder": 4,
+    "ember-centipede": 4,
+    "fleetfootd": 4,
+    "goose-sentry": 2,
+    "great-crested-grebe": 4,
+    "squires-mount": 2
+   },
+   "cards": [
+    {
+     "id": "beaver-builder",
+     "name": "Beaver",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "great-crested-grebe",
+     "name": "Grebe",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "goose-sentry",
+     "name": "Goose Sentry",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7292,
+   "ci": [
+    0.6776,
+    0.7807
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 12,
+    "1": 8
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 8
+    },
+    {
+     "f": "strike-first",
+     "n": 8
+    },
+    {
+     "f": "guard",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:27-1",
+     "label": "vs 27-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-2",
+     "label": "vs 27-2 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-3",
+     "label": "vs 27-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-4",
+     "label": "vs 27-4 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-5",
+     "label": "vs 27-5 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-6",
+     "label": "vs 27-6 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-7",
+     "label": "vs 27-7 miniboss's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 27-1's field",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road32",
+     "label": "vs reference deck (Map 32) under 27-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 27-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:guard",
+   "labels": [
+    "big (12 copies at 1+ Lumber, average 0.8)",
+    "guard x12",
+    "tide x8"
+   ],
+   "deck": {
+    "border-collie": 2,
+    "ember-centipede": 4,
+    "fleetfootd": 4,
+    "goose-sentry": 3,
+    "turtle-bastion": 4,
+    "war-hound": 3
+   },
+   "cards": [
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "fleetfootd",
+     "name": "Fleetfoot'd",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "turtle-bastion",
+     "name": "Turtle Bastion",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "goose-sentry",
+     "name": "Goose Sentry",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "war-hound",
+     "name": "War Hound",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.6958,
+   "ci": [
+    0.6428,
+    0.7489
+   ],
+   "avgLumber": 0.8,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 8,
+    "1": 8,
+    "2": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "guard",
+     "n": 12
+    },
+    {
+     "f": "tide",
+     "n": 8
+    },
+    {
+     "f": "strike-first",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:27-1",
+     "label": "vs 27-1 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-2",
+     "label": "vs 27-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-3",
+     "label": "vs 27-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-4",
+     "label": "vs 27-4 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-5",
+     "label": "vs 27-5 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-6",
+     "label": "vs 27-6 elite's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-7",
+     "label": "vs 27-7 miniboss's deck",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 27-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road32",
+     "label": "vs reference deck (Map 32) under 27-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 27-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (16 copies at 1+ Lumber, average 0.9)",
+    "guard x10",
+    "strike-first x7"
+   ],
+   "deck": {
+    "border-collie": 3,
+    "ember-centipede": 4,
+    "goose-sentry": 4,
+    "great-gate": 3,
+    "squires-mount": 3,
+    "war-hound": 3
+   },
+   "cards": [
+    {
+     "id": "ember-centipede",
+     "name": "Giant Centipede",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "goose-sentry",
+     "name": "Goose Sentry",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "border-collie",
+     "name": "Border Collie",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "great-gate",
+     "name": "Great Gate",
+     "copies": 3,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "war-hound",
+     "name": "War Hound",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.6917,
+   "ci": [
+    0.636,
+    0.7474
+   ],
+   "avgLumber": 0.95,
+   "avgWait": 0.85,
+   "curve": {
+    "0": 4,
+    "1": 13,
+    "2": 3
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "guard",
+     "n": 10
+    },
+    {
+     "f": "strike-first",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:27-1",
+     "label": "vs 27-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-2",
+     "label": "vs 27-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-3",
+     "label": "vs 27-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-4",
+     "label": "vs 27-4 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-5",
+     "label": "vs 27-5 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-6",
+     "label": "vs 27-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:27-7",
+     "label": "vs 27-7 miniboss's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 27-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road32",
+     "label": "vs reference deck (Map 32) under 27-2's field",
+     "p": 0.4583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 27-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 12
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,beetle-battering-ram,blue-ringed-octopus,border-collie,dhole-runner,ember-centipede,farm-dog,fleetfootd,goose-sentry,great-crested-grebe,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,prospector-mole,shieldbearer-hound,snow-owl-sentinel,squires-mount,stoat-cutthroat,thornwood-palisade,trebuchet-crew,turtle-bastion,walrus-icebreaker,war-hound,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true"
+}
