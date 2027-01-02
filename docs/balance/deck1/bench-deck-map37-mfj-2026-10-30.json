@@ -1,0 +1,810 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T11:30:33.350Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mfj",
+  "num": 37,
+  "name": "The Frozen Fjord"
+ },
+ "level": 1,
+ "pool": [
+  "arctic-fox-raider",
+  "ashwing-ptarmigan",
+  "beetle-battering-ram",
+  "beluga",
+  "bowhead-whale",
+  "frostbitten-wolverine",
+  "gannet-nestweaver",
+  "glacier-wolf-pack",
+  "glass-octopus",
+  "glasswing-moth",
+  "great-barracuda",
+  "greenland-shark",
+  "ice-crawler",
+  "ice-worm",
+  "krill-swarm",
+  "mammoth-fossil",
+  "mountain-hare",
+  "old-sturgeon",
+  "parrotfish",
+  "prospector-mole",
+  "ringed-seal",
+  "snow-bunting-archer",
+  "snow-ermine",
+  "squires-mount",
+  "stoat-cutthroat",
+  "walrus-icebreaker",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Arctic Fox",
+  "Rock Ptarmigan",
+  "Beetle Battering-Ram",
+  "Beluga",
+  "Bowhead Whale",
+  "Frostbitten Wolverine",
+  "Gannet",
+  "Glacier Wolf Pack",
+  "Glass Octopus",
+  "Glasswing Moth",
+  "Barracuda",
+  "Greenland Shark",
+  "Ice Crawler",
+  "Ice Worm",
+  "Krill",
+  "Frozen Mammoth Calf",
+  "Mountain Hare",
+  "Sturgeon",
+  "Parrotfish",
+  "Prospector Mole",
+  "Ringed Seal",
+  "Snow Bunting Archer",
+  "Snow Ermine",
+  "Squire's Mount",
+  "Stoat",
+  "Walrus",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "arctic-fox-raider",
+   "beluga",
+   "bowhead-whale",
+   "frostbitten-wolverine",
+   "gannet-nestweaver",
+   "glacier-wolf-pack",
+   "glasswing-moth",
+   "greenland-shark",
+   "ice-crawler",
+   "ice-worm",
+   "mammoth-fossil",
+   "old-sturgeon",
+   "ringed-seal",
+   "snow-ermine",
+   "walrus-icebreaker"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:72-1",
+   "label": "vs 72-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:72-2",
+   "label": "vs 72-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:72-3",
+   "label": "vs 72-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:72-4",
+   "label": "vs 72-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:72-5",
+   "label": "vs 72-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:72-6",
+   "label": "vs 72-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:72-7",
+   "label": "vs 72-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 72-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road37",
+   "label": "vs reference deck (Map 37) under 72-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 72-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "economy",
+   "label": "economy (resource makers)",
+   "cards": [
+    "gannet-nestweaver",
+    "great-barracuda"
+   ],
+   "need": 6
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "gannet-nestweaver",
+    "glasswing-moth",
+    "ice-crawler",
+    "ice-worm",
+    "krill-swarm",
+    "mountain-hare",
+    "parrotfish",
+    "snow-ermine"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "beluga",
+    "bowhead-whale",
+    "great-barracuda",
+    "greenland-shark",
+    "krill-swarm",
+    "old-sturgeon",
+    "parrotfish",
+    "ringed-seal"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "economy",
+   "steps": 5,
+   "moves": 2,
+   "games": 1860,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 5,
+   "moves": 3,
+   "games": 1600,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "family:tide",
+   "steps": 6,
+   "moves": 3,
+   "games": 1540,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "open",
+   "steps": 4,
+   "moves": 2,
+   "games": 1540,
+   "apartFromEarlier": 9
+  }
+ ],
+ "apart": 6,
+ "seconds": 311,
+ "games": 7180,
+ "decks": [
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "swarm x8",
+    "tide x8"
+   ],
+   "deck": {
+    "arctic-fox-raider": 2,
+    "ice-worm": 4,
+    "krill-swarm": 4,
+    "mountain-hare": 3,
+    "ringed-seal": 4,
+    "snow-ermine": 3
+   },
+   "cards": [
+    {
+     "id": "ice-worm",
+     "name": "Ice Worm",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ringed-seal",
+     "name": "Ringed Seal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "mountain-hare",
+     "name": "Mountain Hare",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "snow-ermine",
+     "name": "Snow Ermine",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "arctic-fox-raider",
+     "name": "Arctic Fox",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7833,
+   "ci": [
+    0.7351,
+    0.8316
+   ],
+   "avgLumber": 0.3,
+   "avgWait": 0.2,
+   "curve": {
+    "0": 14,
+    "1": 6
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "swarm",
+     "n": 8
+    },
+    {
+     "f": "tide",
+     "n": 8
+    },
+    {
+     "f": "evasion",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:72-1",
+     "label": "vs 72-1 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-2",
+     "label": "vs 72-2 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-3",
+     "label": "vs 72-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-4",
+     "label": "vs 72-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-5",
+     "label": "vs 72-5 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-6",
+     "label": "vs 72-6 elite's deck",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-7",
+     "label": "vs 72-7 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 72-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road37",
+     "label": "vs reference deck (Map 37) under 72-2's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 72-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)",
+    "economy (7 resource makers)",
+    "tide x7"
+   ],
+   "deck": {
+    "gannet-nestweaver": 4,
+    "glasswing-moth": 4,
+    "great-barracuda": 3,
+    "krill-swarm": 4,
+    "snow-ermine": 3,
+    "walrus-icebreaker": 2
+   },
+   "cards": [
+    {
+     "id": "gannet-nestweaver",
+     "name": "Gannet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "glasswing-moth",
+     "name": "Glasswing Moth",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "snow-ermine",
+     "name": "Snow Ermine",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.7833,
+   "ci": [
+    0.7334,
+    0.8332
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.55,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "tide",
+     "n": 7
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:72-1",
+     "label": "vs 72-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-2",
+     "label": "vs 72-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-3",
+     "label": "vs 72-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-4",
+     "label": "vs 72-4 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-5",
+     "label": "vs 72-5 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-6",
+     "label": "vs 72-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-7",
+     "label": "vs 72-7 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 72-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road37",
+     "label": "vs reference deck (Map 37) under 72-2's field",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 72-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "swarm (17 copies at 0 Lumber)",
+    "tide x10",
+    "evasion x6"
+   ],
+   "deck": {
+    "glasswing-moth": 4,
+    "greenland-shark": 3,
+    "krill-swarm": 4,
+    "mountain-hare": 3,
+    "parrotfish": 3,
+    "snow-ermine": 3
+   },
+   "cards": [
+    {
+     "id": "glasswing-moth",
+     "name": "Glasswing Moth",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "greenland-shark",
+     "name": "Greenland Shark",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mountain-hare",
+     "name": "Mountain Hare",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "parrotfish",
+     "name": "Parrotfish",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "snow-ermine",
+     "name": "Snow Ermine",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7292,
+   "ci": [
+    0.6753,
+    0.7831
+   ],
+   "avgLumber": 0.15,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 17,
+    "1": 3
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 10
+    },
+    {
+     "f": "evasion",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:72-1",
+     "label": "vs 72-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-2",
+     "label": "vs 72-2 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-3",
+     "label": "vs 72-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-4",
+     "label": "vs 72-4 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-5",
+     "label": "vs 72-5 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-6",
+     "label": "vs 72-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-7",
+     "label": "vs 72-7 miniboss's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 72-1's field",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road37",
+     "label": "vs reference deck (Map 37) under 72-2's field",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 72-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "economy",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "economy (7 resource makers)",
+    "evasion x6"
+   ],
+   "deck": {
+    "gannet-nestweaver": 4,
+    "great-barracuda": 3,
+    "ice-worm": 4,
+    "mountain-hare": 3,
+    "snow-ermine": 3,
+    "stoat-cutthroat": 3
+   },
+   "cards": [
+    {
+     "id": "gannet-nestweaver",
+     "name": "Gannet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ice-worm",
+     "name": "Ice Worm",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "great-barracuda",
+     "name": "Barracuda",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "mountain-hare",
+     "name": "Mountain Hare",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "snow-ermine",
+     "name": "Snow Ermine",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "stoat-cutthroat",
+     "name": "Stoat",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7167,
+   "ci": [
+    0.6608,
+    0.7725
+   ],
+   "avgLumber": 0.3,
+   "avgWait": 0.5,
+   "curve": {
+    "0": 14,
+    "1": 6
+   },
+   "resourceMakers": 7,
+   "families": [
+    {
+     "f": "evasion",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:72-1",
+     "label": "vs 72-1 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-2",
+     "label": "vs 72-2 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-3",
+     "label": "vs 72-3 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-4",
+     "label": "vs 72-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-5",
+     "label": "vs 72-5 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-6",
+     "label": "vs 72-6 elite's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:72-7",
+     "label": "vs 72-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 72-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road37",
+     "label": "vs reference deck (Map 37) under 72-2's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 72-3's field",
+     "p": 0.6667,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,ashwing-ptarmigan,beetle-battering-ram,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glass-octopus,glasswing-moth,great-barracuda,greenland-shark,ice-crawler,ice-worm,krill-swarm,mammoth-fossil,mountain-hare,old-sturgeon,parrotfish,prospector-mole,ringed-seal,snow-bunting-archer,snow-ermine,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,swarm,family:tide,open --anchor arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true"
+}

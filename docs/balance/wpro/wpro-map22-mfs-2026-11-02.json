@@ -1,0 +1,233 @@
+{
+ "tool": "tools/opt/wpro_2026_11_02.js",
+ "generated": "2027-01-02T11:38:41.175Z",
+ "map": {
+  "id": "mfs",
+  "num": 22,
+  "name": "Frostbitten Shore"
+ },
+ "level": 1,
+ "pool": [
+  "arctic-tern",
+  "bearded-seal",
+  "beluga",
+  "cave-warlord",
+  "greenland-shark",
+  "grey-seal-bull",
+  "harbor-seal",
+  "ice-petrel",
+  "lemming-swarm",
+  "owl-sentinel",
+  "polar-bear",
+  "puffin-diver",
+  "ringed-seal",
+  "walrus-icebreaker"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "noBaby": true
+ },
+ "settings": {
+  "seed": "wpro|mfs",
+  "budget": 1600,
+  "finalGames": 24,
+  "apart": 6
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:61-1",
+   "label": "vs 61-1 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:61-2",
+   "label": "vs 61-2 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:61-3",
+   "label": "vs 61-3 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:61-4",
+   "label": "vs 61-4 skirmish's deck"
+  },
+  {
+   "key": "mirror|fight:61-5",
+   "label": "vs 61-5 elite's deck"
+  },
+  {
+   "key": "mirror|fight:61-6",
+   "label": "vs 61-6 elite's deck"
+  },
+  {
+   "key": "mirror|fight:61-7",
+   "label": "vs 61-7 miniboss's deck"
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 61-1's field"
+  },
+  {
+   "key": "mirror|ref:road22",
+   "label": "vs reference deck (Map 22) under 61-2's field"
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 61-3's field"
+  }
+ ],
+ "steps": 5,
+ "moves": 2,
+ "games": 2200,
+ "seconds": 94,
+ "weak": [
+  {
+   "deck": {
+    "arctic-tern": 3,
+    "cave-warlord": 4,
+    "grey-seal-bull": 4,
+    "ice-petrel": 2,
+    "puffin-diver": 3,
+    "ringed-seal": 4
+   },
+   "score": 0.1042,
+   "ci": [
+    0.0669,
+    0.1414
+   ],
+   "vsRef": 0.0972,
+   "refWins": 0.9028,
+   "labels": [
+    "big (17 copies at 1+ Lumber, average 1.1)",
+    "tide x11"
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:61-1",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-2",
+     "p": 0.0833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-3",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-4",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-5",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-6",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-7",
+     "p": 0.125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road22",
+     "p": 0.0417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "p": 0.0417,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "strong": {
+  "id": "22-BPRO-1",
+  "deck": {
+   "arctic-tern": 4,
+   "harbor-seal": 3,
+   "lemming-swarm": 4,
+   "puffin-diver": 3,
+   "ringed-seal": 4,
+   "walrus-icebreaker": 2
+  },
+  "score": 0.7125,
+  "ci": [
+   0.6589,
+   0.7661
+  ],
+  "vsRef": 0.6944,
+  "refWins": 0.3056,
+  "labels": [
+   "big (12 copies at 1+ Lumber, average 0.6)",
+   "tide x10"
+  ],
+  "perOpponent": [
+   {
+    "entry": "mirror|fight:61-1",
+    "p": 0.6667,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:61-2",
+    "p": 0.5,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:61-3",
+    "p": 0.75,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:61-4",
+    "p": 0.7917,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:61-5",
+    "p": 0.9167,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:61-6",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|fight:61-7",
+    "p": 0.7083,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:starter",
+    "p": 0.875,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:road22",
+    "p": 0.375,
+    "n": 24
+   },
+   {
+    "entry": "mirror|ref:expected",
+    "p": 0.8333,
+    "n": 24
+   }
+  ]
+ }
+}

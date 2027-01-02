@@ -58723,6 +58723,640 @@
     }
    ]
   },
+  "mfs": {
+   "map": 22,
+   "name": "Frostbitten Shore",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "coldMap": true,
+     "field": "frozen",
+     "hail": 1,
+     "phase": "cycle"
+    },
+    "terrain": {
+     "biome": "tundra",
+     "tier": 2
+    },
+    "fights": [
+     "61-1",
+     "61-2",
+     "61-3",
+     "61-4",
+     "61-5",
+     "61-6",
+     "61-7"
+    ],
+    "boss": "61-7",
+    "ties": [
+     "terrain: a tie ({\"biome\":\"tundra\",\"tier\":1} / {\"biome\":\"tundra\",\"tier\":2}), the boss's (61-7)"
+    ],
+    "summary": "aiGuardLethal, coldMap, field frozen, hail 1, phase cycle, terrain Frozen Waste T2 (Frostbite 1)"
+   },
+   "pro": [
+    {
+     "id": "22-PRO-1",
+     "name": "22-PRO-1",
+     "focus": "swarm",
+     "labels": [
+      "swarm (15 copies at 0 Lumber)",
+      "tide x9",
+      "swarm x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "greenland-shark"
+     ],
+     "deck": {
+      "arctic-tern": 4,
+      "bearded-seal": 2,
+      "greenland-shark": 3,
+      "hoopoe-herald": 3,
+      "krill-swarm": 4,
+      "lemming-swarm": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map22-mfs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool anhinga-spearbird,arctic-tern,bearded-seal,beluga,blue-ringed-octopus,cave-warlord,dust-hyena,great-crested-grebe,greenland-shark,grey-seal-bull,harbor-seal,hoopoe-herald,ice-petrel,krill-swarm,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,siege-rhino,snow-bunting-archer,stoat-cutthroat,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.9375,
+      "ci": [
+       0.9086,
+       0.9664
+      ],
+      "avgLumber": 0.25,
+      "generated": "2027-01-02T09:09:30.447Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "22-PRO-2",
+     "name": "22-PRO-2",
+     "focus": "open",
+     "labels": [
+      "big (9 copies at 1+ Lumber, average 0.5)",
+      "tide x11",
+      "swarm x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "yellow-bellied-sea-snake"
+     ],
+     "deck": {
+      "arctic-tern": 3,
+      "krill-swarm": 4,
+      "lemming-swarm": 4,
+      "ringed-seal": 4,
+      "wolf-spider-mother": 2,
+      "yellow-bellied-sea-snake": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map22-mfs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool anhinga-spearbird,arctic-tern,bearded-seal,beluga,blue-ringed-octopus,cave-warlord,dust-hyena,great-crested-grebe,greenland-shark,grey-seal-bull,harbor-seal,hoopoe-herald,ice-petrel,krill-swarm,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,siege-rhino,snow-bunting-archer,stoat-cutthroat,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.9,
+      "ci": [
+       0.865,
+       0.935
+      ],
+      "avgLumber": 0.45,
+      "generated": "2027-01-02T09:09:30.447Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "22-PRO-3",
+     "name": "22-PRO-3",
+     "focus": "big",
+     "labels": [
+      "big (9 copies at 1+ Lumber, average 0.5)",
+      "swarm x11",
+      "tide x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "dust-hyena": 3,
+      "krill-swarm": 4,
+      "lemming-swarm": 4,
+      "ringed-seal": 4,
+      "walrus-icebreaker": 2,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map22-mfs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool anhinga-spearbird,arctic-tern,bearded-seal,beluga,blue-ringed-octopus,cave-warlord,dust-hyena,great-crested-grebe,greenland-shark,grey-seal-bull,harbor-seal,hoopoe-herald,ice-petrel,krill-swarm,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,siege-rhino,snow-bunting-archer,stoat-cutthroat,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8792,
+      "ci": [
+       0.8431,
+       0.9153
+      ],
+      "avgLumber": 0.45,
+      "generated": "2027-01-02T09:09:30.447Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "22-PRO-4",
+     "name": "22-PRO-4",
+     "focus": "family:tide",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.6)",
+      "tide x14"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "arctic-tern": 4,
+      "beluga": 3,
+      "greenland-shark": 3,
+      "harbor-seal": 4,
+      "krill-swarm": 4,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map22-mfs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool anhinga-spearbird,arctic-tern,bearded-seal,beluga,blue-ringed-octopus,cave-warlord,dust-hyena,great-crested-grebe,greenland-shark,grey-seal-bull,harbor-seal,hoopoe-herald,ice-petrel,krill-swarm,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,siege-rhino,snow-bunting-archer,stoat-cutthroat,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.825,
+      "ci": [
+       0.782,
+       0.868
+      ],
+      "avgLumber": 0.6,
+      "generated": "2027-01-02T09:09:30.447Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "22-BPRO-1",
+     "name": "22-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.6)",
+      "tide x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "arctic-tern": 4,
+      "harbor-seal": 3,
+      "lemming-swarm": 4,
+      "puffin-diver": 3,
+      "ringed-seal": 4,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map22-mfs-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,open --level 1 --mode map-true",
+      "score": 0.7667,
+      "ci": [
+       0.7198,
+       0.8136
+      ],
+      "avgLumber": 0.6,
+      "generated": "2027-01-02T09:12:55.836Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "22-BPRO-2",
+     "name": "22-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.6)",
+      "flying x8",
+      "tide x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "arctic-tern": 4,
+      "bearded-seal": 4,
+      "harbor-seal": 2,
+      "lemming-swarm": 4,
+      "owl-sentinel": 4,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map22-mfs-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,open --level 1 --mode map-true",
+      "score": 0.7458,
+      "ci": [
+       0.6954,
+       0.7963
+      ],
+      "avgLumber": 0.6,
+      "generated": "2027-01-02T09:12:55.836Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "22-BPRO-3",
+     "name": "22-BPRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.6)",
+      "tide x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "greenland-shark"
+     ],
+     "deck": {
+      "arctic-tern": 4,
+      "bearded-seal": 4,
+      "greenland-shark": 1,
+      "ice-petrel": 4,
+      "lemming-swarm": 4,
+      "ringed-seal": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map22-mfs-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfs --pool arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,open --level 1 --mode map-true",
+      "score": 0.7333,
+      "ci": [
+       0.6806,
+       0.7861
+      ],
+      "avgLumber": 0.6,
+      "generated": "2027-01-02T09:12:55.836Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (22-PRO-1 swarm, 22-PRO-2 open, 22-PRO-3 big, 22-PRO-4 family:tide); the previous PRO decks are under history",
+    "SKILL2 BPRO: 3 focused decks from the map's list (22-BPRO-1 big, 22-BPRO-2 open, 22-BPRO-3 family:tide); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mtp": {
+   "map": 23,
+   "name": "The Tide Pools",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "beachMap": true,
+     "phase": "day",
+     "saltMap": true,
+     "slippery": 30,
+     "wet": true
+    },
+    "terrain": {
+     "biome": "beach",
+     "tier": 2
+    },
+    "fights": [
+     "62-1",
+     "62-2",
+     "62-3",
+     "62-4",
+     "62-5",
+     "62-6",
+     "62-7"
+    ],
+    "boss": "62-7",
+    "ties": [
+     "terrain: a tie ({\"biome\":\"beach\",\"tier\":1} / {\"biome\":\"beach\",\"tier\":2}), the boss's (62-7)"
+    ],
+    "summary": "aiGuardLethal, beachMap, phase day, saltMap, slippery 30, wet, terrain Tideline T2 (Shell 1)"
+   },
+   "pro": [
+    {
+     "id": "23-PRO-1",
+     "name": "23-PRO-1",
+     "focus": "big",
+     "labels": [
+      "big (8 copies at 1 Lumber, average 0.4)",
+      "tide x17"
+     ],
+     "level": 1,
+     "leaders": [
+      "sea-cucumber"
+     ],
+     "deck": {
+      "dust-hyena": 3,
+      "giant-clam": 4,
+      "krill-swarm": 4,
+      "moon-jelly": 4,
+      "sea-cucumber": 4,
+      "tide-pool-crab": 1
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map23-mtp-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,blue-ringed-octopus,cleaner-wrasse,crown-of-thorns-star,dust-hyena,giant-clam,grey-seal-bull,krill-swarm,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,siege-rhino,stoat-cutthroat,swordfish-spearman,tide-pool-crab,tidepool-trapper-crab,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8458,
+      "ci": [
+       0.8077,
+       0.884
+      ],
+      "avgLumber": 0.4,
+      "generated": "2027-01-02T09:32:30.235Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "23-PRO-2",
+     "name": "23-PRO-2",
+     "focus": "swarm",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "tide x13",
+      "armor x11"
+     ],
+     "level": 1,
+     "leaders": [
+      "wolf-spider-mother"
+     ],
+     "deck": {
+      "giant-clam": 3,
+      "krill-swarm": 3,
+      "moon-jelly": 3,
+      "tide-pool-crab": 4,
+      "tidepool-trapper-crab": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map23-mtp-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,blue-ringed-octopus,cleaner-wrasse,crown-of-thorns-star,dust-hyena,giant-clam,grey-seal-bull,krill-swarm,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,siege-rhino,stoat-cutthroat,swordfish-spearman,tide-pool-crab,tidepool-trapper-crab,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8375,
+      "ci": [
+       0.7988,
+       0.8762
+      ],
+      "avgLumber": 0.3,
+      "generated": "2027-01-02T09:32:30.235Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "23-PRO-3",
+     "name": "23-PRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "economy (4 resource makers)",
+      "tide x13"
+     ],
+     "level": 1,
+     "leaders": [
+      "cleaner-wrasse"
+     ],
+     "deck": {
+      "cleaner-wrasse": 3,
+      "dust-hyena": 4,
+      "giant-clam": 3,
+      "krill-swarm": 4,
+      "limpet-clinger": 2,
+      "moon-jelly": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map23-mtp-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,blue-ringed-octopus,cleaner-wrasse,crown-of-thorns-star,dust-hyena,giant-clam,grey-seal-bull,krill-swarm,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,siege-rhino,stoat-cutthroat,swordfish-spearman,tide-pool-crab,tidepool-trapper-crab,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8333,
+      "ci": [
+       0.7946,
+       0.8721
+      ],
+      "avgLumber": 0.3,
+      "generated": "2027-01-02T09:32:30.235Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "23-PRO-4",
+     "name": "23-PRO-4",
+     "focus": "open",
+     "labels": [
+      "big (10 copies at 1 Lumber, average 0.5)",
+      "tide x18",
+      "armor x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "siege-rhino"
+     ],
+     "deck": {
+      "giant-clam": 4,
+      "krill-swarm": 4,
+      "limpet-clinger": 4,
+      "moon-jelly": 2,
+      "sea-cucumber": 4,
+      "siege-rhino": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map23-mtp-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,blue-ringed-octopus,cleaner-wrasse,crown-of-thorns-star,dust-hyena,giant-clam,grey-seal-bull,krill-swarm,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,siege-rhino,stoat-cutthroat,swordfish-spearman,tide-pool-crab,tidepool-trapper-crab,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8167,
+      "ci": [
+       0.7771,
+       0.8562
+      ],
+      "avgLumber": 0.5,
+      "generated": "2027-01-02T09:32:30.235Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "23-BPRO-1",
+     "name": "23-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (9 copies at 1 Lumber, average 0.5)",
+      "tide x18",
+      "armor x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "beluga"
+     ],
+     "deck": {
+      "beluga": 3,
+      "cleaner-wrasse": 2,
+      "giant-clam": 4,
+      "limpet-clinger": 4,
+      "moon-jelly": 4,
+      "rock-pool-starfish": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map23-mtp-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.775,
+      "ci": [
+       0.7288,
+       0.8212
+      ],
+      "avgLumber": 0.45,
+      "generated": "2027-01-02T09:41:33.395Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "23-BPRO-2",
+     "name": "23-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "tide x15"
+     ],
+     "level": 1,
+     "leaders": [
+      "beluga"
+     ],
+     "deck": {
+      "beluga": 3,
+      "giant-clam": 4,
+      "moon-jelly": 4,
+      "pincushion-urchin": 4,
+      "sea-hare": 4,
+      "tidepool-trapper-crab": 1
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map23-mtp-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.7417,
+      "ci": [
+       0.6978,
+       0.7856
+      ],
+      "avgLumber": 0.35,
+      "generated": "2027-01-02T09:41:33.395Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "23-BPRO-3",
+     "name": "23-BPRO-3",
+     "focus": "swarm",
+     "labels": [
+      "swarm (15 copies at 0 Lumber)",
+      "tide x20",
+      "armor x12"
+     ],
+     "level": 1,
+     "leaders": [
+      "beluga"
+     ],
+     "deck": {
+      "beluga": 1,
+      "giant-clam": 4,
+      "limpet-clinger": 4,
+      "moon-jelly": 4,
+      "pincushion-urchin": 3,
+      "tide-pool-crab": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map23-mtp-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.7333,
+      "ci": [
+       0.6895,
+       0.7772
+      ],
+      "avgLumber": 0.25,
+      "generated": "2027-01-02T09:41:33.395Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "23-BPRO-4",
+     "name": "23-BPRO-4",
+     "focus": "family:tide",
+     "labels": [
+      "big (11 copies at 1 Lumber, average 0.6)",
+      "tide x11",
+      "heal x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "beluga"
+     ],
+     "deck": {
+      "beluga": 3,
+      "cleaner-wrasse": 4,
+      "giant-clam": 4,
+      "rock-pool-starfish": 4,
+      "sea-hare": 4,
+      "tidepool-trapper-crab": 1
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map23-mtp-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.6333,
+      "ci": [
+       0.5786,
+       0.6881
+      ],
+      "avgLumber": 0.55,
+      "generated": "2027-01-02T09:41:33.395Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (23-PRO-1 big, 23-PRO-2 swarm, 23-PRO-3 family:tide, 23-PRO-4 open); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (23-BPRO-1 big, 23-BPRO-2 open, 23-BPRO-3 swarm, 23-BPRO-4 family:tide); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
   "mv": {
    "map": 24,
    "name": "The Scout Camp",
@@ -61389,6 +62023,3740 @@
      "later": []
     }
    ]
+  },
+  "msr": {
+   "map": 25,
+   "name": "Storm Reef",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "awash": true,
+     "awashAs": "oceanSwell",
+     "fieldKinds": [
+      "homeTithe"
+     ],
+     "phase": "cycle",
+     "saltMap": true,
+     "thunderstorm": 1,
+     "wet": true,
+     "wind": "windy"
+    },
+    "terrain": {
+     "biome": "reef",
+     "tier": 2
+    },
+    "fights": [
+     "63-1",
+     "63-2",
+     "63-3",
+     "63-4",
+     "63-5",
+     "63-6",
+     "63-7"
+    ],
+    "boss": "63-7",
+    "ties": [
+     "terrain: a tie ({\"biome\":\"reef\",\"tier\":1} / {\"biome\":\"reef\",\"tier\":2}), the boss's (63-7)"
+    ],
+    "summary": "aiGuardLethal, awash, awashAs oceanSwell, fieldKinds [\"homeTithe\"], phase cycle, saltMap, thunderstorm 1, wet, wind windy, terrain Coral Shelf T2 (Thorns 1)"
+   },
+   "pro": [
+    {
+     "id": "25-PRO-1",
+     "name": "25-PRO-1",
+     "focus": "economy",
+     "labels": [
+      "economy (7 resource makers)",
+      "tide x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "bloodscent-shark": 4,
+      "coral-current-eel": 3,
+      "dust-hyena": 4,
+      "great-barracuda": 3,
+      "parrotfish": 4,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map25-msr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,blue-ringed-octopus,coral-current-eel,coral-reef-shark,crown-of-thorns-star,dust-hyena,electric-ray,goblin-shark,great-barracuda,grey-seal-bull,hammerhead-shark,humpback-elder,leopard-seal,lionfish,narwhal-lancer,parrotfish,reef-manta-glider,reef-shark,sea-turtle-elder,siege-rhino,sperm-whale-elder,stoat-cutthroat,swordfish-spearman,voltaic-eel,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:tide,open --anchor bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7042,
+      "ci": [
+       0.6511,
+       0.7573
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T09:45:48.791Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-PRO-2",
+     "name": "25-PRO-2",
+     "focus": "open",
+     "labels": [
+      "tide x10",
+      "poison x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "bloodscent-shark": 4,
+      "coral-current-eel": 3,
+      "dust-hyena": 3,
+      "leopard-seal": 3,
+      "lionfish": 4,
+      "yellow-bellied-sea-snake": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map25-msr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,blue-ringed-octopus,coral-current-eel,coral-reef-shark,crown-of-thorns-star,dust-hyena,electric-ray,goblin-shark,great-barracuda,grey-seal-bull,hammerhead-shark,humpback-elder,leopard-seal,lionfish,narwhal-lancer,parrotfish,reef-manta-glider,reef-shark,sea-turtle-elder,siege-rhino,sperm-whale-elder,stoat-cutthroat,swordfish-spearman,voltaic-eel,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:tide,open --anchor bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6417,
+      "ci": [
+       0.5868,
+       0.6966
+      ],
+      "avgLumber": 1.05,
+      "generated": "2027-01-02T09:45:48.791Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-PRO-3",
+     "name": "25-PRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "economy (7 resource makers)",
+      "tide x14",
+      "cleave x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "siege-rhino"
+     ],
+     "deck": {
+      "coral-reef-shark": 3,
+      "dust-hyena": 4,
+      "great-barracuda": 3,
+      "hammerhead-shark": 4,
+      "parrotfish": 4,
+      "siege-rhino": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map25-msr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,blue-ringed-octopus,coral-current-eel,coral-reef-shark,crown-of-thorns-star,dust-hyena,electric-ray,goblin-shark,great-barracuda,grey-seal-bull,hammerhead-shark,humpback-elder,leopard-seal,lionfish,narwhal-lancer,parrotfish,reef-manta-glider,reef-shark,sea-turtle-elder,siege-rhino,sperm-whale-elder,stoat-cutthroat,swordfish-spearman,voltaic-eel,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:tide,open --anchor bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6375,
+      "ci": [
+       0.5809,
+       0.6941
+      ],
+      "avgLumber": 0.95,
+      "generated": "2027-01-02T09:45:48.791Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-PRO-4",
+     "name": "25-PRO-4",
+     "focus": "big",
+     "labels": [
+      "big (8 copies at 2+ Lumber, average 1.2)",
+      "economy (7 resource makers)",
+      "tide x11",
+      "cleave x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "coral-reef-shark": 4,
+      "dust-hyena": 4,
+      "great-barracuda": 3,
+      "hammerhead-shark": 4,
+      "leopard-seal": 3,
+      "stoat-cutthroat": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map25-msr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,blue-ringed-octopus,coral-current-eel,coral-reef-shark,crown-of-thorns-star,dust-hyena,electric-ray,goblin-shark,great-barracuda,grey-seal-bull,hammerhead-shark,humpback-elder,leopard-seal,lionfish,narwhal-lancer,parrotfish,reef-manta-glider,reef-shark,sea-turtle-elder,siege-rhino,sperm-whale-elder,stoat-cutthroat,swordfish-spearman,voltaic-eel,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:tide,open --anchor bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6083,
+      "ci": [
+       0.5518,
+       0.6649
+      ],
+      "avgLumber": 1.2,
+      "generated": "2027-01-02T09:45:48.791Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "25-BPRO-1",
+     "name": "25-BPRO-1",
+     "focus": "swarm",
+     "labels": [
+      "big (4 copies at 2+ Lumber, average 1.2)",
+      "swarm (16 copies at 1 Lumber)",
+      "tide x17",
+      "ranged x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "coral-current-eel": 3,
+      "electric-ray": 4,
+      "great-barracuda": 3,
+      "hammerhead-shark": 4,
+      "leopard-seal": 3,
+      "whale-shark": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map25-msr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.5708,
+      "ci": [
+       0.5118,
+       0.6298
+      ],
+      "avgLumber": 1.2,
+      "generated": "2027-01-02T09:48:10.968Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-BPRO-2",
+     "name": "25-BPRO-2",
+     "focus": "big",
+     "labels": [
+      "big (11 copies at 2+ Lumber, average 1.6)",
+      "tide x13"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "bloodscent-shark": 4,
+      "coral-current-eel": 3,
+      "coral-reef-shark": 4,
+      "great-barracuda": 3,
+      "leopard-seal": 3,
+      "voltaic-eel": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map25-msr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.5542,
+      "ci": [
+       0.4969,
+       0.6115
+      ],
+      "avgLumber": 1.55,
+      "generated": "2027-01-02T09:48:10.968Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-BPRO-3",
+     "name": "25-BPRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "big (10 copies at 2+ Lumber, average 1.5)",
+      "tide x17",
+      "strike-first x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "coral-reef-shark": 3,
+      "electric-ray": 4,
+      "great-barracuda": 3,
+      "hammerhead-shark": 4,
+      "leopard-seal": 3,
+      "voltaic-eel": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map25-msr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.525,
+      "ci": [
+       0.466,
+       0.584
+      ],
+      "avgLumber": 1.5,
+      "generated": "2027-01-02T09:48:10.968Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "25-BPRO-4",
+     "name": "25-BPRO-4",
+     "focus": "open",
+     "labels": [
+      "big (14 copies at 2+ Lumber, average 1.7)",
+      "tide x14",
+      "evasion x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "goblin-shark"
+     ],
+     "deck": {
+      "goblin-shark": 3,
+      "great-barracuda": 3,
+      "hammerhead-shark": 4,
+      "leopard-seal": 3,
+      "reef-manta-glider": 4,
+      "voltaic-eel": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map25-msr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msr --pool bloodscent-shark,coral-current-eel,coral-reef-shark,electric-ray,goblin-shark,great-barracuda,hammerhead-shark,humpback-elder,leopard-seal,narwhal-lancer,reef-manta-glider,reef-shark,sea-turtle-elder,sperm-whale-elder,voltaic-eel,whale-shark --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:tide,open --level 1 --mode map-true",
+      "score": 0.525,
+      "ci": [
+       0.4672,
+       0.5828
+      ],
+      "avgLumber": 1.7,
+      "generated": "2027-01-02T09:48:10.968Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (25-PRO-1 economy, 25-PRO-2 open, 25-PRO-3 family:tide, 25-PRO-4 big); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (25-BPRO-1 swarm, 25-BPRO-2 big, 25-BPRO-3 family:tide, 25-BPRO-4 open); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mcq": {
+   "map": 26,
+   "name": "Copper Quarry",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "fieldKinds": [
+      "homeArmor"
+     ],
+     "landslide": 25,
+     "phase": "day"
+    },
+    "terrain": {
+     "biome": "cave",
+     "tier": 2
+    },
+    "fights": [
+     "64-1",
+     "64-2",
+     "64-3",
+     "64-4",
+     "64-5",
+     "64-6",
+     "64-7"
+    ],
+    "boss": "64-7",
+    "ties": [
+     "fieldKinds: a tie ([\"homeArmor\"] / [\"homeTithe\"]), the boss's (64-7)",
+     "terrain: a tie ({\"biome\":\"cave\",\"tier\":1} / {\"biome\":\"cave\",\"tier\":2}), the boss's (64-7)"
+    ],
+    "summary": "aiGuardLethal, fieldKinds [\"homeArmor\"], landslide 25, phase day, terrain Deep Dark T2 (Ambush)"
+   },
+   "pro": [
+    {
+     "id": "26-PRO-1",
+     "name": "26-PRO-1",
+     "focus": "big",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "wolf-spider-mother"
+     ],
+     "deck": {
+      "cave-olm": 3,
+      "gravel-mole": 3,
+      "magpie-collector": 4,
+      "prospector-mole": 3,
+      "subterraneaner": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map26-mcq-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mcq --pool badger-sapper,badger-stonemason,blue-ringed-octopus,cave-olm,dust-hyena,ghost-crayfish,gravel-mole,grotto-lobster,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-mole,quarry-troll,siege-rhino,star-nosed-mole,stoat-cutthroat,subterraneaner,tithe-collector,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:armor,open --anchor badger-sapper,badger-stonemason,gravel-mole,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-troll,tithe-collector --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8292,
+      "ci": [
+       0.7832,
+       0.8752
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T09:55:11.839Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "26-PRO-2",
+     "name": "26-PRO-2",
+     "focus": "swarm",
+     "labels": [
+      "swarm (15 copies at 0 Lumber)"
+     ],
+     "level": 1,
+     "leaders": [
+      "marmot-stonecutter"
+     ],
+     "deck": {
+      "marmot-stonecutter": 3,
+      "pika-hoarder": 4,
+      "star-nosed-mole": 4,
+      "subterraneaner": 4,
+      "tithe-collector": 4,
+      "wolf-spider-mother": 1
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map26-mcq-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mcq --pool badger-sapper,badger-stonemason,blue-ringed-octopus,cave-olm,dust-hyena,ghost-crayfish,gravel-mole,grotto-lobster,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-mole,quarry-troll,siege-rhino,star-nosed-mole,stoat-cutthroat,subterraneaner,tithe-collector,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:armor,open --anchor badger-sapper,badger-stonemason,gravel-mole,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-troll,tithe-collector --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6833,
+      "ci": [
+       0.6264,
+       0.7403
+      ],
+      "avgLumber": 0.25,
+      "generated": "2027-01-02T09:55:11.839Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "26-BPRO-1",
+     "name": "26-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 0.8)"
+     ],
+     "level": 1,
+     "leaders": [
+      "marmot-stonecutter"
+     ],
+     "deck": {
+      "gravel-mole": 3,
+      "honey-badger-fury": 4,
+      "horned-lizard": 4,
+      "magpie-collector": 4,
+      "marmot-stonecutter": 1,
+      "prospector-mole": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map26-mcq-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mcq --pool badger-sapper,badger-stonemason,gravel-mole,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-troll,tithe-collector --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,open --level 1 --mode map-true",
+      "score": 0.6833,
+      "ci": [
+       0.6293,
+       0.7374
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T10:02:43.179Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "26-BPRO-2",
+     "name": "26-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "gravel-mole"
+     ],
+     "deck": {
+      "gravel-mole": 3,
+      "horned-lizard": 3,
+      "magpie-collector": 4,
+      "pika-hoarder": 3,
+      "prospector-mole": 4,
+      "quarry-troll": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map26-mcq-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mcq --pool badger-sapper,badger-stonemason,gravel-mole,honey-badger-fury,horned-lizard,magpie-collector,marmot-stonecutter,ore-smelter-mole,pika-hoarder,prospector-mole,quarry-troll,tithe-collector --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,open --level 1 --mode map-true",
+      "score": 0.6667,
+      "ci": [
+       0.6119,
+       0.7215
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:02:43.179Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 2 focused decks (26-PRO-1 big, 26-PRO-2 swarm); the previous PRO decks are under history",
+    "SKILL2 BPRO: 2 focused decks from the map's list (26-BPRO-1 big, 26-BPRO-2 open); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mbs": {
+   "map": 27,
+   "name": "The Border Skirmish",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "field": "rain",
+     "fieldKinds": [
+      "homeTithe"
+     ],
+     "phase": "cycle",
+     "wind": "windy"
+    },
+    "terrain": null,
+    "fights": [
+     "65-1",
+     "65-2",
+     "65-3",
+     "65-4",
+     "65-5",
+     "65-6",
+     "65-7"
+    ],
+    "boss": "65-7",
+    "ties": [],
+    "summary": "aiGuardLethal, field rain, fieldKinds [\"homeTithe\"], phase cycle, wind windy"
+   },
+   "pro": [
+    {
+     "id": "27-PRO-1",
+     "name": "27-PRO-1",
+     "focus": "open",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "war-hound"
+     ],
+     "deck": {
+      "dhole-runner": 4,
+      "pigeon-peon": 4,
+      "squires-mount": 3,
+      "war-hound": 3,
+      "warren-scout": 3,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map27-mbs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbs --pool armored-mastiff,beetle-battering-ram,blue-ringed-octopus,border-collie,cape-buffalo-bulwark,dhole-matriarch,dhole-runner,dust-devil-kestrel,farm-dog,golden-pheasant,goose-sentry,pigeon-peon,prospector-mole,rabid-jackal,rockslide-ram,siege-rhino,squires-mount,stoat-cutthroat,trebuchet-crew,ur-elk,walrus-icebreaker,war-hound,warren-scout,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:bleed,open --anchor armored-mastiff,beetle-battering-ram,cape-buffalo-bulwark,dhole-runner,golden-pheasant,goose-sentry,rockslide-ram,squires-mount,trebuchet-crew,ur-elk,war-hound,warren-scout,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8333,
+      "ci": [
+       0.7891,
+       0.8775
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:07:34.743Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "27-PRO-2",
+     "name": "27-PRO-2",
+     "focus": "big",
+     "labels": [
+      "big (10 copies at 1+ Lumber, average 0.5)"
+     ],
+     "level": 1,
+     "leaders": [
+      "golden-pheasant"
+     ],
+     "deck": {
+      "farm-dog": 3,
+      "golden-pheasant": 3,
+      "goose-sentry": 4,
+      "pigeon-peon": 4,
+      "warren-scout": 3,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map27-mbs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbs --pool armored-mastiff,beetle-battering-ram,blue-ringed-octopus,border-collie,cape-buffalo-bulwark,dhole-matriarch,dhole-runner,dust-devil-kestrel,farm-dog,golden-pheasant,goose-sentry,pigeon-peon,prospector-mole,rabid-jackal,rockslide-ram,siege-rhino,squires-mount,stoat-cutthroat,trebuchet-crew,ur-elk,walrus-icebreaker,war-hound,warren-scout,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:bleed,open --anchor armored-mastiff,beetle-battering-ram,cape-buffalo-bulwark,dhole-runner,golden-pheasant,goose-sentry,rockslide-ram,squires-mount,trebuchet-crew,ur-elk,war-hound,warren-scout,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8292,
+      "ci": [
+       0.7854,
+       0.873
+      ],
+      "avgLumber": 0.5,
+      "generated": "2027-01-02T10:07:34.743Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "27-PRO-3",
+     "name": "27-PRO-3",
+     "focus": "family:bleed",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.8)",
+      "bleed x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "beetle-battering-ram"
+     ],
+     "deck": {
+      "beetle-battering-ram": 2,
+      "pigeon-peon": 4,
+      "rabid-jackal": 3,
+      "trebuchet-crew": 4,
+      "wolf-spider-mother": 3,
+      "woodpecker-sapper": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map27-mbs-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbs --pool armored-mastiff,beetle-battering-ram,blue-ringed-octopus,border-collie,cape-buffalo-bulwark,dhole-matriarch,dhole-runner,dust-devil-kestrel,farm-dog,golden-pheasant,goose-sentry,pigeon-peon,prospector-mole,rabid-jackal,rockslide-ram,siege-rhino,squires-mount,stoat-cutthroat,trebuchet-crew,ur-elk,walrus-icebreaker,war-hound,warren-scout,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:bleed,open --anchor armored-mastiff,beetle-battering-ram,cape-buffalo-bulwark,dhole-runner,golden-pheasant,goose-sentry,rockslide-ram,squires-mount,trebuchet-crew,ur-elk,war-hound,warren-scout,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6833,
+      "ci": [
+       0.6287,
+       0.738
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:07:34.743Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "27-BPRO-1",
+     "name": "27-BPRO-1",
+     "focus": "open",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 1.1)",
+      "bleed x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "beetle-battering-ram"
+     ],
+     "deck": {
+      "beetle-battering-ram": 2,
+      "dhole-runner": 4,
+      "golden-pheasant": 3,
+      "rockslide-ram": 4,
+      "warren-scout": 3,
+      "woodpecker-sapper": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map27-mbs-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbs --pool armored-mastiff,beetle-battering-ram,cape-buffalo-bulwark,dhole-runner,golden-pheasant,goose-sentry,rockslide-ram,squires-mount,trebuchet-crew,ur-elk,war-hound,warren-scout,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:bleed,open --level 1 --mode map-true",
+      "score": 0.675,
+      "ci": [
+       0.621,
+       0.729
+      ],
+      "avgLumber": 1.05,
+      "generated": "2027-01-02T10:11:44.678Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "27-BPRO-2",
+     "name": "27-BPRO-2",
+     "focus": "big",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 1.0)",
+      "strike-first x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "cape-buffalo-bulwark"
+     ],
+     "deck": {
+      "cape-buffalo-bulwark": 3,
+      "golden-pheasant": 3,
+      "goose-sentry": 4,
+      "squires-mount": 3,
+      "warren-scout": 3,
+      "woodpecker-sapper": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map27-mbs-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbs --pool armored-mastiff,beetle-battering-ram,cape-buffalo-bulwark,dhole-runner,golden-pheasant,goose-sentry,rockslide-ram,squires-mount,trebuchet-crew,ur-elk,war-hound,warren-scout,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:bleed,open --level 1 --mode map-true",
+      "score": 0.575,
+      "ci": [
+       0.5147,
+       0.6353
+      ],
+      "avgLumber": 1,
+      "generated": "2027-01-02T10:11:44.678Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 3 focused decks (27-PRO-1 open, 27-PRO-2 big, 27-PRO-3 family:bleed); the previous PRO decks are under history",
+    "SKILL2 BPRO: 2 focused decks from the map's list (27-BPRO-1 open, 27-BPRO-2 big); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mpc": {
+   "map": 28,
+   "name": "Painted Canyon",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "field": "heatwave",
+     "fieldKinds": [
+      "homeTithe"
+     ],
+     "heatLevel": 1,
+     "phase": "cycle",
+     "weatherMap": true
+    },
+    "terrain": null,
+    "fights": [
+     "66-1",
+     "66-2",
+     "66-3",
+     "66-4",
+     "66-5",
+     "66-6",
+     "66-7"
+    ],
+    "boss": "66-7",
+    "ties": [
+     "fieldKinds: a tie ([\"desertHardy\"] / [\"awayChill\"] / [\"homeMend\"] / [\"homeArmor\",\"homeMend\"] / [\"homeArmor\"] / [\"homeArmor\",\"homeTithe\"] / [\"homeTithe\"]), the boss's (66-7)"
+    ],
+    "summary": "aiGuardLethal, field heatwave, fieldKinds [\"homeTithe\"], heatLevel 1, phase cycle, weatherMap"
+   },
+   "pro": [
+    {
+     "id": "28-PRO-1",
+     "name": "28-PRO-1",
+     "focus": "big",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "strike-first x13",
+      "climb x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "fumarole-ibex"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "bramblewood-lynx": 3,
+      "fumarole-ibex": 3,
+      "himalayan-jumping-spider": 3,
+      "mud-dauber-wasp": 4,
+      "scree-goat": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map28-mpc-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool antlion-pit,apollo-butterfly,armadillo-guard,beetle-battering-ram,bramblewood-lynx,chamois-leaper,cliff-swallow,dust-devil-kestrel,fennec-fox,frillneck-duelist,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,prospector-mole,roadrunner-courier,scree-goat,skull-vulture,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:strike-first,family:flying,open --anchor apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8,
+      "ci": [
+       0.7553,
+       0.8447
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:14:51.988Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-PRO-2",
+     "name": "28-PRO-2",
+     "focus": "open",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "strike-first x14",
+      "climb x11"
+     ],
+     "level": 1,
+     "leaders": [
+      "bramblewood-lynx"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "bramblewood-lynx": 3,
+      "chamois-leaper": 4,
+      "himalayan-jumping-spider": 3,
+      "scree-goat": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map28-mpc-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool antlion-pit,apollo-butterfly,armadillo-guard,beetle-battering-ram,bramblewood-lynx,chamois-leaper,cliff-swallow,dust-devil-kestrel,fennec-fox,frillneck-duelist,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,prospector-mole,roadrunner-courier,scree-goat,skull-vulture,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:strike-first,family:flying,open --anchor apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7938,
+      "ci": [
+       0.7464,
+       0.8411
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:14:51.988Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-PRO-3",
+     "name": "28-PRO-3",
+     "focus": "family:flying",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.9)",
+      "flying x11",
+      "strike-first x9"
+     ],
+     "level": 1,
+     "leaders": [
+      "fumarole-ibex"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "bramblewood-lynx": 3,
+      "fumarole-ibex": 3,
+      "himalayan-jumping-spider": 3,
+      "nightshade-moth": 4,
+      "skull-vulture": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map28-mpc-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool antlion-pit,apollo-butterfly,armadillo-guard,beetle-battering-ram,bramblewood-lynx,chamois-leaper,cliff-swallow,dust-devil-kestrel,fennec-fox,frillneck-duelist,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,prospector-mole,roadrunner-courier,scree-goat,skull-vulture,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:strike-first,family:flying,open --anchor apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7708,
+      "ci": [
+       0.7219,
+       0.8198
+      ],
+      "avgLumber": 0.9,
+      "generated": "2027-01-02T10:14:51.988Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-PRO-4",
+     "name": "28-PRO-4",
+     "focus": "family:strike-first",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "strike-first x13",
+      "climb x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "squires-mount"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "fumarole-ibex": 3,
+      "himalayan-jumping-spider": 3,
+      "prospector-mole": 4,
+      "scree-goat": 4,
+      "squires-mount": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map28-mpc-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool antlion-pit,apollo-butterfly,armadillo-guard,beetle-battering-ram,bramblewood-lynx,chamois-leaper,cliff-swallow,dust-devil-kestrel,fennec-fox,frillneck-duelist,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,prospector-mole,roadrunner-courier,scree-goat,skull-vulture,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:strike-first,family:flying,open --anchor apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7208,
+      "ci": [
+       0.6707,
+       0.771
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:14:51.988Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "28-BPRO-1",
+     "name": "28-BPRO-1",
+     "focus": "family:strike-first",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "strike-first x13",
+      "climb x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "fumarole-ibex"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "bramblewood-lynx": 3,
+      "chamois-leaper": 4,
+      "cliff-swallow": 4,
+      "fumarole-ibex": 3,
+      "himalayan-jumping-spider": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map28-mpc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:strike-first,family:flying,open --level 1 --mode map-true",
+      "score": 0.7875,
+      "ci": [
+       0.7407,
+       0.8343
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:16:21.585Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-BPRO-2",
+     "name": "28-BPRO-2",
+     "focus": "family:flying",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.9)",
+      "flying x11",
+      "strike-first x9"
+     ],
+     "level": 1,
+     "leaders": [
+      "fumarole-ibex"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "bramblewood-lynx": 3,
+      "fumarole-ibex": 3,
+      "himalayan-jumping-spider": 3,
+      "nightshade-moth": 4,
+      "skull-vulture": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map28-mpc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:strike-first,family:flying,open --level 1 --mode map-true",
+      "score": 0.75,
+      "ci": [
+       0.699,
+       0.801
+      ],
+      "avgLumber": 0.9,
+      "generated": "2027-01-02T10:16:21.585Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-BPRO-3",
+     "name": "28-BPRO-3",
+     "focus": "open",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.8)",
+      "strike-first x10",
+      "climb x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "bramblewood-lynx"
+     ],
+     "deck": {
+      "apollo-butterfly": 3,
+      "bramblewood-lynx": 3,
+      "chamois-leaper": 4,
+      "himalayan-jumping-spider": 3,
+      "mud-dauber-wasp": 4,
+      "nightshade-moth": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map28-mpc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:strike-first,family:flying,open --level 1 --mode map-true",
+      "score": 0.7417,
+      "ci": [
+       0.6897,
+       0.7936
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:16:21.585Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "28-BPRO-4",
+     "name": "28-BPRO-4",
+     "focus": "big",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "strike-first x14",
+      "climb x11"
+     ],
+     "level": 1,
+     "leaders": [
+      "bramblewood-lynx"
+     ],
+     "deck": {
+      "bramblewood-lynx": 3,
+      "chamois-leaper": 4,
+      "himalayan-jumping-spider": 3,
+      "horned-lizard": 2,
+      "mud-dauber-wasp": 4,
+      "scree-goat": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map28-mpc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mpc --pool apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:strike-first,family:flying,open --level 1 --mode map-true",
+      "score": 0.7167,
+      "ci": [
+       0.6641,
+       0.7692
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:16:21.585Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (28-PRO-1 big, 28-PRO-2 open, 28-PRO-3 family:flying, 28-PRO-4 family:strike-first); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (28-BPRO-1 family:strike-first, 28-BPRO-2 family:flying, 28-BPRO-3 open, 28-BPRO-4 big); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mdv": {
+   "map": 29,
+   "name": "Death Valley",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "field": "heatwave",
+     "fieldKinds": [
+      "desertHardy"
+     ],
+     "heatLevel": 1,
+     "mirage": true,
+     "phase": "cycle",
+     "sandstorm": true,
+     "weatherMap": true
+    },
+    "terrain": null,
+    "fights": [
+     "67-1",
+     "67-2",
+     "67-3",
+     "67-4",
+     "67-5",
+     "67-6",
+     "67-7"
+    ],
+    "boss": "67-7",
+    "ties": [],
+    "summary": "aiGuardLethal, field heatwave, fieldKinds [\"desertHardy\"], heatLevel 1, mirage, phase cycle, sandstorm, weatherMap"
+   },
+   "pro": [
+    {
+     "id": "29-PRO-1",
+     "name": "29-PRO-1",
+     "focus": "big",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "moonlit-assassin-bug"
+     ],
+     "deck": {
+      "armadillo-guard": 4,
+      "bramblewood-macaque": 3,
+      "ember-jackal": 3,
+      "moonlit-assassin-bug": 3,
+      "porcupine-roller": 4,
+      "quill-volley": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map29-mdv-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdv --pool antlion-pit,armadillo-guard,ashwing-ptarmigan,beetle-battering-ram,bramblewood-macaque,caustic-scorpion,dromedary,dust-devil-kestrel,ember-jackal,fennec-fox,frillneck-duelist,horned-lizard,moonlit-assassin-bug,pale-oryx,porcupine-roller,prospector-mole,quill-volley,ravenous-wolverine,sandfish,squires-mount,stoat-cutthroat,swarm-matriarch,tarantula-hawk,thorny-devil,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:cleave,family:flying,open --anchor ashwing-ptarmigan,bramblewood-macaque,caustic-scorpion,dromedary,ember-jackal,fennec-fox,moonlit-assassin-bug,pale-oryx,porcupine-roller,quill-volley,ravenous-wolverine,swarm-matriarch,tarantula-hawk,thorny-devil --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7167,
+      "ci": [
+       0.6692,
+       0.7641
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:19:58.709Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "29-PRO-2",
+     "name": "29-PRO-2",
+     "focus": "open",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "squires-mount"
+     ],
+     "deck": {
+      "bramblewood-macaque": 3,
+      "ember-jackal": 3,
+      "moonlit-assassin-bug": 3,
+      "porcupine-roller": 4,
+      "prospector-mole": 4,
+      "squires-mount": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map29-mdv-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdv --pool antlion-pit,armadillo-guard,ashwing-ptarmigan,beetle-battering-ram,bramblewood-macaque,caustic-scorpion,dromedary,dust-devil-kestrel,ember-jackal,fennec-fox,frillneck-duelist,horned-lizard,moonlit-assassin-bug,pale-oryx,porcupine-roller,prospector-mole,quill-volley,ravenous-wolverine,sandfish,squires-mount,stoat-cutthroat,swarm-matriarch,tarantula-hawk,thorny-devil,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:cleave,family:flying,open --anchor ashwing-ptarmigan,bramblewood-macaque,caustic-scorpion,dromedary,ember-jackal,fennec-fox,moonlit-assassin-bug,pale-oryx,porcupine-roller,quill-volley,ravenous-wolverine,swarm-matriarch,tarantula-hawk,thorny-devil --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6833,
+      "ci": [
+       0.6366,
+       0.7301
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:19:58.709Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "29-PRO-3",
+     "name": "29-PRO-3",
+     "focus": "family:flying",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 0.8)",
+      "flying x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "dust-devil-kestrel"
+     ],
+     "deck": {
+      "ashwing-ptarmigan": 3,
+      "dromedary": 4,
+      "dust-devil-kestrel": 2,
+      "porcupine-roller": 4,
+      "prospector-mole": 4,
+      "swarm-matriarch": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map29-mdv-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdv --pool antlion-pit,armadillo-guard,ashwing-ptarmigan,beetle-battering-ram,bramblewood-macaque,caustic-scorpion,dromedary,dust-devil-kestrel,ember-jackal,fennec-fox,frillneck-duelist,horned-lizard,moonlit-assassin-bug,pale-oryx,porcupine-roller,prospector-mole,quill-volley,ravenous-wolverine,sandfish,squires-mount,stoat-cutthroat,swarm-matriarch,tarantula-hawk,thorny-devil,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:cleave,family:flying,open --anchor ashwing-ptarmigan,bramblewood-macaque,caustic-scorpion,dromedary,ember-jackal,fennec-fox,moonlit-assassin-bug,pale-oryx,porcupine-roller,quill-volley,ravenous-wolverine,swarm-matriarch,tarantula-hawk,thorny-devil --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.5667,
+      "ci": [
+       0.5146,
+       0.6187
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T10:19:58.709Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "29-BPRO-1",
+     "name": "29-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (13 copies at 1 Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "moonlit-assassin-bug"
+     ],
+     "deck": {
+      "bramblewood-macaque": 3,
+      "ember-jackal": 3,
+      "fennec-fox": 4,
+      "moonlit-assassin-bug": 3,
+      "porcupine-roller": 4,
+      "swarm-matriarch": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map29-mdv-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdv --pool ashwing-ptarmigan,bramblewood-macaque,caustic-scorpion,dromedary,ember-jackal,fennec-fox,moonlit-assassin-bug,pale-oryx,porcupine-roller,quill-volley,ravenous-wolverine,swarm-matriarch,tarantula-hawk,thorny-devil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,open --level 1 --mode map-true",
+      "score": 0.6875,
+      "ci": [
+       0.6367,
+       0.7383
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:23:45.621Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "29-BPRO-2",
+     "name": "29-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "big (13 copies at 1 Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "moonlit-assassin-bug"
+     ],
+     "deck": {
+      "ashwing-ptarmigan": 3,
+      "bramblewood-macaque": 3,
+      "moonlit-assassin-bug": 3,
+      "porcupine-roller": 4,
+      "ravenous-wolverine": 3,
+      "tarantula-hawk": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map29-mdv-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdv --pool ashwing-ptarmigan,bramblewood-macaque,caustic-scorpion,dromedary,ember-jackal,fennec-fox,moonlit-assassin-bug,pale-oryx,porcupine-roller,quill-volley,ravenous-wolverine,swarm-matriarch,tarantula-hawk,thorny-devil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,open --level 1 --mode map-true",
+      "score": 0.6375,
+      "ci": [
+       0.5858,
+       0.6892
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:23:45.621Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 3 focused decks (29-PRO-1 big, 29-PRO-2 open, 29-PRO-3 family:flying); the previous PRO decks are under history",
+    "SKILL2 BPRO: 2 focused decks from the map's list (29-BPRO-1 big, 29-BPRO-2 open); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mtr": {
+   "map": 30,
+   "name": "The Tar Pits",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "field": "fog",
+     "fieldKinds": [
+      "awayChill",
+      "homeTithe"
+     ],
+     "phase": "cycle",
+     "quicksand": 2,
+     "sulphurFumes": 1
+    },
+    "terrain": {
+     "biome": "swamp",
+     "tier": 2
+    },
+    "fights": [
+     "68-1",
+     "68-2",
+     "68-3",
+     "68-4",
+     "68-5",
+     "68-6",
+     "68-7"
+    ],
+    "boss": "68-7",
+    "ties": [
+     "fieldKinds: a tie ([\"homeMend\",\"homeArmor\"] / [\"awayChill\",\"homeTithe\"]), the boss's (68-7)",
+     "terrain: a tie ({\"biome\":\"swamp\",\"tier\":1} / {\"biome\":\"swamp\",\"tier\":2}), the boss's (68-7)"
+    ],
+    "summary": "aiGuardLethal, field fog, fieldKinds [\"awayChill\",\"homeTithe\"], phase cycle, quicksand 2, sulphurFumes 1, terrain Sucking Mire T2 (Venomous 1)"
+   },
+   "pro": [
+    {
+     "id": "30-PRO-1",
+     "name": "30-PRO-1",
+     "focus": "open",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "flying x9",
+      "evasion x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "dune-packrat"
+     ],
+     "deck": {
+      "anhinga-spearbird": 2,
+      "carrion-crow": 3,
+      "dune-packrat": 3,
+      "grindstone-boar": 4,
+      "skull-vulture": 4,
+      "timber-wolf-pack": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map30-mtr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool anhinga-spearbird,baby-horned-capybara,banded-sea-krait,barrow-leech-bat,basalt-boar,beetle-battering-ram,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,fishing-cat,flagellant-vulture,grindstone-boar,mosquito-cloud,prospector-mole,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,squires-mount,stoat-cutthroat,swamp-rabbit,timber-wolf-pack,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.675,
+      "ci": [
+       0.621,
+       0.729
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:26:29.206Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-PRO-2",
+     "name": "30-PRO-2",
+     "focus": "swarm",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "flying x14"
+     ],
+     "level": 1,
+     "leaders": [
+      "raven-scout"
+     ],
+     "deck": {
+      "carrion-crow": 3,
+      "corpse-flower-beetle": 2,
+      "mosquito-cloud": 4,
+      "raven-scout": 3,
+      "skull-vulture": 4,
+      "swamp-rabbit": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map30-mtr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool anhinga-spearbird,baby-horned-capybara,banded-sea-krait,barrow-leech-bat,basalt-boar,beetle-battering-ram,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,fishing-cat,flagellant-vulture,grindstone-boar,mosquito-cloud,prospector-mole,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,squires-mount,stoat-cutthroat,swamp-rabbit,timber-wolf-pack,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6417,
+      "ci": [
+       0.5858,
+       0.6976
+      ],
+      "avgLumber": 0.3,
+      "generated": "2027-01-02T10:26:29.206Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-PRO-3",
+     "name": "30-PRO-3",
+     "focus": "big",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "flying x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "squires-mount"
+     ],
+     "deck": {
+      "barrow-leech-bat": 4,
+      "carrion-crow": 3,
+      "dune-packrat": 3,
+      "grindstone-boar": 4,
+      "raven-scout": 3,
+      "squires-mount": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map30-mtr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool anhinga-spearbird,baby-horned-capybara,banded-sea-krait,barrow-leech-bat,basalt-boar,beetle-battering-ram,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,fishing-cat,flagellant-vulture,grindstone-boar,mosquito-cloud,prospector-mole,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,squires-mount,stoat-cutthroat,swamp-rabbit,timber-wolf-pack,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6333,
+      "ci": [
+       0.5805,
+       0.6862
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:26:29.206Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-PRO-4",
+     "name": "30-PRO-4",
+     "focus": "economy",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "economy (7 resource makers)",
+      "flying x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "carrion-crow": 3,
+      "corpse-flower-beetle": 4,
+      "flagellant-vulture": 4,
+      "skull-vulture": 4,
+      "swamp-rabbit": 3,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map30-mtr-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool anhinga-spearbird,baby-horned-capybara,banded-sea-krait,barrow-leech-bat,basalt-boar,beetle-battering-ram,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,fishing-cat,flagellant-vulture,grindstone-boar,mosquito-cloud,prospector-mole,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,squires-mount,stoat-cutthroat,swamp-rabbit,timber-wolf-pack,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6,
+      "ci": [
+       0.5462,
+       0.6538
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:26:29.206Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "30-BPRO-1",
+     "name": "30-BPRO-1",
+     "focus": "family:flying",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "economy (7 resource makers)",
+      "flying x9"
+     ],
+     "level": 1,
+     "leaders": [
+      "basalt-boar"
+     ],
+     "deck": {
+      "basalt-boar": 3,
+      "carrion-crow": 3,
+      "flagellant-vulture": 4,
+      "grindstone-boar": 4,
+      "raven-scout": 3,
+      "skull-vulture": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map30-mtr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:flying,open --level 1 --mode map-true",
+      "score": 0.6292,
+      "ci": [
+       0.5733,
+       0.6851
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:32:50.958Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-BPRO-2",
+     "name": "30-BPRO-2",
+     "focus": "big",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "flying x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "basalt-boar"
+     ],
+     "deck": {
+      "basalt-boar": 3,
+      "carrion-crow": 3,
+      "dune-packrat": 3,
+      "grindstone-boar": 4,
+      "raven-scout": 3,
+      "sabretooth-fossil": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map30-mtr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:flying,open --level 1 --mode map-true",
+      "score": 0.6042,
+      "ci": [
+       0.5481,
+       0.6603
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:32:50.958Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-BPRO-3",
+     "name": "30-BPRO-3",
+     "focus": "open",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "flying x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "raven-scout"
+     ],
+     "deck": {
+      "carrion-crow": 3,
+      "corpse-flower-beetle": 4,
+      "grindstone-boar": 2,
+      "raven-scout": 3,
+      "skull-vulture": 4,
+      "timber-wolf-pack": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map30-mtr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:flying,open --level 1 --mode map-true",
+      "score": 0.5833,
+      "ci": [
+       0.5252,
+       0.6415
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T10:32:50.958Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "30-BPRO-4",
+     "name": "30-BPRO-4",
+     "focus": "economy",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "economy (7 resource makers)",
+      "flying x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "basalt-boar"
+     ],
+     "deck": {
+      "basalt-boar": 3,
+      "bison-bulldozer": 3,
+      "carrion-crow": 3,
+      "corpse-flower-beetle": 4,
+      "flagellant-vulture": 4,
+      "skull-vulture": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map30-mtr-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mtr --pool barrow-leech-bat,basalt-boar,bison-bulldozer,carrion-crow,corpse-flower-beetle,dire-wolf-fossil,dune-packrat,flagellant-vulture,grindstone-boar,raven-scout,sabretooth-fossil,sandstorm-roc,skull-vulture,timber-wolf-pack --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:flying,open --level 1 --mode map-true",
+      "score": 0.5167,
+      "ci": [
+       0.4583,
+       0.575
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:32:50.958Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (30-PRO-1 open, 30-PRO-2 swarm, 30-PRO-3 big, 30-PRO-4 economy); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (30-BPRO-1 family:flying, 30-BPRO-2 big, 30-BPRO-3 open, 30-BPRO-4 economy); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mbc": {
+   "map": 31,
+   "name": "Bone Canyon",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "crosswind": 0.15,
+     "field": "heatwave",
+     "fieldKinds": [
+      "tunnelers",
+      "homeMend"
+     ],
+     "haunted": true,
+     "hauntedAs": "tremors",
+     "heatLevel": 1,
+     "heavyWind": 0.25,
+     "phase": "cycle",
+     "weatherMap": true,
+     "wind": "windy"
+    },
+    "terrain": null,
+    "fights": [
+     "69-1",
+     "69-2",
+     "69-3",
+     "69-4",
+     "69-5",
+     "69-6",
+     "69-7"
+    ],
+    "boss": "69-7",
+    "ties": [],
+    "summary": "aiGuardLethal, crosswind 0.15, field heatwave, fieldKinds [\"tunnelers\",\"homeMend\"], haunted, hauntedAs tremors, heatLevel 1, heavyWind 0.25, phase cycle, weatherMap, wind windy"
+   },
+   "pro": [
+    {
+     "id": "31-PRO-1",
+     "name": "31-PRO-1",
+     "focus": "open",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "flying x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "pangolin-roller"
+     ],
+     "deck": {
+      "ent": 3,
+      "night-watchman": 3,
+      "pangolin-roller": 3,
+      "roadrunner-courier": 4,
+      "sabretooth-fossil": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map31-mbc-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,ashwing-ptarmigan,badger-trench-digger,beetle-battering-ram,dire-wolf-fossil,dust-devil-kestrel,ember-jackal,ent,fennec-fox,fire-hawk,flagellant-vulture,frillneck-duelist,horned-lizard,night-watchman,ossuary-lammergeier,pangolin-roller,prospector-mole,raptor-fossil,ravenous-wolverine,roadrunner-courier,sabretooth-fossil,skull-vulture,squires-mount,stoat-cutthroat,tasmanian-devil,trilobite-fossil,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:flying,open --anchor ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8333,
+      "ci": [
+       0.7906,
+       0.876
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:36:33.609Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "31-PRO-2",
+     "name": "31-PRO-2",
+     "focus": "big",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.0)",
+      "economy (4 resource makers)"
+     ],
+     "level": 1,
+     "leaders": [
+      "squires-mount"
+     ],
+     "deck": {
+      "ammonite-fossil": 4,
+      "ember-jackal": 3,
+      "flagellant-vulture": 4,
+      "pangolin-roller": 3,
+      "squires-mount": 3,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map31-mbc-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,ashwing-ptarmigan,badger-trench-digger,beetle-battering-ram,dire-wolf-fossil,dust-devil-kestrel,ember-jackal,ent,fennec-fox,fire-hawk,flagellant-vulture,frillneck-duelist,horned-lizard,night-watchman,ossuary-lammergeier,pangolin-roller,prospector-mole,raptor-fossil,ravenous-wolverine,roadrunner-courier,sabretooth-fossil,skull-vulture,squires-mount,stoat-cutthroat,tasmanian-devil,trilobite-fossil,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:flying,open --anchor ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6708,
+      "ci": [
+       0.6145,
+       0.7271
+      ],
+      "avgLumber": 1,
+      "generated": "2027-01-02T10:36:33.609Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "31-BPRO-1",
+     "name": "31-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "economy (4 resource makers)",
+      "flying x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "pangolin-roller"
+     ],
+     "deck": {
+      "ember-jackal": 3,
+      "fire-hawk": 3,
+      "flagellant-vulture": 4,
+      "night-watchman": 3,
+      "pangolin-roller": 3,
+      "skull-vulture": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map31-mbc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:flying,open --level 1 --mode map-true",
+      "score": 0.6875,
+      "ci": [
+       0.6348,
+       0.7402
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:43:20.460Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "31-BPRO-2",
+     "name": "31-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "economy (4 resource makers)",
+      "flying x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "pangolin-roller"
+     ],
+     "deck": {
+      "ember-jackal": 3,
+      "ent": 3,
+      "flagellant-vulture": 4,
+      "night-watchman": 3,
+      "pangolin-roller": 3,
+      "sabretooth-fossil": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map31-mbc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:flying,open --level 1 --mode map-true",
+      "score": 0.6625,
+      "ci": [
+       0.6057,
+       0.7193
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:43:20.460Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "31-BPRO-3",
+     "name": "31-BPRO-3",
+     "focus": "family:flying",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 1.1)",
+      "flying x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "pangolin-roller"
+     ],
+     "deck": {
+      "badger-trench-digger": 4,
+      "ent": 3,
+      "fire-hawk": 3,
+      "night-watchman": 3,
+      "pangolin-roller": 3,
+      "skull-vulture": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map31-mbc-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbc --pool ammonite-fossil,badger-trench-digger,dire-wolf-fossil,ember-jackal,ent,fire-hawk,flagellant-vulture,night-watchman,ossuary-lammergeier,pangolin-roller,raptor-fossil,ravenous-wolverine,sabretooth-fossil,skull-vulture,tasmanian-devil,trilobite-fossil --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:flying,open --level 1 --mode map-true",
+      "score": 0.6292,
+      "ci": [
+       0.5724,
+       0.686
+      ],
+      "avgLumber": 1.05,
+      "generated": "2027-01-02T10:43:20.460Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 2 focused decks (31-PRO-1 open, 31-PRO-2 big); the previous PRO decks are under history",
+    "SKILL2 BPRO: 3 focused decks from the map's list (31-BPRO-1 big, 31-BPRO-2 open, 31-BPRO-3 family:flying); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mrf": {
+   "map": 32,
+   "name": "The Watchtowers",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "crosswind": 0.15,
+     "fieldKinds": [
+      "homeArmor"
+     ],
+     "heavyWind": 0.25,
+     "phase": "night",
+     "wind": "windy"
+    },
+    "terrain": null,
+    "fights": [
+     "27-1",
+     "27-2",
+     "27-3",
+     "27-4",
+     "27-5",
+     "27-6",
+     "27-7"
+    ],
+    "boss": "27-7",
+    "ties": [
+     "fieldKinds: a tie ([\"homeTithe\",\"homeArmor\"] / [\"homeArmor\",\"homeTithe\"] / [\"homeTithe\"] / [\"homeNightRaid\"] / [\"awayChill\",\"homeTithe\"] / [\"homeArmor\",\"homeMend\"] / [\"homeArmor\"]), the boss's (27-7)"
+    ],
+    "summary": "aiGuardLethal, crosswind 0.15, fieldKinds [\"homeArmor\"], heavyWind 0.25, phase night, wind windy"
+   },
+   "pro": [
+    {
+     "id": "32-PRO-1",
+     "name": "32-PRO-1",
+     "focus": "swarm",
+     "labels": [
+      "swarm (15 copies at 0 Lumber)",
+      "poison x7",
+      "strike-first x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "squires-mount"
+     ],
+     "deck": {
+      "beaver-builder": 4,
+      "blue-ringed-octopus": 3,
+      "ember-centipede": 4,
+      "farm-dog": 3,
+      "fleetfootd": 4,
+      "squires-mount": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map32-mrf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,beetle-battering-ram,blue-ringed-octopus,border-collie,dhole-runner,ember-centipede,farm-dog,fleetfootd,goose-sentry,great-crested-grebe,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,prospector-mole,shieldbearer-hound,snow-owl-sentinel,squires-mount,stoat-cutthroat,thornwood-palisade,trebuchet-crew,turtle-bastion,walrus-icebreaker,war-hound,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7917,
+      "ci": [
+       0.7448,
+       0.8385
+      ],
+      "avgLumber": 0.25,
+      "generated": "2027-01-02T10:49:04.558Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "32-PRO-2",
+     "name": "32-PRO-2",
+     "focus": "open",
+     "labels": [
+      "big (8 copies at 1+ Lumber, average 0.4)",
+      "tide x8",
+      "strike-first x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "squires-mount"
+     ],
+     "deck": {
+      "beaver-builder": 4,
+      "ember-centipede": 4,
+      "fleetfootd": 4,
+      "goose-sentry": 2,
+      "great-crested-grebe": 4,
+      "squires-mount": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map32-mrf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,beetle-battering-ram,blue-ringed-octopus,border-collie,dhole-runner,ember-centipede,farm-dog,fleetfootd,goose-sentry,great-crested-grebe,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,prospector-mole,shieldbearer-hound,snow-owl-sentinel,squires-mount,stoat-cutthroat,thornwood-palisade,trebuchet-crew,turtle-bastion,walrus-icebreaker,war-hound,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7292,
+      "ci": [
+       0.6776,
+       0.7807
+      ],
+      "avgLumber": 0.4,
+      "generated": "2027-01-02T10:49:04.558Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "32-PRO-3",
+     "name": "32-PRO-3",
+     "focus": "family:guard",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.8)",
+      "guard x12",
+      "tide x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "war-hound"
+     ],
+     "deck": {
+      "border-collie": 2,
+      "ember-centipede": 4,
+      "fleetfootd": 4,
+      "goose-sentry": 3,
+      "turtle-bastion": 4,
+      "war-hound": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map32-mrf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,beetle-battering-ram,blue-ringed-octopus,border-collie,dhole-runner,ember-centipede,farm-dog,fleetfootd,goose-sentry,great-crested-grebe,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,prospector-mole,shieldbearer-hound,snow-owl-sentinel,squires-mount,stoat-cutthroat,thornwood-palisade,trebuchet-crew,turtle-bastion,walrus-icebreaker,war-hound,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6958,
+      "ci": [
+       0.6428,
+       0.7489
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T10:49:04.558Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "32-PRO-4",
+     "name": "32-PRO-4",
+     "focus": "big",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 0.9)",
+      "guard x10",
+      "strike-first x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "war-hound"
+     ],
+     "deck": {
+      "border-collie": 3,
+      "ember-centipede": 4,
+      "goose-sentry": 4,
+      "great-gate": 3,
+      "squires-mount": 3,
+      "war-hound": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map32-mrf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,beetle-battering-ram,blue-ringed-octopus,border-collie,dhole-runner,ember-centipede,farm-dog,fleetfootd,goose-sentry,great-crested-grebe,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,prospector-mole,shieldbearer-hound,snow-owl-sentinel,squires-mount,stoat-cutthroat,thornwood-palisade,trebuchet-crew,turtle-bastion,walrus-icebreaker,war-hound,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:guard,open --anchor armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6917,
+      "ci": [
+       0.636,
+       0.7474
+      ],
+      "avgLumber": 0.95,
+      "generated": "2027-01-02T10:49:04.558Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "32-BPRO-1",
+     "name": "32-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.8)",
+      "guard x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "marching-elephant"
+     ],
+     "deck": {
+      "beaver-builder": 4,
+      "ember-centipede": 4,
+      "great-gate": 4,
+      "marching-elephant": 3,
+      "squires-mount": 3,
+      "war-hound": 2
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map32-mrf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:guard,open --level 1 --mode map-true",
+      "score": 0.7,
+      "ci": [
+       0.6459,
+       0.7541
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T10:54:00.791Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "32-BPRO-2",
+     "name": "32-BPRO-2",
+     "focus": "family:guard",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)",
+      "guard x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "war-hound"
+     ],
+     "deck": {
+      "beaver-builder": 3,
+      "ember-centipede": 4,
+      "muskrat-lodgekeeper": 4,
+      "squires-mount": 3,
+      "thornwood-palisade": 3,
+      "war-hound": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map32-mrf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:guard,open --level 1 --mode map-true",
+      "score": 0.6917,
+      "ci": [
+       0.6364,
+       0.7469
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:54:00.791Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "32-BPRO-3",
+     "name": "32-BPRO-3",
+     "focus": "open",
+     "labels": [
+      "big (16 copies at 1+ Lumber, average 1.3)",
+      "guard x11"
+     ],
+     "level": 1,
+     "leaders": [
+      "war-hound"
+     ],
+     "deck": {
+      "armored-mastiff": 2,
+      "ember-centipede": 4,
+      "moat-snapper": 4,
+      "squires-mount": 3,
+      "turtle-bastion": 4,
+      "war-hound": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map32-mrf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mrf --pool armored-mastiff,beaver-builder,ember-centipede,great-gate,kamchatka-bear,marching-elephant,moat-snapper,muskrat-lodgekeeper,otter-riverguard,shieldbearer-hound,snow-owl-sentinel,squires-mount,thornwood-palisade,trebuchet-crew,turtle-bastion,war-hound,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:guard,open --level 1 --mode map-true",
+      "score": 0.6333,
+      "ci": [
+       0.5748,
+       0.6919
+      ],
+      "avgLumber": 1.3,
+      "generated": "2027-01-02T10:54:00.791Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (32-PRO-1 swarm, 32-PRO-2 open, 32-PRO-3 family:guard, 32-PRO-4 big); the previous PRO decks are under history",
+    "SKILL2 BPRO: 3 focused decks from the map's list (32-BPRO-1 big, 32-BPRO-2 family:guard, 32-BPRO-3 open); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mkf": {
+   "map": 33,
+   "name": "Kelp Forest",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "phase": "cycle",
+     "saltMap": true,
+     "slippery": 30,
+     "tide": true,
+     "wet": true
+    },
+    "terrain": {
+     "biome": "reef",
+     "tier": 2
+    },
+    "fights": [
+     "70-1",
+     "70-2",
+     "70-3",
+     "70-4",
+     "70-5",
+     "70-6",
+     "70-7"
+    ],
+    "boss": "70-7",
+    "ties": [
+     "terrain: a tie ({\"biome\":\"reef\",\"tier\":1} / {\"biome\":\"reef\",\"tier\":2}), the boss's (70-7)"
+    ],
+    "summary": "aiGuardLethal, phase cycle, saltMap, slippery 30, tide, wet, terrain Coral Shelf T2 (Thorns 1)"
+   },
+   "pro": [
+    {
+     "id": "33-PRO-1",
+     "name": "33-PRO-1",
+     "focus": "big",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)",
+      "tide x20"
+     ],
+     "level": 1,
+     "leaders": [
+      "great-barracuda"
+     ],
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "great-barracuda": 3,
+      "kelpborn-otter": 3,
+      "lionfish": 2,
+      "parrotfish": 4,
+      "sea-bass": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map33-mkf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool beetle-battering-ram,cuttlefish-illusionist,glass-octopus,great-barracuda,harbor-seal,kelpborn-otter,leopard-seal,lionfish,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,parrotfish,prospector-mole,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder,squires-mount,stoat-cutthroat,swordfish-spearman,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:tide,family:evasion,open --anchor cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7583,
+      "ci": [
+       0.7073,
+       0.8093
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T10:58:40.070Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "33-PRO-2",
+     "name": "33-PRO-2",
+     "focus": "family:evasion",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "tide x17",
+      "evasion x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "great-barracuda": 3,
+      "harbor-seal": 4,
+      "kelpborn-otter": 3,
+      "leopard-seal": 3,
+      "yellow-bellied-sea-snake": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map33-mkf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool beetle-battering-ram,cuttlefish-illusionist,glass-octopus,great-barracuda,harbor-seal,kelpborn-otter,leopard-seal,lionfish,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,parrotfish,prospector-mole,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder,squires-mount,stoat-cutthroat,swordfish-spearman,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:tide,family:evasion,open --anchor cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7292,
+      "ci": [
+       0.6776,
+       0.7807
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T10:58:40.070Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "33-PRO-3",
+     "name": "33-PRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "big (10 copies at 1+ Lumber, average 0.5)",
+      "tide x17"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "great-barracuda": 3,
+      "kelpborn-otter": 3,
+      "leopard-seal": 3,
+      "parrotfish": 4,
+      "purple-sea-urchin": 3,
+      "sea-bass": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map33-mkf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool beetle-battering-ram,cuttlefish-illusionist,glass-octopus,great-barracuda,harbor-seal,kelpborn-otter,leopard-seal,lionfish,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,parrotfish,prospector-mole,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder,squires-mount,stoat-cutthroat,swordfish-spearman,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:tide,family:evasion,open --anchor cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6708,
+      "ci": [
+       0.6178,
+       0.7239
+      ],
+      "avgLumber": 0.5,
+      "generated": "2027-01-02T10:58:40.070Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "33-PRO-4",
+     "name": "33-PRO-4",
+     "focus": "open",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.8)",
+      "tide x17"
+     ],
+     "level": 1,
+     "leaders": [
+      "nautiloid"
+     ],
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "kelpborn-otter": 3,
+      "nautiloid": 3,
+      "octopus-tactician": 3,
+      "purple-sea-urchin": 4,
+      "selkie-wavebinder": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map33-mkf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool beetle-battering-ram,cuttlefish-illusionist,glass-octopus,great-barracuda,harbor-seal,kelpborn-otter,leopard-seal,lionfish,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,parrotfish,prospector-mole,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder,squires-mount,stoat-cutthroat,swordfish-spearman,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:tide,family:evasion,open --anchor cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6292,
+      "ci": [
+       0.5719,
+       0.6864
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T10:58:40.070Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "33-BPRO-1",
+     "name": "33-BPRO-1",
+     "focus": "open",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.8)",
+      "tide x14"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "kelpborn-otter": 3,
+      "leopard-seal": 3,
+      "nautiloid": 3,
+      "octopus-tactician": 3,
+      "purple-sea-urchin": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map33-mkf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,family:evasion,open --level 1 --mode map-true",
+      "score": 0.65,
+      "ci": [
+       0.5935,
+       0.7065
+      ],
+      "avgLumber": 0.8,
+      "generated": "2027-01-02T11:03:44.639Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "33-BPRO-2",
+     "name": "33-BPRO-2",
+     "focus": "big",
+     "labels": [
+      "big (15 copies at 1+ Lumber, average 0.8)",
+      "tide x20"
+     ],
+     "level": 1,
+     "leaders": [
+      "selkie-wavebinder"
+     ],
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "kelpborn-otter": 3,
+      "moray-ambusher": 4,
+      "purple-sea-urchin": 2,
+      "sea-bass": 4,
+      "selkie-wavebinder": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map33-mkf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,family:evasion,open --level 1 --mode map-true",
+      "score": 0.6083,
+      "ci": [
+       0.5532,
+       0.6635
+      ],
+      "avgLumber": 0.75,
+      "generated": "2027-01-02T11:03:44.639Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "33-BPRO-3",
+     "name": "33-BPRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)",
+      "tide x16"
+     ],
+     "level": 1,
+     "leaders": [
+      "selkie-wavebinder"
+     ],
+     "deck": {
+      "cuttlefish-illusionist": 4,
+      "kelpborn-otter": 3,
+      "megalodon-fossil": 4,
+      "moray-ambusher": 2,
+      "purple-sea-urchin": 4,
+      "selkie-wavebinder": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map33-mkf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,family:evasion,open --level 1 --mode map-true",
+      "score": 0.5667,
+      "ci": [
+       0.51,
+       0.6233
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T11:03:44.639Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "33-BPRO-4",
+     "name": "33-BPRO-4",
+     "focus": "family:evasion",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "tide x18",
+      "evasion x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "leopard-seal"
+     ],
+     "deck": {
+      "harbor-seal": 4,
+      "kelpborn-otter": 3,
+      "leopard-seal": 2,
+      "moray-ambusher": 4,
+      "purple-sea-urchin": 3,
+      "sea-bass": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map33-mkf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mkf --pool cuttlefish-illusionist,glass-octopus,harbor-seal,kelpborn-otter,leopard-seal,megalodon-fossil,moray-ambusher,nautiloid,octopus-tactician,purple-sea-urchin,river-mink,sea-bass,selkie-wavebinder --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:tide,family:evasion,open --level 1 --mode map-true",
+      "score": 0.5625,
+      "ci": [
+       0.5078,
+       0.6172
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T11:03:44.639Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (33-PRO-1 big, 33-PRO-2 family:evasion, 33-PRO-3 family:tide, 33-PRO-4 open); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (33-BPRO-1 open, 33-BPRO-2 big, 33-BPRO-3 family:tide, 33-BPRO-4 family:evasion); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mdd": {
+   "map": 34,
+   "name": "The Jungle",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "field": "rain",
+     "phase": "cycle",
+     "tangledRoots": true,
+     "woods": true
+    },
+    "terrain": {
+     "biome": "forest",
+     "tier": 2
+    },
+    "fights": [
+     "28-1",
+     "28-2",
+     "28-3",
+     "28-4",
+     "28-5",
+     "28-6",
+     "28-7"
+    ],
+    "boss": "28-7",
+    "ties": [
+     "terrain: a tie ({\"biome\":\"forest\",\"tier\":1} / {\"biome\":\"forest\",\"tier\":2}), the boss's (28-7)"
+    ],
+    "summary": "aiGuardLethal, field rain, phase cycle, tangledRoots, woods, terrain Old Woods T2 (Regen 1)"
+   },
+   "pro": [
+    {
+     "id": "34-PRO-1",
+     "name": "34-PRO-1",
+     "focus": "open",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)"
+     ],
+     "level": 1,
+     "leaders": [
+      "goliath-birdeater"
+     ],
+     "deck": {
+      "glimmer-spider": 3,
+      "goliath-birdeater": 3,
+      "leafcutter-gardener": 4,
+      "mirrorhide-mutant": 3,
+      "tapir": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map34-mdd-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool beetle-battering-ram,boar-rampager,dhole-matriarch,giant-cave-huntsman,glass-octopus,glasswing-butterfly,glimmer-spider,goliath-birdeater,inkcoat-jaguar,kakapo,kinkajou-lurker,leaf-chameleon,leafcutter-gardener,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,prospector-mole,spectral-tarsier,squires-mount,stoat-cutthroat,tapir,trapdoor-spider,webspire-sentinel,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:night,family:evasion,open --anchor boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8458,
+      "ci": [
+       0.8081,
+       0.8836
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T11:07:17.139Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "34-PRO-2",
+     "name": "34-PRO-2",
+     "focus": "big",
+     "labels": [
+      "big (14 copies at 1+ Lumber, average 0.7)",
+      "poison x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "trapdoor-spider"
+     ],
+     "deck": {
+      "goliath-birdeater": 3,
+      "leafcutter-gardener": 4,
+      "nightgrazer-tapir": 4,
+      "poison-dart-frog": 4,
+      "trapdoor-spider": 2,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map34-mdd-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool beetle-battering-ram,boar-rampager,dhole-matriarch,giant-cave-huntsman,glass-octopus,glasswing-butterfly,glimmer-spider,goliath-birdeater,inkcoat-jaguar,kakapo,kinkajou-lurker,leaf-chameleon,leafcutter-gardener,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,prospector-mole,spectral-tarsier,squires-mount,stoat-cutthroat,tapir,trapdoor-spider,webspire-sentinel,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:night,family:evasion,open --anchor boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8167,
+      "ci": [
+       0.7741,
+       0.8593
+      ],
+      "avgLumber": 0.7,
+      "generated": "2027-01-02T11:07:17.139Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "34-PRO-3",
+     "name": "34-PRO-3",
+     "focus": "family:night",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)",
+      "night x13",
+      "evasion x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "inkcoat-jaguar"
+     ],
+     "deck": {
+      "goliath-birdeater": 3,
+      "inkcoat-jaguar": 2,
+      "kinkajou-lurker": 4,
+      "leafcutter-gardener": 4,
+      "mirrorhide-mutant": 3,
+      "spectral-tarsier": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map34-mdd-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool beetle-battering-ram,boar-rampager,dhole-matriarch,giant-cave-huntsman,glass-octopus,glasswing-butterfly,glimmer-spider,goliath-birdeater,inkcoat-jaguar,kakapo,kinkajou-lurker,leaf-chameleon,leafcutter-gardener,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,prospector-mole,spectral-tarsier,squires-mount,stoat-cutthroat,tapir,trapdoor-spider,webspire-sentinel,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:night,family:evasion,open --anchor boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7917,
+      "ci": [
+       0.7466,
+       0.8367
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T11:07:17.139Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "34-PRO-4",
+     "name": "34-PRO-4",
+     "focus": "family:evasion",
+     "labels": [
+      "big (13 copies at 1+ Lumber, average 0.7)",
+      "evasion x10",
+      "night x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "goliath-birdeater"
+     ],
+     "deck": {
+      "glasswing-butterfly": 3,
+      "goliath-birdeater": 3,
+      "leaf-chameleon": 4,
+      "leafcutter-gardener": 4,
+      "mirrorhide-mutant": 3,
+      "spectral-tarsier": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map34-mdd-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool beetle-battering-ram,boar-rampager,dhole-matriarch,giant-cave-huntsman,glass-octopus,glasswing-butterfly,glimmer-spider,goliath-birdeater,inkcoat-jaguar,kakapo,kinkajou-lurker,leaf-chameleon,leafcutter-gardener,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,prospector-mole,spectral-tarsier,squires-mount,stoat-cutthroat,tapir,trapdoor-spider,webspire-sentinel,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:night,family:evasion,open --anchor boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7583,
+      "ci": [
+       0.7115,
+       0.8052
+      ],
+      "avgLumber": 0.65,
+      "generated": "2027-01-02T11:07:17.139Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "34-BPRO-1",
+     "name": "34-BPRO-1",
+     "focus": "big",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)"
+     ],
+     "level": 1,
+     "leaders": [
+      "goliath-birdeater"
+     ],
+     "deck": {
+      "boar-rampager": 3,
+      "goliath-birdeater": 3,
+      "leaf-chameleon": 4,
+      "mirrorhide-mutant": 3,
+      "nightgrazer-tapir": 4,
+      "poison-dart-frog": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map34-mdd-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:night,family:evasion,open --level 1 --mode map-true",
+      "score": 0.7833,
+      "ci": [
+       0.7356,
+       0.8311
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T11:10:31.569Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "34-BPRO-2",
+     "name": "34-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.0)",
+      "night x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "goliath-birdeater"
+     ],
+     "deck": {
+      "boar-rampager": 3,
+      "goliath-birdeater": 3,
+      "kakapo": 3,
+      "leaf-chameleon": 3,
+      "nightgrazer-tapir": 4,
+      "tapir": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map34-mdd-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:night,family:evasion,open --level 1 --mode map-true",
+      "score": 0.7583,
+      "ci": [
+       0.7139,
+       0.8028
+      ],
+      "avgLumber": 1,
+      "generated": "2027-01-02T11:10:31.569Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "34-BPRO-3",
+     "name": "34-BPRO-3",
+     "focus": "family:night",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.8)",
+      "night x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "goliath-birdeater"
+     ],
+     "deck": {
+      "boar-rampager": 3,
+      "goliath-birdeater": 3,
+      "kakapo": 3,
+      "mirrorhide-mutant": 3,
+      "nightgrazer-tapir": 4,
+      "spectral-tarsier": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map34-mdd-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:night,family:evasion,open --level 1 --mode map-true",
+      "score": 0.7417,
+      "ci": [
+       0.691,
+       0.7924
+      ],
+      "avgLumber": 0.85,
+      "generated": "2027-01-02T11:10:31.569Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "34-BPRO-4",
+     "name": "34-BPRO-4",
+     "focus": "family:evasion",
+     "labels": [
+      "big (18 copies at 1+ Lumber, average 0.9)",
+      "evasion x8",
+      "night x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "trapdoor-spider"
+     ],
+     "deck": {
+      "boar-rampager": 3,
+      "goliath-birdeater": 3,
+      "leaf-chameleon": 4,
+      "spectral-tarsier": 4,
+      "tapir": 4,
+      "trapdoor-spider": 2
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map34-mdd-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mdd --pool boar-rampager,goliath-birdeater,inkcoat-jaguar,kakapo,leaf-chameleon,mirrorhide-mutant,nightgrazer-tapir,poison-dart-frog,spectral-tarsier,tapir,trapdoor-spider,webspire-sentinel --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,family:night,family:evasion,open --level 1 --mode map-true",
+      "score": 0.7042,
+      "ci": [
+       0.6564,
+       0.7519
+      ],
+      "avgLumber": 0.9,
+      "generated": "2027-01-02T11:10:31.569Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (34-PRO-1 open, 34-PRO-2 big, 34-PRO-3 family:night, 34-PRO-4 family:evasion); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (34-BPRO-1 big, 34-BPRO-2 open, 34-BPRO-3 family:night, 34-BPRO-4 family:evasion); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "msf": {
+   "map": 35,
+   "name": "The Cenote",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "fieldKinds": [
+      "nightFangs"
+     ],
+     "phase": "day",
+     "tangledRoots": true,
+     "tangledRootsAs": "stranglerFig",
+     "twilight": true,
+     "twilightAs": "jungleDusk",
+     "woods": true
+    },
+    "terrain": {
+     "biome": "forest",
+     "tier": 2
+    },
+    "fights": [
+     "29-1",
+     "29-2",
+     "29-3",
+     "29-4",
+     "29-5",
+     "29-6",
+     "29-7"
+    ],
+    "boss": "29-7",
+    "ties": [
+     "terrain: a tie ({\"biome\":\"forest\",\"tier\":1} / {\"biome\":\"forest\",\"tier\":2}), the boss's (29-7)"
+    ],
+    "summary": "aiGuardLethal, fieldKinds [\"nightFangs\"], phase day, tangledRoots, tangledRootsAs stranglerFig, twilight, twilightAs jungleDusk, woods, terrain Old Woods T2 (Regen 1)"
+   },
+   "pro": [
+    {
+     "id": "35-PRO-1",
+     "name": "35-PRO-1",
+     "focus": "big",
+     "labels": [
+      "big (8 copies at 1+ Lumber, average 0.4)",
+      "economy (4 resource makers)"
+     ],
+     "level": 1,
+     "leaders": [
+      "vampire-bat"
+     ],
+     "deck": {
+      "cave-swiftlet": 4,
+      "leafcutter-gardener": 3,
+      "marula-monkey": 4,
+      "night-monkey-lookout": 4,
+      "strangler-fig-sapling": 4,
+      "vampire-bat": 1
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map35-msf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,beetle-battering-ram,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,glass-octopus,glasswing-butterfly,gloom-gibbon,hooded-pitohui,howdah-archers,kinkajou-lurker,leafcutter-gardener,margay,marula-monkey,mayfly-dancer,night-monkey-lookout,paper-wasp,proboscis-monkey,prospector-mole,slow-loris,squires-mount,stoat-cutthroat,strangler-fig-sapling,vampire-bat,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.8208,
+      "ci": [
+       0.7747,
+       0.8669
+      ],
+      "avgLumber": 0.4,
+      "generated": "2027-01-02T11:14:56.497Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-PRO-2",
+     "name": "35-PRO-2",
+     "focus": "swarm",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "economy (4 resource makers)",
+      "flying x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "beetle-battering-ram"
+     ],
+     "deck": {
+      "beetle-battering-ram": 2,
+      "cave-swiftlet": 4,
+      "fruit-bat": 4,
+      "paper-wasp": 4,
+      "slow-loris": 3,
+      "vampire-bat": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map35-msf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,beetle-battering-ram,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,glass-octopus,glasswing-butterfly,gloom-gibbon,hooded-pitohui,howdah-archers,kinkajou-lurker,leafcutter-gardener,margay,marula-monkey,mayfly-dancer,night-monkey-lookout,paper-wasp,proboscis-monkey,prospector-mole,slow-loris,squires-mount,stoat-cutthroat,strangler-fig-sapling,vampire-bat,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7542,
+      "ci": [
+       0.7035,
+       0.8049
+      ],
+      "avgLumber": 0.3,
+      "generated": "2027-01-02T11:14:56.497Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-PRO-3",
+     "name": "35-PRO-3",
+     "focus": "open",
+     "labels": [
+      "big (12 copies at 1+ Lumber, average 0.6)"
+     ],
+     "level": 1,
+     "leaders": [
+      "glasswing-butterfly"
+     ],
+     "deck": {
+      "aye-aye-prowler": 2,
+      "glasswing-butterfly": 3,
+      "leafcutter-gardener": 4,
+      "mayfly-dancer": 4,
+      "night-monkey-lookout": 4,
+      "prospector-mole": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map35-msf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,beetle-battering-ram,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,glass-octopus,glasswing-butterfly,gloom-gibbon,hooded-pitohui,howdah-archers,kinkajou-lurker,leafcutter-gardener,margay,marula-monkey,mayfly-dancer,night-monkey-lookout,paper-wasp,proboscis-monkey,prospector-mole,slow-loris,squires-mount,stoat-cutthroat,strangler-fig-sapling,vampire-bat,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6833,
+      "ci": [
+       0.6291,
+       0.7376
+      ],
+      "avgLumber": 0.6,
+      "generated": "2027-01-02T11:14:56.497Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-PRO-4",
+     "name": "35-PRO-4",
+     "focus": "economy",
+     "labels": [
+      "big (9 copies at 1+ Lumber, average 0.5)",
+      "economy (7 resource makers)"
+     ],
+     "level": 1,
+     "leaders": [
+      "gloom-gibbon"
+     ],
+     "deck": {
+      "cave-swiftlet": 4,
+      "chained-binturong": 4,
+      "gloom-gibbon": 2,
+      "howdah-archers": 3,
+      "night-monkey-lookout": 4,
+      "slow-loris": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map35-msf-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,beetle-battering-ram,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,glass-octopus,glasswing-butterfly,gloom-gibbon,hooded-pitohui,howdah-archers,kinkajou-lurker,leafcutter-gardener,margay,marula-monkey,mayfly-dancer,night-monkey-lookout,paper-wasp,proboscis-monkey,prospector-mole,slow-loris,squires-mount,stoat-cutthroat,strangler-fig-sapling,vampire-bat,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,swarm,open --anchor aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6708,
+      "ci": [
+       0.6161,
+       0.7255
+      ],
+      "avgLumber": 0.45,
+      "generated": "2027-01-02T11:14:56.497Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "35-BPRO-1",
+     "name": "35-BPRO-1",
+     "focus": "open",
+     "labels": [
+      "big (9 copies at 1+ Lumber, average 0.5)",
+      "economy (4 resource makers)",
+      "flying x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "hooded-pitohui"
+     ],
+     "deck": {
+      "cave-swiftlet": 4,
+      "hooded-pitohui": 3,
+      "mayfly-dancer": 1,
+      "night-monkey-lookout": 4,
+      "paper-wasp": 4,
+      "strangler-fig-sapling": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map35-msf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
+      "score": 0.85,
+      "ci": [
+       0.8077,
+       0.8923
+      ],
+      "avgLumber": 0.45,
+      "generated": "2027-01-02T11:18:57.522Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-BPRO-2",
+     "name": "35-BPRO-2",
+     "focus": "swarm",
+     "labels": [
+      "swarm (16 copies at 0 Lumber)",
+      "economy (4 resource makers)",
+      "flying x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "slow-loris"
+     ],
+     "deck": {
+      "aye-aye-prowler": 4,
+      "cave-swiftlet": 4,
+      "fruit-bat": 2,
+      "hooded-pitohui": 3,
+      "night-monkey-lookout": 4,
+      "slow-loris": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map35-msf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
+      "score": 0.8292,
+      "ci": [
+       0.7877,
+       0.8706
+      ],
+      "avgLumber": 0.2,
+      "generated": "2027-01-02T11:18:57.522Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-BPRO-3",
+     "name": "35-BPRO-3",
+     "focus": "big",
+     "labels": [
+      "big (10 copies at 1+ Lumber, average 0.5)",
+      "economy (4 resource makers)",
+      "flying x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "hooded-pitohui"
+     ],
+     "deck": {
+      "aye-aye-prowler": 4,
+      "cave-swiftlet": 4,
+      "chained-binturong": 2,
+      "hooded-pitohui": 3,
+      "night-monkey-lookout": 3,
+      "strangler-fig-sapling": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map35-msf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
+      "score": 0.7917,
+      "ci": [
+       0.7434,
+       0.8399
+      ],
+      "avgLumber": 0.5,
+      "generated": "2027-01-02T11:18:57.522Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "35-BPRO-4",
+     "name": "35-BPRO-4",
+     "focus": "family:flying",
+     "labels": [
+      "big (9 copies at 1+ Lumber, average 0.5)",
+      "economy (4 resource makers)",
+      "flying x11"
+     ],
+     "level": 1,
+     "leaders": [
+      "hooded-pitohui"
+     ],
+     "deck": {
+      "aye-aye-prowler": 1,
+      "cave-swiftlet": 4,
+      "fruit-bat": 4,
+      "hooded-pitohui": 3,
+      "mayfly-dancer": 4,
+      "strangler-fig-sapling": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map35-msf-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map msf --pool aye-aye-prowler,bullet-ant-sentry,cave-swiftlet,chained-binturong,fruit-bat,fruit-bat-familiar,gloom-gibbon,hooded-pitohui,kinkajou-lurker,margay,mayfly-dancer,night-monkey-lookout,paper-wasp,slow-loris,strangler-fig-sapling --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus big,swarm,family:flying,open --level 1 --mode map-true",
+      "score": 0.7708,
+      "ci": [
+       0.7215,
+       0.8202
+      ],
+      "avgLumber": 0.45,
+      "generated": "2027-01-02T11:18:57.522Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (35-PRO-1 big, 35-PRO-2 swarm, 35-PRO-3 open, 35-PRO-4 economy); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (35-BPRO-1 open, 35-BPRO-2 swarm, 35-BPRO-3 big, 35-BPRO-4 family:flying); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mbk": {
+   "map": 36,
+   "name": "The Broken Siege",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "ashy": true,
+     "field": "fog",
+     "fieldKinds": [
+      "awayChill"
+     ],
+     "phase": "cycle",
+     "sulphurFumes": 1
+    },
+    "terrain": null,
+    "fights": [
+     "71-1",
+     "71-2",
+     "71-3",
+     "71-4",
+     "71-5",
+     "71-6",
+     "71-7"
+    ],
+    "boss": "71-7",
+    "ties": [
+     "fieldKinds: a tie ([\"awayChill\",\"homeTithe\"] / [\"awayChill\"]), the boss's (71-7)"
+    ],
+    "summary": "aiGuardLethal, ashy, field fog, fieldKinds [\"awayChill\"], phase cycle, sulphurFumes 1"
+   },
+   "pro": [
+    {
+     "id": "36-PRO-1",
+     "name": "36-PRO-1",
+     "focus": "open",
+     "labels": [
+      "big (17 copies at 1+ Lumber, average 0.9)",
+      "siege x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "wolf-spider-mother"
+     ],
+     "deck": {
+      "cinder-hornet": 2,
+      "dynamite-packrat": 3,
+      "goose-sentry": 4,
+      "marsh-gas-toad": 4,
+      "whip-spider": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map36-mbk-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,bombardier-beetle,chilli-parrot,cinder-hornet,dynamite-packrat,fire-hawk,glass-octopus,goose-sentry,hollow-belly-rat,howdah-archers,marsh-gas-toad,mouse-sapper,paper-wasp,prospector-mole,squires-mount,stag-beetle,stoat-cutthroat,termite-mound,walrus-icebreaker,whip-spider,wolf-spider-mother,woodpecker-finch,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:ranged,open --anchor anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6542,
+      "ci": [
+       0.597,
+       0.7113
+      ],
+      "avgLumber": 0.95,
+      "generated": "2027-01-02T11:21:53.547Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "36-PRO-2",
+     "name": "36-PRO-2",
+     "focus": "big",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.0)",
+      "economy (4 resource makers)"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "marsh-gas-toad": 4,
+      "prospector-mole": 3,
+      "squires-mount": 3,
+      "walrus-icebreaker": 2,
+      "whip-spider": 4,
+      "woodpecker-finch": 4
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map36-mbk-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,bombardier-beetle,chilli-parrot,cinder-hornet,dynamite-packrat,fire-hawk,glass-octopus,goose-sentry,hollow-belly-rat,howdah-archers,marsh-gas-toad,mouse-sapper,paper-wasp,prospector-mole,squires-mount,stag-beetle,stoat-cutthroat,termite-mound,walrus-icebreaker,whip-spider,wolf-spider-mother,woodpecker-finch,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:ranged,open --anchor anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6333,
+      "ci": [
+       0.5764,
+       0.6903
+      ],
+      "avgLumber": 1,
+      "generated": "2027-01-02T11:21:53.547Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "36-PRO-3",
+     "name": "36-PRO-3",
+     "focus": "family:ranged",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.1)",
+      "ranged x8",
+      "siege x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "mouse-sapper"
+     ],
+     "deck": {
+      "anvilwhisker-otter": 3,
+      "marsh-gas-toad": 4,
+      "mouse-sapper": 2,
+      "termite-mound": 4,
+      "whip-spider": 4,
+      "wolf-spider-mother": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map36-mbk-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,bombardier-beetle,chilli-parrot,cinder-hornet,dynamite-packrat,fire-hawk,glass-octopus,goose-sentry,hollow-belly-rat,howdah-archers,marsh-gas-toad,mouse-sapper,paper-wasp,prospector-mole,squires-mount,stag-beetle,stoat-cutthroat,termite-mound,walrus-icebreaker,whip-spider,wolf-spider-mother,woodpecker-finch,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,big,family:ranged,open --anchor anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.6208,
+      "ci": [
+       0.5639,
+       0.6777
+      ],
+      "avgLumber": 1.15,
+      "generated": "2027-01-02T11:21:53.547Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "36-BPRO-1",
+     "name": "36-BPRO-1",
+     "focus": "family:siege",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.1)",
+      "siege x11"
+     ],
+     "level": 1,
+     "leaders": [
+      "mouse-sapper"
+     ],
+     "deck": {
+      "cinder-hornet": 2,
+      "hollow-belly-rat": 4,
+      "marsh-gas-toad": 4,
+      "mouse-sapper": 3,
+      "whip-spider": 4,
+      "woodpecker-finch": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map36-mbk-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:siege,open --level 1 --mode map-true",
+      "score": 0.6042,
+      "ci": [
+       0.546,
+       0.6624
+      ],
+      "avgLumber": 1.1,
+      "generated": "2027-01-02T11:25:19.981Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "36-BPRO-2",
+     "name": "36-BPRO-2",
+     "focus": "big",
+     "labels": [
+      "big (18 copies at 1+ Lumber, average 1.1)",
+      "ranged x8",
+      "armor x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "stag-beetle"
+     ],
+     "deck": {
+      "cinder-hornet": 3,
+      "dynamite-packrat": 2,
+      "marsh-gas-toad": 4,
+      "stag-beetle": 3,
+      "termite-mound": 4,
+      "whip-spider": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map36-mbk-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:siege,open --level 1 --mode map-true",
+      "score": 0.5625,
+      "ci": [
+       0.5033,
+       0.6217
+      ],
+      "avgLumber": 1.05,
+      "generated": "2027-01-02T11:25:19.981Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "36-BPRO-3",
+     "name": "36-BPRO-3",
+     "focus": "economy",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.3)",
+      "economy (6 resource makers)",
+      "siege x10"
+     ],
+     "level": 1,
+     "leaders": [
+      "hollow-belly-rat"
+     ],
+     "deck": {
+      "anvilwhisker-otter": 2,
+      "badger-sapper": 4,
+      "hollow-belly-rat": 2,
+      "marsh-gas-toad": 4,
+      "whip-spider": 4,
+      "woodpecker-finch": 4
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map36-mbk-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:siege,open --level 1 --mode map-true",
+      "score": 0.5417,
+      "ci": [
+       0.4831,
+       0.6003
+      ],
+      "avgLumber": 1.3,
+      "generated": "2027-01-02T11:25:19.981Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "36-BPRO-4",
+     "name": "36-BPRO-4",
+     "focus": "open",
+     "labels": [
+      "big (20 copies at 1+ Lumber, average 1.2)",
+      "economy (4 resource makers)",
+      "ranged x7",
+      "siege x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "mouse-sapper"
+     ],
+     "deck": {
+      "anvilwhisker-otter": 4,
+      "chilli-parrot": 3,
+      "hollow-belly-rat": 3,
+      "mouse-sapper": 3,
+      "termite-mound": 4,
+      "whip-spider": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map36-mbk-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mbk --pool anvilwhisker-otter,badger-sapper,beetle-battering-ram,chilli-parrot,cinder-hornet,dynamite-packrat,hollow-belly-rat,marsh-gas-toad,mouse-sapper,stag-beetle,termite-mound,whip-spider,woodpecker-finch --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus economy,big,family:siege,open --level 1 --mode map-true",
+      "score": 0.5042,
+      "ci": [
+       0.4446,
+       0.5637
+      ],
+      "avgLumber": 1.2,
+      "generated": "2027-01-02T11:25:19.981Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 3 focused decks (36-PRO-1 open, 36-PRO-2 big, 36-PRO-3 family:ranged); the previous PRO decks are under history",
+    "SKILL2 BPRO: 4 focused decks from the map's list (36-BPRO-1 family:siege, 36-BPRO-2 big, 36-BPRO-3 economy, 36-BPRO-4 open); the previous BPRO decks are under history"
+   ],
+   "history": []
+  },
+  "mfj": {
+   "map": 37,
+   "name": "The Frozen Fjord",
+   "field": {
+    "rules": {
+     "aiGuardLethal": true,
+     "coldMap": true,
+     "crosswind": 0.15,
+     "field": "frozen",
+     "fieldKinds": [
+      "thickFur"
+     ],
+     "heavyWind": 0.25,
+     "phase": "cycle",
+     "slippery": 30,
+     "slipperyAs": "thinIce",
+     "wind": "windy"
+    },
+    "terrain": {
+     "biome": "tundra",
+     "tier": 1
+    },
+    "fights": [
+     "72-1",
+     "72-2",
+     "72-3",
+     "72-4",
+     "72-5",
+     "72-6",
+     "72-7"
+    ],
+    "boss": "72-7",
+    "ties": [
+     "fieldKinds: a tie ([\"awayChill\"] / - / [\"thickFur\"]), the boss's (72-7)"
+    ],
+    "summary": "aiGuardLethal, coldMap, crosswind 0.15, field frozen, fieldKinds [\"thickFur\"], heavyWind 0.25, phase cycle, slippery 30, slipperyAs thinIce, wind windy, terrain Frozen Waste T1"
+   },
+   "pro": [
+    {
+     "id": "37-PRO-1",
+     "name": "37-PRO-1",
+     "focus": "swarm",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "swarm x8",
+      "tide x8"
+     ],
+     "level": 1,
+     "leaders": [
+      "snow-ermine"
+     ],
+     "deck": {
+      "arctic-fox-raider": 2,
+      "ice-worm": 4,
+      "krill-swarm": 4,
+      "mountain-hare": 3,
+      "ringed-seal": 4,
+      "snow-ermine": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map37-mfj-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,ashwing-ptarmigan,beetle-battering-ram,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glass-octopus,glasswing-moth,great-barracuda,greenland-shark,ice-crawler,ice-worm,krill-swarm,mammoth-fossil,mountain-hare,old-sturgeon,parrotfish,prospector-mole,ringed-seal,snow-bunting-archer,snow-ermine,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,swarm,family:tide,open --anchor arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7833,
+      "ci": [
+       0.7351,
+       0.8316
+      ],
+      "avgLumber": 0.3,
+      "generated": "2027-01-02T11:30:33.350Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "37-PRO-2",
+     "name": "37-PRO-2",
+     "focus": "open",
+     "labels": [
+      "swarm (15 copies at 0 Lumber)",
+      "economy (7 resource makers)",
+      "tide x7"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "gannet-nestweaver": 4,
+      "glasswing-moth": 4,
+      "great-barracuda": 3,
+      "krill-swarm": 4,
+      "snow-ermine": 3,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map37-mfj-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,ashwing-ptarmigan,beetle-battering-ram,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glass-octopus,glasswing-moth,great-barracuda,greenland-shark,ice-crawler,ice-worm,krill-swarm,mammoth-fossil,mountain-hare,old-sturgeon,parrotfish,prospector-mole,ringed-seal,snow-bunting-archer,snow-ermine,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,swarm,family:tide,open --anchor arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7833,
+      "ci": [
+       0.7334,
+       0.8332
+      ],
+      "avgLumber": 0.25,
+      "generated": "2027-01-02T11:30:33.350Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "37-PRO-3",
+     "name": "37-PRO-3",
+     "focus": "family:tide",
+     "labels": [
+      "swarm (17 copies at 0 Lumber)",
+      "tide x10",
+      "evasion x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "greenland-shark"
+     ],
+     "deck": {
+      "glasswing-moth": 4,
+      "greenland-shark": 3,
+      "krill-swarm": 4,
+      "mountain-hare": 3,
+      "parrotfish": 3,
+      "snow-ermine": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map37-mfj-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,ashwing-ptarmigan,beetle-battering-ram,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glass-octopus,glasswing-moth,great-barracuda,greenland-shark,ice-crawler,ice-worm,krill-swarm,mammoth-fossil,mountain-hare,old-sturgeon,parrotfish,prospector-mole,ringed-seal,snow-bunting-archer,snow-ermine,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,swarm,family:tide,open --anchor arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7292,
+      "ci": [
+       0.6753,
+       0.7831
+      ],
+      "avgLumber": 0.15,
+      "generated": "2027-01-02T11:30:33.350Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "37-PRO-4",
+     "name": "37-PRO-4",
+     "focus": "economy",
+     "labels": [
+      "swarm (14 copies at 0 Lumber)",
+      "economy (7 resource makers)",
+      "evasion x6"
+     ],
+     "level": 1,
+     "leaders": [
+      "great-barracuda"
+     ],
+     "deck": {
+      "gannet-nestweaver": 4,
+      "great-barracuda": 3,
+      "ice-worm": 4,
+      "mountain-hare": 3,
+      "snow-ermine": 3,
+      "stoat-cutthroat": 3
+     },
+     "source": {
+      "file": "docs/balance/deck1/bench-deck-map37-mfj-2026-10-30.json",
+      "mode": "deck1",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,ashwing-ptarmigan,beetle-battering-ram,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glass-octopus,glasswing-moth,great-barracuda,greenland-shark,ice-crawler,ice-worm,krill-swarm,mammoth-fossil,mountain-hare,old-sturgeon,parrotfish,prospector-mole,ringed-seal,snow-bunting-archer,snow-ermine,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus economy,swarm,family:tide,open --anchor arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true",
+      "score": 0.7167,
+      "ci": [
+       0.6608,
+       0.7725
+      ],
+      "avgLumber": 0.3,
+      "generated": "2027-01-02T11:30:33.350Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "bpro": [
+    {
+     "id": "37-BPRO-1",
+     "name": "37-BPRO-1",
+     "focus": "swarm",
+     "labels": [
+      "swarm (15 copies at 0 Lumber)"
+     ],
+     "level": 1,
+     "leaders": [
+      "walrus-icebreaker"
+     ],
+     "deck": {
+      "beluga": 3,
+      "glasswing-moth": 4,
+      "ice-crawler": 4,
+      "ice-worm": 4,
+      "snow-ermine": 3,
+      "walrus-icebreaker": 2
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map37-mfj-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus swarm,family:tide,family:cleave,open --level 1 --mode map-true",
+      "score": 0.7708,
+      "ci": [
+       0.72,
+       0.8217
+      ],
+      "avgLumber": 0.25,
+      "generated": "2027-01-02T11:36:51.772Z"
+     },
+     "h2h": null,
+     "later": []
+    },
+    {
+     "id": "37-BPRO-2",
+     "name": "37-BPRO-2",
+     "focus": "open",
+     "labels": [
+      "midrange (average 0.3 Lumber)"
+     ],
+     "level": 1,
+     "leaders": [
+      "greenland-shark"
+     ],
+     "deck": {
+      "gannet-nestweaver": 2,
+      "greenland-shark": 3,
+      "ice-crawler": 4,
+      "ice-worm": 4,
+      "mammoth-fossil": 4,
+      "snow-ermine": 3
+     },
+     "source": {
+      "file": "docs/balance/bpro2/bench-deck-map37-mfj-2026-10-31.json",
+      "mode": "bpro2",
+      "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+      "reproduce": "node tools/bench/bench.js deck --map mfj --pool arctic-fox-raider,beluga,bowhead-whale,frostbitten-wolverine,gannet-nestweaver,glacier-wolf-pack,glasswing-moth,greenland-shark,ice-crawler,ice-worm,mammoth-fossil,old-sturgeon,ringed-seal,snow-ermine,walrus-icebreaker --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed bpro2 --focus swarm,family:tide,family:cleave,open --level 1 --mode map-true",
+      "score": 0.7,
+      "ci": [
+       0.6432,
+       0.7568
+      ],
+      "avgLumber": 0.35,
+      "generated": "2027-01-02T11:36:51.772Z"
+     },
+     "h2h": null,
+     "later": []
+    }
+   ],
+   "replaced": [],
+   "skipped": [],
+   "notes": [
+    "DECK1: 4 focused decks (37-PRO-1 swarm, 37-PRO-2 open, 37-PRO-3 family:tide, 37-PRO-4 economy); the previous PRO decks are under history",
+    "SKILL2 BPRO: 2 focused decks from the map's list (37-BPRO-1 swarm, 37-BPRO-2 open); the previous BPRO decks are under history"
+   ],
+   "history": []
   },
   "m21": {
    "map": 38,
