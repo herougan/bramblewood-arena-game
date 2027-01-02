@@ -2743,10 +2743,10 @@ function duelMsg(msg){
 async function duelShare(){ const D = DUEL; if(!D) return; const url = duelUrl(D.code), text = TX('ui.multi1-share');
   if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return; }catch(e){ if(e && e.name === 'AbortError') return; } }
   bwCopy(url, TX('ui.multi1-copied')); }
-function duelCoin(mine, foe, k, same, go){
+function duelCoin(mine, foe, k, same, landed){
   const still = reducedMotion() || !fxAtLeast('low'), ov = document.createElement('div'); ov.className = 'ex8-coin m2-coin' + (still ? ' still' : ''); ov.setAttribute('role', 'status');
   ov.innerHTML = `<div class="ex8-disc ${k === mine ? 'me' : 'foe'}"><i>${DUEL_TWISTS[mine]}</i><i>${DUEL_TWISTS[foe]}</i></div><p>${escapeHtml(TX('ui.multi2-' + k))}<small>${escapeHtml(TX(same ? 'ui.multi2-same' : 'ui.multi2-coin'))}</small></p>`;
-  document.body.appendChild(ov); try{ SoundKit.coinRegister && SoundKit.coinRegister(); }catch(e){} setTimeout(()=>{ try{ SoundKit.shieldDrop(); }catch(e){} }, still ? 0 : 1050); setTimeout(()=>{ ov.remove(); go(); }, still ? 1400 : 2300); }
+  document.body.appendChild(ov); try{ SoundKit.coinRegister && SoundKit.coinRegister(); }catch(e){} setTimeout(()=>{ try{ SoundKit.shieldDrop(); }catch(e){} }, still ? 0 : 1050); setTimeout(()=>{ ov.remove(); landed(); }, still ? 1400 : 2300); }
 function duelNextBye(m){ if(m && m.duel && m.over && !m._nextGo && liveMatchSub) duelNextSend(m, 'bye'); }
 function fiveHTML(o){
   if(!o || !castleEmotesOn()) return ''; if(!FIVE || FIVE.key !== o.key) FIVE = {key: o.key, me: o.me || castleMyCast(), up: 0, foeUp: 0, clap: 0, n: 0}; if(!FIVE.met) Object.assign(FIVE, {who: o.who, name: o.name}); Object.assign(FIVE, {send: o.send, cpu: !!o.cpu});

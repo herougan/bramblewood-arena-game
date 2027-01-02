@@ -2142,8 +2142,8 @@ function duelNextPick(k){
   const t = setInterval(()=>{ if(matchState !== m || N.done || N.gone) return clearInterval(t); duelNextSend(m); }, 2500); duelNextTry(m); }
 function duelNextTry(m){
   const N = duelNextOf(m); if(N.done || !N.mine || !N.foe || !m.over) return; N.done = true; duelNextSend(m);
-  const a = m.duel.host ? N.mine : N.foe, b = m.duel.host ? N.foe : N.mine, plain = N.foe.k === 'again', same = a.k === b.k, k = plain ? '' : same ? a.k : ((a.n + b.n) % 2 ? b : a).k, go = ()=>{ if(matchState !== m) return; const d = m.duel; m._nextGo = true; endMatch(); duelAgain(d, k); };
-  if(plain) return go(); duelCoin(N.mine.k, N.foe.k, k, same, go); }
+  const a = m.duel.host ? N.mine : N.foe, b = m.duel.host ? N.foe : N.mine, plain = N.foe.k === 'again', same = a.k === b.k, k = plain ? '' : same ? a.k : ((a.n + b.n) % 2 ? b : a).k, nextFight = ()=>{ if(matchState !== m) return; const d = m.duel; m._nextGo = true; endMatch(); duelAgain(d, k); };
+  if(plain) return nextFight(); duelCoin(N.mine.k, N.foe.k, k, same, nextFight); }
 function standsBlind(p){ const o = Object.assign({}, p); ['deckCounts', 'character'].forEach(k=> delete o[k]); o.hand = (p.hand || []).map((c, i)=> ({uid: 'h' + i})); o.deck = (p.deck || []).map(()=> 0); return o; }
 function barkCall(d){ const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || !Sound3.takes['call_' + f] || SoundKit.getVoiceVolume() <= 0) return false; SoundKit.creatureCall(f); return true; }
 async function rankFlush(kind){
