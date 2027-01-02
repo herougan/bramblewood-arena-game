@@ -24,3 +24,10 @@ Read as search extracts only (no page opened whole) unless marked otherwise.
 5. How much is filled stands on the page itself ("Map 3: 7 of 9"), not in a menu.
 6. A page turn takes 225-300 ms, once per tap, and a second tap during it goes straight on; reduced motion cross-fades. The sound is short and quiet.
 7. Looking for one card must stay as quick as today: search and filters open the plain grid.
+
+## Added 2027-01-02 (CODEX5), titles and links only: no page was read
+- Animal Crossing's museum: https://kotaku.com/i-love-animal-crossing-new-horizons-museum-1842798339 · https://sourcegaming.info/2023/03/20/center-stage-the-museum-animal-crossing-series/
+- Pokemon TCG Pocket, seeing missing cards: https://win.gg/how-to-see-missing-cards-pokemon-tcg-pocket/
+- Marvel Snap's collection level: https://marvelsnap.com/?p=90269
+- Goal gradient and endowed progress: https://uxdesign.cc/the-power-of-perceived-progress-motivating-users-through-design-e91b1957266b
+What we did with it: sets by default; one line on top with the cards left to the next Collection level and the next missing card; held cards first, missing ones a quiet silhouette with one line.

@@ -1,3 +1,10 @@
+## 2027-01-02 CODEX5: the Card album is a book you want to fill
+- **Players, sets:** the album opens by map. Each map has its count (met, owned, in all). Your cards stand first, in colour; a card you met but don't have is a quiet silhouette that says its fight or pack; the rest are empty places. All and By pack are one tap away and stay picked.
+- **Players, one line on top:** how many new cards reach the next Collection level (and its free chromatic look), and "Next card: Map 2 · Fight 4"; a tap turns the book there. It replaces the column of filters; on a computer the buttons have words.
+- **Players, messages:** the Collection level news shows in that line, and talks and toasts stay off the album pages. A continued page no longer repeats the count.
+- Refers to: (a) Animal Crossing's museum, Pokemon TCG Pocket's empty places · (b) goal gradient effect, recognition rather than recall (Nielsen). Titles only: `docs/knowledge/codex-book.md`.
+- Code: CODEX5 marks in `arena_app.js`, `arena_template.html`. Tests: `codex5`; `visui1` and `nav2` follow the new line. Two directions and before / after pictures: `docs/design/codex5/`. Decisions CODEX5-1, -2.
+
 ## 2027-01-02 Package ROAD6: three easy fights get harder, one hard fight easier
 - **Players, The Ancient Sloth Titan (40-9):** four Gaur stand with him in place of four Glacial Ape-Kings. Won 28 / 22% by the Map reference deck (was 38 / 34, target 27).
 - **Players, The Octopus Matron (33-7):** one and a half times the Shield. 33 / 30 -> 29 / 27% (target 25).

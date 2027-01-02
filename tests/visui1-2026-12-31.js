@@ -52,7 +52,7 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
     ok(/0 met · 0 owned · \d+ in all/.test(r.head), `the header reads met / owned / all (${r.head})`);
     ok(Math.abs(r.centre[0] - r.centre[1]) < 4, `the book stands in the middle (${r.centre})`);
     ok(!r.jump, 'wide: ribbons, no "Go to section" list');
-    ok(r.top[0] <= 170 && r.top[1] && !r.top[2], `wide: the book starts at 170 px or higher, the switch in the tabs' row, no page pill (${r.top})`);
+    ok(r.top[0] <= 215 && r.top[1] && !r.top[2], `wide: the book starts at 215 px or higher (2027-01-02 CODEX5: the filters are one line above it), the switch in the tabs' row, no page pill (${r.top})`);
     ok(r.far.secs.length > r.fresh.secs.length && r.far.secs.filter(k=> k.startsWith('vs1-m-')).every(k=> r.reached.includes(k)), `later: only reached maps (${r.far.secs})`);
     ok(!r.filtered.pockets.length && !r.byRarity, 'a search or a rarity: no pockets');
     ok(r.filtered.ribbons.length === r.far.ribbons.length && r.filtered.ribbons.every((x, i)=> x === '-' || x === r.far.ribbons[i]) && r.filtered.ribbons.includes('-'), `under a filter a ribbon goes, the rest keep their places (${r.filtered.ribbons.join('|')})`);
