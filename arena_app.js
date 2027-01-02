@@ -33689,7 +33689,7 @@ function maybeOfferDeckSwap(){
   // transition to a bounce then fade shrink down! like its happy."): the window fades in growing from small (CSS ds2Grow), and goes
   // fading while it shrinks (.is-out); after a Swap it first does a happy bounce (.is-happy), then the same fade-and-shrink.
   const close = ()=>{ ov.classList.add('is-out'); if(item.forced) setDialogueFlag(SWAP_TUTORIAL_FLAG, true); setTimeout(()=>{ ov.remove(); setTimeout(maybeOfferDeckSwap, 300); }, reducedMotion() ? 60 : 240); };
-  const keep = ov.querySelector('#dsKeep'); if(keep) keep.onclick = ()=>{ try{ localStorage.setItem(SWAP_DECLINES_KEY, String((+localStorage.getItem(SWAP_DECLINES_KEY) || 0) + 1)); }catch(e){} close(); };
+  const keep = ov.querySelector('#dsKeep'); if(keep) keep.onclick = ()=>{ pendingDeckSwap = pendingDeckSwap.filter(x=> x.forced || x.multi); /* 2027-01-02 (PLAYFIX1): one Keep answers the other cards waiting too */ try{ localStorage.setItem(SWAP_DECLINES_KEY, String((+localStorage.getItem(SWAP_DECLINES_KEY) || 0) + 1)); }catch(e){} close(); };
   // 2026-10-15 (user: "The Swap dialogue (Map 0) should be an option w/ a Cancel button."): the teaching swap can be turned down too;
   // the card stays in your collection (the Camp can still put it in), and it doesn't count as a "no thanks" to later offers.
   const cancel = ov.querySelector('#dsCancel'); if(cancel) cancel.onclick = ()=>{ cancel.disabled = true; close(); };
