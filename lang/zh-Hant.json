@@ -8035,5 +8035,22 @@
  "Put 3 in": "放入 3 張",
  "Not now": "暫時不用",
  "Done. Your deck has {n}× {name}.": "好了。你的牌組裡有 {n}× {name}。",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "你的卡牌在手裡等木材。你有 {n}× {name}：不花木材。"
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "你的卡牌在手裡等木材。你有 {n}× {name}：不花木材。",
+ "Draw a card first": "先畫一張卡",
+ "Which one can you draw?": "你會畫哪一個？",
+ "Draw the {card}": "畫一畫：{card}",
+ "{name} will watch it line by line.": "{name}會一筆一筆地看到。",
+ "What is {name} drawing?": "{name}在畫什麼？",
+ "{name} is looking for a pencil…": "{name}正在找鉛筆……",
+ "Guess it, and it fights exactly as drawn.": "猜中了，牠就照這個樣子上場。",
+ "{name} is guessing yours…": "{name}正在猜你的畫……",
+ "Into the fight, just as drawn!": "就這樣上場！",
+ "Guessed!": "猜中了！",
+ "Taken for: {card}": "被認成了：{card}",
+ "Nobody can tell what it is.": "誰也看不出這是什麼。",
+ "You muted {name}, so the painted card fights.": "你靜音了{name}，所以上場的是原來的卡。",
+ "Is that... a potato?": "那是……馬鈴薯？",
+ "He is beautiful.": "他多美啊。",
+ "That is his good side.": "這是他好看的一面。",
+ "He would not hold still.": "他就是不肯站好。"
 }

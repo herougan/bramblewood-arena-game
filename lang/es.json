@@ -8034,5 +8034,22 @@
  "Put 3 in": "Meter 3",
  "Not now": "Ahora no",
  "Done. Your deck has {n}× {name}.": "Hecho. Tu mazo tiene {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Tus cartas esperan madera en tu mano. Tienes {n}× {name}: no la piden."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Tus cartas esperan madera en tu mano. Tienes {n}× {name}: no la piden.",
+ "Draw a card first": "Dibujar una carta antes",
+ "Which one can you draw?": "¿Cuál sabes dibujar?",
+ "Draw the {card}": "Dibuja: {card}",
+ "{name} will watch it line by line.": "{name} lo verá trazo a trazo.",
+ "What is {name} drawing?": "¿Qué dibuja {name}?",
+ "{name} is looking for a pencil…": "{name} busca un lápiz…",
+ "Guess it, and it fights exactly as drawn.": "Adivínalo y luchará tal cual.",
+ "{name} is guessing yours…": "{name} adivina el tuyo…",
+ "Into the fight, just as drawn!": "¡A luchar, tal cual!",
+ "Guessed!": "¡Acertado!",
+ "Taken for: {card}": "Parecía: {card}",
+ "Nobody can tell what it is.": "Nadie sabe qué es.",
+ "You muted {name}, so the painted card fights.": "Has silenciado a {name}: lucha la carta de siempre.",
+ "Is that... a potato?": "¿Eso es... una patata?",
+ "He is beautiful.": "Es precioso.",
+ "That is his good side.": "Ese es su lado bueno.",
+ "He would not hold still.": "No paraba de moverse."
 }

@@ -8036,5 +8036,22 @@
  "Put 3 in": "3 ஐச் சேர்",
  "Not now": "இப்போது வேண்டாம்",
  "Done. Your deck has {n}× {name}.": "முடிந்தது. உங்கள் தொகுப்பில் {n}× {name} உள்ளது.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "உங்கள் அட்டைகள் மரத்துக்காகக் கையில் காத்திருக்கின்றன. உங்களிடம் {n}× {name} உள்ளது: மரம் தேவையில்லை."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "உங்கள் அட்டைகள் மரத்துக்காகக் கையில் காத்திருக்கின்றன. உங்களிடம் {n}× {name} உள்ளது: மரம் தேவையில்லை.",
+ "Draw a card first": "முதலில் ஒரு கார்டை வரையுங்கள்",
+ "Which one can you draw?": "எதை உங்களால் வரைய முடியும்?",
+ "Draw the {card}": "வரையுங்கள்: {card}",
+ "{name} will watch it line by line.": "{name} இதைக் கோடு கோடாகப் பார்ப்பார்.",
+ "What is {name} drawing?": "{name} என்ன வரைகிறார்?",
+ "{name} is looking for a pencil…": "{name} பென்சிலைத் தேடுகிறார்…",
+ "Guess it, and it fights exactly as drawn.": "சரியாகச் சொன்னால், வரைந்தபடியே சண்டையிடும்.",
+ "{name} is guessing yours…": "{name} உங்களுடையதை ஊகிக்கிறார்…",
+ "Into the fight, just as drawn!": "வரைந்தபடியே சண்டைக்கு!",
+ "Guessed!": "சரியான ஊகம்!",
+ "Taken for: {card}": "இப்படித் தெரிந்தது: {card}",
+ "Nobody can tell what it is.": "இது என்னவென்று யாருக்கும் தெரியவில்லை.",
+ "You muted {name}, so the painted card fights.": "{name} முடக்கப்பட்டுள்ளார்; வழக்கமான கார்டே சண்டையிடும்.",
+ "Is that... a potato?": "அது... உருளைக்கிழங்கா?",
+ "He is beautiful.": "அவன் அழகாக இருக்கிறான்.",
+ "That is his good side.": "அதுதான் அவனுடைய அழகான பக்கம்.",
+ "He would not hold still.": "அவன் அசையாமல் நிற்கவே இல்லை."
 }

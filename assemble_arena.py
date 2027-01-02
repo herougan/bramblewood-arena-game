@@ -86,7 +86,8 @@ app_src += "\n/*BW-TAIL*/\n" + open(SCRATCH + "bramblewood-cinematic.js", encodi
 app_src += "\n" + open(SCRATCH + "bramblewood-fx-v.js", encoding="utf-8").read()  # 2026-12-24 (TESTDEBT5): FX.V (VFX1 looks, the DOPA moments) is called at run time only (fights, rewards; fx-a / b / d / f guard FX.V), so it rides here: the engine script was 3.47 MB, over perf1205d's 3.4 MB
 app_src += "\n" + open(SCRATCH + "bramblewood-arrive.js", encoding="utf-8").read().replace("/*ARV-ART*/{}/*ARV-ART-END*/", json.dumps({it["id"]: it["exists"][4:-4] for c in ("board-frame", "battlefield") for it in json.load(open(SCRATCH + "canonical/cosmetics.json", encoding="utf-8"))["categories"][c]["items"] if (it.get("exists") or "").endswith(".png")}, separators=(",", ":")), 1)  # 2027-01-02 (package OPEN1): how a won cosmetic arrives; FX.V's file, read after the first screen
 _hide_src = "var HD = " + _page_json("canonical/hide.json", ("_about",)) + ";\n" + open(SCRATCH + "bramblewood-hide.js", encoding="utf-8").read()  # 2027-01-02 (HIDE1): hide one for a friend, a late file of its own
-if os.environ.get("BW_INLINE") == "1": app_src += "\n" + _story2_src + "\n" + _hide_src
+_draw_src = open(SCRATCH + "bramblewood-draw.js", encoding="utf-8").read()  # 2027-01-02 (DRAW1): draw a card before a fight by link, another
+if os.environ.get("BW_INLINE") == "1": app_src += "\n" + _story2_src + "\n" + _hide_src + "\n" + _draw_src
 # GSAP (2026-09-16, "GSAP-quality" animation pass): a page published via the Artifact tool is
 # self-contained -- external CDN scripts (cdnjs, etc.) are blocked at publish time -- so GSAP
 # core + the Flip plugin are inlined as literal script content instead of a <script src=...>
@@ -863,7 +864,7 @@ if not INLINE:
     _aa, _ab = _app_text.index("/*BW-ADMIN-DATA-START*/"), _app_text.index("/*BW-ADMIN-DATA-END*/")
     _adm_text = _app_text[_aa:_ab]; _app_text = _app_text[:_aa] + _app_text[_ab:]
     with _tf.TemporaryDirectory() as _td:
-        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text + _story2_src + _hide_src + _adm_text + _snd_text)
+        open(_td + "/app.js", "w", encoding="utf-8").write(_app_text); open(_td + "/rest.txt", "w", encoding="utf-8").write(out[:_a] + out[_b:] + _pz_text + _story2_src + _hide_src + _draw_src + _adm_text + _snd_text)
         _env = dict(os.environ); _env.setdefault("NODE_PATH", "/opt/npm-tools/node_modules")
         _r = _spg.run(["node", SCRATCH + "tools/build/split_groups.js", _td + "/app.js", _td + "/rest.txt", SCRATCH + "tools/build/load_groups.json"], capture_output=True, env=_env)
         if _r.returncode != 0: raise SystemExit("split_groups failed:\n" + _r.stderr.decode("utf-8", "replace")[:2000])
@@ -875,6 +876,7 @@ if not INLINE:
     _app0, _tail = _sp["app"].split("/*BW-TAIL*/\n"); _sp["app"] = _app0; _group_urls["boardfx"] = _js_asset("boardfx", _minify(_tail, "js"))
     _group_urls["story2"] = _js_asset("grp-story2", _minify(_story2_src, "js"))
     _group_urls["hide"] = _js_asset("grp-hide", _minify(_hide_src, "js"))
+    _group_urls["draw"] = _js_asset("grp-draw", _minify(_draw_src, "js"))
     _group_urls["sound3"] = _js_asset("grp-sound3", _minify(_snd_text, "js"))
     _group_urls["puzzle"] = _js_asset("grp-puzzle", _minify(_pz_text, "js"))
     # 2026-12-25 (package VFXREEL1): the Admin effects reel (tools/build/vfxreel.py), fetched only when an admin opens it from Home
@@ -888,7 +890,7 @@ if not INLINE:
     _app_text = _app_text[:_ga] + json.dumps(_group_urls) + _app_text[_gb:]
     _app_text, _build_tag = pieces.lift(_app_text)
     _app_text, _tables = pieces.data_out(_app_text)
-    _others += list(_sp["groups"].values()) + [_tail, _story2_src, _hide_src, _pz_text, _snd_text, _vr.bundle()]
+    _others += list(_sp["groups"].values()) + [_tail, _story2_src, _hide_src, _draw_src, _pz_text, _snd_text, _vr.bundle()]
     # 2027-01-01 (OPT21): the Expedition's model and progress, the deck check and the story stage leave the app script for a late file (53 KB sent)
     _am = {"mods": _minify(_app_text, "js")}; _mu, _mf, _mo = pieces.late(_am, _js_asset, SCRATCH); _lurls.update(_mu); _lobjs.update(_mo)
     _ftags, _aurls, _afns = pieces.app_tags(_am["mods"], _js_asset, SCRATCH, _others, out[:_a] + out[_b:])

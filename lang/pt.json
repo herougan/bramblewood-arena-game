@@ -8035,5 +8035,22 @@
  "Put 3 in": "Colocar 3",
  "Not now": "Agora não",
  "Done. Your deck has {n}× {name}.": "Pronto. Seu baralho tem {n}× {name}.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Suas cartas esperam madeira na mão. Você tem {n}× {name}: sem madeira."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Suas cartas esperam madeira na mão. Você tem {n}× {name}: sem madeira.",
+ "Draw a card first": "Desenhar uma carta antes",
+ "Which one can you draw?": "Qual você sabe desenhar?",
+ "Draw the {card}": "Desenhe: {card}",
+ "{name} will watch it line by line.": "{name} vai ver traço por traço.",
+ "What is {name} drawing?": "O que {name} está desenhando?",
+ "{name} is looking for a pencil…": "{name} está procurando um lápis…",
+ "Guess it, and it fights exactly as drawn.": "Adivinhe, e ela luta assim mesmo.",
+ "{name} is guessing yours…": "{name} está adivinhando o seu…",
+ "Into the fight, just as drawn!": "Para a luta, assim mesmo!",
+ "Guessed!": "Acertou!",
+ "Taken for: {card}": "Confundido com: {card}",
+ "Nobody can tell what it is.": "Ninguém sabe o que é.",
+ "You muted {name}, so the painted card fights.": "Você silenciou {name}: luta a carta de sempre.",
+ "Is that... a potato?": "Isso é... uma batata?",
+ "He is beautiful.": "Ele é lindo.",
+ "That is his good side.": "Esse é o melhor lado dele.",
+ "He would not hold still.": "Ele não parava quieto."
 }

@@ -6406,7 +6406,25 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.cx5-goal": "New cards for level {m} 🌈: {n}",
   "ui.cx5-next": "Next card: {where}",
   "ui.cx5-at": "Map {n} · {where}",
-  "ui.cx5-owned": "Owned"
+  "ui.cx5-owned": "Owned",
+  "ui.multi2-draw": "Draw a card first",
+  "ui.draw1-pick": "Which one can you draw?",
+  "ui.draw1-draw": "Draw the {card}",
+  "ui.draw1-line": "{name} will watch it line by line.",
+  "ui.draw1-ink": "Colour {n}",
+  "ui.draw1-what": "What is {name} drawing?",
+  "ui.draw1-pencil": "{name} is looking for a pencil…",
+  "ui.draw1-guess": "Guess it, and it fights exactly as drawn.",
+  "ui.draw1-wait": "{name} is guessing yours…",
+  "ui.draw1-show": "Into the fight, just as drawn!",
+  "ui.draw1-yes": "Guessed!",
+  "ui.draw1-no": "Taken for: {card}",
+  "ui.draw1-none": "Nobody can tell what it is.",
+  "ui.draw1-hidden": "You muted {name}, so the painted card fights.",
+  "ui.draw1-potato": "Is that... a potato?",
+  "ui.draw1-say1": "He is beautiful.",
+  "ui.draw1-say2": "That is his good side.",
+  "ui.draw1-say3": "He would not hold still."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

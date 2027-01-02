@@ -8743,7 +8743,7 @@ document.addEventListener('click', e=>{
   const t = e.target && e.target.closest ? e.target : null; if(!t) return; const say = t.closest('[data-m1-say]'), b = t.closest('[data-m1]');
   if(say){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(say.dataset.m1Say); return; }
   if(b){ e.preventDefault(); e.stopPropagation(); if(b.dataset.m1 === 'open') return castleWheelOpen(); if(b.dataset.m1 === 'close') return castleWheelClose(true);
-    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll('.m1-em').forEach(x=> x.remove()); castleEmotePaint(s); }
+    const mu = !castleEmoteMuted(); try{ mu ? localStorage.setItem(CASTLE_MUTE_KEY, '1') : localStorage.removeItem(CASTLE_MUTE_KEY); }catch(er){} const m = matchState; if(m){ m._m1Heard = true; const s = castleEmoteSide(m) === 'A' ? 'B' : 'A'; document.querySelectorAll('.m1-em').forEach(x=> x.remove()); castleEmotePaint(s); if(m.drawn && !m.resolving){ lastBoardSig = {1: null, 2: null}; renderMatchUI(); }   }
     showToast(TX(mu ? 'ui.multi1-muted' : 'ui.multi1-unmuted'), 'ok'); return; }
   if(!t.closest('.m1-wheel')) castleWheelClose();
 }, true);;
@@ -8758,12 +8758,12 @@ const DUEL_RULES = '+sealed', DUEL_ID = /^link-[A-Z0-9]{4,6}-[a-z0-9]{16}$/;;
 const duelB64 = u=> btoa(String.fromCharCode(...new Uint8Array(u))), duelUnB64 = t=> Uint8Array.from(atob(String(t || '').slice(0, 20000)), c=> c.charCodeAt(0));;
 let DUEL = null;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
-  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
+  if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'draw'){ DUEL.twist = DUEL.twist === 'draw' ? '' : 'draw'; b.setAttribute('aria-pressed', DUEL.twist === 'draw'); return; } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'watch') return standsAsk(); if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });;
 window.addEventListener('pagehide', ()=>{ const m = matchState; if(m && m.duel && !m.over) try{ liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}}); }catch(e){} duelNextBye(m); });;
 document.addEventListener('visibilitychange', ()=>{ const m = matchState; if(document.hidden && m && m._peerRound) m._peerRound.asked = 9, livePeerDone(m);   if(document.hidden || !m || m.mode !== 'liveRanked' || m.over) return; duelSeen = Date.now(); if(m.watch) m.watch.ask(); else if(m.liveRole === 'peer') p3SendLook(liveMatchSub, false); });;
 if(duelAsked) setTimeout(()=>{ if(duelAsked.bad) showToast(TX('ui.multi1-badlink'), 'warn'); else duelOpen(duelAsked); }, 0);;
-const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝'}, DUEL_BEE = 'bee-drone';;
+const DUEL_TWISTS = {swap: '🔄', tiny: '🏰', bee: '🐝', draw: '✏️'  }, DUEL_BEE = 'bee-drone';;
 const FIVE_MS = 2000, FIVE_FUR = {frog:['#79b341','#dfeaa6'], beetle:['#46557a','#a9bbe0'], hedgehog:['#b98a5a','#f3d5b5'], traveller:['#8d6c4a','#e6c39c'], 'thistle-baron':['#6a6674','#d9c3c8'], otternarian:['#8b5e3c','#e8c19a'], shieldback:['#7f8f4c','#dbe0a4'], vesper:['#7c5cae','#dcc6f2'], 'raider-otter':['#8b5e3c','#e8c19a'], 'smoke-raccoon':['#71757f','#d3c6c4'],
   'harp-seal-pup':['#e9e7e1','#a79a92'], 'snow-ermine':['#f4f1e8','#e0aba4'], 'prospector-mole':['#55495a','#e6aaa6'], 'salvager-hermit-crab':['#cf5632','#f5bb95'], 'courier-pigeon':['#8f9aac','#e19a84'], courier:['#b88d60','#f2d3ae']};;
 let FIVE = null;;

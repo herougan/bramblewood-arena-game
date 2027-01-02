@@ -8036,5 +8036,22 @@
  "Put 3 in": "3장 넣기",
  "Not now": "나중에",
  "Done. Your deck has {n}× {name}.": "완료. 덱에 {name} {n}장이 있어요.",
- "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "카드가 목재를 기다리며 손에 있어요. {name} {n}장은 목재가 안 들어요."
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "카드가 목재를 기다리며 손에 있어요. {name} {n}장은 목재가 안 들어요.",
+ "Draw a card first": "먼저 카드 그리기",
+ "Which one can you draw?": "어떤 걸 그릴 수 있어요?",
+ "Draw the {card}": "그려 보세요: {card}",
+ "{name} will watch it line by line.": "{name}님이 한 획씩 보게 돼요.",
+ "What is {name} drawing?": "{name}님은 뭘 그리는 걸까요?",
+ "{name} is looking for a pencil…": "{name}님이 연필을 찾는 중…",
+ "Guess it, and it fights exactly as drawn.": "맞히면 그린 모습 그대로 싸워요.",
+ "{name} is guessing yours…": "{name}님이 내 그림을 맞히는 중…",
+ "Into the fight, just as drawn!": "그린 그대로 출전!",
+ "Guessed!": "맞혔어요!",
+ "Taken for: {card}": "{card}(으)로 보였어요",
+ "Nobody can tell what it is.": "뭔지 아무도 몰라요.",
+ "You muted {name}, so the painted card fights.": "{name}님을 음소거해서 원래 카드가 싸워요.",
+ "Is that... a potato?": "저거… 감자야?",
+ "He is beautiful.": "정말 아름다워.",
+ "That is his good side.": "저게 잘 나온 쪽이야.",
+ "He would not hold still.": "가만히 있질 않더라고."
 }

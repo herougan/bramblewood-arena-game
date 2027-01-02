@@ -1133,6 +1133,7 @@ function guidedStepActive(m){
   return null;
 }
 function saveAvatar(a){ try{ localStorage.setItem(AVATAR_KEY, JSON.stringify(a)); }catch(e){} }
+function drawnCls(id, where, pid, m){ m = m || matchState; const w = m && m.drawn ? where === 'board' ? pid === localPid(m) ? 'me' : 'foe' : where === 'tile' ? 'me' : '' : '', a = w && m.drawn[w]; return a && a.id === id && !(w === 'foe' && (castleEmoteMuted() || !castleEmotesOn())) ? ` dr1 dr1-${w}${a.bad ? ' dr1-bad' : ''}` : ''; }
 function p3BackCls(L){ return L && L.back ? ' p3b p3b-' + p3Slug(L.back) : ''; }
 function loot1Spawn(m, uid, cardEl, mark){
   const L = m && m.loot1, d = L && !L.paid && L.drops.find(x=> x.uid === String(uid) && !x.shown); if(!d || fxLevel() === 'none') return;
@@ -1659,7 +1660,7 @@ function castleFoeMoment(what){
   else if(what === 'theirs'){ if(p < .35) castleFoeSay(m, t === 'proud' ? 'think' : t === 'warm' ? 'wow' : 'oops', 900); }
   else if(p < .2 && (t === 'proud' || t === 'sly')) castleFoeSay(m, 'laugh', 900); }
 function duelStart(D, id, me, foe, lent){
-  D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
+  if(D.twist === 'draw') drawFile().catch(()=>{}); D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
   setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(!D.host) try{ net.close(); }catch(e){}
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
     if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
@@ -1667,7 +1668,7 @@ function duelStart(D, id, me, foe, lent){
     if(D.host){ STANDS.clear(); duelOld = {net, D}; net.onMessage(msg=>{ if(DUEL !== D && duelOld && duelOld.net === net) standsHost(D, net, msg); }); }
     standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
-      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; duelWatch(matchState); switchTab('play');
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; if(D.twist === 'draw') drawFirst(matchState, me.deck, foe.deck); duelWatch(matchState); switchTab('play');
     if(lent) showToast(TX('ui.multi1-lent'), 'ok');
   }, 1100);
 }

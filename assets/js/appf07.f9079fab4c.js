@@ -874,7 +874,7 @@ function hasAnyMeaningfulAction(m, me){
 }
 function maybeAutoSkip(){
   const m = matchState;
-  if(!m || m.over || m.resolving || m.awaitingPass){ clearAutoSkipTimer(); return; }
+  if(!m || m.over || m.resolving || m.awaitingPass || m.drawing  ){ clearAutoSkipTimer(); return; }
   if(m.mode==='liveRanked' && (m.active!==m.liveMySeat || m.watch  )){ clearAutoSkipTimer(); return; }
   const me = m.players[viewerHandPid(m)];
   if(me.playedThisTurn || hasAnyMeaningfulAction(m, me)){ clearAutoSkipTimer(); return; }
@@ -1615,5 +1615,9 @@ function lightningStrike(m){
   try{ if(battleWeather && battleWeather.flash){ battleWeather.flash(fx, fy, [0.85, 0.9, 1], reduce ? 0.4 : 1, 0.55, 800); if(battleWeather.wave && !reduce) battleWeather.wave(fx, fy, [0.8, 0.88, 1], 0.7, 700); } }catch(e){}
   try{ Ambience.thunder(0.6 + Math.random()*0.4); }catch(e){}
 }
+function drawFirst(m, mine, theirs){
+  m.drawing = true; m.duelDecks = [Object.keys(mine || {}), Object.keys(theirs || {})]; const wait = document.createElement('div'); wait.style.cssText = 'position:fixed; inset:0; z-index:1139; background:#1a120c;'; document.body.appendChild(wait);
+  const open = on=>{ if(!wait.isConnected) return; wait.remove(); let up = false; try{ up = on && drawOpen(m); }catch(e){ console.error('[draw]', e); } if(!up){ m.drawing = false; if(matchState === m) maybeAutoSkip(); } };
+  drawFile().then(()=> open(true), ()=> open(false)); setTimeout(()=> open(false), 8000); }
 function rankLoad(){ let raw = null; try{ raw = localStorage.getItem(RANK_KEY); }catch(e){} return rankParse(raw); }
 function renderExpeditionSubTab(){ return ensureGroup("expedition").then(()=> renderExpeditionSubTab.apply(this, arguments)); }
