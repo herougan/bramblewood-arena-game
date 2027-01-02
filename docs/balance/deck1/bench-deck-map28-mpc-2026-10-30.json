@@ -1,0 +1,834 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:14:51.988Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mpc",
+  "num": 28,
+  "name": "Painted Canyon"
+ },
+ "level": 1,
+ "pool": [
+  "antlion-pit",
+  "apollo-butterfly",
+  "armadillo-guard",
+  "beetle-battering-ram",
+  "bramblewood-lynx",
+  "chamois-leaper",
+  "cliff-swallow",
+  "dust-devil-kestrel",
+  "fennec-fox",
+  "frillneck-duelist",
+  "fumarole-ibex",
+  "golden-eagle-diver",
+  "himalayan-jumping-spider",
+  "horned-lizard",
+  "mud-dauber-wasp",
+  "nightshade-moth",
+  "prospector-mole",
+  "roadrunner-courier",
+  "scree-goat",
+  "skull-vulture",
+  "squires-mount",
+  "stoat-cutthroat",
+  "walrus-icebreaker",
+  "wolf-spider-mother"
+ ],
+ "poolNames": [
+  "Antlion",
+  "Apollo Butterfly",
+  "Armadillo",
+  "Beetle Battering-Ram",
+  "Lynx",
+  "Chamois",
+  "Cliff Swallow",
+  "Common Kestrel",
+  "Fennec Fox",
+  "Frilled Lizard",
+  "Fumarole Ibex",
+  "Golden Eagle",
+  "Jumping Spider",
+  "Horned Lizard",
+  "Mud Dauber",
+  "Nightshade Moth",
+  "Prospector Mole",
+  "Roadrunner",
+  "Mountain Goat",
+  "Skull Vulture",
+  "Squire's Mount",
+  "Stoat",
+  "Walrus",
+  "Wolf Spider"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "apollo-butterfly",
+   "bramblewood-lynx",
+   "chamois-leaper",
+   "cliff-swallow",
+   "fumarole-ibex",
+   "golden-eagle-diver",
+   "himalayan-jumping-spider",
+   "horned-lizard",
+   "mud-dauber-wasp",
+   "nightshade-moth",
+   "scree-goat",
+   "skull-vulture"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:66-1",
+   "label": "vs 66-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:66-2",
+   "label": "vs 66-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:66-3",
+   "label": "vs 66-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:66-4",
+   "label": "vs 66-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:66-5",
+   "label": "vs 66-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:66-6",
+   "label": "vs 66-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:66-7",
+   "label": "vs 66-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 66-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road28",
+   "label": "vs reference deck (Map 28) under 66-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 66-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "antlion-pit",
+    "armadillo-guard",
+    "beetle-battering-ram",
+    "bramblewood-lynx",
+    "chamois-leaper",
+    "cliff-swallow",
+    "dust-devil-kestrel",
+    "fennec-fox",
+    "frillneck-duelist",
+    "fumarole-ibex",
+    "golden-eagle-diver",
+    "horned-lizard",
+    "mud-dauber-wasp",
+    "nightshade-moth",
+    "prospector-mole",
+    "roadrunner-courier",
+    "scree-goat",
+    "skull-vulture",
+    "squires-mount",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "wolf-spider-mother"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:strike-first",
+   "label": "strike-first (skill family)",
+   "cards": [
+    "bramblewood-lynx",
+    "chamois-leaper",
+    "dust-devil-kestrel",
+    "frillneck-duelist",
+    "fumarole-ibex",
+    "golden-eagle-diver",
+    "himalayan-jumping-spider",
+    "roadrunner-courier",
+    "scree-goat",
+    "squires-mount"
+   ],
+   "need": 8
+  },
+  {
+   "id": "family:flying",
+   "label": "flying (skill family)",
+   "cards": [
+    "apollo-butterfly",
+    "cliff-swallow",
+    "dust-devil-kestrel",
+    "golden-eagle-diver",
+    "nightshade-moth",
+    "skull-vulture"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 0,
+   "games": 1620,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:strike-first",
+   "steps": 5,
+   "moves": 2,
+   "games": 1680,
+   "apartFromEarlier": 7
+  },
+  {
+   "focus": "family:flying",
+   "steps": 5,
+   "moves": 2,
+   "games": 1740,
+   "apartFromEarlier": 8
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 3,
+   "games": 1680,
+   "apartFromEarlier": 7
+  }
+ ],
+ "apart": 6,
+ "seconds": 184,
+ "games": 7360,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "strike-first x13",
+    "climb x10"
+   ],
+   "deck": {
+    "apollo-butterfly": 3,
+    "bramblewood-lynx": 3,
+    "fumarole-ibex": 3,
+    "himalayan-jumping-spider": 3,
+    "mud-dauber-wasp": 4,
+    "scree-goat": 4
+   },
+   "cards": [
+    {
+     "id": "mud-dauber-wasp",
+     "name": "Mud Dauber",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "scree-goat",
+     "name": "Mountain Goat",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "bramblewood-lynx",
+     "name": "Lynx",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "fumarole-ibex",
+     "name": "Fumarole Ibex",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "himalayan-jumping-spider",
+     "name": "Jumping Spider",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8,
+   "ci": [
+    0.7553,
+    0.8447
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 13
+    },
+    {
+     "f": "climb",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:66-1",
+     "label": "vs 66-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-2",
+     "label": "vs 66-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-3",
+     "label": "vs 66-3 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-4",
+     "label": "vs 66-4 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-5",
+     "label": "vs 66-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-6",
+     "label": "vs 66-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-7",
+     "label": "vs 66-7 miniboss's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 66-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road28",
+     "label": "vs reference deck (Map 28) under 66-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 66-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 7
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "strike-first x14",
+    "climb x11"
+   ],
+   "deck": {
+    "apollo-butterfly": 3,
+    "bramblewood-lynx": 3,
+    "chamois-leaper": 4,
+    "himalayan-jumping-spider": 3,
+    "scree-goat": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "chamois-leaper",
+     "name": "Chamois",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "scree-goat",
+     "name": "Mountain Goat",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "bramblewood-lynx",
+     "name": "Lynx",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "himalayan-jumping-spider",
+     "name": "Jumping Spider",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7938,
+   "ci": [
+    0.7464,
+    0.8411
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 14
+    },
+    {
+     "f": "climb",
+     "n": 11
+    },
+    {
+     "f": "swarm",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:66-1",
+     "label": "vs 66-1 skirmish's deck",
+     "p": 0.8125,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-2",
+     "label": "vs 66-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-3",
+     "label": "vs 66-3 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-4",
+     "label": "vs 66-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-5",
+     "label": "vs 66-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-6",
+     "label": "vs 66-6 elite's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-7",
+     "label": "vs 66-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 66-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road28",
+     "label": "vs reference deck (Map 28) under 66-2's field",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 66-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "family:flying",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.9)",
+    "flying x11",
+    "strike-first x9"
+   ],
+   "deck": {
+    "apollo-butterfly": 3,
+    "bramblewood-lynx": 3,
+    "fumarole-ibex": 3,
+    "himalayan-jumping-spider": 3,
+    "nightshade-moth": 4,
+    "skull-vulture": 4
+   },
+   "cards": [
+    {
+     "id": "nightshade-moth",
+     "name": "Nightshade Moth",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "common"
+    },
+    {
+     "id": "skull-vulture",
+     "name": "Skull Vulture",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "bramblewood-lynx",
+     "name": "Lynx",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "fumarole-ibex",
+     "name": "Fumarole Ibex",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "himalayan-jumping-spider",
+     "name": "Jumping Spider",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7708,
+   "ci": [
+    0.7219,
+    0.8198
+   ],
+   "avgLumber": 0.9,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 6,
+    "1": 10,
+    "2": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "flying",
+     "n": 11
+    },
+    {
+     "f": "strike-first",
+     "n": 9
+    },
+    {
+     "f": "climb",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:66-1",
+     "label": "vs 66-1 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-2",
+     "label": "vs 66-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-3",
+     "label": "vs 66-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-4",
+     "label": "vs 66-4 skirmish's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-5",
+     "label": "vs 66-5 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-6",
+     "label": "vs 66-6 elite's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-7",
+     "label": "vs 66-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 66-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road28",
+     "label": "vs reference deck (Map 28) under 66-2's field",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 66-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 11
+  },
+  {
+   "focus": "family:strike-first",
+   "labels": [
+    "big (14 copies at 1+ Lumber, average 0.7)",
+    "strike-first x13",
+    "climb x10"
+   ],
+   "deck": {
+    "apollo-butterfly": 3,
+    "fumarole-ibex": 3,
+    "himalayan-jumping-spider": 3,
+    "prospector-mole": 4,
+    "scree-goat": 4,
+    "squires-mount": 3
+   },
+   "cards": [
+    {
+     "id": "prospector-mole",
+     "name": "Prospector Mole",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "scree-goat",
+     "name": "Mountain Goat",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "apollo-butterfly",
+     "name": "Apollo Butterfly",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "fumarole-ibex",
+     "name": "Fumarole Ibex",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "himalayan-jumping-spider",
+     "name": "Jumping Spider",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.7208,
+   "ci": [
+    0.6707,
+    0.771
+   ],
+   "avgLumber": 0.7,
+   "avgWait": 1.2,
+   "curve": {
+    "0": 6,
+    "1": 14
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "strike-first",
+     "n": 13
+    },
+    {
+     "f": "climb",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:66-1",
+     "label": "vs 66-1 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-2",
+     "label": "vs 66-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-3",
+     "label": "vs 66-3 skirmish's deck",
+     "p": 0.5417,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-4",
+     "label": "vs 66-4 skirmish's deck",
+     "p": 0.625,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-5",
+     "label": "vs 66-5 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-6",
+     "label": "vs 66-6 elite's deck",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:66-7",
+     "label": "vs 66-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 66-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road28",
+     "label": "vs reference deck (Map 28) under 66-2's field",
+     "p": 0.375,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 66-3's field",
+     "p": 1,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mpc --pool antlion-pit,apollo-butterfly,armadillo-guard,beetle-battering-ram,bramblewood-lynx,chamois-leaper,cliff-swallow,dust-devil-kestrel,fennec-fox,frillneck-duelist,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,prospector-mole,roadrunner-courier,scree-goat,skull-vulture,squires-mount,stoat-cutthroat,walrus-icebreaker,wolf-spider-mother --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,family:strike-first,family:flying,open --anchor apollo-butterfly,bramblewood-lynx,chamois-leaper,cliff-swallow,fumarole-ibex,golden-eagle-diver,himalayan-jumping-spider,horned-lizard,mud-dauber-wasp,nightshade-moth,scree-goat,skull-vulture --anchor-min 10 --level 1 --mode map-true"
+}

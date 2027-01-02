@@ -1,0 +1,641 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T10:07:34.743Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mbs",
+  "num": 27,
+  "name": "The Border Skirmish"
+ },
+ "level": 1,
+ "pool": [
+  "armored-mastiff",
+  "beetle-battering-ram",
+  "blue-ringed-octopus",
+  "border-collie",
+  "cape-buffalo-bulwark",
+  "dhole-matriarch",
+  "dhole-runner",
+  "dust-devil-kestrel",
+  "farm-dog",
+  "golden-pheasant",
+  "goose-sentry",
+  "pigeon-peon",
+  "prospector-mole",
+  "rabid-jackal",
+  "rockslide-ram",
+  "siege-rhino",
+  "squires-mount",
+  "stoat-cutthroat",
+  "trebuchet-crew",
+  "ur-elk",
+  "walrus-icebreaker",
+  "war-hound",
+  "warren-scout",
+  "wolf-spider-mother",
+  "woodpecker-sapper"
+ ],
+ "poolNames": [
+  "Armored Mastiff",
+  "Beetle Battering-Ram",
+  "Blue-ringed Octopus",
+  "Border Collie",
+  "Cape Buffalo Bulwark",
+  "Dhole Matriarch",
+  "Dhole",
+  "Common Kestrel",
+  "Farm Dog",
+  "Golden Pheasant",
+  "Goose Sentry",
+  "Pigeon Peon",
+  "Prospector Mole",
+  "Rabid Jackal",
+  "Bighorn Sheep",
+  "Armoured Rhino",
+  "Squire's Mount",
+  "Stoat",
+  "Trebuchet Crew",
+  "Ür-Elk",
+  "Walrus",
+  "War Hound",
+  "Warren Scout",
+  "Wolf Spider",
+  "Woodpecker Sapper"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "armored-mastiff",
+   "beetle-battering-ram",
+   "cape-buffalo-bulwark",
+   "dhole-runner",
+   "golden-pheasant",
+   "goose-sentry",
+   "rockslide-ram",
+   "squires-mount",
+   "trebuchet-crew",
+   "ur-elk",
+   "war-hound",
+   "warren-scout",
+   "woodpecker-sapper"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:65-1",
+   "label": "vs 65-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:65-2",
+   "label": "vs 65-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:65-3",
+   "label": "vs 65-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:65-4",
+   "label": "vs 65-4 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:65-5",
+   "label": "vs 65-5 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:65-6",
+   "label": "vs 65-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:65-7",
+   "label": "vs 65-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 65-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road27",
+   "label": "vs reference deck (Map 27) under 65-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 65-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "armored-mastiff",
+    "beetle-battering-ram",
+    "blue-ringed-octopus",
+    "border-collie",
+    "cape-buffalo-bulwark",
+    "dhole-matriarch",
+    "dhole-runner",
+    "dust-devil-kestrel",
+    "golden-pheasant",
+    "goose-sentry",
+    "prospector-mole",
+    "rockslide-ram",
+    "siege-rhino",
+    "squires-mount",
+    "stoat-cutthroat",
+    "trebuchet-crew",
+    "ur-elk",
+    "walrus-icebreaker",
+    "war-hound",
+    "wolf-spider-mother",
+    "woodpecker-sapper"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "farm-dog",
+    "pigeon-peon",
+    "rabid-jackal",
+    "warren-scout"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:bleed",
+   "label": "bleed (skill family)",
+   "cards": [
+    "beetle-battering-ram",
+    "stoat-cutthroat",
+    "trebuchet-crew",
+    "woodpecker-sapper"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "family:bleed",
+   "steps": 5,
+   "moves": 4,
+   "games": 1700,
+   "apartFromEarlier": 13
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 3,
+   "games": 1660,
+   "apartFromEarlier": 10
+  }
+ ],
+ "apart": 6,
+ "seconds": 287,
+ "games": 5360,
+ "decks": [
+  {
+   "focus": "open",
+   "labels": [
+    "big (13 copies at 1+ Lumber, average 0.7)"
+   ],
+   "deck": {
+    "dhole-runner": 4,
+    "pigeon-peon": 4,
+    "squires-mount": 3,
+    "war-hound": 3,
+    "warren-scout": 3,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "dhole-runner",
+     "name": "Dhole",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "pigeon-peon",
+     "name": "Pigeon Peon",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "squires-mount",
+     "name": "Squire's Mount",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "war-hound",
+     "name": "War Hound",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "warren-scout",
+     "name": "Warren Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8333,
+   "ci": [
+    0.7891,
+    0.8775
+   ],
+   "avgLumber": 0.65,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 7,
+    "1": 13
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:65-1",
+     "label": "vs 65-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-2",
+     "label": "vs 65-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-3",
+     "label": "vs 65-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-4",
+     "label": "vs 65-4 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-5",
+     "label": "vs 65-5 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-6",
+     "label": "vs 65-6 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-7",
+     "label": "vs 65-7 miniboss's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 65-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road27",
+     "label": "vs reference deck (Map 27) under 65-2's field",
+     "p": 0.5,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 65-3's field",
+     "p": 0.7917,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (10 copies at 1+ Lumber, average 0.5)"
+   ],
+   "deck": {
+    "farm-dog": 3,
+    "golden-pheasant": 3,
+    "goose-sentry": 4,
+    "pigeon-peon": 4,
+    "warren-scout": 3,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "goose-sentry",
+     "name": "Goose Sentry",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "pigeon-peon",
+     "name": "Pigeon Peon",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "farm-dog",
+     "name": "Farm Dog",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "golden-pheasant",
+     "name": "Golden Pheasant",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "warren-scout",
+     "name": "Warren Scout",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8292,
+   "ci": [
+    0.7854,
+    0.873
+   ],
+   "avgLumber": 0.5,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 10,
+    "1": 10
+   },
+   "resourceMakers": 0,
+   "families": [],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:65-1",
+     "label": "vs 65-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-2",
+     "label": "vs 65-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-3",
+     "label": "vs 65-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-4",
+     "label": "vs 65-4 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-5",
+     "label": "vs 65-5 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-6",
+     "label": "vs 65-6 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-7",
+     "label": "vs 65-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 65-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road27",
+     "label": "vs reference deck (Map 27) under 65-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 65-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 10
+  },
+  {
+   "focus": "family:bleed",
+   "labels": [
+    "big (13 copies at 1+ Lumber, average 0.8)",
+    "bleed x10"
+   ],
+   "deck": {
+    "beetle-battering-ram": 2,
+    "pigeon-peon": 4,
+    "rabid-jackal": 3,
+    "trebuchet-crew": 4,
+    "wolf-spider-mother": 3,
+    "woodpecker-sapper": 4
+   },
+   "cards": [
+    {
+     "id": "pigeon-peon",
+     "name": "Pigeon Peon",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "trebuchet-crew",
+     "name": "Trebuchet Crew",
+     "copies": 4,
+     "cost": 2,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "woodpecker-sapper",
+     "name": "Woodpecker Sapper",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "rabid-jackal",
+     "name": "Rabid Jackal",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "beetle-battering-ram",
+     "name": "Beetle Battering-Ram",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.6833,
+   "ci": [
+    0.6287,
+    0.738
+   ],
+   "avgLumber": 0.85,
+   "avgWait": 1.15,
+   "curve": {
+    "0": 7,
+    "1": 9,
+    "2": 4
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "bleed",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:65-1",
+     "label": "vs 65-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-2",
+     "label": "vs 65-2 skirmish's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-3",
+     "label": "vs 65-3 skirmish's deck",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-4",
+     "label": "vs 65-4 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-5",
+     "label": "vs 65-5 skirmish's deck",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-6",
+     "label": "vs 65-6 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:65-7",
+     "label": "vs 65-7 miniboss's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 65-1's field",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road27",
+     "label": "vs reference deck (Map 27) under 65-2's field",
+     "p": 0.25,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 65-3's field",
+     "p": 0.625,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mbs --pool armored-mastiff,beetle-battering-ram,blue-ringed-octopus,border-collie,cape-buffalo-bulwark,dhole-matriarch,dhole-runner,dust-devil-kestrel,farm-dog,golden-pheasant,goose-sentry,pigeon-peon,prospector-mole,rabid-jackal,rockslide-ram,siege-rhino,squires-mount,stoat-cutthroat,trebuchet-crew,ur-elk,walrus-icebreaker,war-hound,warren-scout,wolf-spider-mother,woodpecker-sapper --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:bleed,open --anchor armored-mastiff,beetle-battering-ram,cape-buffalo-bulwark,dhole-runner,golden-pheasant,goose-sentry,rockslide-ram,squires-mount,trebuchet-crew,ur-elk,war-hound,warren-scout,woodpecker-sapper --anchor-min 10 --level 1 --mode map-true"
+}
