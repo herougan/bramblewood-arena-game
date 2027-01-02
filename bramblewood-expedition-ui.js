@@ -476,7 +476,7 @@ function expV4FightHTML(run){
   if(boss) return `<div class="panel ex-center"><div class="ex-hero">${expBossFace(p)}<h2><span aria-hidden="true">👑</span> ${escapeHtml(expBossName(p))}</h2></div>${boast}<p class="ex-sub">${escapeHtml(R.EX.BOSS.COUNTS ? TX('ui.ex4-boss-counts') : TX('ui.ex4-boss-free'))}</p>
     <div class="ex-list ex4-goals"><p class="ex-kit-h">${escapeHtml(TX('ui.ex4-goals'))}</p>${(p.goals || []).map(g=>{ const G = R.GOALS[g] || {}; return `<div class="ex-line"><i aria-hidden="true">🎯</i><span><b>${escapeHtml(TX('ui.ex4-g-' + g, {min: G.min, max: G.max}))}</b><span class="ex-s">${escapeHtml(TX('ui.ex4-g-pays'))}</span></span></div>`; }).join('')}</div>${prize}${btn}</div>`;
   const ids = Object.keys(f.army || {}).sort(), lead = f.leader && defs[f.leader];
-  return `<div class="panel ex-center"><div class="ex-hero tall"><h2>${escapeHtml(expFoeName(f))}</h2></div>
+  return `<div class="panel ex-center"><div class="ex-hero${boast ? ' exb-near' : ' tall'}"><h2>${escapeHtml(expFoeName(f))}</h2></div>
     <div class="ex4-vs">${lead ? expThumb(f.leader, defs, {pop: expV4Id(f.leader, expV4Side(f, p.r), '~exf')}) : ''}<span>${escapeHtml(TX('ui.ex4-their-record', {w: f.wins | 0, l: f.losses | 0}))}${Number.isFinite(f.hearts) ? ' · ' : ''}</span>${Number.isFinite(f.hearts) ? expHearts(f.hearts) : ''}</div>${boast}
     ${expSkyHTML(p.sky)}${prize}${ids.length ? `<div class="ex-thumbs ex4-foe">${ids.map(id=> expThumb(id, defs, {n: f.army[id], sel: id === named, pop: expV4Id(id, expV4Side(f, p.r), '~exf')})).join('')}</div>` : ''}
     ${R.healsNext(run) ? `<p class="ex-sub">${escapeHtml(TX('ui.exs-heart-next'))}</p>` : ''}${btn}</div>`;
