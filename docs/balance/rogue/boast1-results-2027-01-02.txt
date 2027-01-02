@@ -1,0 +1,18 @@
+BOAST1 (2027-01-02): tools/rogue/boast.js, loop 5 runs of the model's bots against stage bots, the game's CPU on both seats.
+1. One match, the same seed, 6 to 14 Shield on your bramble, on his, on nobody's:
+Shield 6: pairs 260, won 70% | on yours 2.3 points (se 1.1) | on his -1.9 (se 1.0)
+Shield 10: pairs 260, won 70% | on yours 2.7 points (se 1.1) | on his -2.7 (se 1.1)
+Shield 14: pairs 260, won 70% | on yours 5.0 points (se 1.4) | on his -6.2 (se 1.5)
+Shield 8: pairs 600, won 70% | on yours 3.2 points (se 0.8) | on his -3.0 (se 0.8)
+Shield 6: pairs 600, won 70% | on yours 2.5 points (se 0.7) | on his -2.3 (se 0.7)
+2. Whole runs, 72 a line (12 days x 6), Shield 6, the same seeds under five ways to answer (reader: believes the honest, calls the trickster, a coin for the rest):
+strong  | off      | runs 72 | matches won 72.2% | wins 7.17 (sd 2.82) | ten 36% | vs off 0.00 (se 0.00) | 
+strong  | believe  | runs 72 | matches won 72.3% | wins 7.13 (sd 2.84) | ten 36% | vs off -0.04 (se 0.03) | boasts 159 (2.2 a run), guessed right 60%, he lied 40%
+strong  | call     | runs 72 | matches won 72.6% | wins 7.18 (sd 2.83) | ten 38% | vs off 0.01 (se 0.07) | boasts 159 (2.2 a run), guessed right 39%, he lied 39%
+strong  | coin     | runs 72 | matches won 72.4% | wins 7.17 (sd 2.82) | ten 36% | vs off 0.00 (se 0.00) | boasts 159 (2.2 a run), guessed right 53%, he lied 40%
+strong  | reader   | runs 72 | matches won 72.4% | wins 7.17 (sd 2.82) | ten 36% | vs off 0.00 (se 0.00) | boasts 159 (2.2 a run), guessed right 79%, he lied 40%
+plain   | off      | runs 72 | matches won 47.5% | wins 3.00 (sd 1.76) | ten 0% | vs off 0.00 (se 0.00) | 
+plain   | believe  | runs 72 | matches won 47.5% | wins 3.03 (sd 1.75) | ten 0% | vs off 0.03 (se 0.03) | boasts 79 (1.1 a run), guessed right 61%, he lied 39%
+plain   | call     | runs 72 | matches won 46.7% | wins 2.89 (sd 1.73) | ten 0% | vs off -0.11 (se 0.10) | boasts 75 (1.0 a run), guessed right 41%, he lied 41%
+plain   | coin     | runs 72 | matches won 47.0% | wins 2.96 (sd 1.73) | ten 0% | vs off -0.04 (se 0.07) | boasts 78 (1.1 a run), guessed right 55%, he lied 40%
+plain   | reader   | runs 72 | matches won 47.7% | wins 3.04 (sd 1.75) | ten 0% | vs off 0.04 (se 0.03) | boasts 78 (1.1 a run), guessed right 76%, he lied 40%

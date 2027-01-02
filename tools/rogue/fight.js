@@ -60,8 +60,9 @@ function setup(ctx, run, opts){
     first: R.coinOf(p), // EXLOOK2 (2026-12-30): who strikes first in round 1; opts.aid: a league's bots stand in for players' decks (EX.L5.AID)
     seed: ((p.seed >>> 0) ^ Gh.hashStr(String(boss ? 'boss' : p.foe.owner || 'foe') + '|' + (opts.seed || 0))) >>> 0};
 }
-function fight(ctx, run, opts){
-  const f = setup(ctx, run, opts), defs = G.getCardDefs(), events = [], stats = {};
+// Both sides dealt: the first hands are the match's own (BOAST1: firstHand reads them before it is fought).
+function deal(f){
+  const defs = G.getCardDefs(), events = [], stats = {};
   const engine = E.makeSimEngine(defs, Gh.mulberry32(f.seed), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiAim: true, aiLevel: f.cpuB});
   const P = {1: engine.newPlayer(1, f.A.deck, f.castle(f.hpA)), 2: engine.newPlayer(2, f.B.deck, f.castle(f.hpB))}, side = id=> id === 1 ? 'A' : 'B';
   if(f.hpNow != null) P[1].hq.hp = Math.min(P[1].hq.maxHp, f.hpNow); // the bramble as the last fight left it
@@ -73,6 +74,13 @@ function fight(ctx, run, opts){
     engine.draw(pl, Math.max(1, 3 + (fm.draw || 0) - (other.foeHand || 0)), side(id), stats, events);
     if(s) G.applyPerkRanks(R.relicRanks(s), engine, pl, stats); });
   if(f.boss && f.node.rules && f.node.rules.actions > 1 && engine.applySecondPlayerBonus) engine.applySecondPlayerBonus(P[2], 'B', stats, events);
+  return {engine, P, side, events, stats};
+}
+const baseId = id=> (G.getCardDefs()[id] || {}).derivedFrom || id;
+function firstHand(ctx, run, opts){ const f = setup(ctx, run, opts), hand = deal(f).P[2].hand.map(c=> baseId(c.defId || c.id || c)), deck = {}; Object.keys(f.B.deck).forEach(id=>{ const k = baseId(id); deck[k] = (deck[k] || 0) + f.B.deck[id]; }); return {hand, deck}; }
+function fight(ctx, run, opts){
+  const f = setup(ctx, run, opts), {engine, P, side, events, stats} = deal(f);
+  [1, 2].forEach(id=>{ const n = R.boastShield(run.pending, id); if(n){ P[id].hq.shield = (P[id].hq.shield || 0) + n; P[id].hq.maxShield = Math.max(P[id].hq.maxShield || 0, P[id].hq.shield); } }); // BOAST1
   engine.setCoin(f.first); // EXLOOK2 (2026-12-30): the run's coin flip, then in turns (was: the foe first, always)
   const hp0 = P[1].hq.hp; let r = 1, over = false, lastSig = null, stalled = 0;
   for(; r <= E.DRAW_ROUND_CAP && !over; r++){
@@ -90,4 +98,4 @@ function fight(ctx, run, opts){
   const led = id=> !!(id === 1 ? f.A.leader : f.B.leader) && !(P[id].reserveLeaders || []).length; // the leader came out
   return {res, hp: Math.max(0, P[1].hq.hp), facts: R.fightFacts(events, 'A', {alive, hqLost: Math.max(0, hp0 - Math.max(0, P[1].hq.hp))}), rounds: Math.min(r, E.DRAW_ROUND_CAP), hpA: f.hpA, hpB: f.hpB, cpuA: f.cpuA, cpuB: f.cpuB, led: [led(1), led(2)]};
 }
-module.exports = {fight, setup, rulesOf, deckOf, sideOf, LEVEL};
+module.exports = {fight, firstHand, setup, rulesOf, deckOf, sideOf, LEVEL};

@@ -65,7 +65,7 @@ const SNAP = `(()=>{ const defs = getCardDefs(), ctx = achievementContext(), cs 
     const s1 = await pg.evaluate(SNAP);
     ok(reg === 40 && s1.tilde >= 40, '40 copies registered through expV4Id (' + s1.tilde + ' copies in the defs)');
     ok(s1.owned === s0.owned && s1.claimable.length === 0, 'with the copies: owned ' + s1.owned + ' (was ' + s0.owned + ', the old count ' + s1.old + '), no collector claimable (' + s1.claimable + ')');
-    await click('[data-ex="fight"]');
+    await require('./lib/boast.js')(pg); await click('[data-ex="fight"]');
     await pg.waitForFunction(()=> !!matchState && matchState.mode === 'rogue', null, {timeout: 20000});
     // (c) the QA guard: Deck never opens over the live fight
     const g = await pg.evaluate(()=>{ const before = currentTab; switchTab('deck'); return {before, after: currentTab, live: !!matchState && !matchState.over}; });

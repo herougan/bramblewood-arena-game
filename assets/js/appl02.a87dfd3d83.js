@@ -5496,7 +5496,7 @@ function expeditionV4Deal(engine, f, stats, events){
   if(f.boss){ Object.assign(P[2].hq, f.hqB); if(f.hqB.shieldLayers) P[2].hq.shieldLayers = f.hqB.shieldLayers.slice(); if(f.B.openingExtra) P[2].openingExtra = f.B.openingExtra; P[2].loopCards = []; }
   if(f.B.leader){ P[2].reserveLeaders = [f.B.leader]; P[2].leaderPlan = true; } else if(f.B.reserve && f.B.reserve.length) P[2].reserveLeaders = f.B.reserve.slice();
   [[1, f.fmA, f.fmB, f.me], [2, f.fmB, f.fmA, f.foe]].forEach(([id, fm, other, s])=>{ const pl = P[id];
-    if(fm.arm) pl.hqArmor = (pl.hqArmor || 0) + fm.arm; if(fm.sh){ pl.hq.shield = (pl.hq.shield || 0) + fm.sh; pl.hq.maxShield = Math.max(pl.hq.maxShield || 0, pl.hq.shield); }
+    const sh = (fm.sh || 0) + f.boast[id - 1]; if(fm.arm) pl.hqArmor = (pl.hqArmor || 0) + fm.arm; if(sh){ pl.hq.shield = (pl.hq.shield || 0) + sh; pl.hq.maxShield = Math.max(pl.hq.maxShield || 0, pl.hq.shield); }
     if(fm.lumber) pl.lumber = (pl.lumber || 0) + fm.lumber;
     engine.draw(pl, Math.max(1, 3 + (fm.draw || 0) - (other.foeHand || 0)), side(id), stats, events);
     if(s) applyPerkRanks(BramblewoodRogue.relicRanks(s), engine, pl, stats); });
