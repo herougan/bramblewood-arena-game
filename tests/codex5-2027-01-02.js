@@ -43,6 +43,7 @@ const srv = http.createServer((q, r)=>{ const f = path.join(ROOT, decodeURICompo
     ok(r.talkOver === false, `${w}: a talk is not over a page`);
     ok(r.over <= 0, `${w}: no sideways scroll`);
     await pg.waitForTimeout(300);
+    await pg.evaluate(()=>{ const pr = loadConquestProgress(); mainConquestMaps().slice(0, 4).forEach(m=> m.nodes.forEach(nd=> pr.completed.push(conquestNodeId(m.id, nd.key)))); saveConquestProgress(pr); codexFilter.shelf = 'map'; renderCodexGrid(); }); await pg.waitForTimeout(600);
     const pl = await pg.evaluate(()=>{ const e = [...document.querySelectorAll('.al-page')].map(p=> ({p, i: p.querySelector('.al-plate')})).filter(x=> x.i); const cards = [...document.querySelectorAll('.al-sleeve, .cx-pocket')].map(c=> c.getBoundingClientRect());
       return {n: e.length, art: e.every(x=> /art\/maps\//.test(x.i.style.backgroundImage)), hit: e.some(x=>{ const q = x.i.getBoundingClientRect(); return cards.some(c=> c.bottom > q.top + 1 && c.top < q.bottom && c.right > q.left && c.left < q.right); }), word: document.querySelector('.cx-ladder').dataset.word}; });
     ok(pl.n > 0 && pl.art && !pl.hit, `${w}: the map's painting stands under the cards, not behind them (${JSON.stringify(pl)})`);

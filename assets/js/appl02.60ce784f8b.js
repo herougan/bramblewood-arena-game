@@ -1123,8 +1123,7 @@ function vs1Section(d, shelf, progress, reach){
     const name = packTierName(pack);
     return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
   }
-  const band = codexViewSectionOf(d, 'bands');
-  return band && band.key === '1-0' ? Object.assign({}, band, {order:[-3, 0, 0, '']}) : band;
+  return codexViewSectionOf(d, 'bands');
 }
 function vs1PocketHTML(where){ return `<div class="al-slot cx-pocket" role="img" aria-label="${escapeAttr(TX('ui.vs1-pocket', {where}))}"><b aria-hidden="true">?</b><small aria-hidden="true">${escapeHtml(where)}</small></div>`; }
 function vs1PlaceSwitch(){

@@ -10156,8 +10156,7 @@ function vs1Section(d, shelf, progress, reach){
     const name = packTierName(pack);
     return {key:'vs1-p-' + pack, order:[-2, pack, 0, ''], label: name ? TX('ui.rw5-cx-pack', {n: pack, name}) : TX('ui.vs1-pack-n', {n: pack}), sign:'📦', no:pack, place:true, where:TX('ui.vs1-pack-n', {n: pack}), rank:''};
   }
-  const band = codexViewSectionOf(d, 'bands');
-  return band && band.key === '1-0' ? Object.assign({}, band, {order:[-3, 0, 0, '']}) : band; // 2027-01-02 (CODEX5): the cards you began with open the book, in colour
+  return codexViewSectionOf(d, 'bands');
 }
 // Every section of the shelf whatever the filters say (the ribbons' fixed places), and each section's unmet cards.
 function vs1Shelves(defs, shelf, visible){
