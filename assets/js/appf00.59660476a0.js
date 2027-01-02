@@ -2116,6 +2116,7 @@ function castleEmoteBtnHTML(side){
   const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
   return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔇' : '🔔'}</button>`;
 }
+function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(m1Peek[side]); m1Peek[side] = setTimeout(()=> h.classList.remove(c), 4000); }
 function castleTemper(m){ const k = String((m.conquestNode && m.conquestNode.kind) || ''); return m.raidBoss || /boss/.test(k) ? 'proud' : ['warm', 'sly', 'shy', 'warm'][hashStr('temper:' + castleFoeName(m)) % 4]; }
 function rankState(kind, s){
   s = s || rankLoad(); const RK = BramblewoodRank; if(s[kind]) return RK.ensureSeason(s[kind], rankMonth());

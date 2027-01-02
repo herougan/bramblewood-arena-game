@@ -8592,7 +8592,7 @@ function castleHoverHTML(hqSide){
     cancelHold(); stripHeld = false; holdFired = false; pop.classList.remove('is-held');
     if(e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
     if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    const el = e.target.closest && e.target.closest('[data-defid]'); if(!el) return;
+    const el = e.target.closest && e.target.closest('[data-defid]'); if(!el || (matchState && el.matches('.match-castle-tile') && castleEmoteMode(matchState) && el.dataset.hq === castleEmoteSide(matchState))) return; // FRIENDUI1: a long press there opens the emote wheel
     holdX = e.clientX; holdY = e.clientY;
     document.body.classList.add('bw-holding'); // no text selection or iOS callout while the finger rests (CSS)
     holdT = setTimeout(()=>{ holdT = null; if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } openPopFor(el); holdOpenedAt = Date.now(); holdFired = true;
@@ -45052,6 +45052,7 @@ function hudSettingsWidgetHTML(){
       <div class="settings-row"><div class="settings-row-label"><span>🎆 ${escapeHtml(TX('ui.ui23-effects'))}</span></div><select id="fxSelectHud" aria-label="${escapeAttr(TX('ui.ui23-effects'))}"></select></div>${'' /* 2026-11-06 (package UI23 #17): the Effects level in a fight too (it scales particles, shakes and the extra effects) */}
       <div class="settings-row"><div class="settings-row-label"><span>🗨️ Voice lines</span></div><select id="voiceLinesSelectHud" aria-label="Voice lines"></select></div>
       <div class="settings-row"><div class="settings-row-label"><span>💬 ${escapeHtml(TX('ui.multi1-setting'))}</span></div><select id="castleEmoteSelectHud" aria-label="${escapeAttr(TX('ui.multi1-setting'))}"></select></div>
+      <p class="settings-row-note m1-keys">${escapeHtml(TX('ui.friendui1-keys'))}</p>
       <div class="settings-row"><div class="settings-row-label"><span>💬 NPC dialogue speed</span></div><select id="dialogueSpeedSelectHud" aria-label="NPC dialogue speed"></select></div>
       <div class="settings-row">
         <div class="settings-row-label"><span>🖼️ Battlefield</span></div>
@@ -75218,7 +75219,7 @@ function castleFoeCast(m){ if(m._m1Cast) return m._m1Cast; const nd = m.conquest
 function castleFoeName(m){ return (m.raidBoss && m.raidBoss.name) || (m.conquestNode && m.conquestNode.name) || m.opponentName || 'rival'; }
 function castleEmoteSkin(){ try{ const id = COS.worn('emote'), slug = id && id.split(':')[1]; return slug && COS.isOwned(id) && CASTLE_EMOTE_SKIN[slug] ? slug : ''; }catch(e){ return ''; } }
 function castleEmotePic(e, skin){ const it = skin && CASTLE_EMOTE_SKIN[skin] === e[0] ? COS.item('emote:' + skin) : null; return it ? cos2GlyphHTML(it) : e[1]; }
-// what stands on a castle: yours the button that opens the wheel, the rival's the bell that quiets it (from its first emote on)
+// 2026-11-11 (package FRIENDUI1): on a castle, unseen until asked for (Shift, long press, keyboard focus, an emote just come): yours opens the wheel, the rival's quiets it
 function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
   if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
@@ -75226,14 +75227,14 @@ function castleEmoteBtnHTML(side){
   return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔇' : '🔔'}</button>`;
 }
 function castleEmotePaint(side){ const t = hqTileEl(side); if(!t) return; const b = t.querySelector('.m1-btn'); if(b) b.remove(); t.insertAdjacentHTML('beforeend', castleEmoteBtnHTML(side)); }
-function castleEmoteClear(){ document.querySelectorAll('.m1-wheel, .m1-em').forEach(x=> x.remove()); clearTimeout(castleFoeSay.t); }
+function castleEmoteClear(){ document.querySelectorAll('.m1-wheel, .m1-em').forEach(x=> x.remove()); clearTimeout(castleFoeSay.t); document.documentElement.classList.remove('m1-shift', 'm1-peek-A', 'm1-peek-B'); }
 function castleWheelClose(focus){ const w = document.querySelector('.m1-wheel'); if(!w) return; w.remove(); if(focus){ const b = document.querySelector('[data-m1="open"]'); if(b) b.focus(); } }
 function castleWheelOpen(){
   const m = matchState, side = m && castleEmoteSide(m), tile = m && hqTileEl(side); if(document.querySelector('.m1-wheel')) return castleWheelClose(true); if(!tile || !castleEmoteMode(m)) return;
   const r = tile.getBoundingClientRect(), R = 84, pad = R + 34, cx = Math.max(pad, Math.min(innerWidth - pad, r.left + r.width / 2)), cy = Math.max(pad, Math.min(innerHeight - pad, r.top + r.height / 2)), skin = castleEmoteSkin();
   const w = document.createElement('div'); w.className = 'm1-wheel'; w.setAttribute('role', 'menu'); w.setAttribute('aria-label', TX('ui.multi1-open')); w.style.cssText = `left:${Math.round(cx)}px;top:${Math.round(cy)}px`;
   w.innerHTML = CASTLE_EMOTES.map((e, i)=>{ const a = (i * 60 - 90) * Math.PI / 180, t = TX(e[2]);
-    return `<button type="button" role="menuitem" class="m1-slot" data-m1-say="${e[0]}" style="--x:${Math.round(Math.cos(a) * R)}px;--y:${Math.round(Math.sin(a) * R)}px;--i:${i}"><span class="m1-slot-ico" aria-hidden="true">${castleEmotePic(e, skin)}</span><span class="m1-slot-t">${escapeHtml(t)}</span></button>`; }).join('')
+    return `<button type="button" role="menuitem" class="m1-slot" data-m1-say="${e[0]}" style="--x:${Math.round(Math.cos(a) * R)}px;--y:${Math.round(Math.sin(a) * R)}px;--i:${i}"><span class="m1-slot-ico" aria-hidden="true">${castleEmotePic(e, skin)}</span><span class="m1-slot-t">${escapeHtml(t)}</span><kbd class="m1-key" aria-hidden="true">${i + 1}</kbd></button>`; }).join('')
     + `<button type="button" class="m1-hub" data-m1="close" aria-label="${escapeAttr(_t('Close'))}"><img src="${castleCastSrc(castleMyCast())}" alt=""></button>`;
   document.body.appendChild(w); try{ SoundKit.pageTurn && SoundKit.pageTurn(); }catch(e){}
   const f = w.querySelector('.m1-slot'); if(f) f.focus({preventScroll:true});
@@ -75253,22 +75254,52 @@ function castleEmoteIn(side, p, name){
   const m = matchState, now = Date.now(); if(!m || !p || !castleEmotesOn() || castleEmoteMuted() || !castleEmoteOf(p.e) || ((m.over || m.resultDecided) && p.e === 'laugh')) return false;
   const k = name || side, at = m._m1In || (m._m1In = {}); if(now - (at[k] || 0) < CASTLE_EMOTE_GAP_MS - 400) return false; at[k] = now;
   if((side !== castleEmoteSide(m) || name) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(castleEmoteSide(m) === 'A' ? 'B' : 'A'); } // the bell stands on the rival's castle, for an ally's emotes too
-  return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
+  const shown = castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
+  if(shown && (side !== castleEmoteSide(m) || name)){ m1Peek(side !== castleEmoteSide(m) ? side : side === 'A' ? 'B' : 'A'); if(name || m.mode === 'liveRanked') m1Hint(); }
+  return shown;
 }
 function castleEmoteNet(msg){ // a shared dungeon's room channel: an ally's, out of the castle you hold together
   const m = matchState; if(msg && msg.t === 'five') return fiveIn(msg, msg.from); /* MULTI2 */ if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
+// 2026-11-11 (package FRIENDUI1, owner 01-02 18:24: "like stickers in Nintendo games"): a die-cut sticker by the sender's bramble: drops in, does its own move, peels off
 function castleEmoteShow(side, o){
   const tile = hqTileEl(side), e = castleEmoteOf(o.e); if(!tile || !e || document.hidden) return false;
   const r = tile.getBoundingClientRect(); if(!r.width || r.bottom < 0 || r.top > innerHeight) return false;
   document.querySelectorAll(`.m1-em[data-side="${side}"]`).forEach(x=> x.remove());
-  const s = Math.round(Math.max(60, Math.min(112, r.height * .74))), x = Math.round(r.right - s * .12), y = Math.round(r.bottom - s - r.height * .06), still = reducedMotion() || !fxAtLeast('low');
-  const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status');
-  el.style.cssText = `left:${x}px;top:${y}px;--s:${s}px;--gx:${Math.round(r.left + r.width / 2 - x - s / 2)}px;--gy:${Math.round(r.top + r.height * .6 - y - s / 2)}px`;
-  let drop = 0; try{ drop = CASTLE_CAST[o.who] && window.StoryUI ? StoryUI.portrait(o.who).drop / 128 : 0; }catch(e2){}
-  el.innerHTML = `<i class="m1-em-sh" aria-hidden="true"></i><span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt="" style="margin-top:${Math.round(drop * s)}px"></span><span class="m1-em-say">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-ico" aria-hidden="true">${castleEmotePic(e, o.skin)}</span><b>${escapeHtml(o.say || TX(e[2]))}</b></span>`; // o.say: DRAW1
-  document.body.appendChild(el); if(!still){ tile.classList.remove('m1-nod'); void tile.offsetWidth; tile.classList.add('m1-nod'); }
+  const s = Math.round(Math.max(56, Math.min(100, r.width * .9))), still = reducedMotion() || !fxAtLeast('low');
+  const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status'); el.style.setProperty('--s', s + 'px');
+  el.innerHTML = `<span class="m1-st">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt=""><span class="m1-em-ico">${castleEmotePic(e, o.skin)}</span></span><b>${escapeHtml(o.say || TX(e[2]))}</b></span>`; // o.say: DRAW1
+  document.body.appendChild(el); const at = m1Spot(r, el.offsetWidth, el.offsetHeight, side === 'A'); el.style.left = at.x + 'px'; el.style.top = at.y + 'px';
   try{ SoundKit.at(tile, ()=> SoundKit.castleEmote(o.e, side !== (matchState && castleEmoteSide(matchState)))); }catch(e2){}
-  setTimeout(()=>{ el.remove(); tile.classList.remove('m1-nod'); }, CASTLE_EMOTE_SHOW_MS); return true;
+  setTimeout(()=> el.remove(), CASTLE_EMOTE_SHOW_MS); return true;
+}
+// where a sticker of w x h goes: the nearest place to its bramble (above yours, below the rival's) that lies over no card, pile or button
+function m1Spot(r, w, h, below){
+  const no = [...document.querySelectorAll('#view-play :is(.board-card, .card-tile, .graveyard-pile, [id^="deckWidget"], button:not(.m1-btn), [role="button"])')].map(x=> x.getBoundingClientRect()).filter(q=> q.width && q.height);
+  let best = null;
+  for(const dy of [6, h * .5, r.height * .7, r.height * 1.3, -r.height]) for(const x0 of [r.left, r.right + 6, r.left + r.width / 2, r.right - w, r.right + r.width]){
+    const x = Math.round(Math.max(4, Math.min(innerWidth - w - 4, x0))), y = Math.round(Math.max(4, Math.min(innerHeight - h - 4, below ? r.top - h - dy : r.bottom + dy)));
+    const over = no.reduce((n, q)=> n + Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)), 0), cost = over * 100 + Math.hypot(x + w / 2 - r.left - r.width / 2, y + h / 2 - r.top - r.height / 2);
+    if(!best || cost < best.cost) best = {x, y, cost, over}; }
+  return best;
+}
+// 2026-11-11 (package FRIENDUI1): the ways in: right-click or a long press on your own bramble, E and 1-6, Shift shows the buttons; a long press on the rival's shows its bell
+function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(m1Peek[side]); m1Peek[side] = setTimeout(()=> h.classList.remove(c), 4000); }
+function m1Hint(){ const k = 'bw_emote_hint_seen_v1'; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k, '1'); }catch(e){} showToast(TX(matchMedia('(pointer: coarse)').matches ? 'ui.friendui1-hint-hold' : 'ui.friendui1-hint-click'), 'ok'); }
+function m1Input(e){
+  const m = matchState, t = e.type, root = document.documentElement, tileAt = ()=> e.target && e.target.closest ? e.target.closest('.match-castle-tile[data-hq]') : null;
+  if(t === 'keyup' || t === 'blur'){ if(e.key === 'Shift' || (t === 'blur' && e.target === window)) root.classList.remove('m1-shift'); return; }
+  if(t === 'pointerup' || t === 'pointercancel' || (t === 'pointermove' && m1Input.hold && Math.hypot(e.clientX - m1Input.x, e.clientY - m1Input.y) > 10)){ clearTimeout(m1Input.hold); m1Input.hold = 0; return; }
+  if(t === 'pointermove') return;
+  if(t === 'click'){ if(m1Input.eat){ m1Input.eat = false; e.preventDefault(); e.stopPropagation(); } return; } // the finger lifting after a long press
+  if(t === 'pointerdown'){ clearTimeout(m1Input.hold); m1Input.eat = false; m1Input.touch = e.pointerType === 'touch' || e.pointerType === 'pen'; const tile = tileAt(); if(!m1Input.touch || !tile || !castleEmoteMode(m)) return;
+    m1Input.x = e.clientX; m1Input.y = e.clientY; const side = tile.dataset.hq;
+    m1Input.hold = setTimeout(()=>{ m1Input.hold = 0; if(matchState !== m) return; if(side !== castleEmoteSide(m)) return m1Peek(side); m1Input.eat = true; if(!document.querySelector('.m1-wheel')) castleWheelOpen(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} }, 350); return; }
+  if(t === 'contextmenu'){ const tile = tileAt(); if(!tile || !castleEmoteMode(m) || tile.dataset.hq !== castleEmoteSide(m)) return; e.preventDefault(); if(!m1Input.touch && !document.querySelector('.m1-wheel')) castleWheelOpen(); return; }
+  if(e.key === 'Shift'){ root.classList.add('m1-shift'); return; }
+  if(e.ctrlKey || e.metaKey || e.altKey || e.repeat || !castleEmoteMode(m) || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+  const n = document.querySelector('.m1-wheel') && /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
+  if(n){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(CASTLE_EMOTES[n[1] - 1][0]); return; }
+  if(e.code === 'KeyE' && !document.querySelector('.modal-overlay:not([hidden]) .modal, .m1-duel, .winloss-overlay, .dr1-page')){ e.preventDefault(); castleWheelOpen(); }
 }
 // The computer's castle: four tempers (the same for the same rival), what each says to what you said, and a few lines of its own. At most four a fight.
 const CASTLE_TEMPERS = {warm:{hello:'hello', gg:'gg', wow:'laugh', laugh:'laugh', think:'think', oops:'gg'}, proud:{hello:'think', gg:'laugh', wow:'gg', laugh:'think', think:'laugh', oops:'laugh'},
@@ -75293,6 +75324,7 @@ document.addEventListener('click', e=>{
 }, true);
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.querySelector('.m1-wheel')){ e.stopPropagation(); castleWheelClose(true); } }, true);
 window.addEventListener('resize', ()=> castleWheelClose());
+for(const t of ['keydown', 'keyup', 'blur', 'contextmenu', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click']) window.addEventListener(t, e=>{ if(matchState) m1Input(e); }, true); // FRIENDUI1
 
 // Part 2, a fight by link: no account, no friend list, no table. The one who asks opens a code and waits on an open Realtime channel (the shared dungeon's own kind);
 // the friend opens ?duel=CODE (or types the code), both swap names and decks there, and the normal live match starts under friendly rules: cards at Level 1, no rating,
@@ -75386,19 +75418,20 @@ function duelWatch(m){
 function duelAgain(d, twist){ duelOpen(d.host ? {twist, last: d.last, from: d.from} : {code: d.code, from: d.from, go: true}); }
 function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
 function duelRender(){
-  const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); }
-  const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle"><img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt=""></span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
+  const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); w.style.backgroundImage = 'url(art/battlefields/marena.png)'; /* 2026-11-11 (package FRIENDUI1): the ring the fight is in */ w.onkeydown = e=>{ if(e.key === 'Escape') duelStop(); }; }
+  const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle">${cls === 'is-away' ? '<i aria-hidden="true">?</i>' : `<img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt="">`}</span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}<b translate="no">${escapeHtml(name)}</b></div>`;
   const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: D.twist ? TX('ui.multi2-' + D.twist) : TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), stands: TX('ui.multi2-stands', {a: (D.names || [])[0], b: (D.names || [])[1]}), watch: TX('ui.multi2-stay'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
   const title = D.again ? D.twist ? TX('ui.multi2-' + D.twist) : _t('Play again') : D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';
   w.setAttribute('aria-label', title); w.dataset.state = D.state;
-  w.innerHTML = `<div class="m1-duel-back" data-duel="x"></div><div class="panel m1-duel-box"><button type="button" class="pl2-coop-x" data-duel="x" aria-label="${escapeAttr(_t('Close'))}">✕</button><h3>${escapeHtml(title)}</h3>
-    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? (D.twist ? DUEL_TWISTS[D.twist] : '⚔️') : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? D.who : '', foe, D.state === 'go' ? 'is-here' : 'is-away')}</div>
+  w.innerHTML = `<div class="m1-duel-box"><button type="button" class="pl2-coop-x" data-duel="x" aria-label="${escapeAttr(_t('Close'))}">✕</button><h3>${escapeHtml(title)}</h3>
+    <div class="m1-duel-field">${castle(castleMyCast(), duelName(), 'is-me')}<span class="m1-duel-mid" aria-hidden="true">${D.state === 'go' ? (D.twist ? DUEL_TWISTS[D.twist] : '⚔️') : '<i></i><i></i><i></i>'}</span>${castle(D.state === 'go' ? D.who : '', foe, D.state === 'go' ? 'is-here' : D.state === 'ask' ? 'is-there' : 'is-away')}</div>
+    <div class="panel m1-duel-tray">
     ${says ? `<p class="m1-duel-say${bad ? ' is-bad' : ''}" role="status">${escapeHtml(says)}</p>` : ''}
     ${D.state === 'ask' ? `<button type="button" class="btn primary big" data-duel="fight">⚔️ ${escapeHtml(_t('Fight'))}</button>${hasPlayedBefore() ? '' : `<ol class="m1-duel-how"><li>${escapeHtml(TX('ui.multi1-how-1'))}</li><li>${escapeHtml(TX('ui.multi1-how-2'))}</li><li>${escapeHtml(TX('ui.multi1-how-3'))}</li></ol>`}`
       : D.host && !bad && D.state !== 'go' ? D.again ? '' : `<button type="button" class="btn primary big" data-duel="send">🔗 ${escapeHtml(TX('ui.multi1-send'))}</button><div class="m1-duel-code" aria-label="${escapeAttr(TX('ui.multi1-code', {code: D.code}))}" translate="no">${[...D.code].map(c=> `<span>${c}</span>`).join('')}</div>
         <form class="m1-duel-join"><input class="gd-code-in" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${escapeAttr(TX('ui.multi1-have'))}" aria-label="${escapeAttr(TX('ui.multi1-have'))}"><button type="submit" class="btn">${escapeHtml(TX('ui.ar3-join'))}</button></form>`
       : D.state === 'stands' ? `<button type="button" class="btn primary big" data-duel="watch">👀 ${escapeHtml(TX('ui.multi2-watch'))}</button>` : bad ? `<button type="button" class="btn primary" data-duel="${D.state === 'version' ? 'reload' : 'retry'}">${escapeHtml(D.state === 'version' ? _t('Reload') : _t('Try again'))}</button>` : ''}
-    ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}${D.host && !bad && !D.again && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="draw" aria-pressed="${D.twist === 'draw'}">✏️ ${escapeHtml(TX('ui.multi2-draw'))}</button>` : '' /* DRAW1 */}${D.host && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="hide">🙈 ${escapeHtml(TX('ui.hide1-go'))}</button>` : '' /* HIDE1: it needs no server, so it is there offline too */}</div>`;
+    ${D.state === 'go' ? '' : `<p class="m1-duel-fine">${escapeHtml(TX('ui.multi1-fine'))}</p>`}${D.host && D.state !== 'go' ? '<div class="m1-duel-twists">' : ''}${D.host && !bad && !D.again && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="draw" aria-pressed="${D.twist === 'draw'}">✏️ ${escapeHtml(TX('ui.multi2-draw'))}</button>` : '' /* DRAW1 */}${D.host && D.state !== 'go' ? `<button type="button" class="btn m1-duel-hide" data-duel="hide">🙈 ${escapeHtml(TX('ui.hide1-go'))}</button></div>` : '' /* HIDE1: it needs no server, so it is there offline too */}</div></div>`;
   setTimeout(()=>{ const f = w.querySelector('.btn.primary'); if(f && w.isConnected) f.focus({preventScroll: true}); }, 60);
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
 }

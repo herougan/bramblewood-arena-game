@@ -1592,6 +1592,7 @@ function hudSettingsWidgetHTML(){
       <div class="settings-row"><div class="settings-row-label"><span>🎆 ${escapeHtml(TX('ui.ui23-effects'))}</span></div><select id="fxSelectHud" aria-label="${escapeAttr(TX('ui.ui23-effects'))}"></select></div>${''  }
       <div class="settings-row"><div class="settings-row-label"><span>🗨️ Voice lines</span></div><select id="voiceLinesSelectHud" aria-label="Voice lines"></select></div>
       <div class="settings-row"><div class="settings-row-label"><span>💬 ${escapeHtml(TX('ui.multi1-setting'))}</span></div><select id="castleEmoteSelectHud" aria-label="${escapeAttr(TX('ui.multi1-setting'))}"></select></div>
+      <p class="settings-row-note m1-keys">${escapeHtml(TX('ui.friendui1-keys'))}</p>
       <div class="settings-row"><div class="settings-row-label"><span>💬 NPC dialogue speed</span></div><select id="dialogueSpeedSelectHud" aria-label="NPC dialogue speed"></select></div>
       <div class="settings-row">
         <div class="settings-row-label"><span>🖼️ Battlefield</span></div>

@@ -6542,27 +6542,37 @@ function castleFoeCast(m){ if(m._m1Cast) return m._m1Cast; const nd = m.conquest
   return m._m1Cast = castleCastOfCard(full.showcase) || any[hashStr('m1:' + castleFoeName(m)) % any.length]; }
 function castleEmotePic(e, skin){ const it = skin && CASTLE_EMOTE_SKIN[skin] === e[0] ? COS.item('emote:' + skin) : null; return it ? cos2GlyphHTML(it) : e[1]; }
 function castleEmotePaint(side){ const t = hqTileEl(side); if(!t) return; const b = t.querySelector('.m1-btn'); if(b) b.remove(); t.insertAdjacentHTML('beforeend', castleEmoteBtnHTML(side)); }
-function castleEmoteClear(){ document.querySelectorAll('.m1-wheel, .m1-em').forEach(x=> x.remove()); clearTimeout(castleFoeSay.t); }
+function castleEmoteClear(){ document.querySelectorAll('.m1-wheel, .m1-em').forEach(x=> x.remove()); clearTimeout(castleFoeSay.t); document.documentElement.classList.remove('m1-shift', 'm1-peek-A', 'm1-peek-B'); }
 function castleCastSrc(who){ return `art/${CASTLE_CAST[who] ? 'portraits' : 'wayside'}/${who}.png`; }
 function castleEmoteIn(side, p, name){
   const m = matchState, now = Date.now(); if(!m || !p || !castleEmotesOn() || castleEmoteMuted() || !castleEmoteOf(p.e) || ((m.over || m.resultDecided) && p.e === 'laugh')) return false;
   const k = name || side, at = m._m1In || (m._m1In = {}); if(now - (at[k] || 0) < CASTLE_EMOTE_GAP_MS - 400) return false; at[k] = now;
   if((side !== castleEmoteSide(m) || name) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(castleEmoteSide(m) === 'A' ? 'B' : 'A'); }
-  return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
+  const shown = castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
+  if(shown && (side !== castleEmoteSide(m) || name)){ m1Peek(side !== castleEmoteSide(m) ? side : side === 'A' ? 'B' : 'A'); if(name || m.mode === 'liveRanked') m1Hint(); }
+  return shown;
 }
 function castleEmoteShow(side, o){
   const tile = hqTileEl(side), e = castleEmoteOf(o.e); if(!tile || !e || document.hidden) return false;
   const r = tile.getBoundingClientRect(); if(!r.width || r.bottom < 0 || r.top > innerHeight) return false;
   document.querySelectorAll(`.m1-em[data-side="${side}"]`).forEach(x=> x.remove());
-  const s = Math.round(Math.max(60, Math.min(112, r.height * .74))), x = Math.round(r.right - s * .12), y = Math.round(r.bottom - s - r.height * .06), still = reducedMotion() || !fxAtLeast('low');
-  const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status');
-  el.style.cssText = `left:${x}px;top:${y}px;--s:${s}px;--gx:${Math.round(r.left + r.width / 2 - x - s / 2)}px;--gy:${Math.round(r.top + r.height * .6 - y - s / 2)}px`;
-  let drop = 0; try{ drop = CASTLE_CAST[o.who] && window.StoryUI ? StoryUI.portrait(o.who).drop / 128 : 0; }catch(e2){}
-  el.innerHTML = `<i class="m1-em-sh" aria-hidden="true"></i><span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt="" style="margin-top:${Math.round(drop * s)}px"></span><span class="m1-em-say">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-ico" aria-hidden="true">${castleEmotePic(e, o.skin)}</span><b>${escapeHtml(o.say || TX(e[2]))}</b></span>`;
-  document.body.appendChild(el); if(!still){ tile.classList.remove('m1-nod'); void tile.offsetWidth; tile.classList.add('m1-nod'); }
+  const s = Math.round(Math.max(56, Math.min(100, r.width * .9))), still = reducedMotion() || !fxAtLeast('low');
+  const el = document.createElement('div'); el.className = `m1-em is-${o.e}${still ? ' is-still' : ''}`; el.dataset.side = side; el.setAttribute('role', 'status'); el.style.setProperty('--s', s + 'px');
+  el.innerHTML = `<span class="m1-st">${o.name ? `<small translate="no">${escapeHtml(o.name)}</small>` : ''}<span class="m1-em-fig" aria-hidden="true"><img src="${castleCastSrc(o.who)}" alt=""><span class="m1-em-ico">${castleEmotePic(e, o.skin)}</span></span><b>${escapeHtml(o.say || TX(e[2]))}</b></span>`;
+  document.body.appendChild(el); const at = m1Spot(r, el.offsetWidth, el.offsetHeight, side === 'A'); el.style.left = at.x + 'px'; el.style.top = at.y + 'px';
   try{ SoundKit.at(tile, ()=> SoundKit.castleEmote(o.e, side !== (matchState && castleEmoteSide(matchState)))); }catch(e2){}
-  setTimeout(()=>{ el.remove(); tile.classList.remove('m1-nod'); }, CASTLE_EMOTE_SHOW_MS); return true;
+  setTimeout(()=> el.remove(), CASTLE_EMOTE_SHOW_MS); return true;
 }
+function m1Spot(r, w, h, below){
+  const no = [...document.querySelectorAll('#view-play :is(.board-card, .card-tile, .graveyard-pile, [id^="deckWidget"], button:not(.m1-btn), [role="button"])')].map(x=> x.getBoundingClientRect()).filter(q=> q.width && q.height);
+  let best = null;
+  for(const dy of [6, h * .5, r.height * .7, r.height * 1.3, -r.height]) for(const x0 of [r.left, r.right + 6, r.left + r.width / 2, r.right - w, r.right + r.width]){
+    const x = Math.round(Math.max(4, Math.min(innerWidth - w - 4, x0))), y = Math.round(Math.max(4, Math.min(innerHeight - h - 4, below ? r.top - h - dy : r.bottom + dy)));
+    const over = no.reduce((n, q)=> n + Math.max(0, Math.min(x + w, q.right) - Math.max(x, q.left)) * Math.max(0, Math.min(y + h, q.bottom) - Math.max(y, q.top)), 0), cost = over * 100 + Math.hypot(x + w / 2 - r.left - r.width / 2, y + h / 2 - r.top - r.height / 2);
+    if(!best || cost < best.cost) best = {x, y, cost, over}; }
+  return best;
+}
+function m1Hint(){ const k = 'bw_emote_hint_seen_v1'; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k, '1'); }catch(e){} showToast(TX(matchMedia('(pointer: coarse)').matches ? 'ui.friendui1-hint-hold' : 'ui.friendui1-hint-click'), 'ok'); }
 function duelDropOld(){ if(!duelOld) return; if(standsN()) try{ duelOld.net.send({t:'gone', from: duelOld.D.me}); }catch(e){} STANDS.clear(); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
 function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } }
 function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }

@@ -6424,7 +6424,10 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.draw1-potato": "Is that... a potato?",
   "ui.draw1-say1": "He is beautiful.",
   "ui.draw1-say2": "That is his good side.",
-  "ui.draw1-say3": "He would not hold still."
+  "ui.draw1-say3": "He would not hold still.",
+  "ui.friendui1-keys": "Emotes: E opens, 1 to 6 sends, Shift shows the icons.",
+  "ui.friendui1-hint-hold": "Hold your bramble to answer.",
+  "ui.friendui1-hint-click": "Right-click your bramble, or press E, to answer."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.

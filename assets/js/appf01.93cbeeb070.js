@@ -1654,6 +1654,22 @@ function flagFirstFieldFlash(side){
     setTimeout(()=> leaf.remove(), 1400);
   }
 }
+function m1Input(e){
+  const m = matchState, t = e.type, root = document.documentElement, tileAt = ()=> e.target && e.target.closest ? e.target.closest('.match-castle-tile[data-hq]') : null;
+  if(t === 'keyup' || t === 'blur'){ if(e.key === 'Shift' || (t === 'blur' && e.target === window)) root.classList.remove('m1-shift'); return; }
+  if(t === 'pointerup' || t === 'pointercancel' || (t === 'pointermove' && m1Input.hold && Math.hypot(e.clientX - m1Input.x, e.clientY - m1Input.y) > 10)){ clearTimeout(m1Input.hold); m1Input.hold = 0; return; }
+  if(t === 'pointermove') return;
+  if(t === 'click'){ if(m1Input.eat){ m1Input.eat = false; e.preventDefault(); e.stopPropagation(); } return; }
+  if(t === 'pointerdown'){ clearTimeout(m1Input.hold); m1Input.eat = false; m1Input.touch = e.pointerType === 'touch' || e.pointerType === 'pen'; const tile = tileAt(); if(!m1Input.touch || !tile || !castleEmoteMode(m)) return;
+    m1Input.x = e.clientX; m1Input.y = e.clientY; const side = tile.dataset.hq;
+    m1Input.hold = setTimeout(()=>{ m1Input.hold = 0; if(matchState !== m) return; if(side !== castleEmoteSide(m)) return m1Peek(side); m1Input.eat = true; if(!document.querySelector('.m1-wheel')) castleWheelOpen(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} }, 350); return; }
+  if(t === 'contextmenu'){ const tile = tileAt(); if(!tile || !castleEmoteMode(m) || tile.dataset.hq !== castleEmoteSide(m)) return; e.preventDefault(); if(!m1Input.touch && !document.querySelector('.m1-wheel')) castleWheelOpen(); return; }
+  if(e.key === 'Shift'){ root.classList.add('m1-shift'); return; }
+  if(e.ctrlKey || e.metaKey || e.altKey || e.repeat || !castleEmoteMode(m) || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+  const n = document.querySelector('.m1-wheel') && /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
+  if(n){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(CASTLE_EMOTES[n[1] - 1][0]); return; }
+  if(e.code === 'KeyE' && !document.querySelector('.modal-overlay:not([hidden]) .modal, .m1-duel, .winloss-overlay, .dr1-page')){ e.preventDefault(); castleWheelOpen(); }
+}
 function castleFoeMoment(what){
   const m = matchState; if(!m || m.autoplay || m.mode === 'liveRanked') return; const t = castleTemper(m), p = Math.random();
   if(what === 'start'){ if(!m._m1Hi){ m._m1Hi = true; if(p < (t === 'proud' ? .6 : .3)) castleFoeSay(m, t === 'proud' ? 'think' : 'hello', 2600); } }
