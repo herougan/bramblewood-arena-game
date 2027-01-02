@@ -43,8 +43,7 @@ const INIT = "sessionStorage.setItem('bramblewood_seen_splash','1'); localStorag
     for(let i = 0; i < 3; i++) await pg.locator('[data-ex="spick"]').nth(i).click(); await pg.locator('[data-ex="setout"]').click(); await step('way', 'the map'); await pg.locator('.ex8-n.go').first().click(); await step('5', 'first match');
     await put("s.run.pending = {k: 'steps', steps: [{t: 'card', o: Object.keys(s.run.army).slice(0, 3)}]};"); await step('6', 'Choose 1');
     await put("s.run.pending = {k: 'act', a: 'lab', o: []};"); await step('event', 'an activity');
-    await put("s.run.pending = null; s.run.over = 'fell';"); await step('7', 'run end');
-    await require('./lib/won.js')(pg); // 2027-01-02 (OPEN1): what the run won is a window of its own, and lines wait behind it: closed as a player does
+    await put("s.run.pending = null; s.run.over = 'fell';"); await require('./lib/won.js')(pg); /* 2027-01-02 (OPEN1): what the run won opens over the line, which waits behind it */ await step('7', 'run end');
     // a window goes over the dock
     await pg.evaluate(()=>{ const o = document.createElement('div'); o.className = 'modal-overlay'; o.id = 'xtWin'; document.body.appendChild(o); playDialogue('ex-tut:replay'); expTutReplay(); o.click(); });
     await pg.waitForTimeout(500); ok(await pg.evaluate(()=>{ const d = document.getElementById('dialogueDock'); return !!d && getComputedStyle(d).visibility === 'hidden'; }), `${w}: the dock hides under a window`);

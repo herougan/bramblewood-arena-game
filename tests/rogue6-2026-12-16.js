@@ -64,10 +64,10 @@ const TK = 'bramblewood_ex_tut_v1';
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; return true; }); });
 
     await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.pending = null; s.run.over = 'fell'; return true; }); renderExpeditionSubTab(document.getElementById('playSubBody')); });
+    await require('./lib/won.js')(pg); // 2027-01-02 (OPEN1): what the run won opens over the line, which waits behind it
     ok(await ask(pg, await T(pg, 'ui.ex-tut-7')), w + ' px: line 7 on the End screen');
     if(shot) await pg.screenshot({path: path.join(shot, 'tut7-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
     ok(Object.keys((await flag(pg)).seen).length >= 5, w + ' px: the lines met are all marked seen');
-    await require('./lib/won.js')(pg); // 2027-01-02 (OPEN1): what the run won is a window of its own, and lines wait behind it: closed as a player does
     // line 4: the boss's hand-off
     const seed = await pg.evaluate(()=>{ expeditionUpdate(s=>{ s.run.over = null; s.run.counted = false; s.run.pending = {k: 'fight', r: 5, kind: 'boss', hp: 19, map: 8, foe: null, goals: BramblewoodRogue.dayOf(s.run.day).goals}; return true; }); expView = 'play'; renderExpeditionSubTab(document.getElementById('playSubBody')); return (document.querySelector('#playSubBody .ex') || {dataset: {}}).dataset.screen; });
     ok(seed === 'fight' && await ask(pg, await T(pg, 'ui.ex-tut-4')), w + ' px: line 4 on the boss\'s hand-off'); if(shot) await pg.screenshot({path: path.join(shot, 'tut4-' + w + (theme ? '-dark' : '') + '.png')}); await tap(pg, 0);
