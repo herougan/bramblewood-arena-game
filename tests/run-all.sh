@@ -845,6 +845,7 @@ run node tests/exlupus1-2027-01-01.js  # 2027-01-01 (package EXLUPUS1; playwrigh
 run node tests/exanim1-2027-01-02.js  # 2027-01-02 (package EXANIM1; playwright): the Wilds' boss is entered from the map; ten moments of both Expedition modes play, sound, leave nothing behind and are off without motion; the run's end shows the army and the nearest leader
 run node tests/boast1-2027-01-02.js  # 2027-01-02 (package BOAST1; playwright): the rival's boast: one match in three, tempers, the Shield to the better guess, nothing in the log; the page asks once, hides the truth until then, and the match deals the hand he spoke of
 run node tests/draw1-2027-01-02.js  # 2027-01-02 (package DRAW1; playwright): draw a card before a fight by link: both pages, lost lines, guesses, the look in the fight, mute, skip, silence, a closed page
+run node tests/friendui1-2027-01-02.js  # 2027-01-02 (package FRIENDUI1; playwright): Play a friend fills the screen, emote stickers over no card or button, right-click / long press / E / 1-6 / Shift, one hint, Off
 run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a tap on a heavy button shows it pressed before the work
 run node tests/idle1-2027-01-01.js  # 2027-01-01 (package IDLE1; playwright): the creatures breathe, one idle beat at a time; numbers still; a round, Low, None, reduced motion, data saver
 run node tests/open1-2027-01-02.js  # 2027-01-02 (package OPEN1; playwright): the chest opens on three taps; every kind of cosmetic arrives its own way, one button, a shelf, all the ways in
