@@ -75337,10 +75337,10 @@ function standsSend(m, t, x){
   try{ duelOld.net.send(JSON.parse(JSON.stringify(o))); }catch(e){} }
 function standsTagHTML(m){ const n = m.watch ? 0 : m.liveRole === 'host' ? (m.duel ? standsN() : 0) : m.eyes | 0; return m.watch ? `<span class="m2-eyes">👀 ${escapeHtml(TX('ui.multi2-watching'))}</span>` : n ? `<span class="m2-eyes" role="img" aria-label="${escapeAttr(TX('ui.multi2-eyes', {n}))}" title="${escapeAttr(TX('ui.multi2-eyes', {n}))}">👀 ${n}</span>` : ''; }
 function standsPaint(m){ const c = document.querySelector('.top-row-controls'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterbegin', standsTagHTML(m)); }
-function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, heard: Date.now(), timer: 0}; const beat = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> beat(true); beat(true); STAND.timer = setInterval(beat, STANDS_BEAT_MS); }
+function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, heard: Date.now(), timer: 0}; const beat = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> beat(true); beat(true); STAND.timer = setInterval(()=> beat(!(matchState && matchState.watch && !matchState.over)) /* no fight on the page: the board is asked for */, STANDS_BEAT_MS); }
 function standsIn(msg){
   const S = STAND; if(!S || !msg || (msg.t !== 'board' && msg.t !== 'blows' && msg.t !== 'gone')) return; const m = matchState, mine = m && m.watch && m.watch.seat === S; S.heard = Date.now(); if(m && !mine) return;
-  if(msg.t === 'gone'){ if(mine && !m.over){ showToast(TX('ui.multi2-ended'), 'warn'); endMatch(); } return; }
+  if(msg.t === 'gone'){ if(mine && !m.over && !(m._peerRound && m._peerRound.state && m._peerRound.state.over) /* the last blows are still playing */){ showToast(TX('ui.multi2-ended'), 'warn'); endMatch(); } return; }
   if(!/^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id)) return; if(!mine || m.liveMatchId !== msg.id){ if(msg.t !== 'board' || !msg.s || msg.s.over || (mine && !m.over)) return; standsOpen(S, msg); }
   if(msg.t === 'board') applyLiveStateSnapshot(msg.s); else liveRoundIn(msg.p); }
 function standsOpen(S, msg){
