@@ -19,6 +19,14 @@ Open items only: one short line each, with its package id, under the roadmap mil
   - [ ] PLAT-5: Google sign-in in the apps through the phone's own browser (a link back into the app), so a Google player needs no password.
   - [ ] PLAT-6: Poki allows no splash screen; ours asks for a name before the first fight. Look at it when the owner wants to apply there.
   - [ ] PLAT-7: the desktop's Asian letters miss 96 to 342 characters of newer texts (system font instead): `electron/fonts/build_fonts.py`.
+### 01-02 state (release at 12:00, owner 02:52)
+- [x] His 02:42 to 02:54 messages: BIGBOSS1, STORYFX1 (and STORYPERF), MAPLOOK1, PUZZLE3, EXANIM1, MULTI1, OPEN1, ACT10 (ten ideas drawn), the designs file to board 112.
+- [ ] Next batch, started: MULTI2 (the second player sees the blows, rematch with a twist, high five, watching), BOAST1 (a rival's boast in Rivals, built), HIDE1 (hide one for a friend).
+- [ ] MULTI1: one link fight on the live page between two phones without accounts (the guest's realtime channel could not be tested from here).
+- [ ] STORYPERF: earthquake (268 ms) and comet (289 ms) over the 250 ms aimed for.
+- [ ] Village: a locked place's name sign blinks out for a moment when touched (in HIDE1).
+- [ ] ROAD5-4: how a player finds the cheap cards he owns (hint after a second loss, or a lesson fight on Map 31).
+- [ ] 24-BPRO-3, 20-B-PRO-1, 20-B-PRO-3 too weak, 14-WPRO-2 too strong; Maps 22, 23, 25-37 have no PRO fights.
 ### 01-01 state (12:20, after the release)
 - **RELEASE0101 is live (01-01 12:10, 73f8f53c6, build ca4b2b65868e): canary on 6 screens clean, hub updated, `20261231_clear_fold11.sql` run (18 rows, backup kept).** Everything of 12-30 to 01-01 is in it. Road Maps 0-40: 256 / 267 of 281 in band on two seeds, none beyond 20.
 - Next on the batch: opt24 (docs), bpro2 (after BPRO2-2), FUN1 option c (running), ZONEROAD2: Wellspring from Map 8 and Disarm from Map 9 to Maps 12-15 with the next road measure, A17 (scripts packed harder), style recalculation in fights, COLLECT1 B-F, SUBDROP1, the 431 leader lines, the art run (needs the owner's computer).
