@@ -21,6 +21,15 @@
 - **Fixed, the village:** the name of a locked place blinked out when the scene was drawn again just after you touched it. It stays its 2.5 seconds now.
 - **Refers to:** (a) Hidden Folks (a busy picture that answers a tap) · (b) juice: every tap answers (Jonasson and Purho); visibility of system status (Nielsen). Read first: `docs/knowledge/small-activities.md`, `docs/knowledge/multiplayer.md` (titles only).
 - **Code:** `bramblewood-hide.js` and `canonical/hide.json` in a late file of their own (the start reads nothing new); block HIDE1 in `arena_app.js`, `shareLink`. Places are looked at with `python3 tools/hide/spots.py --sheet DIR`. Test: `tests/hide1-2027-01-02.js`. Film: `docs/design/hide1/`. Decisions HIDE1-1, -2.
+## 2027-01-02 Package BOAST1: the boast, in Rivals
+- **Before some matches the rival talks:** "My Polar Bear is in my first hand." Believe him, or call the lie. Then one card of his hand lies open.
+- **The better guess** starts the match with 6 Shield on the bramble: yours if you were right, his if you were not.
+- **Rivals have a temper.** Some keep their word, some you never know, some lie for fun. You can hear it in how they talk, and it belongs to the Leader. Every boss is honest.
+- At most one match in three, never on your last heart, never in the Wilds. A run already begun goes on without it.
+- **Fair:** his hand is dealt by the match's own seed before he speaks. The match then deals that very hand.
+- **Balance:** a right guess is worth 2.5 points of that match, a wrong one costs 2.3 (600 pairs); over whole runs no way of answering moves matches won by more than 1 point (BOAST1-1).
+- **Refers to:** (a) Liar's Dice, Red Dead Redemption (call him a liar or let it stand) · (b) Hick's law (two answers, nothing else), recognition over recall (the named card is ringed in his army).
+- **Code:** `setBoast`, `answerBoast`, `TEMPER` in `bramblewood-rogue.js`; the BOAST1 block in `bramblewood-expedition-ui.js` / `.css`; `firstHand` in `tools/rogue/fight.js`. Measure: `tools/rogue/boast.js`. Test: `tests/boast1-2027-01-02.js`. Design: `docs/design/boast1-2027-01-02.md`. Knowledge: `docs/knowledge/bluffing.md`. 15 texts in 12 languages (Tagalog, Tamil, Japanese, Korean: drafts). Decisions BOAST1-1, -2.
 
 ## 2027-01-02 Package ACT10: ten new things to do, as pictures (owner 02:53: "suggesting new activities")
 - **Nothing in the game changes.** Ten small activities for the village, the road, both Expedition modes and playing together, each drawn as a phone screen: `docs/design/act10/ten.webp`. None pays, counts or repeats daily.

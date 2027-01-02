@@ -72,7 +72,7 @@ const EX = {ACTS:3, ROWS:4, LANES:3, FLOOR:16, MIN_FLOOR:12, HP:50, REST:0.3, PI
     POWER:'any', WON:0, AID:{on:null, hp:10, atk:6},
     // EXLUPUS1 (2027-01-01): CH what chance a Rivals run meets (0: off, for the measures): sky a match's sky, road a meeting in every ROAD-th round, wild the Shop's wild good
     // ([its kind's weights], WILD_OFF Shells off it); moon the Curse of Lupus among the powers (both modes)
-    CH:{sky:1, road:3, wild:{card:4, relic:3, sale:3}, off:1, moon:1},
+    CH:{sky:1, road:3, wild:{card:4, relic:3, sale:3}, off:1, moon:1, boast:3, guess:6 /* BOAST1: a boast in one match of three; the Shield the better guesser's bramble starts with */},
     ACT_N:{lab:3, altar:3}, ART_OUT:['t2', 't5', 't6', 'b4', 'b5', 'b6', 'r3', 'r5', 't3', 'r2'],
     BANDS:[[[0, 2], [0, 2], [1, 3]], [[0, 2], [2, 3], [2, 4]], [[2, 3], [2, 4], [3, 5]], [[2, 4], [3, 5], [3, 6]]]}};
 const ROUND_V = 4, LOOP_V = 5;
@@ -524,7 +524,7 @@ function newRun(seed, starter, now, v, day, opts){
   const run = {v: round ? ROUND_V : 2, id: String(seed) + '@' + (Number(now) || 0), seed: String(seed), starter: round ? null : starter, army, floor: loop ? EX.L5.FLOOR[0] : round ? EX.MIN_FLOOR : EX.FLOOR, levels, patches:{}, boons:[], leader:null, relics:[], field:[], fx:[], br:{arm:0, sh:0, mend:0}, shells:0, hp: EX.HP, maxHp: EX.HP,
     act:1, row:0, lane:-1, path:'', bosses:0, done:0, pending:null, over:null, daily:null, counted:false, updatedAt: Number(now) || 0};
   if(round){ day = Number(day) || 0; const d = dayOf(wild ? 'wilds:' + seed : day), U = unlockedOf(opts && opts.unlocked), lead = U && U.leaders ? d.order.filter(id=> U.leaders.includes(id)).slice(0, EX.START.CHARS) : d.leaders;
-    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, ch: 1, sys: wild ? SYSTEMS[0] /* unused there */ : systemsFor(day, 1, EX.L5.CH.moon ? SYSTEMS : SYSTEMS.slice(0, 5))[0], held: null, mode: wild ? 'wilds' : 'rivals'} : {});
+    Object.assign(run, {day, twist: d.twist, unlocked: U, ranked: !!(opts && opts.ranked), opps: [], round: 1, wins: 0, losses: 0, draws: 0, hearts: EX.HEARTS, fights: 0, missions: [], given: 0, mdone: 0, owed: 0, rest: 0, boss: null, log: []}, loop ? {loop: LOOP_V, nums: NUMS, ch: 2 /* BOAST1: runs begun before it have 1 and meet no boast */, sys: wild ? SYSTEMS[0] /* unused there */ : systemsFor(day, 1, EX.L5.CH.moon ? SYSTEMS : SYSTEMS.slice(0, 5))[0], held: null, mode: wild ? 'wilds' : 'rivals'} : {});
     if(wild) Object.assign(run, {step: Math.max(0, Math.min(STEPS.length, Number(opts.step) | 0)), hearts: MODES.wilds.hearts, ranked: false}); else { giveMission(run, true); giveMission(run, false); } run.pending = {k:'leader', o: lead.length ? lead : d.leaders}; } // the day's order among the unlocked leaders
   return run;
 }
@@ -877,6 +877,19 @@ function nextRound(run, ctx){
   if(run.round >= EX.RD.STOP){ run.over = run.wins >= EX.WIN ? 'cleared' : 'left'; return; }
   run.round++; run.act = actOf(run.round); run.pending = roadStop(ctx, run) || roundFight(run);
 }
+// BOAST1 (2027-01-02, owner 01-01 21:25 "Randomness is key"; docs/design/boast1-2027-01-02.md): before one match in three the rival names a card of his first hand. The hand is dealt by the match's own seed
+// and only read here (the caller deals it: the page or tools/rogue/fight.js), so nothing about the match changes until you answer: believe him or call the lie. Whoever guessed better starts with a
+// little Shield on the bramble. How often a rival lies is his temper: his Leader's, and every boss is honest. Never on the last heart, never where he brings no Leader (nobody to read).
+const LIES = {honest: 0.15, sly: 0.5, trick: 0.8}, TEMPER = {'legate-of-rivergate': 'honest', 'yeti-chieftain': 'honest', 'wandering-traveller': 'sly', 'wolfsbane-alpha': 'sly', 'wandering-mage': 'trick', 'gold-throat-elder': 'trick'};
+const temperOf = p=> p.kind === 'boss' ? 'honest' : p.foe && own(TEMPER, p.foe.leader) ? TEMPER[p.foe.leader] : null;
+function boastDue(run){ const N = EX.L5.CH.boast, p = run && run.pending; return !!(N && run.ch > 1 && isLoop(run) && !isWilds(run) && !run.over && p && p.k === 'fight' && p.foe && !p.live && !own(p, 'boast') && run.hearts > 1 && run.fights % N === Math.floor(rngFor(run.seed, 'boast')() * N) && temperOf(p)); }
+// hand: the card ids of his first hand as the match will deal them; deck: {id: copies} he draws from. A liar names a card he does not hold, by its copies, as an honest one names one he holds.
+function setBoast(run, hand, deck){ if(!boastDue(run)) return false; const p = run.pending, r = rngFor(run.seed, 'boast', run.fights), lie = r() < LIES[temperOf(p)], held = (hand || []).slice().sort(), rest = Object.keys(deck || {}).sort().filter(id=> !held.includes(id)).flatMap(id=> Array(deck[id] | 0).fill(id));
+  const from = (lie ? rest : held).length ? (lie ? rest : held) : held.length ? held : rest; if(!from.length){ p.boast = null; return true; }
+  const id = pickOf(from, r); p.boast = {id, t: held.includes(id) ? 1 : 0, say: Math.floor(r() * 2), a: null}; p.boast.show = p.boast.t || !held.length ? id : pickOf(held, r) /* the card that lies open once you answered: the named one, or one he truly holds */; return true; }
+function answerBoast(run, believe){ const p = run && run.pending, b = p && p.k === 'fight' && !p.live && p.boast; if(!b || b.a != null) return false; b.a = believe ? 1 : 0; return touch(run); /* newer than the copy on another device, which would ask again after the card was seen */ }
+const boastSide = p=> p && p.boast && p.boast.a != null ? p.boast.a === p.boast.t ? 1 : 2 : 0; // who guessed better: 1 you, 2 the rival; 0 nobody was asked
+const boastShield = (p, side)=> boastSide(p) === side ? EX.L5.CH.guess : 0;
 // After the WINth win: 'rest' ends a won run; 'endless' takes the round's stops and walks on.
 function chooseEnd(ctx, run, p, c){
   if(c.pick === 'rest'){ run.pending = null; run.over = 'cleared'; return true; }
@@ -1340,6 +1353,7 @@ Object.assign(api, {LEADER_BASE, LEADER_HP}); // EXPLEAD1 (2026-12-24): the lead
 Object.assign(api, {V4_ONLY, shown}); // EXRULES1 (2026-12-25): the v 4 Campfire's own options, a card as its v 4 tile shows it
 Object.assign(api, {mapView, coinOf, aidIn, onDay, twinIds, fightRound, LOOP_V, isLoop, SYSTEMS, systemsFor, pathFor, shopView, fxOf, actNum, shellsFor, cashOut, restFor, LOOP_OUT, missionOf, swapTargets, BOT, feats, worth, answersOf, gainOf, form10, rvOf}); // EXLOOP1 (2026-12-25)
 Object.assign(api, {bossFight, meets, healsNext, foeSkills}); // EXBAL2 (2026-12-25): tools/rogue/loop5.js's boss probe
+Object.assign(api, {LIES, TEMPER, temperOf, boastDue, setBoast, answerBoast, boastSide, boastShield}); // BOAST1 (2027-01-02)
 Object.assign(api, {SKIES, skyRules, skyOf, skyAt, ROAD, SLOTS6, sysOf, eventOf, eventOk, wildGood}); // EXLUPUS1 (2027-01-01)
 Object.assign(api, {MODES, WAY, WILDS: W, STEPS, FOE_ROWS, WILD_EVENTS, BOSS_ART, modeOf, isWilds, mapOf, rowsOf, wildFight, wildBoss, restHeal, eventArt, mergeMax, modeBegin, stopKey, askPrice}); // EXMODES (2027-01-01)
 Object.assign(api, {openStop, bagFor, V4_OUT}); // LABDOD1-SIM (2026-12-25): a stop's offers made at any state (tools/rogue/labdod.js opens a Shop there), the activity bag

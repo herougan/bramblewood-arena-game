@@ -95,7 +95,7 @@ const WIDTHS = (process.env.EX5_WIDTHS || '390,1366').split(',').map(Number);
     const flow = {n: 0, ms: 0}; const seen = new Set(['leader', 'start']); let probed = false;
     // one match: start it, check its setup (first time), settle it as asked (w / l / d, or real: Auto-play), back to the run
     const play = async (res, check, go = '[data-ex="fight"]')=>{
-      const before = await save(), chipHp = Number((await pg.locator('#playSubBody .ex-bramble').innerText()).replace(/\D/g, '')), t1 = Date.now(); await click(go);
+      await require('./lib/boast.js')(pg); const before = await save(), chipHp = Number((await pg.locator('#playSubBody .ex-bramble').innerText()).replace(/\D/g, '')), t1 = Date.now(); await click(go);
       await pg.waitForFunction(()=> !!matchState && matchState.mode === 'rogue', null, {timeout: 20000});
       flow.n++; flow.ms += Date.now() - t1; // the coin flip and the start
       if(before.run.pending.k === 'fight' && before.run.pending.kind !== 'boss'){ const q = await pg.evaluate(()=> ({hp: matchState.players[1].hq.maxHp || matchState.players[1].hq.hp, cut: matchState.players[1].hq.hp})); ok(Math.abs(chipHp - q.cut) <= 1 || Math.abs(chipHp - q.hp) <= 1, w + ' px: the HUD\'s bramble (' + chipHp + ') is the match\'s (' + q.cut + ')'); }

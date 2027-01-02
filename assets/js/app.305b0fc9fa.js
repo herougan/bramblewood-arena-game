@@ -9566,6 +9566,12 @@ let expSceneEnd = null, expMet = '';; const expPlayed = {};;
 const expQ = s=> document.querySelector('#playSubBody ' + s);;
 const expPut = (r, to)=> `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;` + (to ? `--dx:${to.left + to.width / 2 - r.left - r.width / 2}px;--dy:${to.top + to.height / 2 - r.top - r.height / 2}px;` : '');;
 const expMet2 = {};; let expHudWas = null;;
+let expBoastAt = '';;
+const expBoastDeal = run=>{ const keep = matchDefsOverlay, grants = matchLeaderGrantMap; try{ const f = expeditionV4Setup(run); if(!f) return null;
+    const engine = makeSimEngine(getCardDefs(), expeditionRng({seed: f.seed}), {recordEvents: true, battleMode: f.mode, rules: f.rules, aiLevel: f.cpu}), base = id=> (getCardDefs()[id] || {}).derivedFrom || id, deck = {};
+    Object.keys(f.B.deck).forEach(id=>{ const k = base(id); deck[k] = (deck[k] || 0) + f.B.deck[id]; }); return {hand: expeditionV4Deal(engine, f, {}, [])[2].hand.map(c=> base(c.defId || c.id || c)), deck}; }
+  catch(e){ return null; } finally{ matchDefsOverlay = keep; matchLeaderGrantMap = grants; invalidateCardDefs(true); } };;
+const expBoastName = id=> (getCardDefs()[id] || {}).name || id;;
 ;;
 ;;
 ;
