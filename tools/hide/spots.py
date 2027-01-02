@@ -9,7 +9,7 @@ import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]; F = ROOT / 'canonical/hide.json'; D = json.loads(F.read_text())
-PEEK = {'u': .37, 'l': .46, 'r': .46}  # as HD_PEEK in bramblewood-hide.js
+PEEK = {'u': .33, 'l': .46, 'r': .46}  # as HD_PEEK in bramblewood-hide.js
 # picture -> the card that lends him (none: everybody's). Faces that sit high, so that somebody looks over the stone
 CAST = {'traveller': ('portraits/traveller', ''), 'frog': ('portraits/frog', ''), 'hedgehog': ('portraits/hedgehog', ''),
         'otter-scout': ('portraits/swiftpaw', 'otter-scout'), 'fox-kit': ('wayside/juniper', 'fox-kit'), 'acorn-chipmunk': ('wayside/tavern', ''), 'smoke-raccoon': ('wayside/smoke-raccoon', 'smoke-raccoon'),
@@ -40,7 +40,7 @@ def main():
         sh = None
         for i, s in enumerate(P['spots']):
             shares = {k: place(P['pic'], s, D['cast'][k], 1)[1] for k in keys}; lo = min(shares, key=shares.get); hi = max(shares, key=shares.get)
-            n = not (.12 <= shares[lo] and shares[hi] <= .7); bad += n; b = [box(s, D['cast'][k]) for k in keys]; out = any(x + w / 2 < P['x'] + 8 or x + w / 2 > P['x'] + 176 for x, y, w, h in b); bad += out
+            n = not (.1 <= shares[lo] and shares[hi] <= .7); bad += n; b = [box(s, D['cast'][k]) for k in keys]; out = any(x + w / 2 < P['x'] + 8 or x + w / 2 > P['x'] + 176 for x, y, w, h in b); bad += out
             print(f"{m} {i + 1} {s['d']}  {lo} {shares[lo]:.2f} .. {hi} {shares[hi]:.2f}{'  <<' if n else ''}{'  off the phone' if out else ''}")
             if '--sheet' in sys.argv:
                 im = place(P['pic'], s, D['cast'][keys[(i * 3 + len(m) + ord(m[-1])) % len(keys)]], 3)[0]

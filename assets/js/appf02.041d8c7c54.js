@@ -2479,7 +2479,8 @@ function castleFoeSay(m, id, ms){
 function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
 function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
 function duelUrl(code, key){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set(key || 'duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
-async function shareLink(url, text){
-  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return true; }catch(e){ if(e && e.name === 'AbortError') return false; } }
-  bwCopy(url, TX('ui.multi1-copied')); return true; }
+async function shareLink(url, text, quiet){
+  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return 'shared'; }catch(e){ if(e && e.name === 'AbortError') return false; } }
+  if(quiet) try{ await navigator.clipboard.writeText(url); return 'copied'; }catch(e){}
+  bwCopy(url, TX('ui.multi1-copied')); return quiet ? false : 'copied'; }
 function barkSay(text, voice, d){ const c = barkCall(d); if(!c) SoundKit.barkBabble(text, voice); else if(!/^\s*\*/.test(text)) SoundKit.barkBabble(text, Object.assign({}, voice, {delay: 0.35})); }

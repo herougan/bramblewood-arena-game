@@ -75181,10 +75181,11 @@ function duelRender(){
   const form = w.querySelector('form'); if(form) form.onsubmit = e=>{ e.preventDefault(); const c = gdCodeClean(form.querySelector('input').value); if(!gdCodeValid(c) || c === D.code){ showToast(TX('ui.up1-code-bad'), 'warn'); return; } duelOpen({code: c, go: true}); };
 }
 function duelShare(){ const D = DUEL; if(D) shareLink(duelUrl(D.code), TX('ui.multi1-share')); }
-// a link goes out through the phone's own share sheet, else it is copied; false: the sheet was closed
-async function shareLink(url, text){
-  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return true; }catch(e){ if(e && e.name === 'AbortError') return false; } }
-  bwCopy(url, TX('ui.multi1-copied')); return true; }
+// a link goes out through the phone's own share sheet ('shared'), else it is copied ('copied'; quiet: the page that asked says so itself); false: the sheet was closed
+async function shareLink(url, text, quiet){
+  if(navigator.share && matchMedia('(pointer: coarse)').matches){ try{ await navigator.share({title: 'Bramblewood Arena', text, url}); return 'shared'; }catch(e){ if(e && e.name === 'AbortError') return false; } }
+  if(quiet) try{ await navigator.clipboard.writeText(url); return 'copied'; }catch(e){}
+  bwCopy(url, TX('ui.multi1-copied')); return quiet ? false : 'copied'; }
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
   if(k === 'open') return duelOpen(); if(!DUEL) return; if(k === 'hide'){ duelStop(); return hideCall('hdOpen', {}); } if(k === 'x') return duelStop(); if(k === 'send') return duelShare(); if(k === 'reload') return bwCleanReload();
   if(k === 'fight' || k === 'retry'){ duelListen(); duelRender(); } });
