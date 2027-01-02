@@ -1846,8 +1846,8 @@ function renderMatchUI(){
   const holdingCard = m.selectedUid!=null;
   const resourcePillsHTML = `
       ${isPc && !m.watch?`<span class="turn-banner">🎮 ${activePid===1?'Player 1':'Player 2'}'s turn to plan</span>`:''}
-      ${isLiveRanked?`<span class="turn-banner live-turn-banner ${m.active===m.liveMySeat?'my-turn':'their-turn'}">${m.active===m.liveMySeat?'🎮 Your turn':'⏳ Opponent’s turn'}</span>`:''}
-      ${isLiveRanked && m.liveOpponentName ? `<span class="live-opponent-tag" title="Rating ${Math.round(m.liveOpponentRating||1500)}">vs ${escapeAttr(m.liveOpponentName)}</span>` : ''}
+      ${m.watch ? `<span class="turn-banner live-turn-banner their-turn">⏳ ${escapeHtml(m.watch.names[(m.active || 1) - 1])}</span>` : isLiveRanked?`<span class="turn-banner live-turn-banner ${m.active===m.liveMySeat?'my-turn':'their-turn'}">${m.active===m.liveMySeat?'🎮 Your turn':'⏳ Opponent’s turn'}</span>`:''}
+      ${isLiveRanked && m.liveOpponentName && !m.watch ? `<span class="live-opponent-tag" title="Rating ${Math.round(m.liveOpponentRating||1500)}">vs ${escapeAttr(m.liveOpponentName)}</span>` : ''}${standsTagHTML(m)  }
       <!-- 2026-09-22 ("don't use gold anymore. the current symbol that represents gold looks
            like stone anyway!"): the in-match Gold pill is retired — Lumber is now the resource
            that gates card cost (see costOfCard's call sites in bramblewood-engine.js). The out-of-
@@ -1888,7 +1888,7 @@ function renderMatchUI(){
       ${fieldCondCardHTML(m)}${fieldEffectCardHTML(m)}
       <div class="top-right-stack">
       <div class="top-row-controls">
-        ${standsTagHTML(m)  }<span class="hud-opponent-tag" title="Who you're facing this match">${m.watch ? '' : '🎯 vs '}${escapeHtml(hudOpponentName)}</span>${m.refDeck ? `<span class="hud-ref-tag" style="font-size:10.5px; font-weight:800; letter-spacing:.04em; padding:1px 6px; border-radius:6px; border:1.5px solid currentColor; color:var(--gold, #b8860b); white-space:nowrap; align-self:center;" title="${escapeAttr(m.refDeck.multi || m.refDeck.pick ? TX('ui.ref5-dealt', {name: m.refDeck.label || ''}) : TX('ui.pref-ref-tag-tip', {name: m.refDeck.label || ''}))}">${escapeHtml(TX('ui.pref-ref-tag'))}</span>` : ''  }
+        <span class="hud-opponent-tag" title="Who you're facing this match">${m.watch ? '' : '🎯 vs '}${escapeHtml(hudOpponentName)}</span>${m.refDeck ? `<span class="hud-ref-tag" style="font-size:10.5px; font-weight:800; letter-spacing:.04em; padding:1px 6px; border-radius:6px; border:1.5px solid currentColor; color:var(--gold, #b8860b); white-space:nowrap; align-self:center;" title="${escapeAttr(m.refDeck.multi || m.refDeck.pick ? TX('ui.ref5-dealt', {name: m.refDeck.label || ''}) : TX('ui.pref-ref-tag-tip', {name: m.refDeck.label || ''}))}">${escapeHtml(TX('ui.pref-ref-tag'))}</span>` : ''  }
         <button class="btn small" id="ffBtn" title="${ffBtnTitle(m.speedMult)}" aria-label="Playback speed">${ffBtnLabel(m.speedMult)}</button>
         <button class="btn small" id="battleLogHudBtn" title="Battle log" aria-label="Battle log">📜</button>
         <button class="btn small" id="fsBtn" title="${document.fullscreenElement?'Exit full screen':'Play full screen'}" aria-label="${document.fullscreenElement?'Exit full screen':'Play full screen'}">${document.fullscreenElement?'⤡':'⤢'}</button>
@@ -1998,7 +1998,7 @@ function renderMatchUI(){
         ${m.raidersTook ? raidersTookHTML(m) : ''  }
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : ''  }${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : ''  }
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best})  }</p>` : ''  }
-        ${m.mode==='rogue' ? expResultRunHTML(m)   : (!isPc && !isTutorial && m.winner===2) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
+        ${m.mode==='rogue' ? expResultRunHTML(m)   : (!isPc && !isTutorial && m.winner===2 && !m.duel  ) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
         ${m.watch ? `<p class="m2-next-say">👀 ${escapeHtml(TX('ui.multi2-stay'))}</p>` : m.duel ? duelNextHTML(m) : ''  }<div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${m.watch ? escapeHtml(TX('ui.ar3-leave')) : isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>'   : '')}</button>
@@ -3079,7 +3079,7 @@ function standsHost(D, net, msg){
   const m = matchState; if(!msg || typeof msg.from !== 'string' || msg.from.length > 24) return; if(msg.t === 'hi') return void net.send(msg.from === D.peer ? D.answer : standsNo(D, msg.from));
   if(msg.t !== 'watch' || !m || !m.duel || !m.duel.host || (!STANDS.has(msg.from) && standsN() >= STANDS_MAX)) return; const was = standsN(), ask = !STANDS.has(msg.from) || !!msg.ask; STANDS.set(msg.from, Date.now());
   if(ask && !m.resolving && Date.now() - (standsHost.at || 0) > 700){ standsHost.at = Date.now(); standsSend(m, 'board', liveStateOf(m)); } if(standsN() !== was) standsPaint(m); }
-function standsPaint(m){ const c = document.querySelector('.top-row-controls'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterbegin', standsTagHTML(m)); }
+function standsPaint(m){ const c = document.querySelector('.live-opponent-tag'), old = document.querySelector('.m2-eyes'); if(old) old.remove(); if(c && matchState === m) c.insertAdjacentHTML('afterend', standsTagHTML(m)); }
 function arriveCall(uid, d){ const m = matchState, now = Date.now(); if(!m || !d || voiceLinesMode() === 'off') return false; if(arriveCalls.match !== m){ arriveCalls.match = m; arriveCalls.seen = new Set(); }
   const f = typeof Sound3 !== 'undefined' && Sound3.callOf(d); if(!f || arriveCalls.seen.has(f) || now - arriveCalls.at < 900 || now < barkBusyUntil) return false; const el = boardCardEl(uid); let ok = false; SoundKit.at(el, ()=>{ ok = barkCall(d); }); if(ok){ arriveCalls.seen.add(f); arriveCalls.at = now; } return ok; }
 function rankState(kind, s){

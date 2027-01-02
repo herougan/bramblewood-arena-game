@@ -3153,8 +3153,8 @@ function duelNextIn(p){
   if(!N.foe || (p.k === 'again' && N.foe.k !== 'again')){ N.gone = false; N.foe = {k: p.k, n: Number.isInteger(p.n) ? Math.abs(p.n) % 1e6 : 0}; duelNextPaint(m); }
   if(N.mine && !p.seen && Date.now() - N.at > 900) duelNextSend(m); duelNextTry(m); }
 function duelNextHTML(m){
-  const N = duelNextOf(m), name = m.liveOpponentName, again = !!N.foe && N.foe.k === 'again', say = N.gone ? 'gone' : again ? 'ready' : N.mine ? 'wait' : N.foe ? 'picked' : '', bee = gdNameOf(getCardDefs()[DUEL_BEE]);
-  return `<div class="m2-next${again ? ' is-ready' : ''}">${N.gone ? '' : fiveHTML({key: m, who: m.duel.who, name, send: o=> liveMatchSub && liveMatchSub.send({type:'broadcast', event:'five', payload: o})})}
+  const N = duelNextOf(m), name = m.liveOpponentName, again = !!N.foe && N.foe.k === 'again', say = N.gone ? 'gone' : again ? 'ready' : N.mine ? 'wait' : N.foe ? 'picked' : '', bee = gdNameOf(getCardDefs()[DUEL_BEE]), mine = castleMyCast(), same = mine === m.duel.who, other = mine === 'hedgehog' ? 'frog' : 'hedgehog';
+  return `<div class="m2-next${again ? ' is-ready' : ''}">${N.gone ? '' : fiveHTML({key: m, me: same && !m.duel.host ? other : mine, who: same && m.duel.host ? other : m.duel.who, name, send: o=> liveMatchSub && liveMatchSub.send({type:'broadcast', event:'five', payload: o})})}
     ${N.gone || again ? '' : `<p class="m2-next-h">${escapeHtml(TX('ui.multi2-next'))}</p><div class="m2-twists">${Object.keys(DUEL_TWISTS).map(k=> `<button type="button" class="m2-twist${N.mine ? N.mine.k === k ? ' is-mine' : ' is-off' : ''}" data-m2="${k}" aria-pressed="${!!N.mine && N.mine.k === k}"${N.mine ? ' disabled' : ''}><i aria-hidden="true">${DUEL_TWISTS[k]}</i><b>${escapeHtml(TX('ui.multi2-' + k))}</b><small>${escapeHtml(TX('ui.multi2-' + k + '-d', {card: bee}))}</small></button>`).join('')}</div>`}
     <p class="m2-next-say" role="status">${say ? escapeHtml(TX('ui.multi2-' + say, {name})) : ''}</p></div>`; }
 function fiveClap(){

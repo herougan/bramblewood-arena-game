@@ -16825,7 +16825,7 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 /* MULTI1:END */
 /* MULTI2:BEGIN 2027-01-02: the next fight's three twists, the coin, the high five (arena_app.js MULTI2) */
 .match-castle-tile.m2-tiny .ico{scale:.62; transform-origin:50% 90%;}
-.m2-next{display:flex; flex-direction:column; gap:8px; margin:10px 0 2px;} .m2-next-h{margin:0; font-size:16px; font-weight:800;} .m2-next-say{margin:0; min-height:20px; font-size:15px; font-weight:800; color:var(--accent);} .m2-next-say:empty{display:none;}
+.m2-next{display:flex; flex-direction:column; gap:8px; margin:10px 0 2px;} .winloss-card p.m2-next-h, .winloss-card p.m2-next-say{margin:0; color:inherit; font-size:16px; font-weight:800; line-height:1.25; text-align:center;} .m2-next-say:empty{display:none;}
 .m2-twists{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;}
 .m2-twist{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; min-height:104px; padding:8px 5px; border:2px solid #5b3a1c; border-radius:12px; background:#fff6df; color:#2c1b0e; font-family:inherit; cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.35); transition:transform .12s;}
 .m2-twist i{font-size:28px; line-height:1.1; font-style:normal;} .m2-twist b{font-size:15px; line-height:1.1; overflow-wrap:anywhere;} .m2-twist small{font-size:12px; line-height:1.2; color:#5b4630; overflow-wrap:anywhere;}
@@ -16847,7 +16847,7 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 .m2-five.is-still .m2-f, .m2-five.is-still .m2-burst i, .m2-five.is-still .m2-burst::before{animation:none;} .m2-five.is-still .m2-burst i{opacity:1; transform:rotate(var(--a)) translateX(34px);}
 .m2-five.is-clap.is-still .is-me{transform:translateX(calc(50cqw - 112px));} .m2-five.is-clap.is-still .is-foe{transform:translateX(calc(112px - 50cqw));}
 @media (prefers-reduced-motion: reduce){ .m2-f img, .m2-next.is-ready + .winloss-actions .btn.primary{animation:none !important;} .m2-paw, .m2-twist{transition:none !important;} }
-.m2-eyes{align-self:center; padding:2px 9px; border-radius:10px; background:rgba(24,16,10,.82); color:#fff6df; font-size:13px; font-weight:800; white-space:nowrap;}
+.m2-eyes{align-self:center; margin-left:6px; padding:4px 10px; border-radius:10px; background:rgba(24,16,10,.82); color:#fff6df; font-size:13px; font-weight:800; white-space:nowrap;}
 /* MULTI2:END */
 /* NAV3:BEGIN 2026-12-04 (package NAV3, owner NAV3-1 "all 3"): three switchable frames. html[data-layout] A bottom tabs, B top bar, C home tiles. All share one fixed bar; !important because it overrides the per-page bar rules above. */
 html{--n3-rail:0px;}
