@@ -51,7 +51,7 @@ const lineOf = start=>{ const i = src.indexOf(start); if(i < 0) return ''; retur
   ok(F.matchRewardSettled({resultDecided:true, rewardRecorded:true}) && F.matchRewardSettled({resultDecided:true, rewardRecorded:true, fightReward:{settled:false}}) && !F.matchRewardSettled({resultDecided:true, rewardRecorded:false}), '#9 recorded = the local rewards in (SAVEFAST1 2026-12-16: the server share settles in the background)');
   for(let i = 0; i < 70; i++) F.noteMatchResultDecided(mk()); ok(JSON.parse(store['bramblewood_resolved_matches_v1']).length === 60, '#9 the ledger keeps the last 60'); }
 // ---- #9 the wiring (static)
-{ const rr = fnSrc('resolveRoundCore'), ov = rr.indexOf('noteMatchResultDecided(m)'), sign = rr.indexOf('await showEndSign(m)');
+{ const rr = fnSrc('resolveRoundCore'), ov = rr.indexOf('noteMatchResultDecided(m)'), sign = /await showEndSign\(m\)/.test(fnSrc('fightFallAndSign')) ? rr.indexOf('await fightFallAndSign(m, ') : -1; // 2027-01-02 (MULTI2): the fall and the sign are one function, the second player's page plays it too
   ok(ov > 0 && sign > ov, '#9 the result is written down before the end sign plays (the window Quit used)');
   ok(/if\(m\.rewardDuplicate\)\{[^}]*\}\s*else if\(m\.mode==='conquest' && m\.winner===1/.test(rr), '#9 a duplicate skips the whole reward chain (conquest, raids, gauntlet, dungeon …)');
   ok(/!m\.towerReplay && !m\.rewardDuplicate(?: && !\(m\.freeRetry && m\.winner !== 1\))?\) heroAwardBattle/ /* 2026-12-30: FIRSTHOUR1's free second try */.test(rr) && /QUEST_COUNTING_MODES\.has\(m\.mode\) && !m\.towerReplay && !m\.rewardDuplicate/.test(rr) && /!m\.towerRefunded && !m\.rewardDuplicate/.test(rr), '#9 nor XP, quests, the Hero or a Spire refund twice');

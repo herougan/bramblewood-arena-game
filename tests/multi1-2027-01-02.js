@@ -4,32 +4,11 @@
 // from a fresh page, an even borrowed deck, both boards the same, emotes across, mute / off / flood / no laugh at the beaten, the right result for the second
 // player, a rematch, the dead ends that say what is wrong, a ranked search that speaks; against the computer its castle answers and nothing of the fight changes.
 'use strict';
-const fs = require('fs'), path = require('path'), http = require('http');
-const ROOT = path.join(__dirname, '..');
+const path = require('path');
 let fail = 0, n = 0; const ok = (c, m)=>{ n++; if(!c){ fail++; console.log('  x', m); } };
-function pw(){ try{ return require('playwright'); }catch(e){ return require('/opt/npm-tools/node_modules/playwright'); } }
-const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
-const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg'};
 const SHOTS = process.env.M1_SHOTS; // a folder: keep the pictures
-const NET = ()=>{ // a Supabase client of channels only, relayed page to page, with supabase-js's own ways: one object a name, gone only some time after removeChannel, no second life for one that is leaving. Every call to the server is noted
-  const all = []; window.__rpc = []; window.__rows = []; window.__mute = false;
-  window.__deliver = (name, e, p)=> all.forEach(c=>{ if(c.name === name && c.state === 'joined') c.on_.forEach(([ev, fn])=>{ if(ev === e) fn({payload: p}); }); });
-  sbClient = {rpc: async k=>{ window.__rpc.push(k); return {data: null, error: null}; }, from(t){ const q = new Proxy({}, {get: (_, k)=> k === 'then' ? r=> Promise.resolve({data: null, error: null}).then(r) : ()=>{ if(k === 'insert' || k === 'upsert' || k === 'update') window.__rows.push(t); return q; }}); return q; },
-    getChannels: ()=> all.slice(), removeChannel(c){ c.state = 'leaving'; return new Promise(r=> setTimeout(()=>{ const i = all.indexOf(c); if(i >= 0) all.splice(i, 1); c.state = 'closed'; r('ok'); }, 250)); },
-    channel(name){ const was = all.find(c=> c.name === name); if(was) return was; const c = {name, topic: 'realtime:' + name, state: 'closed', on_: [], on(k, f, fn){ c.on_.push([f.event, fn]); return c; },
-      subscribe(cb){ if(c.state !== 'closed') throw new Error("tried to subscribe multiple times. 'subscribe' can only be called a single time per channel instance"); c.state = 'joining'; setTimeout(()=>{ if(c.state === 'joining'){ c.state = 'joined'; if(cb) cb('SUBSCRIBED'); } }, 20); return c; },
-      send(m){ if(!window.__mute && c.state === 'joined') window.__relay(name, m.event, JSON.parse(JSON.stringify(m.payload))); return Promise.resolve('ok'); }}; all.push(c); return c; }}; };
 (async()=>{
-  const srv = http.createServer((q, r)=>{ let p = decodeURIComponent(q.url.split('?')[0]); if(p === '/') p = '/index.html';
-    fs.readFile(path.join(ROOT, p), (e, d)=>{ if(e){ r.writeHead(404); r.end(); return; } r.writeHead(200, {'content-type': TYPES[path.extname(p)] || 'application/octet-stream'}); r.end(d); }); });
-  await new Promise(r=> srv.listen(0, r)); const port = srv.address().port, base = `http://127.0.0.1:${port}/`;
-  const b = await pw().chromium.launch({executablePath: EXE}), errs = [];
-  const pages = [];
-  const open = async(ctx, url, known)=>{ const pg = await ctx.newPage(); pages.push(pg); pg.on('close', ()=> pages.splice(pages.indexOf(pg), 1));
-    await pg.exposeBinding('__relay', ({page}, c, e, p)=>{ pages.forEach(x=>{ if(x !== page) x.evaluate(([c, e, p])=>{ window.__deliver && window.__deliver(c, e, p); }, [c, e, p]).catch(()=>{}); }); }); pg.on('pageerror', e=> errs.push(String(e)));
-    if(known) await pg.addInitScript(nm=>{ localStorage.setItem('bramblewood_arena_tutorial_done', '1'); localStorage.setItem('bramblewood_arena_faction', 'otters'); localStorage.setItem('bramblewood_arena_profile', JSON.stringify({name: nm})); sessionStorage.setItem('bramblewood_seen_splash', '1'); }, known);
-    await pg.addInitScript(()=> localStorage.setItem('bw_sfxVolume', '0')); await pg.goto(url, {waitUntil: 'domcontentloaded'});
-    await pg.waitForFunction(()=> typeof duelOpen === 'function' && typeof BramblewoodCoop !== 'undefined', null, {timeout: 90000}); await pg.evaluate(async()=>{ await Promise.race([cloudInitPromise, new Promise(r=> setTimeout(r, 90000))]).catch(()=>{}); }); /* the start's own client comes a moment after the first screen and would take the place of this one */ await pg.evaluate(NET); return pg; };
+  const errs = [], P = await require('./lib/two-players').start(errs), {b, base, open} = P;
   const until = (pg, fn, arg, ms)=> pg.waitForFunction(fn, arg, {timeout: ms || 20000}).then(()=> true, ()=> false);
   const shot = async(pg, name)=>{ if(SHOTS) for(const [w, h] of [[390, 844], [1366, 768]]){ await pg.setViewportSize({width: w, height: h}); await pg.waitForTimeout(350); await pg.screenshot({path: path.join(SHOTS, `${name}-${w}.png`)}); } };
   const duel = pg=> pg.evaluate(()=>{ const w = document.querySelector('.m1-duel'); return {state: DUEL && DUEL.state, code: DUEL && DUEL.code, text: w ? w.textContent.replace(/\s+/g, ' ') : '', wide: document.documentElement.scrollWidth}; });
@@ -103,7 +82,7 @@ const NET = ()=>{ // a Supabase client of channels only, relayed page to page, w
     ok(await until(pal, ()=> DUEL && DUEL.state === 'version', null, 8000) && await until(host, ()=> DUEL && DUEL.state === 'version', null, 4000), 'an older game: both are told to reload'); await host.evaluate(()=> duelStop());
     await pal.evaluate(()=>{ duelOpen({code: 'QQQQQQ', go: true}); }); await until(pal, ()=> DUEL && DUEL.net); await pal.evaluate(()=>{ DUEL.t0 -= 13000; }); ok(await until(pal, ()=> DUEL.state === 'slow' && /Keep this open/.test(document.querySelector('.m1-duel').textContent), null, 5000), 'a friend who is away: it says so and goes on waiting'); await shot(pal, 'away'); await pal.evaluate(()=> duelStop());
     // a deck of a thousand million from a changed page: capped, and the tab lives
-    await pal.evaluate(()=> duelOpen({code: 'QQQQQQ', go: true})); await until(pal, ()=> DUEL && DUEL.net && sbClient.getChannels().some(c=> c.name === 'coop-room-duel-QQQQQQ' && c.state === 'joined')); const big = pal.evaluate(()=>{ const d = duelLentDeck(7); __deliver('coop-room-duel-QQQQQQ', 'coop', {t: 'go', from: 'x', to: DUEL.me, id: 'link-QQQQQQ-abc', host: {name: 'X', deck: d, character: 'castle'}, you: {deck: {'farm-dog': 1e9, nonsense: 5}, character: 'castle'}}); });
+    await pal.evaluate(()=> duelOpen({code: 'QQQQQQ', go: true})); await until(pal, ()=> DUEL && DUEL.net && sbClient.getChannels().some(c=> c.name === 'coop-room-duel-QQQQQQ' && c.state === 'joined')); const big = pal.evaluate(async()=>{ const d = duelLentDeck(7), k = await duelKeys(), key = await duelShared(k.own, DUEL.keys.pub), say = o=> __deliver('coop-room-duel-QQQQQQ', 'coop', Object.assign({from: 'x', to: DUEL.me}, o)); say({t: 'key', pub: k.pub}); while(!DUEL.key) await new Promise(r=> setTimeout(r, 20)); say({t: 'go', box: await duelSeal(key, {id: 'link-QQQQQQ-abcdefghij012345', host: {name: 'X', deck: d, character: 'castle'}, you: {deck: {'farm-dog': 1e9, nonsense: 5}, character: 'castle'}})}); });
     await big; ok(await until(pal, ()=> matchState && matchState.duel && matchState.players[1].deck.length <= 20, null, 12000), 'a deck of a thousand million copies is capped'); await pal.evaluate(()=> endMatch());
     // a wait that fails and is tried again opens a fresh channel
     await host.evaluate(()=> duelOpen()); await until(host, ()=> DUEL && DUEL.net); await host.evaluate(()=>{ DUEL.state = 'offline'; duelRender(); document.querySelector('[data-duel="retry"]').click(); }); ok(await until(host, ()=> DUEL && DUEL.net && DUEL.state === 'wait' && sbClient.getChannels().filter(c=> /duel/.test(c.name)).map(c=> c.state).join() === 'joined', null, 6000), 'Try again: one channel, open'); await host.evaluate(()=> duelStop());
@@ -127,5 +106,5 @@ const bad = await (await b.newContext()).newPage(); await bad.addInitScript(()=>
     ok(await until(bad, ()=> /does not work/.test(document.body.textContent), null, 30000) && await bad.evaluate(()=> !DUEL && !/duel/.test(location.search)), 'a broken link says so');
   }catch(e){ fail++; console.log('  x threw', e && e.stack || e); }
   ok(!errs.length, 'no page errors: ' + errs.slice(0, 4).join(' | '));
-  await b.close(); srv.close(); console.log(`multi1: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);
+  await P.close(); console.log(`multi1: ${n - fail}/${n} passed`); process.exit(fail ? 1 : 0);
 })();

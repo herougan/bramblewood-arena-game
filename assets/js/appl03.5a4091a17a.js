@@ -2249,6 +2249,9 @@ function liveMatchChannel(matchId){
   const ch = sbClient.channel('live-match-'+matchId, {config:{broadcast:{self:false}}});
   ch.on('broadcast', {event:'intent'}, ({payload})=>{ replayLiveIntent(netClean(payload)); });
   ch.on('broadcast', {event:'state'}, ({payload})=>{ applyLiveStateSnapshot(netClean(payload)); });
+  ch.on('broadcast', {event:'round'}, ({payload})=>{ liveRoundIn(netClean(payload)); });
+  ch.on('broadcast', {event:'next'}, ({payload})=>{ duelNextIn(netClean(payload)); });
+  ch.on('broadcast', {event:'five'}, ({payload})=>{ fiveIn(netClean(payload), 'foe'); });
   ch.on('broadcast', {event:'abandon'}, ()=>{ handlePeerAbandoned(); });
   ch.on('broadcast', {event:'beat'}, ()=>{ duelSeen = Date.now(); });
   ch.on('broadcast', {event:'emote'}, ({payload})=>{ const m = matchState; if(m && m.mode === 'liveRanked') castleEmoteIn(m.liveMySeat === 1 ? 'B' : 'A', netClean(payload)); });
@@ -2257,29 +2260,25 @@ function liveMatchChannel(matchId){
   return ch;
 }
 function sendLiveIntent(intent){
-  if(!liveMatchSub) return;
+  if(!liveMatchSub || (matchState && matchState._peerRound)) return;
   if(matchState && matchState.liveNetSeat === 2) intent = Object.assign({}, intent, {fromSeat: 2});
   liveMatchSub.send({type:'broadcast', event:'intent', payload: intent});
 }
 function broadcastLiveState(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.liveRole!=='host' || !liveMatchSub) return;
-  liveMatchSub.send({type:'broadcast', event:'state', payload: {
-    players: m.players, stats: m.stats, log: m.log, round: m.round,
-    active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
-    coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null,
-  }});
+  const st = liveStateOf(m); liveMatchSub.send({type:'broadcast', event:'state', payload: st}); standsSend(m, 'board', st);
 }
 function handlePeerAbandoned(){
   const m = matchState;
   if(!m || m.mode!=='liveRanked' || m.over) return;
   showToast(TX('dialog.your-opponent-left-the-match'), 'warn');
-  cleanupLiveMatch(); castleEmoteClear();
+  cleanupLiveMatch(); castleEmoteClear(); document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(null);
   matchState = null; standardMatchActive = false; _stdDefsCache = null;
   renderPlay(); duelAfter();
 }
 function leaveLiveMatch(){
-  const m = matchState;
+  const m = matchState; duelNextBye(m);
   if(m && m.mode==='liveRanked' && !m.over){
     if(liveMatchSub) liveMatchSub.send({type:'broadcast', event:'abandon', payload:{}});
     if(sbClient && m.liveMatchId && !m.duel) (m.liveDisputeAt && !m.liveReported ? liveDisputeSend(m) : sbClient.rpc('abandon_live_match', {p_match_id: m.liveMatchId})).then(()=>{}, ()=>{});
@@ -3898,7 +3897,7 @@ function gdRewardsShow(){
     <h2 class="wl-title">${escapeHtml(title)} ${rank}</h2>
     <p class="winloss-reason">${escapeHtml(TX('ui.ar3-floor', {n: (fe.idx | 0) + 1, total}))} · ${escapeHtml(gdFloorName(fe.idx | 0))} · ${escapeHtml(TX('ui.coop2-dealt', {n: p.dealt || 0}))}</p>${dungeon1PayLineHTML(p)}
     ${rewards}
-    ${more && !S.isHost ? `<p class="gd-note">${escapeHtml(TX('ui.ar3-wait-host-next'))}</p>` : ''}
+    ${more && !S.isHost ? `<p class="gd-note">${escapeHtml(TX('ui.ar3-wait-host-next'))}</p>` : ''}${more ? '' : fiveHTML(fiveCoop())  }
     <div class="winloss-actions">${next}<button type="button" class="btn ${next ? '' : 'primary'} big" data-gd-rw="collect">${escapeHtml(TX('results.raid-claim-collect'))}</button></div></div>`;
   document.body.appendChild(ov);
   ov.addEventListener('click', e=>{ const b = e.target.closest('[data-gd-rw]'); if(!b) return; const a = b.dataset.gdRw; gdRewardsClose(); if(a === 'next' && GD.s) GD.s.nextFloor(); });
@@ -6904,6 +6903,7 @@ async function castleCrumble(el){
 }
 function fightRecoverRound(m, r0){
     if(!m || matchState !== m) return;
+    if(m._peerRound) return livePeerDone(m);
     m._rrGen = (m._rrGen || 0) + 1;
     m.resolving = false; m._upkeep = false; m._coachWait = false; m.replayRows = null; m.ending = false; try{ raidReplayReserveEnd(m); }catch(e){}
     try{ document.documentElement.classList.remove('bw-resolving', 'bw-upkeep', 'bw-coach-wait'); hideUpkeepChip(); syncFightTimeScale(m); }catch(_){}

@@ -32,3 +32,32 @@
 
 ## Not found
 How many invites turn into a game, how long players wait in a queue before they leave, how often emotes are muted: no number in any title. We have no telemetry on it either (PERFTEL1 waits for its table).
+
+---
+# Part 2 (MULTI2, 2027-01-02): seeing the same fight, the next fight, the last gesture, watching
+
+**Question:** how does the second player see a round played out, what makes two friends press "again", how do two players share one gesture, and who may watch?
+
+**How far this goes:** ten searches on 2027-01-02, **titles and links only; no page was read.** Lines marked `*` are from memory: not a source.
+
+| Item | Source | What its title says | Could not read |
+|---|---|---|---|
+| Blows on both screens | [Heroic Labs: authoritative turn-based game, waiting for animations](https://forum.heroiclabs.com/t/authoritative-turn-based-game-waiting-for-animations/4516) · [Photon: syncing player data during animations on both clients](https://forum.photonengine.com/discussion/15889/best-practices-for-syncing-player-data-during-animations-on-both-clients) · [Unreal: replication for a turn-based game](https://forums.unrealengine.com/t/replication-for-turn-based-game-best-practices/132038.md) | The usual trouble is the board being ahead of the animation | Their answers |
+| | [Super Auto Pets, The Basics](https://superautopets.wiki.gg/wiki/The_Basics) · [a devlog on pre-calculated battles and time controls](https://itch.io/devlog/1180973/pre-calculated-battles-time-controls.amp) | A fight worked out first and played afterwards is a known form | How Super Auto Pets sends it: nothing found |
+| | [Supabase Realtime limits](https://supabase.com/docs/guides/realtime/limits) · [its message count](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages) | A message has a largest size and is counted | The number (256 KB on the free plan *), so we stay well under it |
+| Rematch | [Tekken 8 brings back deathmatching your foe for hours](https://www.pcgamer.com/games/fighting/tekken-8-has-finally-reinstated-the-time-honoured-tradition-of-deathmatching-your-foes-for-hours-on-end) | An endless rematch was missed when it was gone | What limited it |
+| | [Smash: counterpick](https://www.ssbwiki.com/Counterpick) · [stage striking](https://ssbwiki.com/Stage_striking) | The next fight's rules are chosen between the two players | How ties are settled |
+| | [Clash Royale: Party Mode](https://progameguides.com/clash-royale/clash-royale-party-mode-explained-how-to-play/) · [the party button](https://clashroyale.com/blog/release-notes/the-party-button-update.html) · [Friendly Battles](https://support.clashroyale.com/hc/en-us/articles/49484891151259-Friendly-Battles) | Odd rules live in a mode of their own | Whether a friend can ask for one |
+| | [Jackbox: how it became a remote game](https://news.xbox.com/en-us/2024/09/13/how-jackbox-games-took-a-beloved-party-game-and-made-a-new-remote-play-version/) | | Its "same players" button * |
+| High five | [Giant Bomb: High Five, a concept page](https://giantbomb.com/wiki/Concepts/High_Five) · [Sky: emotion to drive social play](https://gamedeveloper.com/design/using-emotion-to-drive-social-play-in-i-sky-children-of-the-light-i-) · [Journey's multiplayer](https://gamedeveloper.com/programming/reimagining-co-op-a-case-study-of-journey-s-multiplayer-gameplay) | Common enough to have its own page; gestures instead of words carry those two games | How long one player waits with the hand up |
+| Watching | [Hearthstone: how to watch a friend](https://playerassist.com/watch-friend-spectator-mode-hearthstone/) · [PC Gamer on its details](https://www.pcgamer.com/au/blizzard-detail-hearthstone-spectator-mode-and-goblins-vs-gnomes-pricing-2/) · [a more luxurious spectator mode](https://mein-mmo.de/en/hearthstone-kriegt-luxurioeseren-zuschauermodus262,31417) | Asked for before launch, added after, widened later | Whose hand is seen: the friend's own *, both only if both agree * |
+| | [How audience play-along differs in each Jackbox game](https://www.jackboxgames.com/how-audience-play-along-differs-in-each-jackbox-game) · [Quiplash, an audience of 10,000](https://blog.playstation.com/2015/06/30/quiplash-new-party-game-expands-audience-participation-to-10000/) | Whoever comes too late is the audience, and has something to do | What they do in a two-player game |
+
+## What it means for us (part 2)
+1. **Work the round out once, play it twice.** The host's engine writes a list of events anyway; it is sent before the host's own replay, so both replays run at the same time. Board first, blows after: the message holds the board before and the board after, never only the blows.
+2. **The board always wins.** No message, a late one or a broken one: the next board is drawn as before.
+3. **Our own measure** (400 fights of 20 random cards, headless): a round is 15 events in the middle, 50 at most, 9 KB; a board 18 to 32 KB. Ceiling for a message: 180,000 characters; over it only the board goes.
+4. **A rematch stays one tap; a twist is the second button, not a question in between.** Two picks that differ are settled by a coin both can see fall, worked out from a number of each player, so neither page decides it.
+5. **Left hanging is funny, not rude:** the paw waits two seconds and sinks; try again as often as you like.
+6. **Somebody who comes too late is a guest in the stands**, not an error ("Someone else was faster" today), and sees no hand.
+

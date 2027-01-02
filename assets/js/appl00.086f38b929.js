@@ -943,15 +943,17 @@ async function resolveRoundCore(opts){
   setupEnemyBehaviour(m);
   const eng19HandPid = viewerHandPid(m), eng19Before = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid));
   m._coinRound = m.engine.coinHolder ? m.engine.coinHolder() : null;
+  const peer = !!(opts && opts.settle), before = liveRoundBefore(m);
   let over = (m.forcedWinner!=null) ? true : (opts && opts.run) ? !!opts.run(events) : m.engine.resolveCombat(m.players, m.sideOf, m.stats, events, firstPidOf(m));
   if(m.puzzle){ m.puzzleEnd = BramblewoodPuzzle.fight.state(m.puzzle, m.players, m.round); over = !!m.puzzleEnd; }
   if(over && m.mode === 'rogue') expeditionDecideNow(m);
+  if(before) liveRoundSend(m, before, events, over);
   m._eng19HandHold = new Set(((m.players[eng19HandPid] || {}).hand || []).map(h=> h.uid).filter(u=> !eng19Before.has(u)));
   m._rrCombatDone = true; m._needsCommit = false; m._rrFails = 0;
-  if(QUEST_COUNTING_MODES.has(m.mode) && !m.duel) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
-  fightSafe(()=> loot1Roll(m, events), 'loot1Roll');
-  if(QUEST_COUNTING_MODES.has(m.mode) && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED');
-  if(m.mode !== 'sandbox') (m._csEv || (m._csEv = [])).push(events);
+  if(QUEST_COUNTING_MODES.has(m.mode) && !m.duel && !peer) bumpQuestCounter('unitsDefeated', events.filter(ev=> ev.type==='death' && ev.side==='B').length);
+  if(!peer) fightSafe(()=> loot1Roll(m, events), 'loot1Roll');
+  if(QUEST_COUNTING_MODES.has(m.mode) && !peer && events.some(ev=> ev.type==='hatch' && ev.side==='A' && ev.fromDefId==='egg-red-dragon')) steamUnlock('RED_DRAGON_HATCHED');
+  if(m.mode !== 'sandbox' && !peer) (m._csEv || (m._csEv = [])).push(events);
   const mainEvents = settleDeathsEarly(groupForkLines(events.filter(ev=> ev.type!=='waitTick' && ev.type!=='ready' && ev.type!=='hatch' && !emptyHealEvent(ev))));
   anim2MarkMultiStrike(mainEvents);
   clearArrivalHold(m);
@@ -1172,6 +1174,7 @@ async function resolveRoundCore(opts){
   if(dungeonAdvanced){ try{ dungeonWaveVfx(m); }catch(e){} await sleep(900); if(m.coop) await dungeon2Recycle(m); }
   requestAnimationFrame(()=> settleStrayBoardCards()); setTimeout(settleStrayBoardCards, 900);
   if(m._rrGen !== gen) return; m._rrBeat = performance.now();
+  if(peer) return opts.settle(over);
   if(!over && !dungeonAdvanced && m.forcedWinner==null && m.enemyBehaviour && m.enemyBehaviour!=='neverSurrender' && enemyIsSpent(m, events)){
     if(m.enemyBehaviour==='surrender'){ if(enemySurrendersNow(m)){ m.forcedWinner = 1; m.endReason = 'surrender'; over = true; } }
     else if(!m.drawOffered){ m.drawOffered = true; setTimeout(()=>{ if(matchState===m && !m.over) showDrawOffer(m); }, 200); }
@@ -1193,11 +1196,7 @@ async function resolveRoundCore(opts){
     dbgJ('end', {winner: m.winner, reason: m.endReason || null}); dbgUpload('end');
     if(m.xpBefore == null) m.xpBefore = loadXp().xp;
     try{ if(!m.resultLogged){ m.resultLogged = true; pushLog({type:'matchResult', winner:m.winner, reason:m.endReason || null, castle: m.forcedWinner==null && (p1dead || p2dead)}); } }catch(e){}
-    let castleFall = null;
-    if(m.winner===1 && p2dead && m.forcedWinner==null && m.mode!=='sandbox'){ try{ castleFall = castleCrumble(hqTileEl('B')).catch(()=>{}); m._crumbling = 'B'; await sleep(380); }catch(e){} }
-    else if(m.winner===2 && p1dead && m.forcedWinner==null && m.mode!=='sandbox'){ const h = {wait:0}; fxHook('castleFallMine', hqTileEl('A'), h); if(h.wait){ castleFall = sleep(h.wait); m._crumbling = 'A'; await sleep(Math.min(h.wait, 380)); } }
-    if(m.mode!=='sandbox') await showEndSign(m);
-    if(castleFall){ await castleFall; if(m._crumbling) noteCastleGone(m._crumbling); m._crumbling = null; }
+    await fightFallAndSign(m, p1dead, p2dead);
     m.over = true; expQuestSay();
     if(!m.duel) try{ cos2FightEnd(m); }catch(e){}
     if(!m.duel) try{ recordCardStatsForMatch(m); }catch(e){}
@@ -1629,9 +1628,10 @@ function ui27FlashContext(m, kind){
 async function showEndSign(m){
   const battlefield = document.querySelector('.battlefield'); if(!battlefield) return;
   const mySeat = m.mode==='liveRanked' ? m.liveMySeat : 1;
-  const kind = m.winner===0 ? 'draw' : (m.mode==='pc' ? 'victory' : (m.winner===mySeat ? 'victory' : 'defeat'));
+  const kind = m.winner===0 ? 'draw' : (m.mode==='pc' || m.watch ? 'victory' : (m.winner===mySeat ? 'victory' : 'defeat'));
   try{ ui27FlashContext(m, kind); }catch(e){}
   let text = m.mode==='pc' && m.winner!==0 ? `PLAYER ${m.winner} WINS!` : ({victory:'VICTORY!', defeat:'DEFEAT', draw:'DRAW'})[kind];
+  if(m.watch && m.winner) text = TX('ui.multi2-wins', {name: m.watch.names[m.winner - 1]}).toUpperCase();
   if(m.endReason === 'raidTime') text = 'THE TIDE TURNS';
   ['A','B'].forEach(side=>{
     const hq = m.players[side==='A' ? 1 : 2].hq; if(!hq || hq.hp > 0) return;
@@ -1980,7 +1980,7 @@ function rewardsCheer(){
   });
 }
 function liveResultHTML(m){
-  if(m.mode!=='liveRanked') return '';
+  if(m.mode!=='liveRanked' || m.duel) return '';
   const note = m.liveResultNote === 'waiting' ? 'results.secdb1-waiting' : m.liveResultNote === 'disputed' ? 'results.secdb1-disputed' : null;
   return `<div class="winloss-conquest-rewards live-result">${m.liveRankAfter ? `
       <span class="hud-pill" role="status">${escapeHtml(TX('ui.rank2-live'))}</span>

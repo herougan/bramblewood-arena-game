@@ -684,7 +684,7 @@ function renderPlay(){
   renderMatchUI();
 }
 function startLiveRankedMatch(cfg){
-  { const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); }
+  if(!cfg.watch){ const bad = liveDeckErrors(cfg.oppDeck, cfg.oppLeader); if(bad.length) return liveRefuse(cfg, bad); }
   cfg = Object.assign({}, cfg, {myDeck: liveKnownDeck(publicDeck(cfg.myDeck))  , oppDeck: liveKnownDeck(publicDeck(cfg.oppDeck)), netSeat: cfg.mySeat, mySeat: cfg.role === 'peer' ? 1 : cfg.mySeat});
   const engine = makeSimEngine(getCardDefs(), nextMatchRng(), {recordEvents:true, battleMode: cfg.battleMode || Registry.defaultBattleMode()});
   const sideOf = id=> id===1?'A':'B';
@@ -698,6 +698,7 @@ function startLiveRankedMatch(cfg){
   if(cfg.role==='host'){
     engine.draw(players[1], 3, 'A', stats, []);
     engine.draw(players[2], 3, 'B', stats, []);
+    duelTwistBoard(cfg.twist, engine, players, sideOf, stats);
   }
   storyBeforeFight();
   matchState = {
@@ -706,16 +707,27 @@ function startLiveRankedMatch(cfg){
     leaderDefId:null, leaderUid:null,
     liveMatchId: cfg.matchId, liveRole: cfg.role, liveMySeat: cfg.mySeat, liveNetSeat: cfg.netSeat, liveOpponentId: cfg.oppId,
     liveOpponentRating: cfg.oppRating, liveOpponentName: cfg.oppName, liveReplaying: false,
-    liveFriendly: !!cfg.friendly, duel: cfg.duel || null  , battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
+    liveFriendly: !!cfg.friendly, duel: cfg.duel || null  , twist: cfg.twist || '', watch: cfg.watch || null  , battleMode: cfg.battleMode || Registry.defaultBattleMode(), standard: !!cfg.standard,
   };
   liveReportCancel();
   lastBoardSig = {1:null, 2:null};
   knownBoardUids = new Set();
-  liveMatchSub = liveMatchChannel(cfg.matchId);
+  liveMatchSub = cfg.watch ? null : liveMatchChannel(cfg.matchId);
   if(!cfg.friendly) liveDisputeWatch(matchState);
   renderPlay();
   if(cfg.role==='host') broadcastLiveState();
 }
+function liveStateOf(m, noLog){ return {
+    players: m.players, stats: m.stats, log: noLog ? [] : m.log, round: m.round,
+    active: m.active, turnDone: m.turnDone, over: m.over, winner: m.winner, deckTotals: m.deckTotals,
+    coinPid: m.engine.coinHolder ? (m.resolving && m._coinRound) || m.engine.coinHolder() : null,
+    eyes: m.duel ? standsN() : 0,
+  }; }
+function livePeerDone(m){
+  const r = m && m._peerRound; if(!r || matchState !== m) return; clearTimeout(r.t);
+  if(!r.state && (r.asked | 0) < 6){ r.held = true; if(r.asked) m.watch ? m.watch.ask() : p3SendLook(liveMatchSub, false); r.asked = (r.asked | 0) + 1; r.t = setTimeout(()=> livePeerDone(m), 3000); return; }
+  m._peerRound = null; m._rrGen = (m._rrGen || 0) + 1; m.replayRows = null; m._replayEvents = null; m.ending = false; m._cl = null; m.resolving = false; document.documentElement.classList.remove('bw-resolving'); syncFightTimeScale(m);
+  if(r.state) liveTakeState(m, r.state); else renderPlay(); }
 function pzCall(fn, ...a){ return ensureGroup('puzzle').then(()=> window[fn] && window[fn](...a)).catch(e=> console.error('[puzzle]', e)); }
 function snapshotHash(d){ return String(hashStr(JSON.stringify(d))); }
 function sf1Device(){ let d = null; try{ d = localStorage.getItem(SF1_DEVICE_KEY); }catch(e){} if(!d){ d = sf1DeviceMem = sf1DeviceMem || Math.random().toString(36).slice(2, 8); try{ localStorage.setItem(SF1_DEVICE_KEY, d); }catch(e){} } return d; }
@@ -1452,7 +1464,7 @@ function fitTopRowControls(){
 function maybeAutoSkip(){
   const m = matchState;
   if(!m || m.over || m.resolving || m.awaitingPass){ clearAutoSkipTimer(); return; }
-  if(m.mode==='liveRanked' && m.active!==m.liveMySeat){ clearAutoSkipTimer(); return; }
+  if(m.mode==='liveRanked' && (m.active!==m.liveMySeat || m.watch  )){ clearAutoSkipTimer(); return; }
   const me = m.players[viewerHandPid(m)];
   if(me.playedThisTurn || hasAnyMeaningfulAction(m, me)){ clearAutoSkipTimer(); return; }
   if(m.autoSkipTimer) return;
@@ -3113,26 +3125,47 @@ function castleEmoteSend(id){
   castleFoeAnswer(m, id); return true;
 }
 function castleFoeAnswer(m, id){ const n = m._m1Asked = (m._m1Asked || 0) + 1; if(n > 1 && Math.random() > .55) return false; return castleFoeSay(m, CASTLE_TEMPERS[castleTemper(m)][id], 1100 + Math.random() * 900); }
-function duelDropOld(){ if(!duelOld) return; clearTimeout(duelOld.timer); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
-function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
+function duelDropOld(){ if(!duelOld) return; if(standsN()) try{ duelOld.net.send({t:'gone', from: duelOld.D.me}); }catch(e){} STANDS.clear(); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
+async function duelKeys(){ const k = await crypto.subtle.generateKey({name: 'ECDH', namedCurve: 'P-256'}, false, ['deriveKey']); return {own: k.privateKey, pub: duelB64(await crypto.subtle.exportKey('raw', k.publicKey))}; }
+function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(STAND && STAND.net === D.net){ clearInterval(STAND.timer); STAND = null; } if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){
   o = o || {}; if(!CoopM) return; if(matchState && !matchState.over){ showToast(TX('ui.multi1-in-fight'), 'warn'); return; } duelStop();
-  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12)  , peer: null, timer: null};
+  DUEL = {host: !o.code, code: o.code || duelMyCode(), from: o.from || '', twist: duelTwistOf(o.twist), last: o.last || null, again: !!o.last  , net: null, state: o.code && !o.go ? 'ask' : 'wait', t0: Date.now(), me: 'd' + Math.random().toString(36).slice(2, 12)  , peer: null, timer: null};
   if(DUEL.state === 'wait') duelListen(); duelRender(); }
 function duelStart(D, id, me, foe, lent){
   D.state = 'go'; D.foe = String(foe.name || '').slice(0, 24) || TX('ui.multi1-guest'); D.lent = lent; D.who = Object.prototype.hasOwnProperty.call(CASTLE_CAST, foe.who) ? foe.who : 'courier'; duelRender(); try{ SoundKit.unlockChime ? SoundKit.unlockChime() : SoundKit.buffUp(); }catch(e){}
-  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(D.host) duelOld = {net, timer: setTimeout(duelDropOld, 20000)}; else try{ net.close(); }catch(e){}
-    if(D.host) net.onMessage(msg=>{ if(DUEL !== D && msg && msg.t === 'hi' && msg.from === D.peer) net.send(D.answer); });
+  setTimeout(()=>{ if(DUEL !== D) return; clearInterval(D.timer); const net = D.net; if(!D.host) try{ net.close(); }catch(e){}
     DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove());
     if(matchState) endMatch({keepResume: true}); const sp = document.getElementById('splashScreen'); if(sp && !sp.hidden){ sp.hidden = true; duelStart.splash = true; }
     try{ document.querySelectorAll('#factionScreen, .faction-screen').forEach(x=>{ x.hidden = true; }); }catch(e){}
+    if(D.host){ STANDS.clear(); duelOld = {net, D}; net.onMessage(msg=>{ if(DUEL !== D && duelOld && duelOld.net === net) standsHost(D, net, msg); }); }
     standardMatchActive = true; _stdDefsCache = null; duelStart.on = true;
     startLiveRankedMatch({standard: true, friendly: true, battleMode: Registry.defaultBattleMode(), matchId: id, role: D.host ? 'host' : 'peer', mySeat: D.host ? 1 : 2, oppId: null, oppRating: 1500, oppName: D.foe,
-      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, duel: {code: D.code, host: D.host, from: D.foe}}); if(!matchState) return; duelWatch(matchState); switchTab('play');
+      myDeck: me.deck, myCharacter: me.character, oppDeck: foe.deck || {}, oppCharacter: foe.character, oppLeader: foe.leader || null, twist: D.twist, duel: {code: D.code, host: D.host, from: D.foe, who: D.who, last: D.host ? {name: D.foe, me: {deck: me.deck, leader: me.leader || null}, foe: {deck: foe.deck, leader: foe.leader || null}} : null}}); if(!matchState) return; duelWatch(matchState); switchTab('play');
     if(lent) showToast(TX('ui.multi1-lent'), 'ok');
   }, 1100);
 }
-function duelAgain(d){ duelOpen(d.host ? {} : {code: d.code, from: d.from, go: true}); }
+function duelAgain(d, twist){ duelOpen(d.host ? {twist, last: d.last, from: d.from} : {code: d.code, from: d.from, go: true}); }
+function duelTwistOf(k){ return Object.prototype.hasOwnProperty.call(DUEL_TWISTS, k) ? k : ''; }
+function duelNextOf(m){ return m._next || (m._next = {mine: null, foe: null, gone: false, done: false, at: 0}); }
+function duelNextIn(p){
+  const m = matchState, N = m && m.duel && p && duelNextOf(m); if(!N || N.done) { if(N && N.mine && p && !p.seen && Date.now() - N.at > 900) duelNextSend(m); return; }
+  if(p.k === 'bye'){ if(!N.gone){ N.gone = true; duelNextPaint(m); } return; } if(p.k !== 'again' && !duelTwistOf(p.k)) return;
+  if(!N.foe || (p.k === 'again' && N.foe.k !== 'again')){ N.gone = false; N.foe = {k: p.k, n: Number.isInteger(p.n) ? Math.abs(p.n) % 1e6 : 0}; duelNextPaint(m); }
+  if(N.mine && !p.seen && Date.now() - N.at > 900) duelNextSend(m); duelNextTry(m); }
+function duelNextHTML(m){
+  const N = duelNextOf(m), name = m.liveOpponentName, again = !!N.foe && N.foe.k === 'again', say = N.gone ? 'gone' : again ? 'ready' : N.mine ? 'wait' : N.foe ? 'picked' : '', bee = gdNameOf(getCardDefs()[DUEL_BEE]), mine = castleMyCast(), same = mine === m.duel.who, other = mine === 'hedgehog' ? 'frog' : 'hedgehog';
+  return `<div class="m2-next${again ? ' is-ready' : ''}">${N.gone ? '' : fiveHTML({key: m, me: same && !m.duel.host ? other : mine, who: same && m.duel.host ? other : m.duel.who, name, send: o=> liveMatchSub && liveMatchSub.send({type:'broadcast', event:'five', payload: o})})}
+    ${N.gone || again ? '' : `<p class="m2-next-h">${escapeHtml(TX('ui.multi2-next'))}</p><div class="m2-twists">${Object.keys(DUEL_TWISTS).map(k=> `<button type="button" class="m2-twist${N.mine ? N.mine.k === k ? ' is-mine' : ' is-off' : ''}" data-m2="${k}" aria-pressed="${!!N.mine && N.mine.k === k}"${N.mine ? ' disabled' : ''}><i aria-hidden="true">${DUEL_TWISTS[k]}</i><b>${escapeHtml(TX('ui.multi2-' + k))}</b><small>${escapeHtml(TX('ui.multi2-' + k + '-d', {card: bee}))}</small></button>`).join('')}</div>`}
+    <p class="m2-next-say" role="status">${say ? escapeHtml(TX('ui.multi2-' + say, {name})) : ''}</p></div>`; }
+function fiveClap(){
+  const F = FIVE, now = Date.now(); if(now - F.clap < 400) return; F.clap = now; F.n = now - (F.last || 0) < 6000 ? F.n + 1 : 1; F.last = now; const big = Math.min(3, F.n), still = reducedMotion() || !fxAtLeast('low');
+  fiveEls().forEach(e=>{ e.querySelectorAll('.m2-f').forEach(f=> f.classList.remove('is-up', 'is-hang')); e.classList.remove('is-clap'); void e.offsetWidth; e.classList.add('is-clap'); e.classList.toggle('is-still', still); e.style.setProperty('--big', (1 + big * .12).toFixed(2));
+    const b = document.createElement('span'); b.className = 'm2-burst'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = Array.from({length: 8 + big * 2}, (_, i, n = 8 + big * 2)=> `<i style="--a:${Math.round(i * 360 / n)}deg;--d:${(i % 2 ? 46 : 66) + big * 8}px">${['⭐', '✨', '🍂'][i % 3]}</i>`).join(''); e.appendChild(b); setTimeout(()=>{ b.remove(); if(FIVE === F && F.clap === now) e.classList.remove('is-clap'); }, 950); });
+  try{ SoundKit.highFive(F.n - 1); }catch(e){} try{ navigator.vibrate && navigator.vibrate(22); }catch(e){} }
+function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, code: D.code, timer: 0}; const sayHere = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> sayHere(true); sayHere(true); STAND.timer = setInterval(()=> sayHere(!(matchState && matchState.watch && !matchState.over))  , STANDS_BEAT_MS); }
+function standsTake(){ const S = STAND, name = S && S.open, code = S && S.code; if(!name) return; endMatch(); duelOpen({code, from: name, go: true}); }
+function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }
 function voiceLinesMode(){ let v = null; try{ v = localStorage.getItem(VOICE_LINES_KEY); }catch(e){} return (v === 'on' || v === 'leaders' || v === 'off') ? v : 'leaders'; }
 function rankMerge(a, b){
   const A = rankParse(a), B = rankParse(b), n = st=> !st ? -1 : (st.games | 0) + (st.pts != null ? 9 : st.placement.games.length);

@@ -6342,7 +6342,28 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.sfx-rain": "Tip the leaf",
   "ui.multi1-quiet": "{name} has gone quiet",
   "ui.multi1-quiet-2": "Their phone may be asleep. The fight goes on when they are back.",
-  "ui.multi1-wait": "Keep waiting"
+  "ui.multi1-wait": "Keep waiting",
+  "ui.multi2-next": "Next fight, with a twist?",
+  "ui.multi2-swap": "Swap decks",
+  "ui.multi2-swap-d": "You play theirs, they play yours.",
+  "ui.multi2-tiny": "Tiny brambles",
+  "ui.multi2-tiny-d": "Both start at half Health.",
+  "ui.multi2-bee": "Bees!",
+  "ui.multi2-bee-d": "Each side starts with a {card}.",
+  "ui.multi2-picked": "{name} has picked. And you?",
+  "ui.multi2-wait": "Picked! Waiting for {name}…",
+  "ui.multi2-ready": "{name} wants to play again!",
+  "ui.multi2-gone": "{name} has left.",
+  "ui.multi2-same": "You both picked it!",
+  "ui.multi2-coin": "The coin has spoken.",
+  "ui.multi2-five": "High five!",
+  "ui.multi2-stands": "{a} and {b} are fighting already.",
+  "ui.multi2-watch": "Watch the fight",
+  "ui.multi2-watching": "You are watching",
+  "ui.multi2-eyes": "Watching: {n}",
+  "ui.multi2-stay": "Stay here: their next fight shows by itself.",
+  "ui.multi2-wins": "{name} wins!",
+  "ui.multi2-ended": "Their fight has ended."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
