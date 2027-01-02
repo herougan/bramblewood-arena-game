@@ -3126,6 +3126,7 @@ function castleEmoteSend(id){
 }
 function castleFoeAnswer(m, id){ const n = m._m1Asked = (m._m1Asked || 0) + 1; if(n > 1 && Math.random() > .55) return false; return castleFoeSay(m, CASTLE_TEMPERS[castleTemper(m)][id], 1100 + Math.random() * 900); }
 function duelDropOld(){ if(!duelOld) return; if(standsN()) try{ duelOld.net.send({t:'gone', from: duelOld.D.me}); }catch(e){} STANDS.clear(); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
+async function duelKeys(){ const k = await crypto.subtle.generateKey({name: 'ECDH', namedCurve: 'P-256'}, false, ['deriveKey']); return {own: k.privateKey, pub: duelB64(await crypto.subtle.exportKey('raw', k.publicKey))}; }
 function duelStop(){ const D = DUEL; if(!D) return; clearInterval(D.timer); if(STAND && STAND.net === D.net){ clearInterval(STAND.timer); STAND = null; } if(D.net){ if(D.host && D.state === 'wait') try{ D.net.send({t:'gone', from: D.me}); }catch(e){} try{ D.net.close(); }catch(e){} } DUEL = null; document.querySelectorAll('.m1-duel').forEach(x=> x.remove()); }
 function duelOpen(o){
   o = o || {}; if(!CoopM) return; if(matchState && !matchState.over){ showToast(TX('ui.multi1-in-fight'), 'warn'); return; } duelStop();
@@ -3162,7 +3163,8 @@ function fiveClap(){
   fiveEls().forEach(e=>{ e.querySelectorAll('.m2-f').forEach(f=> f.classList.remove('is-up', 'is-hang')); e.classList.remove('is-clap'); void e.offsetWidth; e.classList.add('is-clap'); e.classList.toggle('is-still', still); e.style.setProperty('--big', (1 + big * .12).toFixed(2));
     const b = document.createElement('span'); b.className = 'm2-burst'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = Array.from({length: 8 + big * 2}, (_, i, n = 8 + big * 2)=> `<i style="--a:${Math.round(i * 360 / n)}deg;--d:${(i % 2 ? 46 : 66) + big * 8}px">${['⭐', '✨', '🍂'][i % 3]}</i>`).join(''); e.appendChild(b); setTimeout(()=>{ b.remove(); if(FIVE === F && F.clap === now) e.classList.remove('is-clap'); }, 950); });
   try{ SoundKit.highFive(F.n - 1); }catch(e){} try{ navigator.vibrate && navigator.vibrate(22); }catch(e){} }
-function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, heard: Date.now(), timer: 0}; const sayHere = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> sayHere(true); sayHere(true); STAND.timer = setInterval(()=> sayHere(!(matchState && matchState.watch && !matchState.over))  , STANDS_BEAT_MS); }
+function standsAsk(){ const D = DUEL; if(!D || !D.net) return; clearInterval(D.timer); D.state = 'watch'; duelRender(); STAND = {net: D.net, me: D.me, code: D.code, timer: 0}; const sayHere = ask=>{ if(STAND && STAND.net === D.net) try{ D.net.send({t:'watch', from: D.me, ask: !!ask}); }catch(e){} }; STAND.ask = ()=> sayHere(true); sayHere(true); STAND.timer = setInterval(()=> sayHere(!(matchState && matchState.watch && !matchState.over))  , STANDS_BEAT_MS); }
+function standsTake(){ const S = STAND, name = S && S.open, code = S && S.code; if(!name) return; endMatch(); duelOpen({code, from: name, go: true}); }
 function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }
 function voiceLinesMode(){ let v = null; try{ v = localStorage.getItem(VOICE_LINES_KEY); }catch(e){} return (v === 'on' || v === 'leaders' || v === 'off') ? v : 'leaders'; }
 function rankMerge(a, b){

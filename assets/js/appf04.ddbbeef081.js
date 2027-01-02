@@ -2000,7 +2000,7 @@ function renderMatchUI(){
         ${m.proFight ? `<p class="wl-pro-note">🏆 ${escapeHtml(TX('ui.pro-result', {key: m.proFight}))}</p>` : m.refDeck ? `<p class="wl-pro-note">🎯 ${escapeHtml(TX('ui.pref-result', {name: m.refDeck.label || ''}))}</p>` : ''  }${m.towerRefunded ? `<p class="wl-raiders wl-tower-refund">${escapeHtml(TX('results.tower-refunded', {n: m.towerRefunded}))}</p>` : ''}${m.towerReplay && m.winner===1 ? `<p class="wl-tower-replay">${escapeHtml(TX('results.tower-replay'))}</p>` : ''  }
         ${m.dungeonOutcome && m.dungeonOutcome.lost ? `<p class="wl-raiders wl-dkey-lost">${TX('results.dungeon-climb-resets', {floor: m.dungeonOutcome.floor, best: m.dungeonOutcome.best})  }</p>` : ''  }
         ${m.mode==='rogue' ? expResultRunHTML(m)   : (!isPc && !isTutorial && m.winner===2 && !m.duel  ) ? lossTipHTML(m) + defeatQuoteHTML(m) : ''}
-        ${m.watch ? `<p class="m2-next-say">👀 ${escapeHtml(TX('ui.multi2-stay'))}</p>` : m.duel ? duelNextHTML(m) : ''  }<div class="winloss-actions">
+        ${m.watch ? standsStayHTML(m) : m.duel ? duelNextHTML(m) : ''  }<div class="winloss-actions">
           ${nextBattleButtonHTML(m)}
           <button class="btn ${(m.nextBattle || m.openedMap) && m.winner===1 && !isTutorial ? '' : 'primary'} big" id="wlPrimaryBtn" ${playAgainEnergyAttrs(m)}>${m.watch ? escapeHtml(TX('ui.ar3-leave')) : isTutorial?(m.winner===1?((m.tutorialStage||1)>=2 ? 'Claim Rewards' : (m.tutorialReplay || m.adminTest) ? 'Part 2 ▶' : loadTutorialDone() ? 'Back to the map' : 'Claim Rewards'):'Try Again'):m.mode==='rogue'?escapeHtml(TX('ui.ui27-continue'))  :isDungeon?(m.dungeonRunComplete?'Claim Rewards':(m.dungeonRunFailed?'Return to Arena':'Next Fight')):((!isPc && m.winner===2)?'↻ Try again':'↻ Play again') + (m.mode==='pvp' ? ' <small class="wl-cost wl-ticket" title="Costs one PvP ticket">−1 🎟️</small>' : m.mode==='conquest' && m.winner!==1 && m.conquestNode && freeRetry(m.conquestNode.mapId, {key: m.conquestNode.nodeId}) ? ' <small class="wl-cost">Free</small>'   : '')}</button>
           ${m.mode==='conquest' && !isTutorial && !(m.openedMap && m.winner===1)   ? `<button class="btn ghost" id="uxgMapBtn">${escapeHtml(_t('Back to the map'))}</button>`   : ''}
@@ -3054,15 +3054,17 @@ function castleEmoteIn(side, p, name){
   if((side !== castleEmoteSide(m) || name) && !m._m1Heard){ m._m1Heard = true; castleEmotePaint(castleEmoteSide(m) === 'A' ? 'B' : 'A'); }
   return castleEmoteShow(side, {e: p.e, who: Object.prototype.hasOwnProperty.call(CASTLE_CAST, p.who) ? p.who : 'courier', skin: CASTLE_EMOTE_SKIN[p.skin] === p.e ? p.skin : '', name});
 }
+function duelRandom(){ return [...crypto.getRandomValues(new Uint8Array(16))].map(x=> (x % 36).toString(36)).join(''); }
+async function duelSeal(key, o){ const iv = crypto.getRandomValues(new Uint8Array(12)); return duelB64(iv) + '.' + duelB64(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(o)))); }
 function duelMyCode(){ let o = null; try{ o = JSON.parse(localStorage.getItem(DUEL_KEY) || 'null'); }catch(e){} if(!(o && gdCodeValid(o.code) && Date.now() - o.at < 864e5)){ o = {code: CoopM.newRoomCode(), at: Date.now()}; try{ localStorage.setItem(DUEL_KEY, JSON.stringify(o)); }catch(e){} } return o.code; }
 async function duelListen(){
   const D = DUEL; if(!D) return; D.state = 'wait'; D.t0 = Date.now(); gdDefs(); duelDropOld(); clearInterval(D.timer); if(D.net){ try{ D.net.close(); }catch(e){} D.net = null; }
   const turn = D.turn = (D.turn | 0) + 1, mine = ()=> DUEL === D && D.turn === turn;
   for(let i = 0; i < 75 && !sbClient && !BW.packed && BW.server; i++){ await new Promise(r=> setTimeout(r, 200)); if(!mine()) return; }
   for(let i = 0; i < 100 && sbClient && sbClient.getChannels && sbClient.getChannels().some(c=> c.topic === 'realtime:coop-room-duel-' + D.code); i++){ await new Promise(r=> setTimeout(r, 100)); if(!mine()) return; }
-  D.net = duelTransport(D.code); if(!D.net){ D.state = navigator.onLine === false ? 'offline' : 'noserver'; return duelRender(); }
+  try{ if(!D.keys) D.keys = await duelKeys(); }catch(e){} if(!mine()) return; D.net = D.keys ? duelTransport(D.code) : null; if(!D.net){ D.state = navigator.onLine === false ? 'offline' : 'noserver'; return duelRender(); }
   D.net.onMessage(msg=>{ if(mine()) duelMsg(msg); }); if(D.net.onStatus) D.net.onStatus(()=>{ if(mine() && D.state !== 'go'){ D.state = 'offline'; duelRender(); } });
-  const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(D.again && Date.now() - D.t0 > DUEL_SLOW_MS){ D.again = false; duelRender(); } if(!D.host) D.net.send({t:'hi', from: D.me, peer: duelMe(), hash: GD.defsHash}); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
+  const beat = ()=>{ if(!mine()) return; if(D.state === 'wait' || D.state === 'slow'){ if(D.again && Date.now() - D.t0 > DUEL_SLOW_MS){ D.again = false; duelRender(); } if(!D.host) duelHi(D); if(!D.host && D.state === 'wait' && Date.now() - D.t0 > DUEL_SLOW_MS){ D.state = 'slow'; duelRender(); } } };
   beat(); clearInterval(D.timer); D.timer = setInterval(beat, DUEL_HI_MS); duelRender();
 }
 function duelWatch(m){
@@ -3074,7 +3076,7 @@ function duelWatch(m){
     box = [...document.querySelectorAll('.bw-text-dialog')].pop();
   }, 5000); }
 function duelNextSend(m, k){ const N = duelNextOf(m); N.at = Date.now(); try{ liveMatchSub.send({type:'broadcast', event:'next', payload: k ? {k} : {k: N.mine.k, n: N.mine.n, seen: !!N.foe}}); }catch(e){} }
-function duelNextPlain(m){ const d = m.duel; if(duelNextOf(m).done) return; duelNextSend(m, 'again'); m._nextGo = true; endMatch(); duelAgain(d); }
+function duelNextPlain(m){ const d = m.duel; if(duelNextOf(m).done) return; duelNextSend(m, 'again'); m._nextGo = true; const left = m._next.gone; endMatch(); duelAgain(left && d.host ? {host: true} : d); }
 function duelNextPaint(m){ const el = matchState === m && document.querySelector('.m2-next'); if(!el) return; const f = el.contains(document.activeElement); el.outerHTML = duelNextHTML(m); if(f){ const b = document.querySelector('.m2-twist:not([disabled])') || document.getElementById('wlPrimaryBtn'); if(b) b.focus({preventScroll: true}); } }
 function standsHost(D, net, msg){
   const m = matchState; if(!msg || typeof msg.from !== 'string' || msg.from.length > 24) return; if(msg.t === 'hi') return void net.send(msg.from === D.peer ? D.answer : standsNo(D, msg.from));

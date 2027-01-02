@@ -8785,6 +8785,8 @@ const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search); if
   const code = String(q.get('duel')).toUpperCase(), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24);
   const u = new URL(location.href); u.searchParams.delete('duel'); u.searchParams.delete('from'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); return /^[A-Z0-9]{4,6}$/.test(code) ? {code, from} : {bad: true}; }catch(e){ return null; } })();;
 let duelOld = null;;
+const DUEL_RULES = '+sealed', DUEL_ID = /^link-[A-Z0-9]{4,6}-[a-z0-9]{16}$/;;
+const duelB64 = u=> btoa(String.fromCharCode(...new Uint8Array(u))), duelUnB64 = t=> Uint8Array.from(atob(String(t || '').slice(0, 20000)), c=> c.charCodeAt(0));;
 let DUEL = null;;
 const DUEL_QUIET_MS = 30000;; let duelSeen = 0, duelQuietTimer = null;;
 document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-duel]'); if(!b) return; const k = b.dataset.duel;
@@ -8799,7 +8801,7 @@ const FIVE_MS = 2000, FIVE_FUR = {frog:['#79b341','#dfeaa6'], beetle:['#46557a',
 const FIVE_PAW = ['....##.##....', '....oo.oo....', '##..oo.oo..##', 'oo..##.##..oo', 'oo.#######.oo', '.###########.', '.###ooooo###.', '.##ooooooo##.', '.###ooooo###.', '..#########..', '...#######...', '...#######...', '...#######...'];;
 let FIVE = null;;
 const fiveEls = ()=> [...document.querySelectorAll('.m2-five')], fiveSet = (side, c)=> fiveEls().forEach(e=>{ const f = e.querySelector('.m2-f.' + side); if(f){ f.classList.remove('is-up', 'is-hang'); if(c){ void f.offsetWidth; f.classList.add(c); } } e.classList.toggle('is-busy', !!e.querySelector('.is-up')); });;
-document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : duelNextPick(b.dataset.m2); }, true);;
+document.addEventListener('click', e=>{ const b = e.target && e.target.closest && e.target.closest('[data-m2]'); if(!b) return; e.preventDefault(); e.stopPropagation(); b.dataset.m2 === 'five' ? fiveTap() : b.dataset.m2 === 'seat' ? standsTake() : duelNextPick(b.dataset.m2); }, true);;
 const STANDS_MAX = 8, STANDS_BEAT_MS = 6000, STANDS = new Map();; let STAND = null;;
 var VOICE_LINES_KEY = 'bramblewood_voice_lines', barkBusyUntil = 0;;
 const BARK_KINDS = [

@@ -2476,9 +2476,11 @@ function castleEmoteShow(side, o){
 function castleFoeSay(m, id, ms){
   if(!m || m.mode === 'liveRanked' || !castleEmoteMode(m) || castleEmoteMuted() || (m._m1Foe || 0) >= 4) return false; m._m1Foe = (m._m1Foe || 0) + 1;
   clearTimeout(castleFoeSay.t); castleFoeSay.t = setTimeout(()=>{ if(matchState === m && !m.over) castleEmoteIn('B', {e: id, who: castleFoeCast(m)}); }, ms); return true; }
+async function duelShared(own, pub){ return crypto.subtle.deriveKey({name: 'ECDH', public: await crypto.subtle.importKey('raw', duelUnB64(pub), {name: 'ECDH', namedCurve: 'P-256'}, false, [])}, own, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
 function duelTransport(code){ return CoopM && sbClient && navigator.onLine !== false ? CoopM.supabaseTransport(sbClient, 'duel-' + code, {clean: netClean}) : null; }
 function duelName(){ return String((myProfile && myProfile.name) || TX('ui.multi1-guest')).slice(0, 24); }
 function duelUrl(code){ const u = new URL(/^https?:/.test(location.protocol) && !BW.packed ? location.origin + location.pathname : DUEL_LIVE_URL); u.searchParams.set('duel', code); if(myProfile && myProfile.name) u.searchParams.set('from', duelName()); return u.href; }
+async function duelHi(D){ const box = D.key ? await duelSeal(D.key, duelMe()) : ''; if(DUEL === D && D.net && D.state !== 'go') D.net.send({t:'hi', from: D.me, pub: D.keys.pub, box, hash: GD.defsHash + DUEL_RULES}); }
 function duelTwistBoard(k, engine, players, sideOf, stats){
   if(k === 'tiny') [1, 2].forEach(i=>{ const h = players[i].hq; h.hp = h.maxHp = Math.max(1, Math.ceil(h.maxHp / 2)); });
   if(k === 'bee') [1, 2].forEach(i=> engine.debugSpawnCard(players, sideOf, i, DUEL_BEE, 'center', stats, [])); }

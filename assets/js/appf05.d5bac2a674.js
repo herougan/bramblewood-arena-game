@@ -2807,11 +2807,12 @@ function duelRender(){
 function fivePaw(who){ const at = (x, y)=> (FIVE_PAW[y] || '')[x] || '.', px = (x, y)=> `M${x + 1} ${y + 1}h1v1h-1z`, d = {'#': '', o: '', k: ''};
   for(let y = -1; y <= FIVE_PAW.length - 1; y++) for(let x = -1; x <= 13; x++){ const c = at(x, y); if(c !== '.') d[c] += px(x, y); else if([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b])=> at(x + a, y + b) !== '.')) d.k += px(x, y); }
   const f = FIVE_FUR[who] || FIVE_FUR.courier; return `<svg viewBox="0 0 15 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a1a10" d="${d.k}"/><path fill="${f[0]}" d="${d['#']}"/><path fill="${f[1]}" d="${d.o}"/></svg>`; }
-function standsNo(D, to){ return {t:'no', from: D.me, to, why:'taken', names: [D.answer.host.name, D.foe || D.answer.you.name]}; }
+function standsNo(D, to){ return {t:'no', from: D.me, to, why:'taken', names: D.pair.map(x=> x.name)}; }
 function standsTagHTML(m){ const n = m.watch ? 0 : m.liveRole === 'host' ? (m.duel ? standsN() : 0) : m.eyes | 0; return m.watch ? `<span class="m2-eyes">👀 ${escapeHtml(TX('ui.multi2-watching'))}</span>` : n ? `<span class="m2-eyes" role="img" aria-label="${escapeAttr(TX('ui.multi2-eyes', {n}))}" title="${escapeAttr(TX('ui.multi2-eyes', {n}))}">👀 ${n}</span>` : ''; }
 function standsIn(msg){
-  const S = STAND; if(!S || !msg || (msg.t !== 'board' && msg.t !== 'blows' && msg.t !== 'gone')) return; const m = matchState, mine = m && m.watch && m.watch.seat === S; S.heard = Date.now(); if(m && !mine) return;
+  const S = STAND; if(!S || !msg || (msg.t !== 'board' && msg.t !== 'blows' && msg.t !== 'gone' && msg.t !== 'open')) return; const m = matchState, mine = m && m.watch && m.watch.seat === S; if(m && !mine) return;
   if(msg.t === 'gone'){ if(mine && !m.over && !(m._peerRound && m._peerRound.state && m._peerRound.state.over)  ){ showToast(TX('ui.multi2-ended'), 'warn'); endMatch(); } return; }
-  if(!/^link-[A-Z0-9]{4,6}-[a-z0-9]{1,9}$/.test(msg.id)) return; if(!mine || m.liveMatchId !== msg.id){ if(msg.t !== 'board' || !msg.s || msg.s.over || (mine && !m.over)) return; standsOpen(S, msg); }
+  if(msg.t === 'open'){ const el = mine && m.over && !S.open && document.querySelector('.m2-stay'); if(el){ S.open = String(msg.name || '').slice(0, 24) || TX('ui.multi1-guest'); el.outerHTML = standsStayHTML(m); } return; }
+  if(!/^[a-z0-9]{16}$/.test(msg.id)) return; if(!mine || m.liveMatchId !== msg.id){ if(msg.t !== 'board' || !msg.s || msg.s.over || (mine && !m.over)) return; standsOpen(S, msg); }
   if(msg.t === 'board') applyLiveStateSnapshot(msg.s); else liveRoundIn(msg.p); }
 function rankLoad(){ let raw = null; try{ raw = localStorage.getItem(RANK_KEY); }catch(e){} return rankParse(raw); }
