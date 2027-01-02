@@ -1,0 +1,826 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T09:09:30.447Z",
+ "fingerprint": "23c5a1c12d0c",
+ "map": {
+  "id": "mfs",
+  "num": 22,
+  "name": "Frostbitten Shore"
+ },
+ "level": 1,
+ "pool": [
+  "anhinga-spearbird",
+  "arctic-tern",
+  "bearded-seal",
+  "beluga",
+  "blue-ringed-octopus",
+  "cave-warlord",
+  "dust-hyena",
+  "great-crested-grebe",
+  "greenland-shark",
+  "grey-seal-bull",
+  "harbor-seal",
+  "hoopoe-herald",
+  "ice-petrel",
+  "krill-swarm",
+  "lemming-swarm",
+  "owl-sentinel",
+  "polar-bear",
+  "puffin-diver",
+  "ringed-seal",
+  "siege-rhino",
+  "snow-bunting-archer",
+  "stoat-cutthroat",
+  "walrus-icebreaker",
+  "whale-shark",
+  "wolf-spider-mother",
+  "yellow-bellied-sea-snake"
+ ],
+ "poolNames": [
+  "Anhinga",
+  "Arctic Tern",
+  "Bearded Seal",
+  "Beluga",
+  "Blue-ringed Octopus",
+  "Cave Warlord",
+  "Spotted Hyena",
+  "Grebe",
+  "Greenland Shark",
+  "Grey Seal",
+  "Harbor Seal",
+  "Hoopoe",
+  "Snow Petrel",
+  "Krill",
+  "Lemming",
+  "Owl Sentinel",
+  "Polar Bear",
+  "Atlantic Puffin",
+  "Ringed Seal",
+  "Armoured Rhino",
+  "Snow Bunting Archer",
+  "Stoat",
+  "Walrus",
+  "Whale Shark",
+  "Wolf Spider",
+  "Sea Snake"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "arctic-tern",
+   "bearded-seal",
+   "beluga",
+   "cave-warlord",
+   "greenland-shark",
+   "grey-seal-bull",
+   "harbor-seal",
+   "ice-petrel",
+   "lemming-swarm",
+   "owl-sentinel",
+   "polar-bear",
+   "puffin-diver",
+   "ringed-seal",
+   "walrus-icebreaker"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 12000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:61-1",
+   "label": "vs 61-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:61-2",
+   "label": "vs 61-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:61-3",
+   "label": "vs 61-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:61-4",
+   "label": "vs 61-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:61-5",
+   "label": "vs 61-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:61-6",
+   "label": "vs 61-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:61-7",
+   "label": "vs 61-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 61-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road22",
+   "label": "vs reference deck (Map 22) under 61-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 61-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "anhinga-spearbird",
+    "bearded-seal",
+    "beluga",
+    "blue-ringed-octopus",
+    "cave-warlord",
+    "great-crested-grebe",
+    "greenland-shark",
+    "grey-seal-bull",
+    "harbor-seal",
+    "ice-petrel",
+    "owl-sentinel",
+    "polar-bear",
+    "puffin-diver",
+    "ringed-seal",
+    "siege-rhino",
+    "snow-bunting-archer",
+    "stoat-cutthroat",
+    "walrus-icebreaker",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "arctic-tern",
+    "dust-hyena",
+    "hoopoe-herald",
+    "krill-swarm",
+    "lemming-swarm"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "anhinga-spearbird",
+    "bearded-seal",
+    "beluga",
+    "great-crested-grebe",
+    "greenland-shark",
+    "grey-seal-bull",
+    "harbor-seal",
+    "krill-swarm",
+    "puffin-diver",
+    "ringed-seal",
+    "whale-shark",
+    "yellow-bellied-sea-snake"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 9,
+   "moves": 6,
+   "games": 3040,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 9,
+   "moves": 5,
+   "games": 3000,
+   "apartFromEarlier": 12
+  },
+  {
+   "focus": "family:tide",
+   "steps": 9,
+   "moves": 5,
+   "games": 3040,
+   "apartFromEarlier": 9
+  },
+  {
+   "focus": "open",
+   "steps": 10,
+   "moves": 6,
+   "games": 3200,
+   "apartFromEarlier": 6
+  }
+ ],
+ "apart": 6,
+ "seconds": 372,
+ "games": 12920,
+ "decks": [
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (15 copies at 0 Lumber)",
+    "tide x9",
+    "swarm x8"
+   ],
+   "deck": {
+    "arctic-tern": 4,
+    "bearded-seal": 2,
+    "greenland-shark": 3,
+    "hoopoe-herald": 3,
+    "krill-swarm": 4,
+    "lemming-swarm": 4
+   },
+   "cards": [
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "lemming-swarm",
+     "name": "Lemming",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "greenland-shark",
+     "name": "Greenland Shark",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "hoopoe-herald",
+     "name": "Hoopoe",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "bearded-seal",
+     "name": "Bearded Seal",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "uncommon"
+    }
+   ],
+   "score": 0.9375,
+   "ci": [
+    0.9086,
+    0.9664
+   ],
+   "avgLumber": 0.25,
+   "avgWait": 0.75,
+   "curve": {
+    "0": 15,
+    "1": 5
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 9
+    },
+    {
+     "f": "swarm",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:61-1",
+     "label": "vs 61-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-2",
+     "label": "vs 61-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-3",
+     "label": "vs 61-3 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-4",
+     "label": "vs 61-4 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-5",
+     "label": "vs 61-5 elite's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-6",
+     "label": "vs 61-6 elite's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-7",
+     "label": "vs 61-7 miniboss's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 61-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road22",
+     "label": "vs reference deck (Map 22) under 61-2's field",
+     "p": 0.7083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 61-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)",
+    "tide x11",
+    "swarm x10"
+   ],
+   "deck": {
+    "arctic-tern": 3,
+    "krill-swarm": 4,
+    "lemming-swarm": 4,
+    "ringed-seal": 4,
+    "wolf-spider-mother": 2,
+    "yellow-bellied-sea-snake": 3
+   },
+   "cards": [
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "lemming-swarm",
+     "name": "Lemming",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ringed-seal",
+     "name": "Ringed Seal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "yellow-bellied-sea-snake",
+     "name": "Sea Snake",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.9,
+   "ci": [
+    0.865,
+    0.935
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 11
+    },
+    {
+     "f": "swarm",
+     "n": 10
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:61-1",
+     "label": "vs 61-1 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-2",
+     "label": "vs 61-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-3",
+     "label": "vs 61-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-4",
+     "label": "vs 61-4 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-5",
+     "label": "vs 61-5 elite's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-6",
+     "label": "vs 61-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-7",
+     "label": "vs 61-7 miniboss's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 61-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road22",
+     "label": "vs reference deck (Map 22) under 61-2's field",
+     "p": 0.5833,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 61-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  },
+  {
+   "focus": "big",
+   "labels": [
+    "big (9 copies at 1+ Lumber, average 0.5)",
+    "swarm x11",
+    "tide x8"
+   ],
+   "deck": {
+    "dust-hyena": 3,
+    "krill-swarm": 4,
+    "lemming-swarm": 4,
+    "ringed-seal": 4,
+    "walrus-icebreaker": 2,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "lemming-swarm",
+     "name": "Lemming",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "ringed-seal",
+     "name": "Ringed Seal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.8792,
+   "ci": [
+    0.8431,
+    0.9153
+   ],
+   "avgLumber": 0.45,
+   "avgWait": 0.55,
+   "curve": {
+    "0": 11,
+    "1": 9
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "swarm",
+     "n": 11
+    },
+    {
+     "f": "tide",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:61-1",
+     "label": "vs 61-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-2",
+     "label": "vs 61-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-3",
+     "label": "vs 61-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-4",
+     "label": "vs 61-4 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-5",
+     "label": "vs 61-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-6",
+     "label": "vs 61-6 elite's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-7",
+     "label": "vs 61-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 61-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road22",
+     "label": "vs reference deck (Map 22) under 61-2's field",
+     "p": 0.4167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 61-3's field",
+     "p": 0.9583,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "big (12 copies at 1+ Lumber, average 0.6)",
+    "tide x14"
+   ],
+   "deck": {
+    "arctic-tern": 4,
+    "beluga": 3,
+    "greenland-shark": 3,
+    "harbor-seal": 4,
+    "krill-swarm": 4,
+    "walrus-icebreaker": 2
+   },
+   "cards": [
+    {
+     "id": "arctic-tern",
+     "name": "Arctic Tern",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "harbor-seal",
+     "name": "Harbor Seal",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "beluga",
+     "name": "Beluga",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "greenland-shark",
+     "name": "Greenland Shark",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    },
+    {
+     "id": "walrus-icebreaker",
+     "name": "Walrus",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.825,
+   "ci": [
+    0.782,
+    0.868
+   ],
+   "avgLumber": 0.6,
+   "avgWait": 1.35,
+   "curve": {
+    "0": 8,
+    "1": 12
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 14
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:61-1",
+     "label": "vs 61-1 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-2",
+     "label": "vs 61-2 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-3",
+     "label": "vs 61-3 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-4",
+     "label": "vs 61-4 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-5",
+     "label": "vs 61-5 elite's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-6",
+     "label": "vs 61-6 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:61-7",
+     "label": "vs 61-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 61-1's field",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road22",
+     "label": "vs reference deck (Map 22) under 61-2's field",
+     "p": 0.3333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 61-3's field",
+     "p": 0.875,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 13
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mfs --pool anhinga-spearbird,arctic-tern,bearded-seal,beluga,blue-ringed-octopus,cave-warlord,dust-hyena,great-crested-grebe,greenland-shark,grey-seal-bull,harbor-seal,hoopoe-herald,ice-petrel,krill-swarm,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,siege-rhino,snow-bunting-archer,stoat-cutthroat,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 12000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor arctic-tern,bearded-seal,beluga,cave-warlord,greenland-shark,grey-seal-bull,harbor-seal,ice-petrel,lemming-swarm,owl-sentinel,polar-bear,puffin-diver,ringed-seal,walrus-icebreaker --anchor-min 10 --level 1 --mode map-true"
+}

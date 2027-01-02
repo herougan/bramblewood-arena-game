@@ -1,0 +1,821 @@
+{
+ "tool": "tools/bench/bench.js deck 1.0.0 (2026-10-28, TOOLS1)",
+ "generated": "2027-01-02T09:32:30.235Z",
+ "fingerprint": "2e572d09c010",
+ "map": {
+  "id": "mtp",
+  "num": 23,
+  "name": "The Tide Pools"
+ },
+ "level": 1,
+ "pool": [
+  "beluga",
+  "blue-ringed-octopus",
+  "cleaner-wrasse",
+  "crown-of-thorns-star",
+  "dust-hyena",
+  "giant-clam",
+  "grey-seal-bull",
+  "krill-swarm",
+  "limpet-clinger",
+  "moon-jelly",
+  "pincushion-urchin",
+  "rock-pool-starfish",
+  "sea-cucumber",
+  "sea-hare",
+  "shingle-urchin",
+  "siege-rhino",
+  "stoat-cutthroat",
+  "swordfish-spearman",
+  "tide-pool-crab",
+  "tidepool-trapper-crab",
+  "walrus-icebreaker",
+  "whale-shark",
+  "wolf-spider-mother",
+  "yellow-bellied-sea-snake"
+ ],
+ "poolNames": [
+  "Beluga",
+  "Blue-ringed Octopus",
+  "Cleaner Wrasse",
+  "Crown-of-thorns Star",
+  "Spotted Hyena",
+  "Giant Clam",
+  "Grey Seal",
+  "Krill",
+  "Limpet",
+  "Moon Jelly",
+  "Pincushion Urchin",
+  "Common Starfish",
+  "Sea Cucumber",
+  "Sea Hare",
+  "Shingle Urchin",
+  "Armoured Rhino",
+  "Stoat",
+  "Swordfish",
+  "Tide Pool Crab",
+  "Tidepool Trapper Crab",
+  "Walrus",
+  "Whale Shark",
+  "Wolf Spider",
+  "Sea Snake"
+ ],
+ "rule": {
+  "maxUnique": 6,
+  "maxCopies": 4,
+  "size": 20,
+  "anchor": [
+   "beluga",
+   "cleaner-wrasse",
+   "giant-clam",
+   "limpet-clinger",
+   "moon-jelly",
+   "pincushion-urchin",
+   "rock-pool-starfish",
+   "sea-cucumber",
+   "sea-hare",
+   "shingle-urchin",
+   "tide-pool-crab",
+   "tidepool-trapper-crab"
+  ],
+  "anchorMin": 10
+ },
+ "settings": {
+  "seed": "deck1",
+  "budget": 6000,
+  "finalGames": 24,
+  "roadWeight": 0,
+  "mode": "map-true"
+ },
+ "gauntlet": [
+  {
+   "key": "mirror|fight:62-1",
+   "label": "vs 62-1 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:62-2",
+   "label": "vs 62-2 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:62-3",
+   "label": "vs 62-3 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:62-4",
+   "label": "vs 62-4 skirmish's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:62-5",
+   "label": "vs 62-5 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:62-6",
+   "label": "vs 62-6 elite's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|fight:62-7",
+   "label": "vs 62-7 miniboss's deck",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:starter",
+   "label": "vs reference starter deck under 62-1's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:road23",
+   "label": "vs reference deck (Map 23) under 62-2's field",
+   "weight": 0.1
+  },
+  {
+   "key": "mirror|ref:expected",
+   "label": "vs expected player deck (expectedPlayerDeck) under 62-3's field",
+   "weight": 0.1
+  }
+ ],
+ "focuses": [
+  {
+   "id": "big",
+   "label": "big (1+ Lumber cards)",
+   "cards": [
+    "beluga",
+    "blue-ringed-octopus",
+    "cleaner-wrasse",
+    "crown-of-thorns-star",
+    "giant-clam",
+    "grey-seal-bull",
+    "sea-cucumber",
+    "shingle-urchin",
+    "siege-rhino",
+    "stoat-cutthroat",
+    "swordfish-spearman",
+    "walrus-icebreaker",
+    "whale-shark",
+    "wolf-spider-mother",
+    "yellow-bellied-sea-snake"
+   ],
+   "need": 8
+  },
+  {
+   "id": "swarm",
+   "label": "swarm (0-Lumber cards)",
+   "cards": [
+    "dust-hyena",
+    "krill-swarm",
+    "limpet-clinger",
+    "moon-jelly",
+    "pincushion-urchin",
+    "rock-pool-starfish",
+    "sea-hare",
+    "tide-pool-crab",
+    "tidepool-trapper-crab"
+   ],
+   "need": 14
+  },
+  {
+   "id": "family:tide",
+   "label": "tide (skill family)",
+   "cards": [
+    "beluga",
+    "crown-of-thorns-star",
+    "giant-clam",
+    "grey-seal-bull",
+    "krill-swarm",
+    "limpet-clinger",
+    "moon-jelly",
+    "pincushion-urchin",
+    "rock-pool-starfish",
+    "sea-cucumber",
+    "shingle-urchin",
+    "swordfish-spearman",
+    "tide-pool-crab",
+    "whale-shark",
+    "yellow-bellied-sea-snake"
+   ],
+   "need": 8
+  },
+  {
+   "id": "open",
+   "label": "open (the strongest deck)",
+   "cards": null,
+   "need": 0
+  }
+ ],
+ "searches": [
+  {
+   "focus": "big",
+   "steps": 4,
+   "moves": 3,
+   "games": 1520,
+   "apartFromEarlier": null
+  },
+  {
+   "focus": "swarm",
+   "steps": 4,
+   "moves": 3,
+   "games": 1540,
+   "apartFromEarlier": 10
+  },
+  {
+   "focus": "family:tide",
+   "steps": 4,
+   "moves": 2,
+   "games": 1500,
+   "apartFromEarlier": 6
+  },
+  {
+   "focus": "open",
+   "steps": 5,
+   "moves": 2,
+   "games": 1660,
+   "apartFromEarlier": 6
+  }
+ ],
+ "apart": 6,
+ "seconds": 587,
+ "games": 6860,
+ "decks": [
+  {
+   "focus": "big",
+   "labels": [
+    "big (8 copies at 1 Lumber, average 0.4)",
+    "tide x17"
+   ],
+   "deck": {
+    "dust-hyena": 3,
+    "giant-clam": 4,
+    "krill-swarm": 4,
+    "moon-jelly": 4,
+    "sea-cucumber": 4,
+    "tide-pool-crab": 1
+   },
+   "cards": [
+    {
+     "id": "giant-clam",
+     "name": "Giant Clam",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "moon-jelly",
+     "name": "Moon Jelly",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "sea-cucumber",
+     "name": "Sea Cucumber",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "tide-pool-crab",
+     "name": "Tide Pool Crab",
+     "copies": 1,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.8458,
+   "ci": [
+    0.8077,
+    0.884
+   ],
+   "avgLumber": 0.4,
+   "avgWait": 0.8,
+   "curve": {
+    "0": 12,
+    "1": 8
+   },
+   "resourceMakers": 3,
+   "families": [
+    {
+     "f": "tide",
+     "n": 17
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:62-1",
+     "label": "vs 62-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-2",
+     "label": "vs 62-2 skirmish's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-3",
+     "label": "vs 62-3 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-4",
+     "label": "vs 62-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-5",
+     "label": "vs 62-5 elite's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-6",
+     "label": "vs 62-6 elite's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-7",
+     "label": "vs 62-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 62-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road23",
+     "label": "vs reference deck (Map 23) under 62-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 62-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 6
+  },
+  {
+   "focus": "swarm",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "tide x13",
+    "armor x11"
+   ],
+   "deck": {
+    "giant-clam": 3,
+    "krill-swarm": 3,
+    "moon-jelly": 3,
+    "tide-pool-crab": 4,
+    "tidepool-trapper-crab": 4,
+    "wolf-spider-mother": 3
+   },
+   "cards": [
+    {
+     "id": "tide-pool-crab",
+     "name": "Tide Pool Crab",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "tidepool-trapper-crab",
+     "name": "Tidepool Trapper Crab",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "giant-clam",
+     "name": "Giant Clam",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "moon-jelly",
+     "name": "Moon Jelly",
+     "copies": 3,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "wolf-spider-mother",
+     "name": "Wolf Spider",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "rare"
+    }
+   ],
+   "score": 0.8375,
+   "ci": [
+    0.7988,
+    0.8762
+   ],
+   "avgLumber": 0.3,
+   "avgWait": 0.6,
+   "curve": {
+    "0": 14,
+    "1": 6
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 13
+    },
+    {
+     "f": "armor",
+     "n": 11
+    },
+    {
+     "f": "swarm",
+     "n": 6
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:62-1",
+     "label": "vs 62-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-2",
+     "label": "vs 62-2 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-3",
+     "label": "vs 62-3 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-4",
+     "label": "vs 62-4 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-5",
+     "label": "vs 62-5 elite's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-6",
+     "label": "vs 62-6 elite's deck",
+     "p": 0.6667,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-7",
+     "label": "vs 62-7 miniboss's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 62-1's field",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road23",
+     "label": "vs reference deck (Map 23) under 62-2's field",
+     "p": 0.2917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 62-3's field",
+     "p": 0.9167,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 12
+  },
+  {
+   "focus": "family:tide",
+   "labels": [
+    "swarm (14 copies at 0 Lumber)",
+    "economy (4 resource makers)",
+    "tide x13"
+   ],
+   "deck": {
+    "cleaner-wrasse": 3,
+    "dust-hyena": 4,
+    "giant-clam": 3,
+    "krill-swarm": 4,
+    "limpet-clinger": 2,
+    "moon-jelly": 4
+   },
+   "cards": [
+    {
+     "id": "dust-hyena",
+     "name": "Spotted Hyena",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "moon-jelly",
+     "name": "Moon Jelly",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "cleaner-wrasse",
+     "name": "Cleaner Wrasse",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "giant-clam",
+     "name": "Giant Clam",
+     "copies": 3,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "limpet-clinger",
+     "name": "Limpet",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    }
+   ],
+   "score": 0.8333,
+   "ci": [
+    0.7946,
+    0.8721
+   ],
+   "avgLumber": 0.3,
+   "avgWait": 0.65,
+   "curve": {
+    "0": 14,
+    "1": 6
+   },
+   "resourceMakers": 4,
+   "families": [
+    {
+     "f": "tide",
+     "n": 13
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:62-1",
+     "label": "vs 62-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-2",
+     "label": "vs 62-2 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-3",
+     "label": "vs 62-3 skirmish's deck",
+     "p": 0.875,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-4",
+     "label": "vs 62-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-5",
+     "label": "vs 62-5 elite's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-6",
+     "label": "vs 62-6 elite's deck",
+     "p": 0.8333,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-7",
+     "label": "vs 62-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 62-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road23",
+     "label": "vs reference deck (Map 23) under 62-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 62-3's field",
+     "p": 0.8333,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 9
+  },
+  {
+   "focus": "open",
+   "labels": [
+    "big (10 copies at 1 Lumber, average 0.5)",
+    "tide x18",
+    "armor x8"
+   ],
+   "deck": {
+    "giant-clam": 4,
+    "krill-swarm": 4,
+    "limpet-clinger": 4,
+    "moon-jelly": 2,
+    "sea-cucumber": 4,
+    "siege-rhino": 2
+   },
+   "cards": [
+    {
+     "id": "giant-clam",
+     "name": "Giant Clam",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "common"
+    },
+    {
+     "id": "krill-swarm",
+     "name": "Krill",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "limpet-clinger",
+     "name": "Limpet",
+     "copies": 4,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "sea-cucumber",
+     "name": "Sea Cucumber",
+     "copies": 4,
+     "cost": 1,
+     "rarity": "uncommon"
+    },
+    {
+     "id": "moon-jelly",
+     "name": "Moon Jelly",
+     "copies": 2,
+     "cost": 0,
+     "rarity": "common"
+    },
+    {
+     "id": "siege-rhino",
+     "name": "Armoured Rhino",
+     "copies": 2,
+     "cost": 1,
+     "rarity": "veryrare"
+    }
+   ],
+   "score": 0.8167,
+   "ci": [
+    0.7771,
+    0.8562
+   ],
+   "avgLumber": 0.5,
+   "avgWait": 1,
+   "curve": {
+    "0": 10,
+    "1": 10
+   },
+   "resourceMakers": 0,
+   "families": [
+    {
+     "f": "tide",
+     "n": 18
+    },
+    {
+     "f": "armor",
+     "n": 8
+    }
+   ],
+   "perOpponent": [
+    {
+     "entry": "mirror|fight:62-1",
+     "label": "vs 62-1 skirmish's deck",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-2",
+     "label": "vs 62-2 skirmish's deck",
+     "p": 0.7917,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-3",
+     "label": "vs 62-3 skirmish's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-4",
+     "label": "vs 62-4 skirmish's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-5",
+     "label": "vs 62-5 elite's deck",
+     "p": 1,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-6",
+     "label": "vs 62-6 elite's deck",
+     "p": 0.75,
+     "n": 24
+    },
+    {
+     "entry": "mirror|fight:62-7",
+     "label": "vs 62-7 miniboss's deck",
+     "p": 0.9167,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:starter",
+     "label": "vs reference starter deck under 62-1's field",
+     "p": 0.9583,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:road23",
+     "label": "vs reference deck (Map 23) under 62-2's field",
+     "p": 0.2083,
+     "n": 24
+    },
+    {
+     "entry": "mirror|ref:expected",
+     "label": "vs expected player deck (expectedPlayerDeck) under 62-3's field",
+     "p": 0.6667,
+     "n": 24
+    }
+   ],
+   "copiesApartFromOpen": 0
+  }
+ ],
+ "reproduce": "node tools/bench/bench.js deck --map mtp --pool beluga,blue-ringed-octopus,cleaner-wrasse,crown-of-thorns-star,dust-hyena,giant-clam,grey-seal-bull,krill-swarm,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,siege-rhino,stoat-cutthroat,swordfish-spearman,tide-pool-crab,tidepool-trapper-crab,walrus-icebreaker,whale-shark,wolf-spider-mother,yellow-bellied-sea-snake --max-unique 6 --max-copies 4 --budget 6000 --final-games 24 --seed deck1 --focus big,swarm,family:tide,open --anchor beluga,cleaner-wrasse,giant-clam,limpet-clinger,moon-jelly,pincushion-urchin,rock-pool-starfish,sea-cucumber,sea-hare,shingle-urchin,tide-pool-crab,tidepool-trapper-crab --anchor-min 10 --level 1 --mode map-true"
+}
