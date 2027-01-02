@@ -1536,6 +1536,17 @@ function defaultAvatar(){
 }
 function saveAvatar(a){ try{ localStorage.setItem(AVATAR_KEY, JSON.stringify(a)); }catch(e){} }
 function p3BackCls(L){ return L && L.back ? ' p3b p3b-' + p3Slug(L.back) : ''; }
+function hint1Rule(D, deck, leader, own, cap, score, o){
+  o = Object.assign({over: 0.5, list: HINT1_CARDS, out: 'dear', ok: ()=> true}, o);
+  const size = Object.values(deck).reduce((t, k)=> t + k, 0), lumber = Object.entries(deck).reduce((t, [id, k])=> t + k * ((D[id] || {}).cost || 0), 0);
+  if(!(lumber / size > o.over)) return null;
+  const card = o.list.find(id=> D[id] && id !== leader && !(D[id].cost > 0) && !D[id].stoneCost && Math.min(own(id), cap(id)) - (deck[id] || 0) >= 3 && o.ok(id)); if(!card) return null;
+  const d = Object.assign({}, deck), out = {}, cost = id=> (D[id] || {}).cost || 0, sc = id=> D[id] ? score(id) : 0;
+  const by = o.out === 'dear' ? (a, b)=> cost(b) - cost(a) || sc(a) - sc(b) || (a < b ? -1 : 1) : (a, b)=> sc(a) - sc(b) || (a < b ? -1 : 1);
+  for(let i = 0; i < 3; i++){ const ids = Object.keys(d).filter(id=> id !== card), spare = ids.filter(id=> d[id] > 1), x = (o.out === 'dear' && spare.length ? spare : ids).sort(by)[0]; out[x] = (out[x] || 0) + 1; if(!--d[x]) delete d[x]; }
+  d[card] = (d[card] || 0) + 3; return {card, out, deck: d};
+}
+function hint1Load(){ let s = null; try{ s = JSON.parse(localStorage.getItem(HINT1_KEY)); }catch(e){} return Object.assign({losses: {}, seen: [], no: 0}, s); }
 function wireBattleLogScroll(){
   const log = document.getElementById('battleLog'); if(!log || log.dataset.pinWired) return; log.dataset.pinWired = '1';
   log.addEventListener('scroll', ()=>{ if(!log.clientHeight || !log.isConnected) return; battleLogPinned = battleLogAtBottom(log); battleLogScrollTop = log.scrollTop; if(battleLogPinned) log._setTop = log.scrollTop; }, {passive:true});

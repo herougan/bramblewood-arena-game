@@ -8027,5 +8027,10 @@
  "Watching: {n}": "Penonton: {n}",
  "Stay here: their next fight shows by itself.": "Tetap di sini: laga berikutnya muncul sendiri.",
  "{name} wins!": "{name} menang!",
- "Their fight has ended.": "Laga mereka sudah selesai."
+ "Their fight has ended.": "Laga mereka sudah selesai.",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "Kartumu butuh banyak kayu, jadi tertahan di tangan. Kamu punya {n}× {name}: tanpa kayu.",
+ "Put 3 in": "Masukkan 3",
+ "Not now": "Nanti saja",
+ "Done. Your deck has {n}× {name}.": "Selesai. Dekmu punya {n}× {name}.",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Kartumu menunggu kayu di tangan. Kamu punya {n}× {name}: tanpa kayu."
 }

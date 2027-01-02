@@ -4116,10 +4116,10 @@ function deckSwapSuggestion(outId, skip){
     eligible: swapEligibleDef, copyLimit: id=> deckCopyLimit(id, defs), costBracket: swapCostBracket, levelOf: getCardLevel, leaderId: myLeaderId, only: outId}, skip);
 }
 function deckSwapApply(s){
-  const was = [s.out, s.in].map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
-  myDeckCounts[s.out]--; if(myDeckCounts[s.out] <= 0) delete myDeckCounts[s.out];
-  myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + 1;
-  setDeckCopyPicks(s.out, was[0].picks.slice(0, myDeckCounts[s.out] | 0));
+  const outs = s.outs || {[s.out]: 1}, was = Object.keys(outs).concat(s.in).map(id=> ({id, n: myDeckCounts[id] | 0, picks: deckCopyPicks(id)}));
+  Object.entries(outs).forEach(([id, k])=>{ myDeckCounts[id] -= k; if(myDeckCounts[id] <= 0) delete myDeckCounts[id]; });
+  myDeckCounts[s.in] = (myDeckCounts[s.in] | 0) + (s.n || 1);
+  was.forEach(w=>{ if(outs[w.id]) setDeckCopyPicks(w.id, w.picks.slice(0, myDeckCounts[w.id] | 0)); });
   saveMyDeck(); renderMyDeckPanels();
   return ()=>{ was.forEach(w=>{ if(w.n) myDeckCounts[w.id] = w.n; else delete myDeckCounts[w.id]; setDeckCopyPicks(w.id, w.picks); }); saveMyDeck(); renderMyDeckPanels(); };
 }

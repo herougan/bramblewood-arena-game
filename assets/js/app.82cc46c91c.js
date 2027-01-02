@@ -7373,6 +7373,8 @@ let p3FarewellAt = 0;;
 const ANIM2_K = {gap: 0.6, swing: 0.6, cue: 0.4, windup: 0.5, strike: 0.7};;
 let ANIM2_NOW = false;;
 let VIS4_AVA = null;;
+const HINT1_CARDS = ['cave-pseudoscorpion', 'pike-lancer', 'newt-doctor', 'snail-mail', 'cone-cutter-squirrel', 'owl-fletcher', 'royal-flush-sea-slug', 'field-mouse', 'bee-drone', 'night-watchman', 'field-crow'];;
+const HINT1_KEY = 'bramblewood_hint1_v1';;
 document.addEventListener('keydown', e=>{
   const t = e.target; if(!t || !t.matches || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
   if(e.key === 'Enter' || e.key === ' '){ if(t.matches('.energy-pill:not(.raid-points-pill), .wls-compact > span, .board-card.slot-target, #leaderWidget.summonable'  )){ e.preventDefault(); t.click(); } return; }

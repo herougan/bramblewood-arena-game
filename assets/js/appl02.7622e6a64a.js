@@ -8019,6 +8019,7 @@ function avatarUnlockIds(){
 function snapshotUnlocks(){ return {fights: visibleFightKeys(), maps: unlockedMapIds(), av: avatarUnlockIds()}; }
 function eng24DefeatAdviceOk(){ try{ const sp = FEATURE_SPOTS.find(x=> x.key === 'deck'); return tabOpen('deck') || (loadTutorialDone() && spotAvailable(sp, loadConquestProgress())); }catch(e){ return true; } }
 function lossTipHTML(m){
+  if(m.hint1) return `<div class="loss-tip hint1"><div class="loss-tip-body"><div class="hint1-body">${hint1BodyHTML(m.hint1)}</div>${'<button type="button" class="btn small" id="wlReworkDeckBtn">' + TX('results.rework-my-deck') + '</button>'}</div></div>`;
   const enemy = m.players[2].hq, mine = m.players[1].hq;
   const enemyLeft = enemy.maxHp ? enemy.hp / enemy.maxHp : 1;
   let tip; const canDeck = eng24DefeatAdviceOk();

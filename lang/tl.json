@@ -8026,5 +8026,10 @@
  "Watching: {n}": "Nanonood: {n}",
  "Stay here: their next fight shows by itself.": "Manatili: kusang lalabas ang susunod nilang laban.",
  "{name} wins!": "Panalo si {name}!",
- "Their fight has ended.": "Tapos na ang laban nila."
+ "Their fight has ended.": "Tapos na ang laban nila.",
+ "Your cards cost a lot of Lumber, so they wait in your hand. You have {n}× {name}: no Lumber needed.": "Mahal sa troso ang mga baraha mo kaya naghihintay sila sa kamay mo. Mayroon kang {n}× {name}: walang trosong kailangan.",
+ "Put 3 in": "Ipasok ang 3",
+ "Not now": "Huwag muna",
+ "Done. Your deck has {n}× {name}.": "Tapos na. May {n}× {name} na ang deck mo.",
+ "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.": "Naghihintay ng troso ang mga baraha mo. May {n}× {name} ka: walang kailangang troso."
 }

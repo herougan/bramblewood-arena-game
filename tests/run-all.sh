@@ -846,3 +846,4 @@ run node tests/opt22-2027-01-01.js  # 2027-01-01 (package OPT22; playwright): a 
 run node tests/idle1-2027-01-01.js  # 2027-01-01 (package IDLE1; playwright): the creatures breathe, one idle beat at a time; numbers still; a round, Low, None, reduced motion, data saver
 run node tests/open1-2027-01-02.js  # 2027-01-02 (package OPEN1; playwright): the chest opens on three taps; every kind of cosmetic arrives its own way, one button, a shelf, all the ways in
 run node tests/playfix1-2027-01-02.js # 2027-01-02 (package PLAYFIX1; playwright): the speed plate after the versus card; talks wait for the results and stay with their fight and map; the Camp hint only while true; album names whole; a skill tip says its number; one Keep
+run node tests/hint1-2027-01-02.js # 2027-01-02 (package HINT1; playwright): the cheap card you already own after a second loss: the rule, Put 3 in, Undo, once a fight, in view on a phone

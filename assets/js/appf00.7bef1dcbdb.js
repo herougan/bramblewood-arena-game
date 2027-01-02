@@ -2124,6 +2124,15 @@ function cos2ShowSoon(tries){
     if(ready){ cos2SwapWait = 0; const b = cos2Pending.splice(0), k = Math.max(0, b.findIndex(x=> x.kind === 'pack')); cos2Reveal(b.splice(k, 1)[0], b); } else cos2ShowSoon(tries + 1); }, tries > 300 ? 3000 : tries ? 400 : 900);
 }
 function expCosSync(p){ p = p || expProgPeek(); if(!p) return []; const owned = COS.load().owned; return BramblewoodExProgress.itemsEarned(p).filter(id=> !owned[id] && COS.grant(id, 'expedition')); }
+function hint1BodyHTML(h){
+  const defs = getCardDefs(), tile = id=> cardTileHTML(defs[id], {inPlay: true, size: 'compact'}), name = _t(defs[h.card].name);
+  const btn = (act, key, cls)=> `<button type="button" class="btn small ${cls}" data-h1="${act}">${escapeHtml(TX(key))}</button>`;
+  if(h.undo) return `<p role="status">✓ ${escapeHtml(TX('ui.hint1-done', {n: h.deck[h.card], name}))}</p><div class="hint1-acts">${btn('undo', 'ui.deck2-undo', '')}</div>`;
+  const fig = (id, k, cls)=> `<figure class="${cls}">${tile(id)}<figcaption>${escapeHtml(k)}</figcaption></figure>`;
+  return `<p>${escapeHtml(TX('ui.hint1-why', {n: h.have, name}))}</p>
+    <div class="hint1-row">${fig(h.card, TX('ui.deck2-in') + ' ×3', 'is-in')}${Object.entries(h.out).map(([id, k])=> fig(id, TX('ui.deck2-out') + ' ×' + k, 'is-out')).join('')}</div>
+    <div class="hint1-acts">${btn('put', 'ui.hint1-put', 'primary')}${btn('later', 'ui.hint1-later', '')}</div>`;
+}
 function pl2BrambleMendFx(el){
   const tile = pl2BrambleTile(el); if(!tile || reducedMotion()) return;
   pl2BrambleChips(tile, {n: 5, dir: 'in'});

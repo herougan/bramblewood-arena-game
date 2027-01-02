@@ -6398,7 +6398,11 @@ const TEXT = /*TEXT-TABLE-START*/{
   "ui.bst-a-true": "As I said. Here it is.",
   "ui.bst-a-here": "A lie? Look here.",
   "ui.bst-won": "Right! +{n} Shield for your bramble",
-  "ui.bst-lost": "Wrong. +{n} Shield for their bramble"
+  "ui.bst-lost": "Wrong. +{n} Shield for their bramble",
+  "ui.hint1-why": "Your cards wait in your hand for Lumber. You have {n}× {name}: it needs none.",
+  "ui.hint1-put": "Put 3 in",
+  "ui.hint1-later": "Not now",
+  "ui.hint1-done": "Done. Your deck has {n}× {name}."
 }/*TEXT-TABLE-END*/;
 function fill(s, v){ return v ? String(s).replace(/\{(\w+)\}/g, (m, k)=> v[k] != null ? v[k] : k === 's' && v.n != null ? (Number(v.n) === 1 ? '' : 's') : m) : s; } // 2026-12-24 (SKTEXT1): {s} with no s given follows {n} (an English plural ending)
 // 2026-12-31 (package OPT15): the built page starts with the texts a start names; the others come with the late files ("words", tools/build/pieces.py words). Asked for one before that, it is read there and then.
