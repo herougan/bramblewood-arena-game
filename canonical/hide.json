@@ -1,5 +1,5 @@
 {
- "_about": "HIDE1 (2027-01-02): where a creature can hide in twelve of the battle paintings, marked by hand in the painting's own pixels (256 x 256). x: the left edge of the part a phone shows (184 wide; a wide screen shows it all). sky: above this line a tap startles a bird. wet: water, as boxes [x, y, w, h]. sea: all of it is under water. Each spot: at = the point on the cover's edge he looks over (d u) or round (d r right, l left; then y is where his feet stand), h = his height, cover = the thing in front of him, as x,y pairs. cast: [picture, his box in it (x, y, w, h), the picture's width, the card that lends him to you; none: everybody's]. Look and check: python3 tools/hide/spots.py",
+ "_about": "HIDE1 (2027-01-02): where a creature can hide in twelve of the battle paintings, marked by hand in the painting's own pixels (256 x 256). x: the left edge of the part a phone shows (180 wide; a wide screen shows it all). sky: above this line a tap startles a bird. wet: water, as boxes [x, y, w, h]. sea: all of it is under water. Each spot: at = the point on the cover's edge he looks over (d u) or round (d r right, l left; then y is where his feet stand), h = his height, cover = the thing in front of him, as x,y pairs. cast: [picture, his box in it (x, y, w, h), the picture's width, the card that lends him to you; none: everybody's]. Look and check: python3 tools/hide/spots.py",
  "cast": {
   "traveller": ["portraits/traveller",21,7,107,114,128,128,""],
   "frog": ["portraits/frog",31,17,64,88,128,128,""],
@@ -14,13 +14,13 @@
   "open-ocean-hermit-crab": ["wayside/open-ocean-hermit-crab",0,0,111,96,111,96,"open-ocean-hermit-crab"],
   "slow-loris": ["wayside/slow-loris",0,0,126,197,126,197,"slow-loris"]},
  "pics": {
-  "mf": {"pic": "mf", "x": 5, "sky": 62, "wet": [[146,206,104,46],[196,176,54,30]], "spots": [
+  "mf": {"pic": "mf", "x": 6, "sky": 62, "wet": [[146,206,104,46],[196,176,54,30]], "spots": [
    {"at": [38,165], "d": "u", "h": 45, "cover": [4,184,10,176,18,170,26,166,40,165,50,167,58,173,64,181,68,192,69,203,60,206,50,212,44,222,40,232,4,240]},
    {"at": [72,203], "d": "u", "h": 40, "cover": [36,224,44,212,52,206,62,203,76,203,86,206,96,214,102,224,103,234,94,242,60,244,36,240]},
    {"at": [124,85], "d": "u", "h": 34, "cover": [84,90,96,86,110,84,124,85,140,83,150,84,160,82,172,84,172,124,84,124]},
    {"at": [44,76], "d": "u", "h": 34, "cover": [4,76,20,74,34,74,48,76,60,80,72,84,72,122,4,122]},
    {"at": [139,231], "d": "u", "h": 28, "cover": [126,250,128,240,132,233,140,230,146,234,147,240,156,241,158,250]}]},
-  "mb": {"pic": "mb", "x": 5, "sky": 60, "wet": [[4,62,140,40],[30,114,100,24]], "spots": [
+  "mb": {"pic": "mb", "x": 6, "sky": 60, "wet": [[4,62,140,40],[30,114,100,24]], "spots": [
    {"at": [98,179], "d": "u", "h": 43, "cover": [60,200,66,188,74,181,86,178,110,178,122,184,129,192,132,206,132,222,100,236,60,236]},
    {"at": [50,98], "d": "u", "h": 34, "cover": [26,112,32,103,40,98,52,98,64,102,72,110,72,117,30,117]},
    {"at": [34,160], "d": "u", "h": 41, "cover": [6,172,18,160,28,158,40,164,48,158,62,158,68,172,66,250,6,250]},
@@ -37,7 +37,7 @@
    {"at": [202,157], "d": "u", "h": 34, "cover": [180,196,192,166,200,151,212,166,222,166,222,250,176,250]},
    {"at": [176,43], "d": "u", "h": 32, "cover": [154,62,158,46,166,42,178,42,190,48,196,60,196,84,158,84]},
    {"at": [52,104], "d": "u", "h": 32, "cover": [30,118,36,108,44,103,60,104,66,112,62,124,30,124]}]},
-  "mc": {"pic": "mc", "x": 5, "sky": 26, "wet": [[196,110,56,32]], "spots": [
+  "mc": {"pic": "mc", "x": 6, "sky": 26, "wet": [[196,110,56,32]], "spots": [
    {"at": [28,211], "d": "u", "h": 43, "cover": [4,214,20,210,34,212,46,220,56,232,58,250,4,250]},
    {"at": [84,226], "d": "u", "h": 40, "cover": [52,250,54,238,64,230,80,226,96,228,110,236,118,250]},
    {"at": [83,134], "d": "u", "h": 32, "cover": [66,146,70,138,78,134,90,135,96,142,108,146,110,154,90,156,70,152]},

@@ -397,6 +397,7 @@ const api = {
     if(lang === 'en' || !n || n.nodeType !== 3 || skip(n.parentElement) || wrote.get(n) === n.nodeValue) return;
     originals.set(n, n.nodeValue); const o = translateText(n.nodeValue); if(o){ n.nodeValue = o; wrote.set(n, o); }
   },
+  whole: async ()=>{ const c = load(); for(let i = 0; i < 60 && c !== 'en' && lang !== c; i++) await new Promise(r=> setTimeout(r, 100)); if(lang === 'en' || !packUrl(lang, 'rest')) return; await getRest(lang).catch(()=>{}); api.translateNow(); },
   _boot(){ const c = load(); if(c !== 'en') set(c); else document.documentElement.lang = 'en'; },
 };
 root.BramblewoodI18n = api;

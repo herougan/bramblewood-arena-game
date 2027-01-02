@@ -40,13 +40,13 @@ def main():
         sh = None
         for i, s in enumerate(P['spots']):
             shares = {k: place(P['pic'], s, D['cast'][k], 1)[1] for k in keys}; lo = min(shares, key=shares.get); hi = max(shares, key=shares.get)
-            n = not (.1 <= shares[lo] and shares[hi] <= .7); bad += n; b = [box(s, D['cast'][k]) for k in keys]; out = any(x + w / 2 < P['x'] + 8 or x + w / 2 > P['x'] + 176 for x, y, w, h in b); bad += out
+            n = not (.1 <= shares[lo] and shares[hi] <= .7); bad += n; b = [box(s, D['cast'][k]) for k in keys]; out = any(x + w / 2 < P['x'] + 8 or x + w / 2 > P['x'] + 172 for x, y, w, h in b); bad += out
             print(f"{m} {i + 1} {s['d']}  {lo} {shares[lo]:.2f} .. {hi} {shares[hi]:.2f}{'  <<' if n else ''}{'  off the phone' if out else ''}")
             if '--sheet' in sys.argv:
                 im = place(P['pic'], s, D['cast'][keys[(i * 3 + len(m) + ord(m[-1])) % len(keys)]], 3)[0]
                 if sh is None: sh = im
                 else:  # lay the creature's part of this one over the sheet
                     x, y, w, h = [int(v * 3) for v in box(s, D['cast'][keys[(i * 3 + len(m) + ord(m[-1])) % len(keys)]])]; r = (max(0, x - 2), max(0, y - 2), x + w + 2, y + h + 2); sh.paste(im.crop(r), r[:2])
-        if sh: ImageDraw.Draw(sh).rectangle((P['x'] * 3, 15, (P['x'] + 184) * 3, 753), outline='white'); sh.convert('RGB').save(Path(sys.argv[sys.argv.index('--sheet') + 1]) / f'hide-{m}.png')
+        if sh: ImageDraw.Draw(sh).rectangle((P['x'] * 3, 24, (P['x'] + 180) * 3, 744), outline='white'); sh.convert('RGB').save(Path(sys.argv[sys.argv.index('--sheet') + 1]) / f'hide-{m}.png')
     print('bad', bad); sys.exit(1 if bad else 0)
 main()

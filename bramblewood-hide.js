@@ -1,9 +1,11 @@
 // 2027-01-02 (package HIDE1, owner 02:53: "how to make multiplayer more engaging ... more accessible, less friction"): hide one for a friend. You tuck a creature into a map's
 // painting and send a link; the link is the whole game: the painting, the place, the creature, your name. Nothing is stored and no server is asked.
 // A late file of its own (ensureGroup('hide')), so somebody who opens a link waits for 9 KB more than the front screen. Places: canonical/hide.json (HD; tools/hide/spots.py).
-var HD_PEEK = {u: .33, l: .46, r: .46}, HD_VIEW = 184, HD_IN = 5, HD_TALL = 246; // how much of him looks out; a phone's part of the painting; its frame, left out; what is left of 256
+var HD_PEEK = {u: .33, l: .46, r: .46}, HD_VIEW = 180, HD_IN = 8, HD_TALL = 240; // how much of him looks out; a phone's part of the painting; its frame, left out; what is left of 256
 var HD_HEE_MS = 18000, HD_HEE_MISS = 5; // he giggles after this long, or after so many wrong taps; the third time he says it and "Show me" comes
 var hdOpenNow = null;
+// a text in the player's language now: a bubble is measured as it is drawn, before the page's translator would see it
+function hdT(k, o){ const s = TX(k, o); try{ return BramblewoodI18n.translate(s) || s; }catch(e){ return s; } }
 function hdCalm(){ return reducedMotion() || !fxAtLeast('low'); }
 function hdSfx(k, ...a){ try{ if(SoundKit[k]) SoundKit[k](...a); }catch(e){} }
 function hdOwn(o, k){ return Object.prototype.hasOwnProperty.call(o, k); }
@@ -44,10 +46,10 @@ function hdOpen(o){
   hdStyle(); if(hdOpenNow) hdOpenNow(); const back = document.activeElement, seek = o.spot != null, calm = hdCalm(), friend = o.from ? String(o.from) : '';
   const maps = HIDE_MAPS.filter(id=>{ const m = CONQUEST_MAPS.find(x=> x.id === id); return m && (id === o.map || isMapUnlocked(m, loadConquestProgress())); });
   let map = hdOwn(HD.pics, o.map || '') ? o.map : maps[maps.length - 1] || 'mf', P = HD.pics[map], spot = seek ? o.spot : -1, who = o.who || hdCast()[0], K = 2, X0 = 0, over = false, gone = false, misses = 0, hees = 0, last = Date.now(), cur = null;
-  const scr = document.createElement('div'); scr.className = 'hd'; scr.tabIndex = -1; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true');
-  const title = seek ? TX(friend ? 'ui.hide1-asks' : 'ui.hide1-asks-anon', {name: friend}) : TX('ui.hide1-go'); scr.setAttribute('aria-label', title);
+  const scr = document.createElement('div'); scr.className = 'hd no-i18n'; scr.tabIndex = -1; scr.setAttribute('role', 'dialog'); scr.setAttribute('aria-modal', 'true');
+  const title = seek ? hdT(friend ? 'ui.hide1-asks' : 'ui.hide1-asks-anon', {name: friend}) : hdT('ui.hide1-go'); scr.setAttribute('aria-label', title);
   scr.innerHTML = `<div class="hd-head"><h2>${escapeHtml(title)}</h2><button type="button" class="hd-x" aria-label="${escapeAttr(_t('Close'))}">✕</button></div>
-    <div class="hd-pic"${seek ? ` tabindex="0" role="application" aria-label="${escapeAttr(TX('ui.hide1-look'))}"` : ''}><div class="hd-in"><div class="hd-bg"></div><div class="hd-who" hidden><i></i></div><div class="hd-cover"></div></div></div>
+    <div class="hd-pic"${seek ? ` tabindex="0" role="application" aria-label="${escapeAttr(hdT('ui.hide1-look'))}"` : ''}><div class="hd-in"><div class="hd-bg"></div><div class="hd-who" hidden><i></i></div><div class="hd-cover"></div></div></div>
     <div class="hd-foot${seek ? ' is-seek' : ''}">${seek ? '' : `<div class="hd-map"><button type="button" data-k="prev" aria-label="${escapeAttr(_t('Previous'))}">‹</button><span></span><button type="button" data-k="next" aria-label="${escapeAttr(_t('Next'))}">›</button></div><div class="hd-tray" role="group"></div>`}
       <p class="hd-line" aria-live="polite"></p><button type="button" class="hd-go" data-k="go" hidden></button><button type="button" class="hd-alt" data-k="alt" hidden></button></div>`;
   const $ = q=> scr.querySelector(q), pic = $('.hd-pic'), inn = $('.hd-in'), fig = $('.hd-who'), line = t=>{ $('.hd-line').textContent = t; }, btn = (k, t, off)=>{ const b = $(`[data-k="${k}"]`); b.hidden = !t; b.disabled = !!off; if(t) b.textContent = t; };
@@ -57,11 +59,11 @@ function hdOpen(o){
     $('.hd-cover').style.clipPath = `polygon(${S.cover.map((v, i)=> v * K + 'px' + (i % 2 ? ',' : ' ')).join('').slice(0, -1)})`; };
   const fit = ()=>{ const wide = innerWidth >= 700, vw = wide ? HD_TALL : HD_VIEW, rest = scr.querySelector('.hd-head').offsetHeight + $('.hd-foot').offsetHeight + 52; K = Math.max(1.2, Math.min((innerWidth - 10) / vw, (innerHeight - rest) / HD_TALL)); X0 = wide ? HD_IN : P.x; // the whole painting, or the part every phone shows
     $('.hd-head').style.width = Math.max(vw * K + 24, Math.min(innerWidth, 360)) + 'px'; pic.style.width = vw * K + 'px'; pic.style.height = HD_TALL * K + 'px'; inn.style.cssText = `left:${-X0 * K}px; top:${-HD_IN * K}px; width:${256 * K}px; height:${256 * K}px;`; const u = `url('${artUrl('battlefields/' + P.pic)}')`; $('.hd-bg').style.backgroundImage = u; $('.hd-cover').style.backgroundImage = u; scr.style.setProperty('--hd-bg', u); stand(over); spots(); };
-  const spots = ()=>{ if(seek) return; inn.querySelectorAll('.hd-spot').forEach(e=> e.remove()); P.spots.forEach((S, i)=>{ const b = hdBox(S, who), e = put(`<button type="button" class="hd-spot" data-spot="${i}" aria-pressed="${i === spot}" aria-label="${escapeAttr(TX('ui.hide1-place', {n: i + 1}))}"></button>`, b.x + b.w / 2, S.d === 'u' ? S.at[1] - 6 : S.at[1] - S.h / 2); e.style.zIndex = 5; }); };
+  const spots = ()=>{ if(seek) return; inn.querySelectorAll('.hd-spot').forEach(e=> e.remove()); P.spots.forEach((S, i)=>{ const b = hdBox(S, who), e = put(`<button type="button" class="hd-spot" data-spot="${i}" aria-pressed="${i === spot}" aria-label="${escapeAttr(hdT('ui.hide1-place', {n: i + 1}))}"></button>`, b.x + b.w / 2, S.d === 'u' ? S.at[1] - 6 : S.at[1] - S.h / 2); e.style.zIndex = 5; }); };
   const tray = ()=>{ const t = $('.hd-tray'); if(!t) return; const cs = hdCast(); if(!cs.includes(who)) cs[cs.length - 1] = who; t.innerHTML = cs.map(k=>{ const c = HD.cast[k], w = Math.min(48, 48 * c[3] / c[4]); return `<button type="button" data-who="${k}" aria-pressed="${k === who}" aria-label="${escapeAttr(hdName(k))}" title="${escapeAttr(hdName(k))}"><i style="${escapeAttr(hdFig(k, w))}"></i></button>`; }).join('');
     const m = CONQUEST_MAPS.find(x=> x.id === map); $('.hd-map span').textContent = m ? _t(m.name) : ''; scr.querySelectorAll('.hd-map button').forEach(b=>{ b.style.visibility = maps.length > 1 ? '' : 'hidden'; }); };
   const hop = (e, k, ms)=>{ if(!calm && e.animate) e.animate(k, {duration: ms, easing: 'cubic-bezier(.3,.7,.3,1)'}); };
-  const tuck = i=>{ spot = i; stand(); spots(); hdSfx('bushRustle'); hop(fig, [{transform: 'translateY(0) scale(.8,.6)', opacity: 0}, {transform: 'translateY(-14px) scale(.97,1.06)', opacity: 1, offset: .5}, {transform: 'none'}], 380); leaves(P.spots[i].at[0], P.spots[i].at[1], 4); line(TX('ui.hide1-tucked')); btn('go', TX('ui.multi1-send')); };
+  const tuck = i=>{ spot = i; stand(); spots(); hdSfx('bushRustle'); hop(fig, [{transform: 'translateY(0) scale(.8,.6)', opacity: 0}, {transform: 'translateY(-14px) scale(.97,1.06)', opacity: 1, offset: .5}, {transform: 'none'}], 380); leaves(P.spots[i].at[0], P.spots[i].at[1], 4); line(hdT('ui.hide1-tucked')); btn('go', hdT('ui.multi1-send')); };
   // ---- what the painting answers
   const fly = (html, x, y, kf, ms, wait)=>{ const e = put(html, x, y); e.style.pointerEvents = 'none'; e.style.zIndex = 5; const a = calm || !e.animate ? null : e.animate(kf, {duration: ms, delay: wait || 0, easing: 'ease-out', fill: 'both'}); if(a) a.onfinish = ()=> e.remove(); else setTimeout(()=> e.remove(), 700); };
   const leaves = (x, y, n)=>{ for(let i = 0; i < n; i++){ const a = -Math.PI * (i + .5) / n, r = 34 + i % 3 * 12; fly(P.sea ? '<i class="hd-bub"></i>' : '<i class="hd-leaf"></i>', x, y, [{transform: 'none', opacity: 1}, {transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px) rotate(${i * 70}deg)`, opacity: 1, offset: .45}, {transform: `translate(${Math.cos(a) * r * 1.5}px, ${P.sea ? -r * 2 : 30}px) rotate(${i * 130}deg)`, opacity: 0}], 760, i * 25); } };
@@ -69,17 +71,17 @@ function hdOpen(o){
     if(kind === 'sea'){ hdSfx('bubble'); leaves(x, y, 5); } else if(kind === 'leaf'){ hdSfx(misses % 2 ? 'branchRustle' : 'bushRustle'); leaves(x, y, 5); }
     else if(kind === 'water'){ hdSfx('drip'); [0, 160].forEach(d=> fly('<i class="hd-ringw"></i>', x, y, [{transform: 'scale(.2)', opacity: 1}, {transform: 'scale(1.5)', opacity: 0}], 700, d)); }
     else{ hdSfx('featherFlutter'); const s = x > X0 + 90 ? 1 : -1; fly(`<span class="hd-bird">${HD_BIRD}</span>`, x, y, [0, 1, 2, 3, 4, 5, 6].map(i=> ({transform: `translate(${s * i * 24}px, ${-i * 5}px) scaleY(${i % 2 ? .45 : 1})`, opacity: i === 6 ? 0 : 1})), 1100); }
-    line(TX('ui.hide1-' + kind)); };
+    line(hdT('ui.hide1-' + kind)); };
   const bubble = (t, ms)=>{ inn.querySelectorAll('.hd-say').forEach(e=> e.remove()); const b = hdBox(P.spots[spot], who), e = put(`<span class="hd-say">${escapeHtml(t)}</span>`, b.x + b.w / 2, b.y), w = e.offsetWidth, h = e.offsetHeight, lo = X0 * K + 6, hi = X0 * K + pic.clientWidth - w - 6, up = b.y * K - h - 14; e.style.left = Math.max(lo, Math.min(hi, (b.x + b.w / 2) * K - w / 2)) + 'px'; e.style.top = Math.max(HD_IN * K + 6, up) + 'px'; if(ms) setTimeout(()=> e.remove(), ms); };
-  const giggle = ()=>{ hees++; last = Date.now(); misses = 0; hdSfx('castleEmote', 'laugh', true); const S = P.spots[spot]; hop(fig, [0, -4, 4, -3, 3, -2, 0].map(v=> ({transform: `translateX(${v}px) rotate(${v}deg)`})), 620); if(hees > 1 && !calm) leaves(S.at[0], S.at[1] - 6, 3); if(hees > 2 || calm) bubble(TX('ui.hide1-hee'), 1800); if(hees > 2) btn('alt', TX('ui.hide1-show')); };
+  const giggle = ()=>{ hees++; last = Date.now(); misses = 0; hdSfx('castleEmote', 'laugh', true); const S = P.spots[spot]; hop(fig, [0, -4, 4, -3, 3, -2, 0].map(v=> ({transform: `translateX(${v}px) rotate(${v}deg)`})), 620); if(hees > 1 && !calm) leaves(S.at[0], S.at[1] - 6, 3); if(hees > 2 || calm) bubble(hdT('ui.hide1-hee'), 1800); if(hees > 2) btn('alt', hdT('ui.hide1-show')); };
   const found = ()=>{ over = true; clearInterval(clock); if(cur) cur.hidden = true; stand(true); hdSfx('castleEmote', 'laugh'); hdSfx('unlockChime'); const S = P.spots[spot]; leaves(S.at[0], S.at[1], 9);
     const up = -Math.min(S.h * .9, Math.max(0, S.at[1] - S.h * .7 - 40)) * K; fig.style.transform = `translateY(${up * .55}px) scale(1.25)`; hop(fig, [{transform: 'none'}, {transform: 'scale(1.15,.8)', offset: .14}, {transform: `translateY(${up * 1.25}px) scale(1.2,1.34)`, offset: .48}, {transform: `translateY(${up * .55}px) scale(1.34,1.14)`, offset: .78}, {transform: `translateY(${up * .55}px) scale(1.25)`}], 720);
-    setTimeout(()=>{ if(!gone){ const r = fig.getBoundingClientRect(), p = inn.getBoundingClientRect(); bubble(TX(friend ? 'ui.hide1-told' : 'ui.hide1-told-anon', {name: friend})); const e = inn.querySelector('.hd-say'), y = r.top - p.top - e.offsetHeight - 10; e.classList.toggle('is-under', y <= HD_IN * K + 4); e.style.top = (y > HD_IN * K + 4 ? y : Math.min(r.bottom - p.top + 8, (HD_IN + HD_TALL) * K - e.offsetHeight - 6)) + 'px'; } }, calm ? 0 : 760);
-    scr.querySelector('h2').textContent = TX('ui.hide1-found'); line(''); btn('go', TX('ui.hide1-back')); btn('alt', TX('ui.hide1-play')); $('.hd-go').focus({preventScroll: true}); };
+    setTimeout(()=>{ if(!gone){ const r = fig.getBoundingClientRect(), p = inn.getBoundingClientRect(); bubble(hdT(friend ? 'ui.hide1-told' : 'ui.hide1-told-anon', {name: friend})); const e = inn.querySelector('.hd-say'), y = r.top - p.top - e.offsetHeight - 10; e.classList.toggle('is-under', y <= HD_IN * K + 4); e.style.top = (y > HD_IN * K + 4 ? y : Math.min(r.bottom - p.top + 8, (HD_IN + HD_TALL) * K - e.offsetHeight - 6)) + 'px'; } }, calm ? 0 : 760);
+    scr.querySelector('h2').textContent = hdT('ui.hide1-found'); line(''); btn('go', hdT('ui.hide1-back')); btn('alt', hdT('ui.hide1-play')); $('.hd-go').focus({preventScroll: true}); };
   const tap = (x, y)=>{ if(over) return; const S = P.spots[spot], b = hdBox(S, who), p = Math.max(4, 14 / K), lim = S.d === 'u' ? S.at[1] + 6 : b.y + b.h; // what looks out of him, and a finger's width round it
     if(x >= b.x - p && x <= b.x + b.w + p && y >= b.y - p && y <= Math.max(lim, b.y + 44 / K)) return found(); misses++; answer(x, y); if(misses >= HD_HEE_MISS) setTimeout(()=>{ if(!over && !gone) giggle(); }, 500); };
   const where = e=>{ const r = inn.getBoundingClientRect(); return [(e.clientX - r.left) / K, (e.clientY - r.top) / K]; };
-  const go = m=>{ map = m; P = HD.pics[m]; spot = -1; tray(); line(TX('ui.hide1-pick')); btn('go', TX('ui.multi1-send'), true); fit(); };
+  const go = m=>{ map = m; P = HD.pics[m]; spot = -1; tray(); line(hdT('ui.hide1-pick')); btn('go', hdT('ui.multi1-send'), true); fit(); };
   const close = ()=>{ if(gone) return; gone = true; hdOpenNow = null; clearInterval(clock); document.removeEventListener('keydown', key, true); removeEventListener('resize', fit); scr.remove(); document.querySelectorAll('.hd-drag').forEach(e=> e.remove()); document.body.classList.remove('pz-open'); try{ back && back.isConnected && back.focus({preventScroll: true}); }catch(e){} };
   const key = e=>{ if(document.querySelector('.bw-text-dialog')) return; if(e.key === 'Escape'){ e.stopPropagation(); return close(); }
     if(e.key === 'Tab'){ const f = [...scr.querySelectorAll('button:not(:disabled), .hd-pic[tabindex]')].filter(x=> x.getClientRects().length), i = f.indexOf(document.activeElement); e.preventDefault(); if(f.length) f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); return; }
@@ -89,7 +91,7 @@ function hdOpen(o){
   scr.addEventListener('click', async e=>{ const t = e.target; if(t.closest('.hd-x')) return close(); const s = t.closest('[data-spot]'), w = t.closest('[data-who]'), k = (t.closest('[data-k]') || {dataset: {}}).dataset.k;
     if(s) return tuck(+s.dataset.spot); if(w){ who = w.dataset.who; tray(); scr.querySelector(`[data-who="${who}"]`).focus({preventScroll: true}); if(spot >= 0) tuck(spot); else{ spots(); hdSfx('uiClick'); } return; }
     if(k === 'prev' || k === 'next'){ hdSfx('pageTurn'); return go(maps[(maps.indexOf(map) + (k === 'next' ? 1 : -1) + maps.length) % maps.length]); }
-    if(k === 'go' && !seek){ const how = await shareLink(hideUrl(`${map}-${spot}-${who}`), TX('ui.hide1-share'), true); if(how && !gone) line(TX(how === 'copied' ? 'ui.multi1-copied' : 'ui.hide1-sent')); return; }
+    if(k === 'go' && !seek){ const how = await shareLink(hideUrl(`${map}-${spot}-${who}`), hdT('ui.hide1-share'), true); if(how && !gone) line(hdT(how === 'copied' ? 'ui.multi1-copied' : 'ui.hide1-sent')); return; }
     if(k === 'go'){ close(); return hdOpen({map}); } if(k === 'alt') return over ? close() : found();
     if(seek && t.closest('.hd-pic')) tap(...where(e)); });
   // a creature can be dragged out of the tray as well: he goes to the nearest place
@@ -99,6 +101,6 @@ function hdOpen(o){
     if(e.type === 'pointerup' && near && e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top - 20 && e.clientY < r.bottom) tuck(near[1]); else spots(); };
   scr.addEventListener('pointerup', drop); scr.addEventListener('pointercancel', drop);
   hdOpenNow = close; document.body.appendChild(scr); document.body.classList.add('pz-open'); document.addEventListener('keydown', key, true); addEventListener('resize', fit);
-  if(seek){ line(TX('ui.hide1-look')); fit(); } else go(map); scr.focus({preventScroll: true});
+  if(seek){ line(hdT('ui.hide1-look')); fit(); } else go(map); scr.focus({preventScroll: true});
 }
-function hdLink(s, from){ const o = hdRead(s); if(!o) return showToast(TX('ui.multi1-badlink'), 'warn'); hdOpen(Object.assign(o, {from})); }
+function hdLink(s, from){ const o = hdRead(s); if(!o) return showToast(TX('ui.multi1-badlink'), 'warn'); return BramblewoodI18n.whole().then(()=> hdOpen(Object.assign(o, {from}))); }
