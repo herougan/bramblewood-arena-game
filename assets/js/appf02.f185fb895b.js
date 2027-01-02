@@ -1606,7 +1606,9 @@ function drawFlipVfx(cards, deck, baseDelay){
         {x:0, y:0, scale:1, rotation:0, duration:.42, ease:'power2.out'})
       .to(el, {scaleX:0, duration:.11, ease:'power1.in'}, .3)
       .add(()=>{ back.remove(); })
-      .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'});
+      .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'})
+      .add(()=> vrLook('drawLeaves', deck, {card: el}), 0)
+      .add(()=>{ const c = getCardDefs()[el.getAttribute('data-defid')] || {}, q = RARITY_DEFS.find(x=> x.key === c.rarity) || {}, i = ROAD_RARITY_STEPS.indexOf(q.as || q.key); if(el.isConnected) vrLook('drawGlint', el, {step: i >= 8 ? 3 : i >= 5 ? 2 : i >= 2 ? 1 : 0, col: q.color}); }, .43);
   });
 }
 function renderHand(){

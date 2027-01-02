@@ -49678,7 +49678,9 @@ function drawFlipVfx(cards, deck, baseDelay){
         {x:0, y:0, scale:1, rotation:0, duration:.42, ease:'power2.out'})
       .to(el, {scaleX:0, duration:.11, ease:'power1.in'}, .3)
       .add(()=>{ back.remove(); })
-      .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'});
+      .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'})
+      .add(()=> vrLook('drawLeaves', deck, {card: el}), 0) // 2027-01-02 (VFXRUN4): the pile hops, the card comes on an arc; its frame lights up in its rarity's colour as it turns over
+      .add(()=>{ const c = getCardDefs()[el.getAttribute('data-defid')] || {}, q = RARITY_DEFS.find(x=> x.key === c.rarity) || {}, i = ROAD_RARITY_STEPS.indexOf(q.as || q.key); if(el.isConnected) vrLook('drawGlint', el, {step: i >= 8 ? 3 : i >= 5 ? 2 : i >= 2 ? 1 : 0, col: q.color}); }, .43);
   });
 }
 function syncLeaderAfford(){ try{ const m = matchState, el = document.getElementById('leaderWidget'); if(!m || !el || !el.classList.contains('summonable')) return; el.classList.toggle('is-unaffordable', !m.engine.canPlay(m.players[myPidInMatch(m)], m.leaderDefId, null)); }catch(e){} }
@@ -51295,7 +51297,7 @@ function updateHqHpDisplay(side, hpOverride){
   const hpText = el.querySelector('.hp');
   const own = (castleCharOf(m, pid) || {}).health; // 2026-12-31 (package CARDFACE1): as cardTileHTML writes it (arrow, three digits)
   if(hpText) hpText.innerHTML = `<i class="sg">❤</i>${hpStatHTML(Math.max(0,hp), hp, hq.maxHp, own != null ? own : hq.maxHp)}`;
-  updateCastleCracks(el, hp, hq.maxHp);
+  updateCastleCracks(el, hp, hq.maxHp); vrLook('brambleFire', el, {f: hq.maxHp > 0 ? hp/hq.maxHp : 1}); // VFXRUN4
   updateHpRibbon(side, hp);
   castleShieldSync(side, hpOverride!==undefined && m.displayHqShield ? m.displayHqShield[side] : undefined);
 }
@@ -58034,6 +58036,7 @@ function hqHitBigVfx(el, dmg, ev, fells){
   if(!el) return;
   // 2027-01-01 (VFXRUN1): the contact's star on the bramble's own tile (its emoji burst only where that is not drawn); the blow that fells it cracks its picture, and it stays cracked until it sinks
   const hk = pl2BrambleTile(el).offsetWidth/24 || 3, drawn = vrLook('contact', el, {dmg: Math.max(4, dmg || 0), type: ev && ev.dmgType, crit: ev && ev.crit, kill: !!fells, stop: 80, up: true, px: Math.max(1.5, hk), y: '40%'}); if(fells) vrLook('shatter', el);
+  else { const m = matchState, s = ev && ev.targetSide, mx = m && m.players && s ? m.players[s === 'A' ? 1 : 2].hq.maxHp : 0, left = m && m.displayHqHp && mx > 0 ? (m.displayHqHp[s] - (dmg || 0))/mx : 1; if(left > 0 && left <= .33) vrLook('brambleCrumble', el, {dmg}); } // 2027-01-02 (VFXRUN4): a low bramble loses blocks
   const tier = hqHitTier(dmg), amp = [0, 5, 9, 14, 20][tier], sc = [1, 1.02, 1.035, 1.05, 1.07][tier];
   if(hasGsap()){
     gsap.killTweensOf(el, 'x,scale');
@@ -59253,7 +59256,7 @@ const DangerPulse = (()=>{
     const m = typeof matchState !== 'undefined' ? matchState : null;
     if(!m || m.over || !m.players || !m.players[1] || !m.players[1].hq) return 0;
     const hq = m.players[1].hq; if(!(hq.maxHp > 0) || hq.hp <= 0) return 0;
-    const f = hq.hp / hq.maxHp; return f < 0.10 ? 2 : f < 0.25 ? 1 : 0;
+    const f = (m.resolving && m.displayHqHp && m.displayHqHp.A != null ? m.displayHqHp.A : hq.hp) / hq.maxHp; return f < 0.10 ? 2 : f < 0.25 ? 1 : 0; // 2027-01-02 (VFXRUN4): the number on screen; the round's end was known before its blows were seen
   }
   function tick(){
     timer = null;

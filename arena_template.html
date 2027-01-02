@@ -9145,10 +9145,11 @@
   .hero-dust{opacity:.75; font-weight:700;}
   .hero-stat .hs-label{white-space:nowrap;}
   /* Danger vignette (2026-10-05): castle under 25% (faster under 10%) */
-  body.castle-danger::after{content:''; position:fixed; inset:0; pointer-events:none; z-index:8000;
-    box-shadow:inset 0 0 90px 10px rgba(190,20,20,.55); animation:dangerPulse 1.05s ease-in-out infinite;}
-  body.castle-danger-hi::after{animation-duration:.72s; box-shadow:inset 0 0 120px 18px rgba(210,20,20,.65);}
-  @keyframes dangerPulse{0%,100%{opacity:.25;} 18%{opacity:1;} 40%{opacity:.45;} 55%{opacity:.8;}}
+  /* 2027-01-02 (VFXRUN4): three hard steps of red down the two sides, beating; the soft wash lay over the whole page and its numbers (and a later @keyframes of the same name made it grow instead of beat) */
+  body.castle-danger::after{content:''; position:fixed; inset:0; pointer-events:none; z-index:8000; --r1:rgba(200,24,20,.9); --r2:rgba(200,24,20,.5); --r3:rgba(200,24,20,.22);
+    background:linear-gradient(90deg, var(--r1) 0 4px, var(--r2) 4px 8px, var(--r3) 8px 12px, transparent 12px calc(100% - 12px), var(--r3) calc(100% - 12px) calc(100% - 8px), var(--r2) calc(100% - 8px) calc(100% - 4px), var(--r1) calc(100% - 4px)); animation:v4Edge 1.05s step-end infinite;}
+  body.castle-danger-hi::after{animation-duration:.72s;}
+  @keyframes v4Edge{0%,100%{opacity:.35;} 12%{opacity:1;} 26%{opacity:.5;} 38%{opacity:.85;} 54%{opacity:.35;}}
   @media (prefers-reduced-motion:reduce){ body.castle-danger::after{animation:none; opacity:.5;} }
   /* Materia burst + Hero level flourish (2026-10-05) */
   .materia-burst{position:fixed; z-index:9500; width:0; height:0; pointer-events:none;}

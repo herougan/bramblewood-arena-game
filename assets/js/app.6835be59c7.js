@@ -7434,7 +7434,7 @@ const DangerPulse = (()=>{
     const m = typeof matchState !== 'undefined' ? matchState : null;
     if(!m || m.over || !m.players || !m.players[1] || !m.players[1].hq) return 0;
     const hq = m.players[1].hq; if(!(hq.maxHp > 0) || hq.hp <= 0) return 0;
-    const f = hq.hp / hq.maxHp; return f < 0.10 ? 2 : f < 0.25 ? 1 : 0;
+    const f = (m.resolving && m.displayHqHp && m.displayHqHp.A != null ? m.displayHqHp.A : hq.hp) / hq.maxHp; return f < 0.10 ? 2 : f < 0.25 ? 1 : 0;
   }
   function tick(){
     timer = null;
