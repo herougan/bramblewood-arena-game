@@ -43,7 +43,7 @@
    "zh-Hans": "地图 {n} · {where}",
    "zh-Hant": "地圖 {n} · {where}",
    "ja": "マップ{n} · {where}",
-   "ko": "지도 {n} · {where}"
+   "ko": "맵 {n} · {where}"
   },
   "ui.cx5-owned": {
    "en": "Owned",
