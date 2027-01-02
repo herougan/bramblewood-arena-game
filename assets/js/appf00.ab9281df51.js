@@ -2112,11 +2112,11 @@ function settingsOutsideTap(e){ const t = e.target; if(!SETTINGS_OPEN.size || (t
 function castleEmoteMode(m){ return !!m && !m.over && !m.watch && !m.testKit && !m.fxLib && !m.puzzle && !m.replay && !['tutorial', 'sandbox', 'pc'].includes(m.mode) && castleEmotesOn(); }
 function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
+  if(!M1.on){ M1.on = true; for(const t of ['keydown', 'keyup', 'blur', 'contextmenu', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click']) window.addEventListener(t, e=>{ if(matchState) m1Input(e); }, true); }
   if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
   const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
   return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔇' : '🔔'}</button>`;
 }
-function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(m1Peek[side]); m1Peek[side] = setTimeout(()=> h.classList.remove(c), 4000); }
 function castleTemper(m){ const k = String((m.conquestNode && m.conquestNode.kind) || ''); return m.raidBoss || /boss/.test(k) ? 'proud' : ['warm', 'sly', 'shy', 'warm'][hashStr('temper:' + castleFoeName(m)) % 4]; }
 function rankState(kind, s){
   s = s || rankLoad(); const RK = BramblewoodRank; if(s[kind]) return RK.ensureSeason(s[kind], rankMonth());

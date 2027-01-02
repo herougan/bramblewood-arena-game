@@ -8592,7 +8592,7 @@ function castleHoverHTML(hqSide){
     cancelHold(); stripHeld = false; holdFired = false; pop.classList.remove('is-held');
     if(e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
     if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    const el = e.target.closest && e.target.closest('[data-defid]'); if(!el || (matchState && el.matches('.match-castle-tile') && castleEmoteMode(matchState) && el.dataset.hq === castleEmoteSide(matchState))) return; // FRIENDUI1: a long press there opens the emote wheel
+    const el = e.target.closest && e.target.closest('[data-defid]'); if(!el || (matchState && m1Own(el))) return; // FRIENDUI1: a long press there opens the emote wheel
     holdX = e.clientX; holdY = e.clientY;
     document.body.classList.add('bw-holding'); // no text selection or iOS callout while the finger rests (CSS)
     holdT = setTimeout(()=>{ holdT = null; if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } openPopFor(el); holdOpenedAt = Date.now(); holdFired = true;
@@ -75222,6 +75222,7 @@ function castleEmotePic(e, skin){ const it = skin && CASTLE_EMOTE_SKIN[skin] ===
 // 2027-01-02 (package FRIENDUI1): on a castle, unseen until asked for (Shift, long press, keyboard focus, an emote just come): yours opens the wheel, the rival's quiets it
 function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
+  if(!M1.on){ M1.on = true; for(const t of ['keydown', 'keyup', 'blur', 'contextmenu', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click']) window.addEventListener(t, e=>{ if(matchState) m1Input(e); }, true); } // the ways in, from the first castle drawn
   if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
   const mu = castleEmoteMuted(), t = TX(mu ? 'ui.multi1-unmute' : 'ui.multi1-mute'); if(!mu && !m._m1Heard) return '';
   return `<button type="button" class="m1-btn is-mute" data-m1="mute" aria-pressed="${mu}" aria-label="${escapeAttr(t)}" title="${escapeAttr(t)}">${mu ? '🔇' : '🔔'}</button>`;
@@ -75283,18 +75284,20 @@ function m1Spot(r, w, h, below){
   return best;
 }
 // 2027-01-02 (package FRIENDUI1): the ways in: right-click or a long press on your own bramble, E and 1-6, Shift shows the buttons; a long press on the rival's shows its bell
-function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(m1Peek[side]); m1Peek[side] = setTimeout(()=> h.classList.remove(c), 4000); }
+const M1 = {}; // the fingers' and the bells' own state (not on the functions: those would stay in the start script)
+function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(M1[side]); M1[side] = setTimeout(()=> h.classList.remove(c), 4000); }
+function m1Own(el){ return el.matches('.match-castle-tile') && castleEmoteMode(matchState) && el.dataset.hq === castleEmoteSide(matchState); }
 function m1Hint(){ const k = 'bw_emote_hint_seen_v1'; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k, '1'); }catch(e){} setTimeout(()=> showToast(TX(matchMedia('(pointer: coarse)').matches ? 'ui.friendui1-hint-hold' : 'ui.friendui1-hint-click'), 'ok'), CASTLE_EMOTE_SHOW_MS); } // after the sticker, not over it
 function m1Input(e){
   const m = matchState, t = e.type, root = document.documentElement, tileAt = ()=> e.target && e.target.closest ? e.target.closest('.match-castle-tile[data-hq]') : null;
   if(t === 'keyup' || t === 'blur'){ if(e.key === 'Shift' || (t === 'blur' && e.target === window)) root.classList.remove('m1-shift'); return; }
-  if(t === 'pointerup' || t === 'pointercancel' || (t === 'pointermove' && m1Input.hold && Math.hypot(e.clientX - m1Input.x, e.clientY - m1Input.y) > 10)){ clearTimeout(m1Input.hold); m1Input.hold = 0; return; }
+  if(t === 'pointerup' || t === 'pointercancel' || (t === 'pointermove' && M1.hold && Math.hypot(e.clientX - M1.x, e.clientY - M1.y) > 10)){ clearTimeout(M1.hold); M1.hold = 0; return; }
   if(t === 'pointermove') return;
-  if(t === 'click'){ if(m1Input.eat){ m1Input.eat = false; e.preventDefault(); e.stopPropagation(); } return; } // the finger lifting after a long press
-  if(t === 'pointerdown'){ clearTimeout(m1Input.hold); m1Input.eat = false; m1Input.touch = e.pointerType === 'touch' || e.pointerType === 'pen'; const tile = tileAt(); if(!m1Input.touch || !tile || !castleEmoteMode(m)) return;
-    m1Input.x = e.clientX; m1Input.y = e.clientY; const side = tile.dataset.hq;
-    m1Input.hold = setTimeout(()=>{ m1Input.hold = 0; if(matchState !== m) return; if(side !== castleEmoteSide(m)) return m1Peek(side); m1Input.eat = true; if(!document.querySelector('.m1-wheel')) castleWheelOpen(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} }, 350); return; }
-  if(t === 'contextmenu'){ const tile = tileAt(); if(!tile || !castleEmoteMode(m) || tile.dataset.hq !== castleEmoteSide(m)) return; e.preventDefault(); if(!m1Input.touch && !document.querySelector('.m1-wheel')) castleWheelOpen(); return; }
+  if(t === 'click'){ if(M1.eat){ M1.eat = false; e.preventDefault(); e.stopPropagation(); } return; } // the finger lifting after a long press
+  if(t === 'pointerdown'){ clearTimeout(M1.hold); M1.eat = false; M1.touch = e.pointerType === 'touch' || e.pointerType === 'pen'; const tile = tileAt(); if(!M1.touch || !tile || !castleEmoteMode(m)) return;
+    M1.x = e.clientX; M1.y = e.clientY; const side = tile.dataset.hq;
+    M1.hold = setTimeout(()=>{ M1.hold = 0; if(matchState !== m) return; if(side !== castleEmoteSide(m)) return m1Peek(side); M1.eat = true; if(!document.querySelector('.m1-wheel')) castleWheelOpen(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} }, 350); return; }
+  if(t === 'contextmenu'){ const tile = tileAt(); if(!tile || !castleEmoteMode(m) || tile.dataset.hq !== castleEmoteSide(m)) return; e.preventDefault(); if(!M1.touch && !document.querySelector('.m1-wheel')) castleWheelOpen(); return; }
   if(e.key === 'Shift'){ root.classList.add('m1-shift'); return; }
   if(e.ctrlKey || e.metaKey || e.altKey || e.repeat || !castleEmoteMode(m) || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
   const n = document.querySelector('.m1-wheel') && /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
@@ -75324,7 +75327,6 @@ document.addEventListener('click', e=>{
 }, true);
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.querySelector('.m1-wheel')){ e.stopPropagation(); castleWheelClose(true); } }, true);
 window.addEventListener('resize', ()=> castleWheelClose());
-for(const t of ['keydown', 'keyup', 'blur', 'contextmenu', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click']) window.addEventListener(t, e=>{ if(matchState) m1Input(e); }, true); // FRIENDUI1
 
 // Part 2, a fight by link: no account, no friend list, no table. The one who asks opens a code and waits on an open Realtime channel (the shared dungeon's own kind);
 // the friend opens ?duel=CODE (or types the code), both swap names and decks there, and the normal live match starts under friendly rules: cards at Level 1, no rating,

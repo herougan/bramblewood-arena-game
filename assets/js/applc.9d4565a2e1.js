@@ -883,6 +883,7 @@ const EMOTE_BANKS = {
 };;
 const EMOTE_CHANCE = {dazed:.55, sleepy:.6, blinded:.5, shocked:.5, rage:.6, pumped:.4, summon:.35, attack:.22, hurt:.18, hurtBig:.5, lowHp:.45, dodge:.6, blocked:.4, healed:.4, frozen:.5, poisoned:.4, burning:.4, kill:.55, death:.35, idle:.25, win:1, loss:.7};;
 const EMOTE_LAST_HIT = new Map();;
+const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '🙈', 'ui.multi1-oops']];;
 const castleEmoteOf = id=> CASTLE_EMOTES.find(e=> e[0] === id) || null;;
 const CASTLE_CAST_OF = {'wandering-traveller':'traveller', rat:'traveller', badger:'thistle-baron', otter:'raider-otter', hummingbird:'vesper', frog:'frog', toad:'frog', beetle:'beetle', hedgehog:'hedgehog', raccoon:'smoke-raccoon', seal:'harp-seal-pup', stoat:'snow-ermine', weasel:'snow-ermine', mole:'prospector-mole', crab:'salvager-hermit-crab', pigeon:'courier-pigeon', bird:'courier-pigeon', mouse:'courier'};;
 const CASTLE_TEMPERS = {warm:{hello:'hello', gg:'gg', wow:'laugh', laugh:'laugh', think:'think', oops:'gg'}, proud:{hello:'think', gg:'laugh', wow:'gg', laugh:'think', think:'laugh', oops:'laugh'},

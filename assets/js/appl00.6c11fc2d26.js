@@ -6572,7 +6572,25 @@ function m1Spot(r, w, h, below){
     if(!best || cost < best.cost) best = {x, y, cost, over}; }
   return best;
 }
+function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(M1[side]); M1[side] = setTimeout(()=> h.classList.remove(c), 4000); }
+function m1Own(el){ return el.matches('.match-castle-tile') && castleEmoteMode(matchState) && el.dataset.hq === castleEmoteSide(matchState); }
 function m1Hint(){ const k = 'bw_emote_hint_seen_v1'; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k, '1'); }catch(e){} setTimeout(()=> showToast(TX(matchMedia('(pointer: coarse)').matches ? 'ui.friendui1-hint-hold' : 'ui.friendui1-hint-click'), 'ok'), CASTLE_EMOTE_SHOW_MS); }
+function m1Input(e){
+  const m = matchState, t = e.type, root = document.documentElement, tileAt = ()=> e.target && e.target.closest ? e.target.closest('.match-castle-tile[data-hq]') : null;
+  if(t === 'keyup' || t === 'blur'){ if(e.key === 'Shift' || (t === 'blur' && e.target === window)) root.classList.remove('m1-shift'); return; }
+  if(t === 'pointerup' || t === 'pointercancel' || (t === 'pointermove' && M1.hold && Math.hypot(e.clientX - M1.x, e.clientY - M1.y) > 10)){ clearTimeout(M1.hold); M1.hold = 0; return; }
+  if(t === 'pointermove') return;
+  if(t === 'click'){ if(M1.eat){ M1.eat = false; e.preventDefault(); e.stopPropagation(); } return; }
+  if(t === 'pointerdown'){ clearTimeout(M1.hold); M1.eat = false; M1.touch = e.pointerType === 'touch' || e.pointerType === 'pen'; const tile = tileAt(); if(!M1.touch || !tile || !castleEmoteMode(m)) return;
+    M1.x = e.clientX; M1.y = e.clientY; const side = tile.dataset.hq;
+    M1.hold = setTimeout(()=>{ M1.hold = 0; if(matchState !== m) return; if(side !== castleEmoteSide(m)) return m1Peek(side); M1.eat = true; if(!document.querySelector('.m1-wheel')) castleWheelOpen(); try{ navigator.vibrate && navigator.vibrate(8); }catch(_){} }, 350); return; }
+  if(t === 'contextmenu'){ const tile = tileAt(); if(!tile || !castleEmoteMode(m) || tile.dataset.hq !== castleEmoteSide(m)) return; e.preventDefault(); if(!M1.touch && !document.querySelector('.m1-wheel')) castleWheelOpen(); return; }
+  if(e.key === 'Shift'){ root.classList.add('m1-shift'); return; }
+  if(e.ctrlKey || e.metaKey || e.altKey || e.repeat || !castleEmoteMode(m) || (e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+  const n = document.querySelector('.m1-wheel') && /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
+  if(n){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(CASTLE_EMOTES[n[1] - 1][0]); return; }
+  if(e.code === 'KeyE' && !document.querySelector('.modal-overlay:not([hidden]) .modal, .m1-duel, .winloss-overlay, .dr1-page')){ e.preventDefault(); castleWheelOpen(); }
+}
 function duelDropOld(){ if(!duelOld) return; if(standsN()) try{ duelOld.net.send({t:'gone', from: duelOld.D.me}); }catch(e){} STANDS.clear(); try{ duelOld.net.close(); }catch(e){} duelOld = null; }
 function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } }
 function standsLeave(){ const S = STAND; if(!S || matchState) return; STAND = null; clearInterval(S.timer); try{ S.net.close(); }catch(e){} }

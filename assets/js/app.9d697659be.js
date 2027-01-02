@@ -3308,7 +3308,7 @@ LIVE_STATUS_ROWS.push(['silenced', 'silenced', TX('ui.stn3-silenced'), ()=> TX('
     cancelHold(); stripHeld = false; holdFired = false; pop.classList.remove('is-held');
     if(e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
     if(e.target.closest && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    const el = e.target.closest && e.target.closest('[data-defid]'); if(!el || (matchState && el.matches('.match-castle-tile') && castleEmoteMode(matchState) && el.dataset.hq === castleEmoteSide(matchState))) return;
+    const el = e.target.closest && e.target.closest('[data-defid]'); if(!el || (matchState && m1Own(el))) return;
     holdX = e.clientX; holdY = e.clientY;
     document.body.classList.add('bw-holding');
     holdT = setTimeout(()=>{ holdT = null; if(hoverTimer){ clearTimeout(hoverTimer); hoverTimer = null; } openPopFor(el); holdOpenedAt = Date.now(); holdFired = true;
@@ -8736,10 +8736,10 @@ const SPEECH_BANKS = {
 const bubbleFollowers = new Set();; let bubbleFollowOn = false;;
 const EMOTE_RARITY = 0.45, EMOTE_GAP_MS = 1400;; let lastEmoteAt = 0;;
 const CHATTER_GAP_MS = 7000, CHATTER_EMOTES = {kill:1, death:1, hurtBig:1, win:1, loss:1}, chatterLast = {A:0, B:0};;
-const CASTLE_EMOTES = [['hello', '👋', 'ui.multi1-hello'], ['gg', '👏', 'ui.multi1-gg'], ['wow', '🤩', 'ui.multi1-wow'], ['laugh', '😄', 'ui.multi1-laugh'], ['think', '🤔', 'ui.multi1-think'], ['oops', '🙈', 'ui.multi1-oops']];;
 const CASTLE_EMOTE_SKIN = {wave:'hello', 'tip-of-the-hat':'hello', ribbit:'hello', nice:'gg', 'good-game':'gg', 'hat-toss':'gg', wow:'wow', cheer:'wow', zoom:'wow', 'seal-laugh':'laugh', howl:'laugh', 'tiny-roar':'laugh', 'campfire-song':'laugh', thinking:'think', 'upside-down-map':'think', sleepy:'think', oops:'oops', phew:'oops'};;
 const CASTLE_CAST = {traveller:1, 'thistle-baron':1, frog:1, beetle:1, hedgehog:1, otternarian:1, shieldback:1, vesper:1, 'raider-otter':0, 'smoke-raccoon':0, 'harp-seal-pup':0, 'snow-ermine':0, 'prospector-mole':0, 'salvager-hermit-crab':0, 'courier-pigeon':0, courier:0};;
 const CASTLE_EMOTE_GAP_MS = 3000, CASTLE_EMOTE_SHOW_MS = 2100, CASTLE_EMOTE_KEY = 'bw_castle_emotes_v1', CASTLE_MUTE_KEY = 'bw_castle_emotes_mute_v1';;
+const M1 = {};;
 document.addEventListener('click', e=>{
   const t = e.target && e.target.closest ? e.target : null; if(!t) return; const say = t.closest('[data-m1-say]'), b = t.closest('[data-m1]');
   if(say){ e.preventDefault(); e.stopPropagation(); castleWheelClose(); castleEmoteSend(say.dataset.m1Say); return; }
@@ -8750,7 +8750,6 @@ document.addEventListener('click', e=>{
 }, true);;
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.querySelector('.m1-wheel')){ e.stopPropagation(); castleWheelClose(true); } }, true);;
 window.addEventListener('resize', ()=> castleWheelClose());;
-for(const t of ['keydown', 'keyup', 'blur', 'contextmenu', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click']) window.addEventListener(t, e=>{ if(matchState) m1Input(e); }, true);;
 const DUEL_KEY = 'bw_duel_code_v1', DUEL_HI_MS = 1500, DUEL_SLOW_MS = 12000, DUEL_LIVE_URL = 'https://bramblewood-arena.vercel.app/';;
 const duelAsked = (()=>{ try{ const q = new URLSearchParams(location.search); if(!q.has('duel')) return null;
   const code = String(q.get('duel')).toUpperCase(), from = String(q.get('from') || '').replace(/[<>"`&]/g, '').slice(0, 24);
