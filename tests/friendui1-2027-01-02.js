@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 2026-11-11 (package FRIENDUI1, owner 01-02 18:24: "Play w a friend UI needs to be improved to our level ... stickers in Nintendo games ... right click effect ... on shift").
+// 2027-01-02 (package FRIENDUI1, owner 01-02 18:24: "Play w a friend UI needs to be improved to our level ... stickers in Nintendo games ... right click effect ... on shift").
 // The built page, two players (tests/lib/two-players.js): Play a friend fills the screen with one big button and nothing off it; the emote is a sticker over no card or button;
 // the castle's buttons are unseen until Shift, a long press or an emote; right-click, E, 1-6 and a long press open and send; one hint. It waits for states.
 'use strict';

@@ -85,3 +85,21 @@ How many invites turn into a game, how long players wait in a queue before they 
 
 ## Not found
 Seconds per round, share of drawings guessed, how often a drawing is reported: no number in any title.
+
+---
+# Part 4 (FRIENDUI1, 2027-01-02): emotes as stickers, and the place where a friend is awaited
+
+**Question:** what makes an emote read as a sticker, and what does a friend-match screen put first?
+
+**How far this goes:** two searches on 2027-01-02, **titles and links only; no page was read.** The owner named the feel (Nintendo's stickers); the timings are his ("quick fade in from above") and our own.
+
+| Item | Source | What its title says |
+|---|---|---|
+| Stickers in Nintendo games | [Mario Kart stickers](https://www.mariowiki.com/Mario_Kart_Stickers) · [stickers in Mario Kart World](https://www.mariowiki.com/Sticker_(Mario_Kart_World)) · [Splatoon emotes](https://splatoonwiki.org/wiki/Emote) | Stickers are a collected thing of their own |
+| A friend mode's screen | [Marvel Snap Battle Mode impressions](https://digitaltrends.com/gaming/marvel-snap-friendly-battle-mode-impressions) · [how to play it with friends](https://shacknews.com/article/133933/marvel-snap-play-friends-battle-mode) | Friends meet in a mode of their own |
+
+## What it means for us (part 4)
+1. **A sticker is a cut-out with a white rim, a soft shadow and a tilt,** drawn from our own creatures. In about 120 ms from above, one small move, off after 2 s.
+2. **It is placed by measure,** where it lies over no card, pile or button.
+3. **Nothing stands on a castle until asked** (progressive disclosure). The ways in are on the castle itself, the nearest large target (Fitts's law).
+4. **The friend screen is the ring the fight happens in:** two brambles, one empty; one big button.

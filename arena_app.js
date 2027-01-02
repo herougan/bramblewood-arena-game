@@ -75219,7 +75219,7 @@ function castleFoeCast(m){ if(m._m1Cast) return m._m1Cast; const nd = m.conquest
 function castleFoeName(m){ return (m.raidBoss && m.raidBoss.name) || (m.conquestNode && m.conquestNode.name) || m.opponentName || 'rival'; }
 function castleEmoteSkin(){ try{ const id = COS.worn('emote'), slug = id && id.split(':')[1]; return slug && COS.isOwned(id) && CASTLE_EMOTE_SKIN[slug] ? slug : ''; }catch(e){ return ''; } }
 function castleEmotePic(e, skin){ const it = skin && CASTLE_EMOTE_SKIN[skin] === e[0] ? COS.item('emote:' + skin) : null; return it ? cos2GlyphHTML(it) : e[1]; }
-// 2026-11-11 (package FRIENDUI1): on a castle, unseen until asked for (Shift, long press, keyboard focus, an emote just come): yours opens the wheel, the rival's quiets it
+// 2027-01-02 (package FRIENDUI1): on a castle, unseen until asked for (Shift, long press, keyboard focus, an emote just come): yours opens the wheel, the rival's quiets it
 function castleEmoteBtnHTML(side){
   const m = matchState; if(!castleEmoteMode(m)) return '';
   if(side === castleEmoteSide(m)) return `<button type="button" class="m1-btn${Date.now() - (castleEmoteBtnHTML.at || 0) < CASTLE_EMOTE_GAP_MS ? ' is-cool' : ''}" data-m1="open" aria-haspopup="menu" aria-label="${escapeAttr(TX('ui.multi1-open'))}" title="${escapeAttr(TX('ui.multi1-open'))}">💬</button>`;
@@ -75260,7 +75260,7 @@ function castleEmoteIn(side, p, name){
 }
 function castleEmoteNet(msg){ // a shared dungeon's room channel: an ally's, out of the castle you hold together
   const m = matchState; if(msg && msg.t === 'five') return fiveIn(msg, msg.from); /* MULTI2 */ if(!msg || msg.t !== 'emote' || !m || !m.coop) return; castleEmoteIn('A', msg, String(gdNameOfPeer(msg.from)).slice(0, 24)); }
-// 2026-11-11 (package FRIENDUI1, owner 01-02 18:24: "like stickers in Nintendo games"): a die-cut sticker by the sender's bramble: drops in, does its own move, peels off
+// 2027-01-02 (package FRIENDUI1, owner 01-02 18:24: "like stickers in Nintendo games"): a die-cut sticker by the sender's bramble: drops in, does its own move, peels off
 function castleEmoteShow(side, o){
   const tile = hqTileEl(side), e = castleEmoteOf(o.e); if(!tile || !e || document.hidden) return false;
   const r = tile.getBoundingClientRect(); if(!r.width || r.bottom < 0 || r.top > innerHeight) return false;
@@ -75282,7 +75282,7 @@ function m1Spot(r, w, h, below){
     if(!best || cost < best.cost) best = {x, y, cost, over}; }
   return best;
 }
-// 2026-11-11 (package FRIENDUI1): the ways in: right-click or a long press on your own bramble, E and 1-6, Shift shows the buttons; a long press on the rival's shows its bell
+// 2027-01-02 (package FRIENDUI1): the ways in: right-click or a long press on your own bramble, E and 1-6, Shift shows the buttons; a long press on the rival's shows its bell
 function m1Peek(side){ const c = 'm1-peek-' + side, h = document.documentElement; h.classList.add(c); clearTimeout(m1Peek[side]); m1Peek[side] = setTimeout(()=> h.classList.remove(c), 4000); }
 function m1Hint(){ const k = 'bw_emote_hint_seen_v1'; try{ if(localStorage.getItem(k)) return; localStorage.setItem(k, '1'); }catch(e){} setTimeout(()=> showToast(TX(matchMedia('(pointer: coarse)').matches ? 'ui.friendui1-hint-hold' : 'ui.friendui1-hint-click'), 'ok'), CASTLE_EMOTE_SHOW_MS); } // after the sticker, not over it
 function m1Input(e){
@@ -75418,7 +75418,7 @@ function duelWatch(m){
 function duelAgain(d, twist){ duelOpen(d.host ? {twist, last: d.last, from: d.from} : {code: d.code, from: d.from, go: true}); }
 function duelAfter(){ if(!matchState && !DUEL) duelDropOld(); standsLeave(); if(!duelStart.on) return; duelStart.on = false; if(!loadTutorialDone()) switchTab('home'); if(duelStart.splash && !DUEL){ duelStart.splash = false; if(!(myProfile && myProfile.name)) showLoginScreen(); } } // a newcomer's front screen waits behind the fight
 function duelRender(){
-  const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); w.style.backgroundImage = 'url(art/battlefields/marena.png)'; /* 2026-11-11 (package FRIENDUI1): the ring the fight is in */ w.onkeydown = e=>{ if(e.key === 'Escape') duelStop(); }; }
+  const D = DUEL; if(!D) return; let w = document.querySelector('.m1-duel'); if(!w){ w = document.createElement('div'); w.className = 'm1-duel'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); w.style.backgroundImage = 'url(art/battlefields/marena.png)'; /* 2027-01-02 (package FRIENDUI1): the ring the fight is in */ w.onkeydown = e=>{ if(e.key === 'Escape') duelStop(); }; }
   const castle = (who, name, cls)=> `<div class="m1-duel-side ${cls}"><span class="m1-duel-castle">${cls === 'is-away' ? '<i aria-hidden="true">?</i>' : `<img src="${(CHARACTER_DEFS[cls === 'is-me' ? myCharacterId : 'castle'] || CHARACTER_DEFS.castle).art}" alt="">`}</span>${who ? `<img class="m1-duel-who" src="${castleCastSrc(who)}" alt="">` : ''}${name === '?' ? '' : `<b translate="no">${escapeHtml(name)}</b>`}</div>`;
   const says = {ask: '', wait: TX(D.host ? 'ui.multi1-waiting' : 'ui.multi1-joining'), slow: TX('ui.multi1-slow'), go: D.twist ? TX('ui.multi2-' + D.twist) : TX('ui.multi1-found'), taken: TX('ui.multi1-taken'), stands: TX('ui.multi2-stands', {a: (D.names || [])[0], b: (D.names || [])[1]}), watch: TX('ui.multi2-stay'), version: TX('ui.multi1-version'), offline: TX('ui.dq-offline'), noserver: TX('ui.dq-noserver')}[D.state];
   const title = D.again ? D.twist ? TX('ui.multi2-' + D.twist) : _t('Play again') : D.host ? TX('ui.multi1-friend') : D.from ? TX('ui.multi1-asks', {name: D.from}) : TX('ui.multi1-asks-anon'), bad = ['taken', 'version', 'offline', 'noserver'].includes(D.state), foe = D.state === 'go' ? D.foe : D.from || '?';

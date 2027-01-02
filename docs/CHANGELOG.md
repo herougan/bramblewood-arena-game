@@ -1,3 +1,10 @@
+## 2027-01-02 Package FRIENDUI1: Play a friend is a place, emotes are stickers (owner 18:24)
+- **Play a friend** fills the screen with the ring you will fight in: your bramble and creature on the left, your friend's place empty until they come, one big button (Send the link, or Fight), the code and the two quiet choices below it. The same taps as before.
+- **Emotes are stickers:** a white-rimmed creature drops in by the bramble, waves, hops, shakes or droops, and peels off after 2 s. It is placed where it covers no card, pile or button. Nothing jumps out of the gate.
+- **The green button is gone.** Right-click your bramble, or press **E** and then **1 to 6**; holding **Shift** shows the small icons; on a phone, hold your bramble. The rival's bell shows the same way, or when an emote has just come. The first emote from a friend says how to answer, once.
+- A hold on your own bramble now opens the wheel, not its details.
+- **Refers to:** (a) Nintendo's stickers (Mario Kart, Splatoon) · (b) progressive disclosure, Fitts's law. Read first: `docs/knowledge/multiplayer.md`, part 4 (titles only).
+- Code: MULTI1 block and `duelRender` in `arena_app.js`, `.m1-` rules in `arena_template.html`. Test `tests/friendui1-2027-01-02.js`. Pictures and film: `docs/design/friendui1/`. Decisions FRIENDUI1-1, -2. 3 texts in 12 languages (Tagalog, Tamil, Japanese, Korean: drafts).
 ## 2027-01-02 SETZ1: Settings above the hand, smaller swords and hearts
 - **Players (owner 18:24):** in a fight the cards of your hand no longer lie over Settings. The swords and the heart on a card are a quarter smaller; the numbers keep their size.
 - Code: `body.settings-open` lifts the HUD row; `--cf-w` .4 -> .3, on small cards .5 -> .38 (`arena_template.html`). Test: `tests/setz1-2027-01-02.js`.

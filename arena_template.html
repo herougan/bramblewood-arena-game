@@ -16820,7 +16820,7 @@ body.play-full #appWrap.tab-play:not(.in-match) #playSubBody{padding-top:calc(va
 }
 /* NAV2:END */
 /* MULTI1:BEGIN 2027-01-02 (package MULTI1): castle emotes and the fight by link */
-/* 2026-11-11 (package FRIENDUI1): unseen until asked for; still there for the keyboard and a screen reader */
+/* 2027-01-02 (package FRIENDUI1): unseen until asked for; still there for the keyboard and a screen reader */
 .m1-btn{position:absolute; left:2px; bottom:2px; z-index:8; width:30px; height:30px; padding:0; border:2px solid var(--surface-border); border-radius:50%; background:var(--surface); color:var(--ink); font-size:15px; line-height:1; display:grid; place-items:center; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.4); opacity:0; pointer-events:none;}
 .m1-btn:focus-visible, html.m1-shift .m1-btn, html.m1-peek-A [data-hq="A"] .m1-btn, html.m1-peek-B [data-hq="B"] .m1-btn{opacity:1; pointer-events:auto;}
 .m1-btn::before{content:""; position:absolute; inset:-9px;} .m1-btn:focus-visible, .m1-slot:focus-visible, .m1-hub:focus-visible{outline:3px solid var(--focus); outline-offset:2px;}
@@ -16834,7 +16834,7 @@ html .m1-btn.is-cool{cursor:default; filter:grayscale(1);} .m1-btn.is-mute[aria-
 .m1-slot{position:absolute; left:-33px; top:-33px; width:66px; height:66px; padding:0 2px; border:2px solid #5b3a1c; border-radius:50%; background:#fff6df; color:#3a2413; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; font-family:inherit; font-weight:800; transform:translate(var(--x), var(--y)); animation:m1Slot .2s cubic-bezier(.2,1.5,.5,1) calc(var(--i) * 18ms) backwards; box-shadow:0 3px 0 rgba(0,0,0,.45);}
 .m1-slot:hover{background:#ffe7a8;} .m1-slot:active{transform:translate(var(--x), var(--y)) scale(.92);} .m1-slot-ico{font-size:23px; line-height:1;} .m1-slot-ico .cos2-art{width:34px; height:34px;} .m1-slot-t{max-width:62px; font-size:12px; line-height:1.1; text-align:center; overflow-wrap:anywhere; max-height:28px; overflow:hidden;}
 .m1-hub{position:absolute; left:-27px; top:-27px; width:54px; height:54px; padding:0; border:2px solid #c99a3b; border-radius:50%; background:#33503a; cursor:pointer; overflow:hidden;} .m1-hub img{width:100%; height:100%; object-fit:contain; image-rendering:pixelated;}
-/* 2026-11-11 (package FRIENDUI1): the emote is a die-cut sticker: white rim, soft shadow, a slight tilt */
+/* 2027-01-02 (package FRIENDUI1): the emote is a die-cut sticker: white rim, soft shadow, a slight tilt */
 .m1-em{position:fixed; left:0; top:0; z-index:555; pointer-events:none; width:max-content; max-width:min(190px, 48vw); animation:m1Stick 2.1s ease-out both;}
 .m1-st{display:flex; flex-direction:column; align-items:center; rotate:-6deg;} .m1-em[data-side="B"] .m1-st{rotate:5deg;}
 .m1-em-fig{position:relative; width:var(--s); height:var(--s); animation:m1Act .6s ease-in-out .2s 2 both; transform-origin:50% 92%;}
@@ -16853,7 +16853,7 @@ html .m1-btn.is-cool{cursor:default; filter:grayscale(1);} .m1-btn.is-mute[aria-
 @keyframes m1Tilt{0%, 100%{transform:none;} 25%, 75%{transform:rotate(-13deg);}}
 @keyframes m1Hub{from{transform:scale(.3); opacity:0;}} @keyframes m1Slot{from{transform:translate(0, 0) scale(.3); opacity:0;}}
 @media (prefers-reduced-motion: reduce){ .m1-wheel::before, .m1-slot, .m1-em, .m1-em-fig, .m1-duel *{animation:none !important;} }
-/* 2026-11-11 (package FRIENDUI1): Play a friend is a place: the ring, two brambles facing each other, one big button in the tray below */
+/* 2027-01-02 (package FRIENDUI1): Play a friend is a place: the ring, two brambles facing each other, one big button in the tray below */
 .m1-duel{position:fixed; inset:0; z-index:9700; display:flex; justify-content:center; overflow:auto; background-color:var(--bg); background-size:cover; background-position:center; image-rendering:pixelated;}
 .m1-duel-box{image-rendering:auto; width:min(520px, 100%); min-height:100%; height:max-content; display:flex; flex-direction:column; gap:10px; padding:12px; text-align:center; animation:coachIn .22s ease-out;}
 .m1-duel-box h3{align-self:center; max-width:calc(100% - 104px); margin:0; padding:8px 18px; border-radius:12px; background:var(--surface); color:var(--ink); border:2px solid var(--surface-border); font-size:22px; line-height:1.2; overflow-wrap:anywhere;} .m1-duel-box>.pl2-coop-x{position:fixed; right:10px; top:10px; width:44px; height:44px; border-radius:50%; background:var(--surface); color:var(--ink);}
