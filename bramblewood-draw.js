@@ -73,7 +73,7 @@ function dr1In(raw){
   if(!F.id && p.c) F.id = p.c; p.s.forEach(s=>{ if(!F.got.has(s[0]) && F.ints + s[2].length <= DR1_INTS){ F.got.set(s[0], s); F.ints += s[2].length; } });
   if(!F.done){ F.ids = p.ids; if(p.done){ F.done = true; F.doneAt = now; } } F.skip = F.skip || (p.skip && !F.done); F.off = p.off; if(F.g === null && p.g !== null && D.my.done) F.g = p.g;
   p.want.forEach(n=>{ if(D.my.got.has(n) && now - (D.sent.get(n) || 0) > 900){ D.sent.set(n, now); D.q.add(n); D.dirty = true; } });
-  dr1Step(D); }
+  if(D.stage === 'guess' && !D.raf) dr1Play(D); dr1Step(D); }
 // the card's look in this fight (drawnCls, p3ArtOf in arena_app.js): yours as soon as it is drawn, the friend's once you have said what it is, or left the page
 function dr1Ready(D){ const F = D.foe; return F.done && !F.skip && F.id && F.ids.length > 0 && (F.ids.every(n=> F.got.has(n)) || Date.now() - F.doneAt > DR1_MS.late) && dr1Theirs(D).length > 0; }
 async function dr1Settle(D){
@@ -125,8 +125,8 @@ function dr1Tap(D, k, b){
 // ---- drawing
 function dr1Redraw(D){ const cv = D.el.querySelector('canvas'); if(!cv) return; const g = dr1Ctx(cv); (D.stage === 'draw' ? dr1Mine(D) : []).forEach(s=> dr1Line(g, s)); const n = D.my.ids.length, set = (k, off)=>{ const b = D.el.querySelector(`[data-dr1="${k}"]`); if(b) b.disabled = off; }; set('undo', !n); set('done', !n); }
 function dr1Pen(D, cv){
-  const at = e=>{ const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(DR1_W, Math.round((e.clientX - r.left) / r.width * DR1_W))), Math.max(0, Math.min(DR1_H, Math.round((e.clientY - r.top) / r.height * DR1_H)))]; };
-  cv.addEventListener('pointerdown', e=>{ if(D.pen || e.button || D.stage !== 'draw' || D.my.ids.length >= DR1_STROKES || D.my.n >= DR1_NUMS) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} D.pen = {id: e.pointerId, c: D.ink, p: at(e)}; dr1Line(dr1Keep(cv), [0, D.ink, D.pen.p]); });
+  let r = null; /* read as the finger comes down, not at each move */ const at = e=> [Math.max(0, Math.min(DR1_W, Math.round((e.clientX - r.left) / r.width * DR1_W))), Math.max(0, Math.min(DR1_H, Math.round((e.clientY - r.top) / r.height * DR1_H)))];
+  cv.addEventListener('pointerdown', e=>{ if(D.pen || e.button || D.stage !== 'draw' || D.my.ids.length >= DR1_STROKES || D.my.n >= DR1_NUMS) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){} r = cv.getBoundingClientRect(); D.pen = {id: e.pointerId, c: D.ink, p: at(e)}; dr1Line(dr1Keep(cv), [0, D.ink, D.pen.p]); });
   cv.addEventListener('pointermove', e=>{ const P = D.pen; if(!P || P.id !== e.pointerId) return; const g = dr1Keep(cv); (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(x=>{ const [a, b] = at(x), n = P.p.length, px = P.p[n - 2], py = P.p[n - 1]; if(n > 6000 || Math.hypot(a - px, b - py) < 2) return; P.p.push(a, b); dr1Line(g, [0, P.c, [px, py, a, b]]); }); });
   const up = e=>{ if(D.pen && D.pen.id === e.pointerId) dr1Up(D); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('lostpointercapture', up); }
 function dr1Keep(cv){ const g = cv.getContext('2d'); g.setTransform(cv.width / DR1_W, 0, 0, cv.height / DR1_H, 0, 0); return g; }
@@ -136,7 +136,7 @@ function dr1Play(D){
   const cv = D.el.querySelector('canvas'); if(!cv || D.stage !== 'guess') return; let last = performance.now();
   const frame = now=>{ if(DR1 !== D || D.stage !== 'guess') return; const list = dr1Theirs(D), calm = dr1Calm(), rest = list.reduce((t, s)=>{ const q = D.seen.get(s[0]); return t + (q === true ? 0 : dr1Len(s[2]) + 30 - (q || 0)); }, 0); let go = calm ? Infinity : Math.min(60, now - last) * Math.max(.45, rest / 4500); last = now;
     const sig = D.foe.ids.join() + ':' + list.length; if(rest || sig !== D.sig){ D.sig = sig; const g = dr1Ctx(cv); for(const s of list){ let q = D.seen.get(s[0]); if(q === undefined) q = 0; if(q !== true){ const l = dr1Len(s[2]) + 30; if(go <= 0 && !q) break; const step = Math.min(go, l - q); go -= step; q = q + step >= l ? true : q + step; D.seen.set(s[0], q); } dr1Line(g, s, q === true ? null : q); if(q !== true) break; } const pen = D.el.querySelector('.dr1-none'); if(pen && list.length) pen.remove(); }
-    D.raf = requestAnimationFrame(frame); }; cancelAnimationFrame(D.raf); D.raf = requestAnimationFrame(frame); }
+    D.raf = list.some(s=> D.seen.get(s[0]) !== true) ? requestAnimationFrame(frame) : 0; }; cancelAnimationFrame(D.raf); D.raf = requestAnimationFrame(frame); }
 
 // ---- what it looks like
 function dr1Foot(D){ const p = D.el.querySelector('.dr1-line'), F = D.foe; if(!p) return; p.textContent = D.stage === 'guess' && D.g !== null && !F.done ? TX('ui.draw1-what', {name: D.name}) : TX('ui.draw1-guess'); }
