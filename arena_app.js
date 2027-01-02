@@ -49673,14 +49673,16 @@ function drawFlipVfx(cards, deck, baseDelay){
   cards.forEach(el=>{ try{ gsap.getProperty(el, 'x'); }catch(e){} });
   cards.forEach((el, i)=>{ const back = backs[i], r = rects[i]; if(!back) return;
     const delay = (baseDelay||0) + i*0.09;
-    gsap.timeline({delay, onComplete:()=>{ back.remove(); }})
+    const arc = vrLook('drawLeaves', deck, {look: 1}); // 2027-01-02 (VFXRUN4): the pile hops, the card comes on an arc; its frame lights up in its rarity's colour as it turns over
+    const tl = gsap.timeline({delay, onComplete:()=>{ back.remove(); ['transform', 'translate', 'rotate', 'scale'].forEach(k=> el.style.removeProperty(k)); /* GSAP left the hand's own tilt baked in: the card stood at twice its angle */ }})
       .fromTo(el, {x:(d.left + d.width/2) - (r.left + r.width/2), y:(d.top + d.height/2) - (r.top + r.height/2), scaleX:1, scale:.8, rotation:-6},
         {x:0, y:0, scale:1, rotation:0, duration:.42, ease:'power2.out'})
       .to(el, {scaleX:0, duration:.11, ease:'power1.in'}, .3)
       .add(()=>{ back.remove(); })
       .to(el, {scaleX:1, duration:.13, ease:'back.out(2)', clearProps:'transform'})
-      .add(()=> vrLook('drawLeaves', deck, {card: el}), 0) // 2027-01-02 (VFXRUN4): the pile hops, the card comes on an arc; its frame lights up in its rarity's colour as it turns over
+      .add(()=> vrLook('drawLeaves', deck), 0)
       .add(()=>{ const c = getCardDefs()[el.getAttribute('data-defid')] || {}, q = RARITY_DEFS.find(x=> x.key === c.rarity) || {}, i = ROAD_RARITY_STEPS.indexOf(q.as || q.key); if(el.isConnected) vrLook('drawGlint', el, {step: i >= 8 ? 3 : i >= 5 ? 2 : i >= 2 ? 1 : 0, col: q.color}); }, .43);
+    if(arc) tl.to(el, {yPercent:-28, duration:.19, ease:'power2.out'}, 0).to(el, {yPercent:0, duration:.22, ease:'power2.in'}, .19);
   });
 }
 function syncLeaderAfford(){ try{ const m = matchState, el = document.getElementById('leaderWidget'); if(!m || !el || !el.classList.contains('summonable')) return; el.classList.toggle('is-unaffordable', !m.engine.canPlay(m.players[myPidInMatch(m)], m.leaderDefId, null)); }catch(e){} }
