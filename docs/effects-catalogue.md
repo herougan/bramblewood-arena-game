@@ -2772,6 +2772,10 @@ Reduced motion and Effects None: the numbers, the battle log and the sounds stay
 
 ## Castle emotes (MULTI1, 2027-01-02)
 - ✅ **A castle talks** (`castleEmoteShow`, 2.1 s, CSS transform and opacity only, one element a side): the castle nods, a cut-out creature hops out of the gate, acts the emote (wave, bow, jump, shake, tilt, droop) beside a speech bubble, and hops back. Sound `SoundKit.castleEmote` (latch, then the emote's phrase; the rival's a fourth lower). Runs on a tap, never on a hit. Reduced motion and Effects None: it stands there, still.
+## The drawn card (DRAW1, 2027-01-02)
+- Where: a fight by link with the twist "Draw a card first": the page before the fight (`bramblewood-draw.js`), then the card in the hand and on the board (`.card-tile.dr1`, paper ground, `.dr1-bad` tilted 4 degrees).
+- Moves: the friend's lines drawn in order (0.45 units a ms, faster when many wait), a name that pops or shakes 0.34 s, the two cards landing 0.5 s. On its first landing a card nobody guessed gets two castle emotes with its own words. Less motion or Effects None: all stands at once. Nothing runs every hit, nothing loops once the page is closed.
+
 ## High five and the coin of two friends (MULTI2, 2027-01-02)
 - ✅ **High five** (`fiveTap`, `fiveClap`): a paw drawn in pixels in the creature's own fur goes up for 2 s; two up: both step together, a flash and 10 to 14 small stars, 0.6 s. Transform and opacity only; on a tap, never on a hit. Left hanging it sinks. Sounds `SoundKit.pawUp`, `SoundKit.highFive` (the slap, then a chord, one step higher for each clap in a row). Reduced motion and None: the paws and the stars stand still.
 - ✅ **The coin** (`duelCoin`, 2.3 s): the Expedition's coin (`.ex8-coin`) with a twist on each face, landing alike on both pages.

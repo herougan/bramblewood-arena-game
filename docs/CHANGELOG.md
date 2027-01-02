@@ -1,3 +1,13 @@
+## 2027-01-02 Package DRAW1: draw it, then fight with it (owner 02:53: "how to make multiplayer more engaging")
+- **Before a fight by link, both draw.** Pick one of three cards of your own deck, 40 seconds, a finger, five colours, undo. Your friend sees the lines appear in the order you draw them, while you still draw if he is done first.
+- **Four names, one guess.** Right: your card fights exactly as you drew it, in the hand and on the board, on both phones, this one fight. Wrong: it fights anyway, a little crooked. When it lands, his castle asks "Is that... a potato?" and yours says "He is beautiful."
+- **Where:** one quiet line, "Draw a card first", in the Play a friend window and under the three twists after a fight.
+- **Easy to draw, fair to guess:** animals with a shape everybody knows come first; the four names are four different animals of one difficulty.
+- **Never in the way:** Skip at every step. A friend who is slow, silent or gone holds nothing up.
+- **The bell hides a friend's drawing** on the guessing page and on his castle; the painted card shows, in later fights too.
+- Same numbers. Nothing is stored, paid or counted, no server table; the drawings are gone with the fight.
+- **Refers to:** (a) Gartic Phone (your drawing in a friend's hands) · (b) the peak-end rule. Read first: `docs/knowledge/multiplayer.md`, part 3 (titles only).
+- **Code:** `bramblewood-draw.js`, a late file of its own (the start reads nothing of it); block DRAW1 and `drawnCls` in `arena_app.js`. Lines are numbers inside our own ranges, drawn by our code; anything else is dropped. Test: `tests/draw1-2027-01-02.js`. Film: `docs/design/draw1/`. Decisions DRAW1-1, -2. 18 texts in 12 languages (Tagalog, Tamil, Japanese, Korean: drafts).
 ## 2027-01-02 Package HINT1: the cheap card you already own
 - **Players, Maps 21 and up:** after a second loss in a row to a fight, with a deck that costs Lumber, the Defeat screen names one free card you own three spare copies of, shows it beside the three that would leave, and offers **Put 3 in** with **Undo**. Once a fight; "Not now" keeps it quiet for a day. "Try again" plays the new deck.
 - **Measured, the new card never forged:** three test decks gain 11, 8 and 6 points of their map's fights; four others 16, 9, 8 and 4. The card order changed for this (HINT1-1).
