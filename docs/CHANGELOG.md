@@ -17,6 +17,7 @@
 ## 2027-01-02 RELEASE0102: the noon release (owner 02:52: "release at 12pm. see you then")
 - **In it:** MAPLOOK1 (boss names, winding road), PUZZLE3 (things to find, win screen, three stone puzzles), BIGBOSS1 (big bosses arrive in their painting, second card pictures), STORYFX1 (18 story scenes you can touch), MULTI1 (play a friend by link, castle emotes), OPEN1 (chests on three taps, cosmetics arrive), EXANIM1 and EXLUPUS1 (both Expedition modes move; Curse of Lupus), VFXRUN3 (shield, ice, risen, arrow, buff, stun, dodge), IDLE1 (creatures breathe), VILLAGE2D, FORGE3, PAGES4, NOTES1 (his skill notes), ROAD3, ROAD4, ROAD5, DEITY1 (lore and pictures only), APPSIZE1, TESTDEBT22.
 - **Fixed, live until now:** a Wilds run could not pass Act 1 (its boss did not open from the map); on small phones the buttons of a lost fight lay below the screen; in live fights the second player sat at the top of their own screen and read Defeat on a win; a unit revived by Restless Dead showed 1 Health.
+- **STORYPERF:** the story scenes cost about half of what they did (main-thread ms a second at 4x, 390 px, middle run: sand 466 to 134, algae 466 to 191, fire 425 to 222, fireflies 298 to 108). Earthquake (268) and comet (289) are still over the 250 aimed for.
 - Live data: see the line added after the release.
 
 ## 2027-01-02 Package STORYFX1: the story has pictures you can touch (owner 02:43: "if deserved, I want a good nice effect ... to make our story from 0-40+ interactive and entertaining")

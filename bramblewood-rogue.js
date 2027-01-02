@@ -887,7 +887,7 @@ function boastDue(run){ const N = EX.L5.CH.boast, p = run && run.pending; return
 function setBoast(run, hand, deck){ if(!boastDue(run)) return false; const p = run.pending, r = rngFor(run.seed, 'boast', run.fights), lie = r() < LIES[temperOf(p)], held = (hand || []).slice().sort(), rest = Object.keys(deck || {}).sort().filter(id=> !held.includes(id)).flatMap(id=> Array(deck[id] | 0).fill(id));
   const from = (lie ? rest : held).length ? (lie ? rest : held) : held.length ? held : rest; if(!from.length){ p.boast = null; return true; }
   const id = pickOf(from, r); p.boast = {id, t: held.includes(id) ? 1 : 0, say: Math.floor(r() * 2), a: null}; p.boast.show = p.boast.t || !held.length ? id : pickOf(held, r) /* the card that lies open once you answered: the named one, or one he truly holds */; return true; }
-function answerBoast(run, believe){ const p = run && run.pending, b = p && p.k === 'fight' && !p.live && p.boast; if(!b || b.a != null) return false; b.a = believe ? 1 : 0; return true; }
+function answerBoast(run, believe){ const p = run && run.pending, b = p && p.k === 'fight' && !p.live && p.boast; if(!b || b.a != null) return false; b.a = believe ? 1 : 0; return touch(run); /* newer than the copy on another device, which would ask again after the card was seen */ }
 const boastSide = p=> p && p.boast && p.boast.a != null ? p.boast.a === p.boast.t ? 1 : 2 : 0; // who guessed better: 1 you, 2 the rival; 0 nobody was asked
 const boastShield = (p, side)=> boastSide(p) === side ? EX.L5.CH.guess : 0;
 // After the WINth win: 'rest' ends a won run; 'endless' takes the round's stops and walks on.
