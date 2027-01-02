@@ -1745,7 +1745,7 @@ S.bubble = function(b, holdS){
     .to(b, {opacity:0, y:-7, scaleX:.9, scaleY:.9, duration:.2, ease:'power1.in'});
   return true;
 };
-const CUT = {aurelia:27, beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
+const CUT = {beetle:16, frog:23, golem:7, hedgehog:15, otternarian:17, shieldback:13, silverstream:35, swiftpaw:11, 'thistle-baron':24, traveller:7, vesper:13};
 S.portrait = (who, src)=> CUT[who] != null ? {cut:true, src:'art/portraits/' + who + '.png', dim:'art/portraits/' + who + '-dim.png', drop:CUT[who]} : {cut:false, src:src || '', drop:0};
 const decoded = new Map();
 S.prefetch = lines=>{ ensureCss(); return Promise.all((lines || []).flatMap(l=>{ const a = l.art || S.portrait(String(l.who || ''), l.src);

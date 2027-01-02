@@ -1,14 +1,13 @@
 {
  "aurelia": {
   "name": "Matriarch Aurelia",
-  "source": "art/cards/sunthroat-courier.png",
-  "status": "cut",
+  "source": "art/cards/sunspire-choirmother.png",
+  "status": "framed",
   "model": "u2net",
-  "area": 0.182,
-  "body": 1.0,
-  "height": 0.727,
-  "file": "art/portraits/aurelia.png",
-  "dim": "art/portraits/aurelia-dim.png"
+  "area": 0.27,
+  "body": 0.952,
+  "height": 0.961,
+  "why": "eye: 2027-01-02: the Sunspire Choirmother's picture loses her head in every cut; the arched window shows all of her"
  },
  "beetle": {
   "name": "Sister Carapace",

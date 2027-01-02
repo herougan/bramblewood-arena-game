@@ -21750,7 +21750,7 @@ const DIALOGUE_SPEAKERS = {
   shieldback: {name:'High Marshal Shieldback', card:'otter-shieldback', icon:'🦦'},
   swiftpaw:   {name:'Captain Swiftpaw', card:'otter-scout', icon:'🦦'},
   silverstream:{name:'Queen Silverstream', card:'river-warden', icon:'🦦'},
-  aurelia:    {name:'Matriarch Aurelia', card:'sunthroat-courier', icon:'🐦'},
+  aurelia:    {name:'Matriarch Aurelia', card:'sunspire-choirmother', icon:'🐦'}, // 2027-01-02: the courier's picture dives head down; the Choirmother is golden and upright
   vesper:     {name:'Warlord Vesper', card:'crimson-wing-duelist-cadet', icon:'🐦'},
   whisper:    {name:'Whisper-of-Ash', card:'voidfeather-scout', icon:'🐦'},
   otternarian:{name:'Brother Ripple, the otternarian', icon:'🦦', art:'art/npc/otternarian.png'},

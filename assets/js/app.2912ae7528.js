@@ -4487,7 +4487,7 @@ const DIALOGUE_SPEAKERS = {
   shieldback: {name:'High Marshal Shieldback', card:'otter-shieldback', icon:'🦦'},
   swiftpaw:   {name:'Captain Swiftpaw', card:'otter-scout', icon:'🦦'},
   silverstream:{name:'Queen Silverstream', card:'river-warden', icon:'🦦'},
-  aurelia:    {name:'Matriarch Aurelia', card:'sunthroat-courier', icon:'🐦'},
+  aurelia:    {name:'Matriarch Aurelia', card:'sunspire-choirmother', icon:'🐦'},
   vesper:     {name:'Warlord Vesper', card:'crimson-wing-duelist-cadet', icon:'🐦'},
   whisper:    {name:'Whisper-of-Ash', card:'voidfeather-scout', icon:'🐦'},
   otternarian:{name:'Brother Ripple, the otternarian', icon:'🦦', art:'assets/npc/otternarian.png?v=3d10ea8d7e'},
