@@ -2,7 +2,7 @@
 // account, no row. const P = await require('./lib/two-players').start(errs); P.open(context, url, name) gives a page (name: has played before); P.close() at the end.
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
-const ROOT = path.join(__dirname, '..', '..');
+const ROOT = process.env.BW_ROOT || path.join(__dirname, '..', '..'); // BW_ROOT: another checkout (pictures of before)
 function pw(){ try{ return require('playwright'); }catch(e){ return require('/opt/npm-tools/node_modules/playwright'); } }
 const EXE = process.env.BW_CHROMIUM || '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell';
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg'};
