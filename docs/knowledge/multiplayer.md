@@ -61,3 +61,27 @@ How many invites turn into a game, how long players wait in a queue before they 
 5. **Left hanging is funny, not rude:** the paw waits two seconds and sinks; try again as often as you like.
 6. **Somebody who comes too late is a guest in the stands**, not an error ("Someone else was faster" today), and sees no hand.
 
+---
+# Part 3 (DRAW1, 2027-01-02): drawing for a friend, guessing, and the drawing that fights
+
+**Question:** how long should a drawing take, who sees it, what keeps bad drawers and bad drawings harmless, and how do lines travel?
+
+**How far this goes:** five searches on 2027-01-02, **titles and links only; no page was read.** Lines marked `*` are from memory: not a source.
+
+| Item | Source | What its title says | Could not read |
+|---|---|---|---|
+| A drawing in a friend's hands | [Gartic Phone: all game modes ranked](https://www.thegamer.com/gartic-phone-all-game-modes-ranked/) · [how to customise a match](https://medium.com/gartic/unlocking-gartic-phone-how-to-fully-customize-your-gartic-phone-match-3c3d67f418de) · [a review: a hilarious telephone game](https://m-s-y.com/en/app/review/gartic-phone/) | The laugh is in what the other makes of it; the time is the host's to set | The seconds of its normal mode |
+| Seeing it drawn | [Draw Something](https://en.wikipedia.org/wiki/Draw_Something) · [the best way to show bad art](https://www.imore.com/review-draw-something-the-best-way-to-show-bad-art) · [its disastrous month, 3 theories](https://theweek.com/articles/475789/draw-somethings-disastrous-month-3-theories-behind-slump) · [running out of ink](https://www.videogamer.com/news/draw-something-running-out-of-ink) | Bad art is the fun; a game of nothing but this wore off within months | Whether the playback of the strokes * is named as the draw; the three theories |
+| A finger and few colours | [Drawful 2, "Finger fun"](https://www.destructoid.com/review-drawful-2/) · [its store page](https://store.steampowered.com/app/442070/) · [games like Gartic Phone](https://www.jackboxgames.com/games-like-gartic-phone) | Drawn with a finger on your own phone | Number of colours, whether it has an undo |
+| Drawings nobody wants to see | [Gartic Phone's moderation tool](https://medium.com/gartic/gartic-phones-moderation-tool-keeping-the-game-fun-and-safe-fce642d4814c) · [playing it safely](https://medium.com/gartic/playing-gartic-phone-safely-essential-tips-for-gamers-and-streamers-ac642a10dc02) | It had to build a tool for it | What the tool hides, and for whom |
+| Lines over the net | [Ink & Switch: stroke simplification](https://inkandswitch.com/ink/notes/super-simple-stroke-simplification) · [Ramer-Douglas-Peucker](https://en.wikipedia.org/wiki/Ramer%E2%80%93Douglas%E2%80%93Peucker_algorithm) · [Canva: behind the draw](https://www.canva.dev/blog/engineering/behind-the-draw/) | A stroke is thinned to the points that matter before it is kept or sent | |
+
+## What it means for us (part 3)
+1. **Once before a fight, never a mode of its own:** a game of only this wore off. It is a twist two friends pick.
+2. **40 s, five colours, one brush, undo.** Our own numbers; nothing in a title says better.
+3. **Bad art is the point:** not guessed is the funnier end, never a loss. No score.
+4. **Lines travel as they are drawn,** thinned, numbered; the last message lists the numbers, a missing one is asked for. So whoever is done early watches the other draw.
+5. **One tap hides a friend's drawing for good:** the mute we have, on the guessing page and on the board.
+
+## Not found
+Seconds per round, share of drawings guessed, how often a drawing is reported: no number in any title.
